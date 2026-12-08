@@ -207,7 +207,7 @@ def profile(ground, way, width, coords, refs, important):
 
 
 class RoadGraph:
-    def __init__(self, ground, bridges, source=None, port_access=()):
+    def __init__(self, ground, bridges, source=None, port_access=(), tunnel_cover=None):
         data = (
             source
             if source is not None
@@ -280,6 +280,8 @@ class RoadGraph:
                             if line.distance(point) < 0.18:
                                 p.built[k] = True
                                 p.z[k] = np.interp(line.project(point), axis, level)
+                if tunnel_cover and p.motor and way["tunnel"]:
+                    tunnel_cover(p)
                 bridges.fit(p)
         self.join()
         self.fair_grades()

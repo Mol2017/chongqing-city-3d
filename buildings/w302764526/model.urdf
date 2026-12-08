@@ -56,7 +56,7 @@
   <link name="central_skirt_roof">
     <visual>
       <geometry><mesh filename="meshes/central_skirt_roof.obj"/></geometry>
-      <material name="central_skirt_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="central_skirt_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="central_terrace">
@@ -176,19 +176,37 @@
   <link name="hall_roof_tier1">
     <visual>
       <geometry><mesh filename="meshes/hall_roof_tier1.obj"/></geometry>
-      <material name="hall_roof_tier1_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="hall_roof_tier1_mat"><color rgba="0.220 0.494 0.451 1"/></material>
+    </visual>
+  </link>
+  <link name="illuminated_eave_1">
+    <visual>
+      <geometry><mesh filename="meshes/illuminated_eave_1.obj"/></geometry>
+      <material name="illuminated_eave_1_mat"><color rgba="0.843 0.788 0.643 1"/></material>
     </visual>
   </link>
   <link name="hall_roof_tier2">
     <visual>
       <geometry><mesh filename="meshes/hall_roof_tier2.obj"/></geometry>
-      <material name="hall_roof_tier2_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="hall_roof_tier2_mat"><color rgba="0.220 0.494 0.451 1"/></material>
+    </visual>
+  </link>
+  <link name="illuminated_eave_2">
+    <visual>
+      <geometry><mesh filename="meshes/illuminated_eave_2.obj"/></geometry>
+      <material name="illuminated_eave_2_mat"><color rgba="0.843 0.788 0.643 1"/></material>
     </visual>
   </link>
   <link name="hall_roof_tier3">
     <visual>
       <geometry><mesh filename="meshes/hall_roof_tier3.obj"/></geometry>
-      <material name="hall_roof_tier3_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="hall_roof_tier3_mat"><color rgba="0.220 0.494 0.451 1"/></material>
+    </visual>
+  </link>
+  <link name="illuminated_eave_3">
+    <visual>
+      <geometry><mesh filename="meshes/illuminated_eave_3.obj"/></geometry>
+      <material name="illuminated_eave_3_mat"><color rgba="0.843 0.788 0.643 1"/></material>
     </visual>
   </link>
   <link name="hall_finial">
@@ -224,23 +242,43 @@
   <link name="gate_roof">
     <visual>
       <geometry><mesh filename="meshes/gate_roof.obj"/></geometry>
-      <material name="gate_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="gate_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="gate_ridge">
     <visual>
       <geometry><mesh filename="meshes/gate_ridge.obj"/></geometry>
-      <material name="gate_ridge_mat"><color rgba="0.133 0.416 0.294 1"/></material>
+      <material name="gate_ridge_mat"><color rgba="0.184 0.404 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="entry_lattice">
+    <visual>
+      <geometry><mesh filename="meshes/entry_lattice.obj"/></geometry>
+      <material name="entry_lattice_mat"><color rgba="0.341 0.216 0.180 1"/></material>
+    </visual>
+  </link>
+  <link name="entry_brackets">
+    <visual>
+      <geometry><mesh filename="meshes/entry_brackets.obj"/></geometry>
+      <material name="entry_brackets_mat"><color rgba="0.329 0.529 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="entry_brass_line">
+    <visual>
+      <geometry><mesh filename="meshes/entry_brass_line.obj"/></geometry>
+      <material name="entry_brass_line_mat"><color rgba="0.839 0.682 0.227 1"/></material>
     </visual>
   </link>
   <link name="door_main_left">
     <visual>
+      <origin xyz="25.3300580424 -9.29985933178 -5"/>
       <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
       <material name="door_main_left_mat"><color rgba="0.549 0.122 0.094 1"/></material>
     </visual>
   </link>
   <link name="door_main_right">
     <visual>
+      <origin xyz="26.1880471318 -5.59798754544 -5"/>
       <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
       <material name="door_main_right_mat"><color rgba="0.549 0.122 0.094 1"/></material>
     </visual>
@@ -284,13 +322,13 @@
   <link name="wing_s_roof">
     <visual>
       <geometry><mesh filename="meshes/wing_s_roof.obj"/></geometry>
-      <material name="wing_s_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="wing_s_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="wing_s_ridge">
     <visual>
       <geometry><mesh filename="meshes/wing_s_ridge.obj"/></geometry>
-      <material name="wing_s_ridge_mat"><color rgba="0.133 0.416 0.294 1"/></material>
+      <material name="wing_s_ridge_mat"><color rgba="0.184 0.404 0.388 1"/></material>
     </visual>
   </link>
   <link name="tower_s_inner_wall">
@@ -320,7 +358,7 @@
   <link name="tower_s_inner_roof">
     <visual>
       <geometry><mesh filename="meshes/tower_s_inner_roof.obj"/></geometry>
-      <material name="tower_s_inner_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="tower_s_inner_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="tower_s_inner_finial">
@@ -356,7 +394,7 @@
   <link name="tower_s_end_roof">
     <visual>
       <geometry><mesh filename="meshes/tower_s_end_roof.obj"/></geometry>
-      <material name="tower_s_end_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="tower_s_end_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="tower_s_end_finial">
@@ -404,13 +442,13 @@
   <link name="wing_n_roof">
     <visual>
       <geometry><mesh filename="meshes/wing_n_roof.obj"/></geometry>
-      <material name="wing_n_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="wing_n_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="wing_n_ridge">
     <visual>
       <geometry><mesh filename="meshes/wing_n_ridge.obj"/></geometry>
-      <material name="wing_n_ridge_mat"><color rgba="0.133 0.416 0.294 1"/></material>
+      <material name="wing_n_ridge_mat"><color rgba="0.184 0.404 0.388 1"/></material>
     </visual>
   </link>
   <link name="tower_n_inner_wall">
@@ -440,7 +478,7 @@
   <link name="tower_n_inner_roof">
     <visual>
       <geometry><mesh filename="meshes/tower_n_inner_roof.obj"/></geometry>
-      <material name="tower_n_inner_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="tower_n_inner_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="tower_n_inner_finial">
@@ -476,7 +514,7 @@
   <link name="tower_n_end_roof">
     <visual>
       <geometry><mesh filename="meshes/tower_n_end_roof.obj"/></geometry>
-      <material name="tower_n_end_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+      <material name="tower_n_end_roof_mat"><color rgba="0.220 0.494 0.451 1"/></material>
     </visual>
   </link>
   <link name="tower_n_end_finial">
@@ -514,8 +552,11 @@
   <joint name="fix_hall_core" type="fixed"><parent link="platform_base"/><child link="hall_core"/></joint>
   <joint name="fix_balustrade_hall" type="fixed"><parent link="platform_base"/><child link="balustrade_hall"/></joint>
   <joint name="fix_hall_roof_tier1" type="fixed"><parent link="platform_base"/><child link="hall_roof_tier1"/></joint>
+  <joint name="fix_illuminated_eave_1" type="fixed"><parent link="platform_base"/><child link="illuminated_eave_1"/></joint>
   <joint name="fix_hall_roof_tier2" type="fixed"><parent link="platform_base"/><child link="hall_roof_tier2"/></joint>
+  <joint name="fix_illuminated_eave_2" type="fixed"><parent link="platform_base"/><child link="illuminated_eave_2"/></joint>
   <joint name="fix_hall_roof_tier3" type="fixed"><parent link="platform_base"/><child link="hall_roof_tier3"/></joint>
+  <joint name="fix_illuminated_eave_3" type="fixed"><parent link="platform_base"/><child link="illuminated_eave_3"/></joint>
   <joint name="fix_hall_finial" type="fixed"><parent link="platform_base"/><child link="hall_finial"/></joint>
   <joint name="fix_gate_wall" type="fixed"><parent link="platform_base"/><child link="gate_wall"/></joint>
   <joint name="fix_gate_windows" type="fixed"><parent link="platform_base"/><child link="gate_windows"/></joint>
@@ -523,13 +564,16 @@
   <joint name="fix_gate_band" type="fixed"><parent link="platform_base"/><child link="gate_band"/></joint>
   <joint name="fix_gate_roof" type="fixed"><parent link="platform_base"/><child link="gate_roof"/></joint>
   <joint name="fix_gate_ridge" type="fixed"><parent link="platform_base"/><child link="gate_ridge"/></joint>
+  <joint name="fix_entry_lattice" type="fixed"><parent link="platform_base"/><child link="entry_lattice"/></joint>
+  <joint name="fix_entry_brackets" type="fixed"><parent link="platform_base"/><child link="entry_brackets"/></joint>
+  <joint name="fix_entry_brass_line" type="fixed"><parent link="platform_base"/><child link="entry_brass_line"/></joint>
   <joint name="door_main_left_hinge" type="revolute">
     <parent link="platform_base"/><child link="door_main_left"/>
-    <origin xyz="-25.330058042388558 9.299859331778954 5.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+    <origin xyz="-25.3300580424 9.29985933178 5"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_right_hinge" type="revolute">
     <parent link="platform_base"/><child link="door_main_right"/>
-    <origin xyz="-26.18804713176652 5.597987545437837 5.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+    <origin xyz="-26.1880471318 5.59798754544 5"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
   </joint>
   <joint name="fix_wing_s_wall" type="fixed"><parent link="platform_base"/><child link="wing_s_wall"/></joint>
   <joint name="fix_wing_s_base" type="fixed"><parent link="platform_base"/><child link="wing_s_base"/></joint>

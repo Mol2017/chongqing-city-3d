@@ -22,6 +22,11 @@ CRYSTAL_GLASS = 174
 SHOP_WINDOW = 178
 CEREMONIAL_WINDOW = 186
 CROWN = 194
+HALL_WINDOW = 176
+MUSEUM_STONE = 190
+HALL_TIMBER = 180
+GLAZED_TILE = 182
+ENAMEL_PAINT = 184
 SIGN_ENAMEL = 188
 CABIN_METAL = 196
 CABIN_PAINT = 198
@@ -34,6 +39,27 @@ WINDOW = 255
 
 # Only modeled surfaces corresponding to the architectural feature are tagged.
 LANDMARKS = {
+    "w302764526": (
+        (("illuminated_eave_", "hall_bandline_", "entry_brass_line"), CHAMPAGNE_EDGE),
+        (("hall_roof_tier","gate_roof","central_skirt_roof","wing_s_roof","wing_n_roof",
+          "tower_s_inner_roof","tower_n_inner_roof","tower_s_end_roof","tower_n_end_roof"), GLAZED_TILE),
+        (("hall_columns","gate_columns","wing_s_columns","wing_n_columns","tower_","hall_finial",
+          "entry_brackets","hall_band_"), HALL_TIMBER),
+        (("gate_windows","hall_windows_","wing_s_windows","wing_n_windows"), HALL_WINDOW),
+        (("gate_wall","central_base","balustrade","wing_s_wall","wing_n_wall","hall_drum_"), STONE_GRAZE),
+    ),
+    "renmin_pailou": (
+        (("gilded_borders","gilded_petals","side_medallions","lit_ridge"), ENAMEL_PAINT),
+        (("painted_","eave_fascia","corbel_","cloud_panels","central_plaque","side_tablets"), ENAMEL_PAINT),
+        (("pier_bodies","pier_stiles"), HALL_TIMBER), (("roof_tiles",), GLAZED_TILE),
+        (("plinth_courses",), STONE_GRAZE),
+    ),
+    "w230584222": (
+        (("sandstone_wings","stone_reveals","stone_courses"), MUSEUM_STONE),
+        (("atrium_glazing","oculus_glass"), JADE_GLASS),
+        (("atrium_mullions","lantern_ribs"), THEATRE_RIB),
+        (("entrance_doors",), SHOP_WINDOW),
+    ),
     "w1278988189": (
         (("office_glass",), CURTAIN_WALL), (("hotel_glass",), GUEST_GLASS),
         (("shop_glass",), SHOP_WINDOW), (("crown_rim",), CHAMPAGNE_EDGE),

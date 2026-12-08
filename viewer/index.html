@@ -128,6 +128,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="overlay" id="bottom">
     <select id="bank-view" class="view" aria-label="两江沿岸视角">
       <option value="" disabled selected>两江沿岸视角</option>
+      <optgroup label="人民大礼堂与广场">
+        <option value="hall">人民广场·礼堂中轴</option>
+        <option value="hallGate">广场牌楼·彩枋与匾额</option>
+        <option value="hallTerrace">礼堂石阶与花台</option>
+        <option value="hallMuseum">三峡博物馆·弧形前厅</option>
+        <option value="hallGardens">广场树荫与花园</option>
+        <option value="hallOver">礼堂与博物馆全景</option>
+      </optgroup>
       <optgroup label="长江索道">
         <option value="cableway">随轿厢过江</option>
         <option value="cableSpan">两岸索线全景</option>
@@ -228,7 +236,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var waterLevel = 0;
   function updateOrbit() {
     var radius = Math.max(1, camera.position.distanceTo(controls.target));
-    updateTheatreFocus(radius);
+    updateLocalShadows(radius);
     var waterAngle = Math.acos(THREE.MathUtils.clamp((waterLevel + 2 - controls.target.y) / radius, -1, 1));
     controls.maxPolarAngle = Math.min(Math.PI * .65, waterAngle);
     controls.update();
@@ -247,19 +255,23 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   scene.add(sun, sun.target);
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
-  var theatreFocus = false, cableClose = false;
-  function updateTheatreFocus(radius) {
+  var shadowSite = "", cableClose = false;
+  function updateLocalShadows(radius) {
     var target = controls.target;
-    var close = radius < 680 && Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
+    const theatre = Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
+    const auditorium = Math.abs(target.x+2965) < 248 && Math.abs(target.z+410) < 165;
+    const site = radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : "" : "";
+    const close = Boolean(site);
     controls.minDistance = close || cableClose ? 5 : 40;
     var near = close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
     if (Math.abs(camera.near-near) > Math.max(.015,near*.06)) {
       camera.near = near; camera.updateProjectionMatrix();
     }
-    if (close === theatreFocus) return;
-    theatreFocus = close;
+    if (site === shadowSite) return;
+    shadowSite = site;
     var extent = close ? 340 : 3900;
-    sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
+    if (site === "auditorium") sun.target.position.set(-2965,230,-410);
+    else sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
     sun.position.copy(sun.target.position).add(new THREE.Vector3(-2300,3500,1550));
     Object.assign(sun.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent,
                                     near:close ? 3410 : 5,far:close ? 5530 : 10200});
@@ -290,6 +302,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var riverDatum = {value:0};
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
+  var matSquare = citySurfaceMaterial(night, shadowNormal, "square");
   var stageMat = {}, stageHex = {};
 
   // ---- data decoding: file coordinates are x east, y north, z up; three.js wants y up
@@ -369,12 +382,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matRoad);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.shoreline,matBank]].forEach(function (layer) {
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.shoreline,matBank]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
-    (sc.theatreSigns || []).concat(sc.streetSigns || []).forEach(addSiteSign);
+    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || []).forEach(addSiteSign);
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
@@ -421,7 +434,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       });
       b.meshes.forEach(function(m) { m.castShadow = !b.ship || !b.moving.length; m.receiveShadow = true; });
       (b.lettering || []).forEach(sign => {
-        const face=cableLettering(sign), holder=carPivots[sign.owner] || group;
+        const face=modelLettering(sign), holder=carPivots[sign.owner] || group;
         if (holder!==group) face.position.sub(holder.position);
         face.userData.b=b;face.userData.surface=face.material;holder.add(face);b.meshes.push(face);
       });
@@ -535,7 +548,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     cableXinhua: { eye:[58,-72,295], at:[24,-46,290], station:true, landmark:'w584370214' },
     cableBoarding: { eye:[27.25,-47.12,288.27], at:[22.8,-40.72,287.9], station:true },
     cableShangxin: { eye:[1010,-570.5,250.5], at:[1036,-595,245.3], station:true, landmark:'w584370215' },
-    hall: { eye: [-2380, -150, 370], at: [-2790, 370, 250] },
+    hall: { eye: [-3068.0, 423.82, 233], at: [-2881.85, 390.97, 232.8], landmark: "w302764526" },
+    hallGate: { eye: [-3010.6, 404.74, 218.7], at: [-2970.08, 408.74, 221.5], landmark: "renmin_pailou" },
+    hallTerrace: { eye: [-2913.73, 394.66, 217.8], at: [-2801.28, 375.72, 246], landmark: "w302764526" },
+    hallMuseum: { eye: [-2982.76, 411.63, 219.3], at: [-3097.5, 429.29, 231.8], landmark: "w230584222" },
+    hallGardens: { eye: [-2945.58, 367.26, 222], at: [-2895.73, 403.36, 222.4] },
+    hallOver: { eye: [-3059.06, 162.24, 402], at: [-2974.98, 409.7, 220] },
     over: { eye: [900, -5200, 3600], at: [-100, 500, 200] }
   };
   var flight = null, rideFocus = null, cableOverview = false, rideAngle = 0, autoRide = false;
@@ -686,7 +704,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         L.p.z = L.b.shipPivot.position.z;
       }
       tmp.copy(L.p).project(camera);
-      var show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
+      // At plaza scale, distant skyline tags otherwise project onto the auditorium itself.
+      var localLabel = shadowSite !== "auditorium" || L.p.distanceToSquared(controls.target) < 370 * 370;
+      var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);
         if (lx - lw / 2 < 8 || lx + lw / 2 > w - 8 || ly < 30) show = false;

@@ -13,8 +13,8 @@ import numpy as np
 
 from cityagent.sdk import *
 
-TILE = hex_color("#35936b")
-TILE_RIDGE = hex_color("#226a4b")
+TILE = hex_color("#387e73")
+TILE_RIDGE = hex_color("#2f6763")
 BAND = hex_color("#2b6486")
 GOLD = hex_color("#d6ae3a")
 RED = hex_color("#b12a20")
@@ -366,6 +366,9 @@ def add_tiered_cone_roof(b, center, tiers, finial_radius, finial_height, tile, g
         last = i == len(tiers)
         m = shape_ribbed_cone_roof(r_eave, r_top, rise, curve=1.3 if last else 1.5, ribs=ribs, steps=8 if last else 5)
         b.add(f"hall_roof_tier{i}", translate(m, center[0], center[1], z_eave), tile, "roof")
+        rim = np.asarray(ring(r_eave-.06, n=144, center=center))
+        b.add(f"illuminated_eave_{i}", tube(np.column_stack([np.vstack([rim,rim[0]]),
+              np.full(len(rim)+1,z_eave+.045)]), .115, 8), hex_color("#d7c9a4"), "ornament")
         top = z_eave + rise
     b.add("hall_finial", translate(shape_finial(finial_radius, finial_height), center[0], center[1], top - 0.3), gold, "ornament")
     return top - 0.3 + finial_height
@@ -437,6 +440,25 @@ def build_building(spec):
     gate_w = stair_w + 2.0
     front = add_gate_pavilion(b, "gate", deg, x_front, x_front + 13.0, y_mid - gate_w / 2, y_mid + gate_w / 2,
                               H_PLAT, H_BLOCK + 0.5, 6.5, 6.5, bays=9)
+    # Dark lattice set inside the red portico bays, with paired transoms and a painted eave.
+    bay = front.length / 9
+    lattice, gilding, brackets = [], [], []
+    for col in range(9):
+        u = (col+.5)*bay
+        if abs(col-4)>1:
+            for d in (-.20,0,.20):
+                lattice.append(wall_slab(front,u+bay*d-.045,u+bay*d+.045,6.0,12.55,.14))
+            for z in (8.3,10.75,12.3):
+                lattice.append(wall_slab(front,u-bay*.315,u+bay*.315,z,z+.075,.14))
+        for x in (-.29,.29):
+            axis = u+x*bay
+            for j in range(3):
+                brackets.append(wall_slab(front,axis-.14-.07*j,axis+.14+.07*j,
+                                          13.02+.19*j,13.22+.19*j,.30+.17*j))
+        gilding.append(wall_slab(front,u-bay*.43,u+bay*.43,13.71,13.80,.35))
+    b.add("entry_lattice",merge(lattice),hex_color("#57372e"),"ornament")
+    b.add("entry_brackets",merge(brackets),hex_color("#548779"),"ornament")
+    b.add("entry_brass_line",merge(gilding),GOLD,"ornament")
     dw, dh = 1.9, 5.2
     um = front.length / 2
     for side, sgn in (("left", -1), ("right", 1)):

@@ -1,9 +1,11 @@
 {
  "sources": [
+  "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164464.html",
+  "https://www.cqdlt.cn/aspx/ch/aboutRmgc.aspx?classid=11",
+  "https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240514_13203775.html",
   "https://zh.wikipedia.org/wiki/重庆市人民大礼堂 （总高65米、大厅高55米、穹顶直径46米、可容4206人、“四楼一底”、钢网壳穹顶、张家德设计、1951年动工1954年建成、朱红柱廊与白色栏杆、蓝绿色琉璃瓦、轴线对称、两翼柱廊并有塔楼、建在大平台上）",
   "https://en.wikipedia.org/wiki/Chongqing_People%27s_Auditorium （高65 m、礼堂内径46.33 m、4200座、由大礼堂和东、南、北楼组成）",
-  "OpenStreetMap way 302764526 及其两个圆形 building:part：外圆半径约24.7 m、内圆半径约17.1 m，圆心在同一点；其余轮廓为前方南北两翼和包围圆厅的方形裙房",
-  "模型知识（仿天坛祈年殿的三重檐圆攒尖顶、金色宝顶、正面门楼、翼楼端部重檐攒尖亭式塔楼、正面大台阶；具体尺寸为估计）"
+  "OpenStreetMap way 302764526 及其两个圆形 building:part：外圆半径约24.7 m、内圆半径约17.1 m，圆心在同一点；其余轮廓为前方南北两翼和包围圆厅的方形裙房"
  ],
  "facts": [
   "1951年动工、1954年建成，张家德设计；建筑总高65米，大厅净高55米，钢结构穹顶直径约46米（内径46.33米），约4200座",
@@ -14,10 +16,32 @@
   "原草图默认高度（72.7 / 85.1 / 13.8米）均不可信，已改为：下层鼓座到33米、上层鼓座到48米、攒尖顶到约60米、宝顶尖65米；翼楼和裙房14米3层",
   "大厅“四楼一底”共5层，据此圆厅层数取5层；翼楼的层数没有查到文献，按3层处理（未核实）",
   "各重檐的出檐尺寸、翼楼塔楼的高度与数量（每翼内外各一座）、门楼形制、台阶级数和平台高度（取5米）均为根据照片印象的估计，未核实",
-  "正面牌坊、华表和人民广场不在本建筑轮廓内，未建模"
+  "牌楼、广场、花台及博物馆单独建模，广场台阶与本体主台阶相接；具体标高按场景地形估算。"
  ],
  "confidence": "medium",
- "declared": {"height_m": 65, "storeys": 5,
-  "has_parts": ["platform_base", "stairs_main", "hall_drum_low", "hall_columns", "hall_roof_tier1", "hall_roof_tier2", "hall_roof_tier3", "hall_finial", "gate_roof", "wing_s_roof", "wing_n_roof", "tower_s_end_roof", "tower_n_end_roof", "balustrade", "door_main_left"],
-  "has_joints": ["door_main_left_hinge", "door_main_right_hinge"]}
+ "declared": {
+  "height_m": 65,
+  "storeys": 5,
+  "has_parts": [
+   "platform_base",
+   "stairs_main",
+   "hall_drum_low",
+   "hall_columns",
+   "hall_roof_tier1",
+   "hall_roof_tier2",
+   "hall_roof_tier3",
+   "hall_finial",
+   "gate_roof",
+   "wing_s_roof",
+   "wing_n_roof",
+   "tower_s_end_roof",
+   "tower_n_end_roof",
+   "balustrade",
+   "door_main_left"
+  ],
+  "has_joints": [
+   "door_main_left_hinge",
+   "door_main_right_hinge"
+  ]
+ }
 }

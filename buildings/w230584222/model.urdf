@@ -1,0 +1,127 @@
+<robot name="w230584222">
+  <link name="sandstone_wings">
+    <visual>
+      <geometry><mesh filename="meshes/sandstone_wings.obj"/></geometry>
+      <material name="sandstone_wings_mat"><color rgba="0.780 0.702 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_slab">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_slab.obj"/></geometry>
+      <material name="entrance_slab_mat"><color rgba="0.659 0.620 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_coping">
+    <visual>
+      <geometry><mesh filename="meshes/stone_coping.obj"/></geometry>
+      <material name="stone_coping_mat"><color rgba="0.839 0.773 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_surface">
+    <visual>
+      <geometry><mesh filename="meshes/roof_surface.obj"/></geometry>
+      <material name="roof_surface_mat"><color rgba="0.643 0.624 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_glazing.obj"/></geometry>
+      <material name="atrium_glazing_mat"><color rgba="0.329 0.522 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_glazing_mid">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_glazing_mid.obj"/></geometry>
+      <material name="atrium_glazing_mid_mat"><color rgba="0.322 0.510 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_glazing_high">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_glazing_high.obj"/></geometry>
+      <material name="atrium_glazing_high_mat"><color rgba="0.353 0.553 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_mullions.obj"/></geometry>
+      <material name="atrium_mullions_mat"><color rgba="0.643 0.722 0.729 1"/></material>
+    </visual>
+  </link>
+  <link name="glazed_sill">
+    <visual>
+      <geometry><mesh filename="meshes/glazed_sill.obj"/></geometry>
+      <material name="glazed_sill_mat"><color rgba="0.659 0.729 0.729 1"/></material>
+    </visual>
+  </link>
+  <link name="foyer_columns">
+    <visual>
+      <geometry><mesh filename="meshes/foyer_columns.obj"/></geometry>
+      <material name="foyer_columns_mat"><color rgba="0.659 0.675 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_reveals">
+    <visual>
+      <geometry><mesh filename="meshes/stone_reveals.obj"/></geometry>
+      <material name="stone_reveals_mat"><color rgba="0.639 0.576 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="door_frames">
+    <visual>
+      <geometry><mesh filename="meshes/door_frames.obj"/></geometry>
+      <material name="door_frames_mat"><color rgba="0.569 0.647 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_doors">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_doors.obj"/></geometry>
+      <material name="entrance_doors_mat"><color rgba="0.251 0.380 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="lantern_drum">
+    <visual>
+      <geometry><mesh filename="meshes/lantern_drum.obj"/></geometry>
+      <material name="lantern_drum_mat"><color rgba="0.412 0.533 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="oculus_glass">
+    <visual>
+      <geometry><mesh filename="meshes/oculus_glass.obj"/></geometry>
+      <material name="oculus_glass_mat"><color rgba="0.322 0.537 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="lantern_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/lantern_ribs.obj"/></geometry>
+      <material name="lantern_ribs_mat"><color rgba="0.522 0.624 0.620 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_windows">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_windows.obj"/></geometry>
+      <material name="gallery_windows_mat"><color rgba="0.365 0.451 0.451 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_courses">
+    <visual>
+      <geometry><mesh filename="meshes/stone_courses.obj"/></geometry>
+      <material name="stone_courses_mat"><color rgba="0.706 0.651 0.557 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_entrance_slab" type="fixed"><parent link="sandstone_wings"/><child link="entrance_slab"/></joint>
+  <joint name="fix_stone_coping" type="fixed"><parent link="sandstone_wings"/><child link="stone_coping"/></joint>
+  <joint name="fix_roof_surface" type="fixed"><parent link="sandstone_wings"/><child link="roof_surface"/></joint>
+  <joint name="fix_atrium_glazing" type="fixed"><parent link="sandstone_wings"/><child link="atrium_glazing"/></joint>
+  <joint name="fix_atrium_glazing_mid" type="fixed"><parent link="sandstone_wings"/><child link="atrium_glazing_mid"/></joint>
+  <joint name="fix_atrium_glazing_high" type="fixed"><parent link="sandstone_wings"/><child link="atrium_glazing_high"/></joint>
+  <joint name="fix_atrium_mullions" type="fixed"><parent link="sandstone_wings"/><child link="atrium_mullions"/></joint>
+  <joint name="fix_glazed_sill" type="fixed"><parent link="sandstone_wings"/><child link="glazed_sill"/></joint>
+  <joint name="fix_foyer_columns" type="fixed"><parent link="sandstone_wings"/><child link="foyer_columns"/></joint>
+  <joint name="fix_stone_reveals" type="fixed"><parent link="sandstone_wings"/><child link="stone_reveals"/></joint>
+  <joint name="fix_door_frames" type="fixed"><parent link="sandstone_wings"/><child link="door_frames"/></joint>
+  <joint name="fix_entrance_doors" type="fixed"><parent link="sandstone_wings"/><child link="entrance_doors"/></joint>
+  <joint name="fix_lantern_drum" type="fixed"><parent link="sandstone_wings"/><child link="lantern_drum"/></joint>
+  <joint name="fix_oculus_glass" type="fixed"><parent link="sandstone_wings"/><child link="oculus_glass"/></joint>
+  <joint name="fix_lantern_ribs" type="fixed"><parent link="sandstone_wings"/><child link="lantern_ribs"/></joint>
+  <joint name="fix_gallery_windows" type="fixed"><parent link="sandstone_wings"/><child link="gallery_windows"/></joint>
+  <joint name="fix_stone_courses" type="fixed"><parent link="sandstone_wings"/><child link="stone_courses"/></joint>
+</robot>

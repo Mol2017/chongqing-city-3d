@@ -1,0 +1,20 @@
+{
+ "confidence": "medium",
+ "sources": [
+  "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164464.html",
+  "https://www.cqdlt.cn/aspx/ch/aboutRmgc.aspx?classid=11"
+ ],
+ "facts": [
+  "四列三跨的牌楼位于人民广场中轴上，西望三峡博物馆，东面为人民大礼堂。",
+  "按实景照片区分高低错落的碧瓦屋顶、朱红墩柱、青蓝彩枋和金字匾额。",
+  "牌楼尺寸、彩画纹样和夜间灯光为模型近似。"
+ ],
+ "declared": {
+  "has_parts": [
+   "pier_bodies",
+   "painted_beams",
+   "roof_tiles",
+   "central_plaque"
+  ]
+ }
+}

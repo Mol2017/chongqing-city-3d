@@ -1,0 +1,28 @@
+{
+ "id": "renmin_pailou",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 36946,
+  "parts": 21,
+  "joints": 0,
+  "height_m": 15.27,
+  "spec_height_m": 15.25,
+  "storeys": 1,
+  "footprint_iou": 0.807,
+  "bounds": [
+   [
+    -6.85,
+    -20.08,
+    0.0
+   ],
+   [
+    6.85,
+    20.08,
+    15.27
+   ]
+  ]
+ }
+}

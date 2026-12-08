@@ -1,0 +1,76 @@
+{
+ "id": "renmin_pailou",
+ "name": "People’s Auditorium Paifang",
+ "name_zh": "人民大礼堂牌楼",
+ "tier": "landmark",
+ "archetype": "heritage_chinese",
+ "osm": [],
+ "site": {
+  "origin": [
+   -2975.29,
+   409.15
+  ],
+  "ground_z": 215.4,
+  "footprint": {
+   "outer": [
+    [
+     -5.99,
+     -17.58
+    ],
+    [
+     -1.08,
+     -18.54
+    ],
+    [
+     5.83,
+     16.79
+    ],
+    [
+     0.93,
+     17.75
+    ]
+   ],
+   "inners": []
+  },
+  "axis_degrees": -11.068901
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "revision": "四列三跨的牌楼按实景重建，位置、净宽与各重檐高度按广场比例估算。",
+   "polygon": {
+    "outer": [
+     [
+      -5.99,
+      -17.58
+     ],
+     [
+      -1.08,
+      -18.54
+     ],
+     [
+      5.83,
+      16.79
+     ],
+     [
+      0.93,
+      17.75
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0,
+   "top": 15.25,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0,
+     "z1": 15.25
+    }
+   ]
+  }
+ ]
+}

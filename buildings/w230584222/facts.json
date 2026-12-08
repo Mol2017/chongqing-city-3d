@@ -1,0 +1,23 @@
+{
+ "confidence": "medium",
+ "sources": [
+  "https://www.mct.gov.cn/whzx/tpxw/200506/t20050620_828185.htm",
+  "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html",
+  "https://www.openstreetmap.org/way/230584222"
+ ],
+ "facts": [
+  "博物馆隔人民广场与人民大礼堂相望，位置与建筑平面依地图重建。",
+  "石材展馆前有大型弧形蓝绿色玻璃幕墙，中央设玻璃穹顶。",
+  "从前厅经弧形平台、台阶及中轴的叠水设施下降到广场。",
+  "立面细分、室内可见结构、标高、植栽及灯光按照片和场景比例估算。"
+ ],
+ "declared": {
+  "has_parts": [
+   "sandstone_wings",
+   "atrium_glazing",
+   "atrium_mullions",
+   "oculus_glass",
+   "entrance_doors"
+  ]
+ }
+}

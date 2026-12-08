@@ -118,7 +118,7 @@ function cableGlass(night, maps) {
   return material;
 }
 
-function cableLettering(sign) {
+function modelLettering(sign) {
   const canvas = document.createElement("canvas");
   canvas.width = 1024;
   canvas.height = Math.max(64, Math.round((1024 * sign.height) / sign.width));
@@ -126,8 +126,8 @@ function cableLettering(sign) {
   ctx.fillStyle = sign.ink;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font =
-    "600 " + Math.floor(canvas.height * 0.9) + 'px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+  const family = sign.typeface === "serif" ? '"Noto Serif CJK SC","SimSun",serif' : '"Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+  ctx.font = "600 " + Math.floor(canvas.height * .9) + "px " + family;
   ctx.fillText(sign.text, canvas.width / 2, canvas.height * 0.49, canvas.width * 0.97);
   const map = new THREE.CanvasTexture(canvas);
   map.encoding = THREE.sRGBEncoding;
@@ -141,7 +141,7 @@ function cableLettering(sign) {
     roughness: 0.86,
     emissive: 0xffffff,
     emissiveMap: map,
-    emissiveIntensity: 0.3,
+    emissiveIntensity: sign.inkGlow ?? 0.3,
   });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(sign.width, sign.height), mat);
   face.rotation.y = Math.atan2(sign.normal[0], -sign.normal[1]);

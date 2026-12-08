@@ -89,11 +89,13 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
             diffuseColor.rgb*=1.+mineral*(.36*mottle+.36*grit-.15*seam-.14*damp);
           }`);
       }
-      if (ground === "theatre") {
+      if (ground === "theatre" || ground === "square") {
         shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
           #include <color_fragment>
           // Honed granite slabs and narrow running-bond joints, resolved only at walking distance.
-          vec2 tile = vec2(vModel.x/1.48, vModel.z/.76);
+          vec2 tile = ${ground === "square" ?
+            "vec2(dot(vModel.xz-vec2(-2970.268,-407.757),vec2(.981397,.191989))/.91,dot(vModel.xz-vec2(-2970.268,-407.757),vec2(.191989,-.981397))/.59)" :
+            "vec2(vModel.x/1.48,vModel.z/.76)"};
           vec2 footprint = max(fwidth(tile), vec2(.001));
           float row = floor(tile.y); tile.x += .5*mod(row,2.);
           vec2 seam = min(fract(tile),1.-fract(tile));
@@ -115,7 +117,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
         #include <emissivemap_fragment>
         if (uNight > .5) {
           if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * vec3(2.4,1.45,.62);
-          else totalEmissiveRadiance += ${ground === "theatre" ?
+          else totalEmissiveRadiance += ${ground === "theatre" || ground === "square" ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
             (ground === true || ground === "road") ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :
             "vGlow * vec3(.57,.29,.115)"};
@@ -205,6 +207,12 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     diffuse *= .71+.39*patina;
     float moss=(1.-smoothstep(.15,.95,story))*(1.-smoothstep(.32,.67,patina));
     diffuse=mix(diffuse,diffuse*vec3(.65,.84,.57),.65*moss);
+  }
+  if (code==190.) {
+    vec2 q=vec2(dot(vModel.xz,vec2(.192,-.981)) / 2.5, vModel.y / 1.22);
+    q.x+=.5*mod(floor(q.y),2.);
+    float joint=aperture(q.x,.008,.992,fwidth(q.x))*aperture(q.y,.014,.986,fwidth(q.y));
+    diffuse *= .82 + .14*joint + .08*roomHash(floor(q));
   }
   if (code==132.) {
     vec2 q=face>.55 ? vec2(facadeAxis/1.45,vModel.y/.55) : vModel.xz/vec2(1.45,.80);
@@ -339,6 +347,19 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     float bayLight = .4+.6*pow(.5+.5*cos((vModel.x*.85+vModel.z*.53)*.098),2.);
     vec3 glassTint = mix(vec3(.28,.43,.55),vec3(.76,.52,.31),bayLight);
     light += glassTint*bayLight*(.055+.25*face);
+  } else if (code == 180. || code == 182. || code == 184.) {
+    // Painted timber, glazed roofs and polychrome beams take different amounts of uplight.
+    float rhythm = .68 + .32*cos((vModel.x*.19+vModel.z*.982)*.68);
+    float falloff = code==180. ? .11+.25*rhythm : code==182. ? .19+.19*ht : .43;
+    vec3 wash = code==182. ? vec3(.47,.76,.69) : vec3(1.05,.65,.37);
+    light += diffuse*wash*falloff*(.59+.41*side);
+  } else if (code == 176.) {
+    float row = roomHash(vec2(floor(col*.65),floor(story)));
+    float bars = aperture(col*2.,.055,.945,fw*2.) * aperture(story,.09,.90,fh);
+    light += mix(vec3(.19,.080,.031),vec3(.61,.33,.12),row)*(.4+.6*bars);
+  } else if (code == 190.) {
+    float pool=.5+.5*cos(dot(vModel.xz,vec2(.192,-.981))*.092);
+    light += diffuse*vec3(.51,.36,.22)*(.19+.49*pool)*(.25+.75*face);
   } else if (code == 186.) {
     light += mix(vec3(.56,.22,.058),vec3(.90,.53,.19),roomHash(vec2(floor(col),floor(story))))*.84;
   } else if (code == 194.) {

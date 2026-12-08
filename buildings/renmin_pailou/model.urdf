@@ -1,0 +1,148 @@
+<robot name="renmin_pailou">
+  <link name="plinth_courses">
+    <visual>
+      <geometry><mesh filename="meshes/plinth_courses.obj"/></geometry>
+      <material name="plinth_courses_mat"><color rgba="0.675 0.647 0.592 1"/></material>
+    </visual>
+  </link>
+  <link name="plinth_courses_c3b9a3">
+    <visual>
+      <geometry><mesh filename="meshes/plinth_courses_c3b9a3.obj"/></geometry>
+      <material name="plinth_courses_c3b9a3_mat"><color rgba="0.765 0.725 0.639 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_bodies">
+    <visual>
+      <geometry><mesh filename="meshes/pier_bodies.obj"/></geometry>
+      <material name="pier_bodies_mat"><color rgba="0.635 0.239 0.192 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_stiles">
+    <visual>
+      <geometry><mesh filename="meshes/pier_stiles.obj"/></geometry>
+      <material name="pier_stiles_mat"><color rgba="0.682 0.275 0.196 1"/></material>
+    </visual>
+  </link>
+  <link name="painted_beams">
+    <visual>
+      <geometry><mesh filename="meshes/painted_beams.obj"/></geometry>
+      <material name="painted_beams_mat"><color rgba="0.157 0.325 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="gilded_borders">
+    <visual>
+      <geometry><mesh filename="meshes/gilded_borders.obj"/></geometry>
+      <material name="gilded_borders_mat"><color rgba="0.875 0.722 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="painted_lozenges">
+    <visual>
+      <geometry><mesh filename="meshes/painted_lozenges.obj"/></geometry>
+      <material name="painted_lozenges_mat"><color rgba="0.898 0.851 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="cloud_panels">
+    <visual>
+      <geometry><mesh filename="meshes/cloud_panels.obj"/></geometry>
+      <material name="cloud_panels_mat"><color rgba="0.278 0.529 0.490 1"/></material>
+    </visual>
+  </link>
+  <link name="central_plaque">
+    <visual>
+      <geometry><mesh filename="meshes/central_plaque.obj"/></geometry>
+      <material name="central_plaque_mat"><color rgba="0.529 0.220 0.173 1"/></material>
+    </visual>
+  </link>
+  <link name="side_tablets">
+    <visual>
+      <geometry><mesh filename="meshes/side_tablets.obj"/></geometry>
+      <material name="side_tablets_mat"><color rgba="0.635 0.239 0.192 1"/></material>
+    </visual>
+  </link>
+  <link name="side_medallions">
+    <visual>
+      <geometry><mesh filename="meshes/side_medallions.obj"/></geometry>
+      <material name="side_medallions_mat"><color rgba="0.875 0.722 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="side_medallions_a23d31">
+    <visual>
+      <geometry><mesh filename="meshes/side_medallions_a23d31.obj"/></geometry>
+      <material name="side_medallions_a23d31_mat"><color rgba="0.635 0.239 0.192 1"/></material>
+    </visual>
+  </link>
+  <link name="gilded_petals">
+    <visual>
+      <geometry><mesh filename="meshes/gilded_petals.obj"/></geometry>
+      <material name="gilded_petals_mat"><color rgba="0.875 0.722 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="painted_scrolls">
+    <visual>
+      <geometry><mesh filename="meshes/painted_scrolls.obj"/></geometry>
+      <material name="painted_scrolls_mat"><color rgba="0.898 0.851 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="grazing_lamp_cases">
+    <visual>
+      <geometry><mesh filename="meshes/grazing_lamp_cases.obj"/></geometry>
+      <material name="grazing_lamp_cases_mat"><color rgba="0.318 0.298 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="grazing_lamp_faces">
+    <visual>
+      <geometry><mesh filename="meshes/grazing_lamp_faces.obj"/></geometry>
+      <material name="grazing_lamp_faces_mat"><color rgba="0.925 0.831 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="eave_fascia">
+    <visual>
+      <geometry><mesh filename="meshes/eave_fascia.obj"/></geometry>
+      <material name="eave_fascia_mat"><color rgba="0.278 0.529 0.490 1"/></material>
+    </visual>
+  </link>
+  <link name="corbel_steps">
+    <visual>
+      <geometry><mesh filename="meshes/corbel_steps.obj"/></geometry>
+      <material name="corbel_steps_mat"><color rgba="0.157 0.325 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="corbel_steps_e5d9b3">
+    <visual>
+      <geometry><mesh filename="meshes/corbel_steps_e5d9b3.obj"/></geometry>
+      <material name="corbel_steps_e5d9b3_mat"><color rgba="0.898 0.851 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tiles.obj"/></geometry>
+      <material name="roof_tiles_mat"><color rgba="0.153 0.431 0.396 1"/></material>
+    </visual>
+  </link>
+  <link name="lit_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/lit_ridge.obj"/></geometry>
+      <material name="lit_ridge_mat"><color rgba="0.718 0.733 0.627 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_plinth_courses_c3b9a3" type="fixed"><parent link="plinth_courses"/><child link="plinth_courses_c3b9a3"/></joint>
+  <joint name="fix_pier_bodies" type="fixed"><parent link="plinth_courses"/><child link="pier_bodies"/></joint>
+  <joint name="fix_pier_stiles" type="fixed"><parent link="plinth_courses"/><child link="pier_stiles"/></joint>
+  <joint name="fix_painted_beams" type="fixed"><parent link="plinth_courses"/><child link="painted_beams"/></joint>
+  <joint name="fix_gilded_borders" type="fixed"><parent link="plinth_courses"/><child link="gilded_borders"/></joint>
+  <joint name="fix_painted_lozenges" type="fixed"><parent link="plinth_courses"/><child link="painted_lozenges"/></joint>
+  <joint name="fix_cloud_panels" type="fixed"><parent link="plinth_courses"/><child link="cloud_panels"/></joint>
+  <joint name="fix_central_plaque" type="fixed"><parent link="plinth_courses"/><child link="central_plaque"/></joint>
+  <joint name="fix_side_tablets" type="fixed"><parent link="plinth_courses"/><child link="side_tablets"/></joint>
+  <joint name="fix_side_medallions" type="fixed"><parent link="plinth_courses"/><child link="side_medallions"/></joint>
+  <joint name="fix_side_medallions_a23d31" type="fixed"><parent link="plinth_courses"/><child link="side_medallions_a23d31"/></joint>
+  <joint name="fix_gilded_petals" type="fixed"><parent link="plinth_courses"/><child link="gilded_petals"/></joint>
+  <joint name="fix_painted_scrolls" type="fixed"><parent link="plinth_courses"/><child link="painted_scrolls"/></joint>
+  <joint name="fix_grazing_lamp_cases" type="fixed"><parent link="plinth_courses"/><child link="grazing_lamp_cases"/></joint>
+  <joint name="fix_grazing_lamp_faces" type="fixed"><parent link="plinth_courses"/><child link="grazing_lamp_faces"/></joint>
+  <joint name="fix_eave_fascia" type="fixed"><parent link="plinth_courses"/><child link="eave_fascia"/></joint>
+  <joint name="fix_corbel_steps" type="fixed"><parent link="plinth_courses"/><child link="corbel_steps"/></joint>
+  <joint name="fix_corbel_steps_e5d9b3" type="fixed"><parent link="plinth_courses"/><child link="corbel_steps_e5d9b3"/></joint>
+  <joint name="fix_roof_tiles" type="fixed"><parent link="plinth_courses"/><child link="roof_tiles"/></joint>
+  <joint name="fix_lit_ridge" type="fixed"><parent link="plinth_courses"/><child link="lit_ridge"/></joint>
+</robot>

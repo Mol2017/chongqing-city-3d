@@ -17,7 +17,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
-from . import road_bridges, road_details, road_graph, streets
+from . import peoples_square, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -409,6 +409,8 @@ def main():
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
         if hasattr(b, 'lettering'):
             entry['lettering'] = [dict(s, at=(np.array(s['at'])+off).round(5).tolist()) for s in b.lettering]
+        if hasattr(b, "facade_lamps"):
+            entry["lamps"] = [[*(off+lamp[:3]),lamp[3]] for lamp in b.facade_lamps]
         if hasattr(b, 'platform_lamps'):
             entry['platformLighting'] = True
             entry['lamps'] = [[*(off+lamp[:3]),lamp[3]] for lamp in b.platform_lamps]
@@ -487,7 +489,12 @@ def main():
     stats["navigation"] = navigation.check_fleet(fleet, banks.water)
     banks.wet_margin(district, obstacle_index)
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
-    network = road_graph.RoadGraph(g,bridges,port_access=access)
+    civic_layout = peoples_square.Layout()
+    civic_layout.grade(g)
+    network = road_graph.RoadGraph(g,bridges,port_access=access,tunnel_cover=civic_layout.limit_tunnels)
+    civic, stats["peoples_square"], civic_lamps, civic_signs = peoples_square.build(g,civic_layout,network,obstacle_index)
+    civic_grounds = pack_mesh(store,*weld(civic))
+    ground_lights.extend(civic_lamps)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic)
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
     V,F,C,G = weld(parts)
@@ -510,7 +517,7 @@ def main():
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
-             "theatreGrounds": grounds, "theatreSigns": site_signs, "shoreline": margins, "riverLight": spill,
+             "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "shoreline": margins, "riverLight": spill,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))

@@ -5,7 +5,7 @@ import shapely
 import trimesh
 from shapely.geometry import LineString, Polygon
 
-from . import chaotianmen, theatre, waterfront
+from . import chaotianmen, peoples_square, theatre, waterfront
 from . import road_details as detail
 
 WALK_COLORS = {
@@ -26,7 +26,7 @@ def mapped_walks(p, banks, obstacles, lights):
     way = p.way
     mids = (p.xy[:-1] + p.xy[1:]) / 2
     keep = np.ones(len(mids), bool)
-    if way["id"] in chaotianmen.PIERS or way["id"] == theatre.GANGWAY:
+    if way["id"] in chaotianmen.PIERS or way["id"] == theatre.GANGWAY or way["id"] in peoples_square.REPLACED:
         return ~keep
     if way["id"] in theatre.REPLACED:
         keep &= ~shapely.intersects_xy(theatre.WINDOW, *mids.T)
@@ -87,7 +87,7 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
     cuts = []
     traffic.configure(network)
     for way, coords in network.areas:
-        if way["id"] in theatre.REPLACED or way["id"] in chaotianmen.PIERS:
+        if way["id"] in theatre.REPLACED or way["id"] in chaotianmen.PIERS or way["id"] in peoples_square.REPLACED:
             continue
         shape = (
             Polygon(coords)
