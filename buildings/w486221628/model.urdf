@@ -1,0 +1,140 @@
+<robot name="w486221628">
+  <link name="slab_a_glass">
+    <visual>
+      <geometry><mesh filename="meshes/slab_a_glass.obj"/></geometry>
+      <material name="slab_a_glass_mat"><color rgba="0.706 0.827 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_a_bands">
+    <visual>
+      <geometry><mesh filename="meshes/slab_a_bands.obj"/></geometry>
+      <material name="slab_a_bands_mat"><color rgba="0.525 0.714 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_a_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/slab_a_spandrels.obj"/></geometry>
+      <material name="slab_a_spandrels_mat"><color rgba="0.788 0.839 0.871 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_a_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/slab_a_mullions.obj"/></geometry>
+      <material name="slab_a_mullions_mat"><color rgba="0.890 0.918 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_a_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crown_a_glass.obj"/></geometry>
+      <material name="crown_a_glass_mat"><color rgba="0.651 0.792 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_a_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/crown_a_mullions.obj"/></geometry>
+      <material name="crown_a_mullions_mat"><color rgba="0.890 0.918 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_a_coping">
+    <visual>
+      <geometry><mesh filename="meshes/crown_a_coping.obj"/></geometry>
+      <material name="crown_a_coping_mat"><color rgba="0.890 0.918 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_b_glass">
+    <visual>
+      <geometry><mesh filename="meshes/slab_b_glass.obj"/></geometry>
+      <material name="slab_b_glass_mat"><color rgba="0.706 0.827 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_b_bands">
+    <visual>
+      <geometry><mesh filename="meshes/slab_b_bands.obj"/></geometry>
+      <material name="slab_b_bands_mat"><color rgba="0.525 0.714 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_b_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/slab_b_spandrels.obj"/></geometry>
+      <material name="slab_b_spandrels_mat"><color rgba="0.788 0.839 0.871 1"/></material>
+    </visual>
+  </link>
+  <link name="slab_b_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/slab_b_mullions.obj"/></geometry>
+      <material name="slab_b_mullions_mat"><color rgba="0.890 0.918 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_b_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crown_b_glass.obj"/></geometry>
+      <material name="crown_b_glass_mat"><color rgba="0.651 0.792 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_b_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/crown_b_mullions.obj"/></geometry>
+      <material name="crown_b_mullions_mat"><color rgba="0.890 0.918 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_b_coping">
+    <visual>
+      <geometry><mesh filename="meshes/crown_b_coping.obj"/></geometry>
+      <material name="crown_b_coping_mat"><color rgba="0.890 0.918 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="slot_glass">
+    <visual>
+      <geometry><mesh filename="meshes/slot_glass.obj"/></geometry>
+      <material name="slot_glass_mat"><color rgba="0.169 0.290 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_bank">
+    <visual>
+      <geometry><mesh filename="meshes/sign_bank.obj"/></geometry>
+      <material name="sign_bank_mat"><color rgba="0.784 0.141 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main.obj"/></geometry>
+      <material name="canopy_main_mat"><color rgba="0.847 0.867 0.878 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_l.obj"/></geometry>
+      <material name="door_main_l_mat"><color rgba="0.184 0.310 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_r.obj"/></geometry>
+      <material name="door_main_r_mat"><color rgba="0.184 0.310 0.400 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_slab_a_bands" type="fixed"><parent link="slab_a_glass"/><child link="slab_a_bands"/></joint>
+  <joint name="fix_slab_a_spandrels" type="fixed"><parent link="slab_a_glass"/><child link="slab_a_spandrels"/></joint>
+  <joint name="fix_slab_a_mullions" type="fixed"><parent link="slab_a_glass"/><child link="slab_a_mullions"/></joint>
+  <joint name="fix_crown_a_glass" type="fixed"><parent link="slab_a_glass"/><child link="crown_a_glass"/></joint>
+  <joint name="fix_crown_a_mullions" type="fixed"><parent link="slab_a_glass"/><child link="crown_a_mullions"/></joint>
+  <joint name="fix_crown_a_coping" type="fixed"><parent link="slab_a_glass"/><child link="crown_a_coping"/></joint>
+  <joint name="fix_slab_b_glass" type="fixed"><parent link="slab_a_glass"/><child link="slab_b_glass"/></joint>
+  <joint name="fix_slab_b_bands" type="fixed"><parent link="slab_a_glass"/><child link="slab_b_bands"/></joint>
+  <joint name="fix_slab_b_spandrels" type="fixed"><parent link="slab_a_glass"/><child link="slab_b_spandrels"/></joint>
+  <joint name="fix_slab_b_mullions" type="fixed"><parent link="slab_a_glass"/><child link="slab_b_mullions"/></joint>
+  <joint name="fix_crown_b_glass" type="fixed"><parent link="slab_a_glass"/><child link="crown_b_glass"/></joint>
+  <joint name="fix_crown_b_mullions" type="fixed"><parent link="slab_a_glass"/><child link="crown_b_mullions"/></joint>
+  <joint name="fix_crown_b_coping" type="fixed"><parent link="slab_a_glass"/><child link="crown_b_coping"/></joint>
+  <joint name="fix_slot_glass" type="fixed"><parent link="slab_a_glass"/><child link="slot_glass"/></joint>
+  <joint name="fix_sign_bank" type="fixed"><parent link="slab_a_glass"/><child link="sign_bank"/></joint>
+  <joint name="fix_canopy_main" type="fixed"><parent link="slab_a_glass"/><child link="canopy_main"/></joint>
+  <joint name="door_main_l_hinge" type="revolute">
+    <parent link="slab_a_glass"/><child link="door_main_l"/>
+    <origin xyz="-10.137676540435484 -13.52103281293052 0.05"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_r_hinge" type="revolute">
+    <parent link="slab_a_glass"/><child link="door_main_r"/>
+    <origin xyz="-8.28324156171637 -14.704701224988158 0.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

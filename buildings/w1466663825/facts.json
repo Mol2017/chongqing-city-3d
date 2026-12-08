@@ -1,0 +1,17 @@
+{
+ "sources": [
+  "OpenStreetMap way 1466663825（building=tower，man_made=tower，tower:type=bell_tower，building:levels=9，roof:shape=pyramidal，name:en=Clock Tower；轮廓约10.9×10.4米的方形，面积113 m²，相对正北转约42度）",
+  "maigoo / 携程 / 重庆日报检索摘要（长嘉汇弹子石老街由老街、长嘉汇购物公园和法国水师兵营组成，2018年开街；建筑以巴渝风貌和民国开埠建筑形态为主；游记提到老街口有一座高高的瞭望塔）——没有钟楼的尺寸",
+  "模型知识（开埠风格街区常见的青砖墙身、红砖线脚、石材基座；本钟楼的具体立面没有把握）"
+ ],
+ "facts": [
+  "位于南岸区弹子石长嘉汇，地图标注为钟楼（bell_tower），方形平面约10.9×10.4米，四坡攒尖屋顶（roof:shape=pyramidal）",
+  "地图标注9层，按层数换算檐口高度约30.9米（此高度来自地图标签，未改动）；攒尖屋顶和塔尖在檐口之上，模型总高约39.5米——屋顶高度为估计",
+  "塔身分段：石材基座和拱门、砖砌塔身、带百叶拱窗的钟室、四面钟、挑檐和四坡攒尖顶，属于此类钟楼的通用做法，实物细部未核实",
+  "墙面材质按弹子石老街“民国开埠风格”取青砖加红砖线脚和石材基座，颜色未核实；四面是否都有钟面未核实（按四面建模）"
+ ],
+ "confidence": "low",
+ "declared": {"height_m": 39.5, "storeys": 9,
+  "has_parts": ["tower_base", "tower_shaft", "tower_quoins", "belfry_openings", "clock_dial", "clock_rim", "clock_hand_minute", "clock_hand_hour", "roof_pyramid", "roof_finial", "door_main"],
+  "has_joints": ["door_main_hinge", "clock_minute_0", "clock_minute_1", "clock_minute_2", "clock_minute_3"]}
+}

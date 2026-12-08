@@ -1,0 +1,45 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Raffles_City_Chongqing",
+  "https://www.dezeen.com/2020/06/25/safdie-architects-the-crystal-raffles-city-chongqing-architecturre/",
+  "https://www.skyscrapercenter.com/complex/398",
+  "web search summary quoting World-Architects / Cathay Pacific (Crystal 32.5 m wide, 26.5 m high)",
+  "spec.json zone polygons (OpenStreetMap) and data/terrain.npz sampled under the footprint",
+  "model knowledge (tower profile, colours, which end of the Crystal is the open deck)"
+ ],
+ "facts": [
+  "重庆来福士由摩西·萨夫迪设计，位于朝天门长江与嘉陵江交汇处，2019年建成，共八座塔楼加裙楼商场（维基百科）",
+  "北侧两座高塔 T3N、T4N 高 354.5 米，分别为 79 层和 74 层；模型中玻璃塔身到 347 米，帆形幕架尖顶到 354.5 米（CTBUH、维基百科）",
+  "T2、T3S、T4S、T5 四座塔楼顶在 250 米处托起“水晶连廊”，层数分别为 57、48、51、58 层；T1、T6 独立，高 228 米、52 层（CTBUH）",
+  "水晶连廊长约 300 米、宽 32.5 米、高 26.5 米，椭圆形断面的玻璃钢管，平面略呈弧形；另有两座连桥通向北侧两座高塔（Dezeen、网络检索摘要）",
+  "连廊外壳约 3000 块玻璃和近 5000 块铝板；一端为露天花园和悬挑的玻璃底观景台，另有无边泳池（维基百科、Dezeen）",
+  "所有塔楼北立面外挂弧形“风帆”遮阳幕架，设计意象为江上帆船（Dezeen）",
+  "裙楼为五层商场，顺山势在多个标高设入口，屋顶是带大型采光天窗的公园（Dezeen）",
+  "地图轮廓显示：六座 250 米级塔楼平面约 54×31 米，长轴大致南北向，帆面朝向从西侧 T1 的北偏东 8° 逐步转到东侧 T5、T6 的 35°，呈扇形指向江口（由 spec 多边形量得）",
+  "塔楼侧面轮廓按评审意见建模：北缘是外凸弧线，在约三分之一高度最饱满，向上收到最宽处进深的 45% 左右；南缘下部竖直、上部略前倾；塔顶斜切，北侧幕架高出屋面成尖顶。这一形状来自评审描述和模型记忆，没有照片或图纸核对",
+  "裙楼做成 26 / 40 / 54 米三级台地随坡抬升（场地地形向西南升高到约 +50 米）；台地标高、玻璃中庭入口的位置、颜色、观景台位于连廊西端，均为估算或记忆，未经资料核实"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 354.5,
+  "storeys": 79,
+  "has_parts": [
+   "podium_wall",
+   "tower_glass",
+   "tower_spandrels",
+   "sail_screen",
+   "crystal_hull",
+   "crystal_glass",
+   "crystal_ribs",
+   "sky_link",
+   "roof_garden",
+   "door_main"
+  ],
+  "has_joints": [
+   "door_main_1_hinge",
+   "door_main_2_hinge",
+   "door_main_3_hinge",
+   "door_main_4_hinge"
+  ]
+ }
+}

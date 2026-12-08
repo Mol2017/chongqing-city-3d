@@ -1,0 +1,182 @@
+<robot name="w439938678">
+  <link name="podium_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall.obj"/></geometry>
+      <material name="podium_wall_mat"><color rgba="0.549 0.518 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.173 0.247 0.286 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_bands">
+    <visual>
+      <geometry><mesh filename="meshes/podium_bands.obj"/></geometry>
+      <material name="podium_bands_mat"><color rgba="0.239 0.333 0.384 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_podium">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_podium.obj"/></geometry>
+      <material name="cornice_podium_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_wall_tower">
+    <visual>
+      <geometry><mesh filename="meshes/tower_wall_tower.obj"/></geometry>
+      <material name="tower_wall_tower_mat"><color rgba="0.784 0.761 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_windows_tower">
+    <visual>
+      <geometry><mesh filename="meshes/tower_windows_tower.obj"/></geometry>
+      <material name="tower_windows_tower_mat"><color rgba="0.239 0.333 0.384 1"/></material>
+    </visual>
+  </link>
+  <link name="chamfer_glass_tower">
+    <visual>
+      <geometry><mesh filename="meshes/chamfer_glass_tower.obj"/></geometry>
+      <material name="chamfer_glass_tower_mat"><color rgba="0.282 0.400 0.455 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_piers_tower">
+    <visual>
+      <geometry><mesh filename="meshes/tower_piers_tower.obj"/></geometry>
+      <material name="tower_piers_tower_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_tower">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_tower.obj"/></geometry>
+      <material name="cornice_tower_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_wall_tier_1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_wall_tier_1.obj"/></geometry>
+      <material name="tower_wall_tier_1_mat"><color rgba="0.784 0.761 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_windows_tier_1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_windows_tier_1.obj"/></geometry>
+      <material name="tower_windows_tier_1_mat"><color rgba="0.239 0.333 0.384 1"/></material>
+    </visual>
+  </link>
+  <link name="chamfer_glass_tier_1">
+    <visual>
+      <geometry><mesh filename="meshes/chamfer_glass_tier_1.obj"/></geometry>
+      <material name="chamfer_glass_tier_1_mat"><color rgba="0.282 0.400 0.455 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_piers_tier_1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_piers_tier_1.obj"/></geometry>
+      <material name="tower_piers_tier_1_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_tier_1">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_tier_1.obj"/></geometry>
+      <material name="cornice_tier_1_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_wall_tier_2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_wall_tier_2.obj"/></geometry>
+      <material name="tower_wall_tier_2_mat"><color rgba="0.784 0.761 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_windows_tier_2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_windows_tier_2.obj"/></geometry>
+      <material name="tower_windows_tier_2_mat"><color rgba="0.239 0.333 0.384 1"/></material>
+    </visual>
+  </link>
+  <link name="chamfer_glass_tier_2">
+    <visual>
+      <geometry><mesh filename="meshes/chamfer_glass_tier_2.obj"/></geometry>
+      <material name="chamfer_glass_tier_2_mat"><color rgba="0.282 0.400 0.455 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_piers_tier_2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_piers_tier_2.obj"/></geometry>
+      <material name="tower_piers_tier_2_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_tier_2">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_tier_2.obj"/></geometry>
+      <material name="cornice_tier_2_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_plant">
+    <visual>
+      <geometry><mesh filename="meshes/roof_plant.obj"/></geometry>
+      <material name="roof_plant_mat"><color rgba="0.604 0.616 0.612 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy">
+    <visual>
+      <geometry><mesh filename="meshes/canopy.obj"/></geometry>
+      <material name="canopy_mat"><color rgba="0.867 0.847 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_rods">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_rods.obj"/></geometry>
+      <material name="canopy_rods_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/door_frame.obj"/></geometry>
+      <material name="door_frame_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_left.obj"/></geometry>
+      <material name="door_left_mat"><color rgba="0.173 0.247 0.286 1"/></material>
+    </visual>
+  </link>
+  <link name="door_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_right.obj"/></geometry>
+      <material name="door_right_mat"><color rgba="0.173 0.247 0.286 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_glass" type="fixed"><parent link="podium_wall"/><child link="podium_glass"/></joint>
+  <joint name="fix_podium_bands" type="fixed"><parent link="podium_wall"/><child link="podium_bands"/></joint>
+  <joint name="fix_cornice_podium" type="fixed"><parent link="podium_wall"/><child link="cornice_podium"/></joint>
+  <joint name="fix_tower_wall_tower" type="fixed"><parent link="podium_wall"/><child link="tower_wall_tower"/></joint>
+  <joint name="fix_tower_windows_tower" type="fixed"><parent link="podium_wall"/><child link="tower_windows_tower"/></joint>
+  <joint name="fix_chamfer_glass_tower" type="fixed"><parent link="podium_wall"/><child link="chamfer_glass_tower"/></joint>
+  <joint name="fix_tower_piers_tower" type="fixed"><parent link="podium_wall"/><child link="tower_piers_tower"/></joint>
+  <joint name="fix_cornice_tower" type="fixed"><parent link="podium_wall"/><child link="cornice_tower"/></joint>
+  <joint name="fix_tower_wall_tier_1" type="fixed"><parent link="podium_wall"/><child link="tower_wall_tier_1"/></joint>
+  <joint name="fix_tower_windows_tier_1" type="fixed"><parent link="podium_wall"/><child link="tower_windows_tier_1"/></joint>
+  <joint name="fix_chamfer_glass_tier_1" type="fixed"><parent link="podium_wall"/><child link="chamfer_glass_tier_1"/></joint>
+  <joint name="fix_tower_piers_tier_1" type="fixed"><parent link="podium_wall"/><child link="tower_piers_tier_1"/></joint>
+  <joint name="fix_cornice_tier_1" type="fixed"><parent link="podium_wall"/><child link="cornice_tier_1"/></joint>
+  <joint name="fix_tower_wall_tier_2" type="fixed"><parent link="podium_wall"/><child link="tower_wall_tier_2"/></joint>
+  <joint name="fix_tower_windows_tier_2" type="fixed"><parent link="podium_wall"/><child link="tower_windows_tier_2"/></joint>
+  <joint name="fix_chamfer_glass_tier_2" type="fixed"><parent link="podium_wall"/><child link="chamfer_glass_tier_2"/></joint>
+  <joint name="fix_tower_piers_tier_2" type="fixed"><parent link="podium_wall"/><child link="tower_piers_tier_2"/></joint>
+  <joint name="fix_cornice_tier_2" type="fixed"><parent link="podium_wall"/><child link="cornice_tier_2"/></joint>
+  <joint name="fix_roof_plant" type="fixed"><parent link="podium_wall"/><child link="roof_plant"/></joint>
+  <joint name="fix_canopy" type="fixed"><parent link="podium_wall"/><child link="canopy"/></joint>
+  <joint name="fix_canopy_rods" type="fixed"><parent link="podium_wall"/><child link="canopy_rods"/></joint>
+  <joint name="fix_door_frame" type="fixed"><parent link="podium_wall"/><child link="door_frame"/></joint>
+  <joint name="door_left_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_left"/>
+    <origin xyz="-17.68486631201217 -26.1271718399886 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_right_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_right"/>
+    <origin xyz="-15.639806849810576 -27.383249781861526 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

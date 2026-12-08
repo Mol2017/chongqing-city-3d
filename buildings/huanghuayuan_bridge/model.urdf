@@ -1,0 +1,92 @@
+<robot name="huanghuayuan_bridge">
+  <link name="pier_legs">
+    <visual>
+      <geometry><mesh filename="meshes/pier_legs.obj"/></geometry>
+      <material name="pier_legs_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="pile_caps">
+    <visual>
+      <geometry><mesh filename="meshes/pile_caps.obj"/></geometry>
+      <material name="pile_caps_mat"><color rgba="0.627 0.612 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="girder">
+    <visual>
+      <geometry><mesh filename="meshes/girder.obj"/></geometry>
+      <material name="girder_mat"><color rgba="0.769 0.753 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="girder_slab">
+    <visual>
+      <geometry><mesh filename="meshes/girder_slab.obj"/></geometry>
+      <material name="girder_slab_mat"><color rgba="0.769 0.753 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_girder">
+    <visual>
+      <geometry><mesh filename="meshes/approach_girder.obj"/></geometry>
+      <material name="approach_girder_mat"><color rgba="0.769 0.753 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_transition">
+    <visual>
+      <geometry><mesh filename="meshes/pier_transition.obj"/></geometry>
+      <material name="pier_transition_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="abutments">
+    <visual>
+      <geometry><mesh filename="meshes/abutments.obj"/></geometry>
+      <material name="abutments_mat"><color rgba="0.627 0.612 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_asphalt">
+    <visual>
+      <geometry><mesh filename="meshes/deck_asphalt.obj"/></geometry>
+      <material name="deck_asphalt_mat"><color rgba="0.290 0.302 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="sidewalks">
+    <visual>
+      <geometry><mesh filename="meshes/sidewalks.obj"/></geometry>
+      <material name="sidewalks_mat"><color rgba="0.604 0.608 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="barriers">
+    <visual>
+      <geometry><mesh filename="meshes/barriers.obj"/></geometry>
+      <material name="barriers_mat"><color rgba="0.812 0.800 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="railings">
+    <visual>
+      <geometry><mesh filename="meshes/railings.obj"/></geometry>
+      <material name="railings_mat"><color rgba="0.835 0.827 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="lane_lines">
+    <visual>
+      <geometry><mesh filename="meshes/lane_lines.obj"/></geometry>
+      <material name="lane_lines_mat"><color rgba="0.894 0.886 0.855 1"/></material>
+    </visual>
+  </link>
+  <link name="lamps">
+    <visual>
+      <geometry><mesh filename="meshes/lamps.obj"/></geometry>
+      <material name="lamps_mat"><color rgba="0.545 0.565 0.588 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_pile_caps" type="fixed"><parent link="pier_legs"/><child link="pile_caps"/></joint>
+  <joint name="fix_girder" type="fixed"><parent link="pier_legs"/><child link="girder"/></joint>
+  <joint name="fix_girder_slab" type="fixed"><parent link="pier_legs"/><child link="girder_slab"/></joint>
+  <joint name="fix_approach_girder" type="fixed"><parent link="pier_legs"/><child link="approach_girder"/></joint>
+  <joint name="fix_pier_transition" type="fixed"><parent link="pier_legs"/><child link="pier_transition"/></joint>
+  <joint name="fix_abutments" type="fixed"><parent link="pier_legs"/><child link="abutments"/></joint>
+  <joint name="fix_deck_asphalt" type="fixed"><parent link="pier_legs"/><child link="deck_asphalt"/></joint>
+  <joint name="fix_sidewalks" type="fixed"><parent link="pier_legs"/><child link="sidewalks"/></joint>
+  <joint name="fix_barriers" type="fixed"><parent link="pier_legs"/><child link="barriers"/></joint>
+  <joint name="fix_railings" type="fixed"><parent link="pier_legs"/><child link="railings"/></joint>
+  <joint name="fix_lane_lines" type="fixed"><parent link="pier_legs"/><child link="lane_lines"/></joint>
+  <joint name="fix_lamps" type="fixed"><parent link="pier_legs"/><child link="lamps"/></joint>
+</robot>

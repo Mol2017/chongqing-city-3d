@@ -1,0 +1,97 @@
+{
+ "id": "w742387245",
+ "name": "祖师殿",
+ "name_zh": "祖师殿",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w742387245",
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "祖师殿",
+    "religion": "taoist"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -1.16,
+     10.85
+    ],
+    [
+     -5.46,
+     -9.46
+    ],
+    [
+     1.17,
+     -10.86
+    ],
+    [
+     3.12,
+     -1.61
+    ],
+    [
+     5.46,
+     9.47
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1784.85,
+   -1804.72
+  ],
+  "ground_z": 488.54,
+  "terrain_range": [
+   488.5,
+   493.0
+  ],
+  "area_m2": 140.6
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -1.16,
+      10.85
+     ],
+     [
+      -5.46,
+      -9.46
+     ],
+     [
+      1.17,
+      -10.86
+     ],
+     [
+      3.12,
+      -1.61
+     ],
+     [
+      5.46,
+      9.47
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 7.0
+    }
+   ],
+   "revision": "按名称/标签推断：老君洞道观“祖师殿”，单层殿堂约7 m"
+  }
+ ]
+}

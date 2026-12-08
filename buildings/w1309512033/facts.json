@@ -1,0 +1,20 @@
+{
+ "sources": [
+  "https://mjd.co.jp/library/company/yearbook/2022/pageindices/index18.html (Mitsubishi Jisho Design yearbook 2022: Chongqing FOSUN International Center, completed January 2021, about 200 m office tower, 44 floors above ground, 4 basements, site 9,507 m2, GFA 124,145 m2, RC; polyhedral tower shaped for the wind; set-back terrace on the low-rise block facing Luohan Temple)",
+  "https://m.winshang.com/news690851.html (via search summary: opened 25 September 2021, Jiefangbei-Chaotianmen, TOD over three metro lines, next to Luohan Temple)",
+  "OpenStreetMap way 1309512033 (name 复星国际中心, height 213, 13-point outline of 6,034 m2) and way 1309512032 (大雄宝殿, the temple hall, 68 m to the south-east)"
+ ],
+ "facts": [
+  "复星入渝的首个商业综合体，位于解放碑—朝天门商圈，三轨上盖TOD，紧邻罗汉寺；2021年1月竣工，2021年9月25日开业",
+  "由低层商业裙楼和一栋约200米高的超高层写字楼组成，地上44层、地下4层；用地9507平方米，总建筑面积124145平方米，钢筋混凝土结构（三菱地所设计年鉴2022）",
+  "高度：地图标签为213米，设计方资料写“约200米”。模型采用地图的213米，两者相差约6%",
+  "塔楼为多面体造型，出于风环境考虑而成，从不同位置看外观不同；夜间有模拟江面的灯光（设计方资料）",
+  "裙楼设退台露台，与寺旁广场相连，保证从前方道路看向罗汉寺的视线（设计方资料）",
+  "地图轮廓6034平方米，呈回旋镖形：南、北两块由中间窄腰相连，罗汉寺大雄宝殿在其东南侧凹口内约68米处",
+  "未能核实：塔楼在轮廓中的位置（模型放在北块，理由是靠近小什字站，属推测）、塔楼平面的确切形状和各切面的位置、裙楼层数（模型取5层）、退台的级数和进深、玻璃颜色、入口朝向"
+ ],
+ "confidence": "medium",
+ "declared": {"height_m": 213, "storeys": 44,
+  "has_parts": ["podium_wall", "podium_bands", "terrace_deck", "terrace_rail", "tower_body", "tower_glass", "tower_ridges", "tower_fins", "crown_parapet", "roof_plant", "canopy", "door_main"],
+  "has_joints": ["door_main_spin"]}
+}

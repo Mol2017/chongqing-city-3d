@@ -1,0 +1,174 @@
+[
+ {
+  "name": "shape_tile_roof",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_tile_roof",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "shape_skirt_roof",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_skirt_eave",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_double_eave_roof",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "shape_pavilion_roof",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_pavilion_roof",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "shape_roof_finial",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_tiered_pavilion",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_colonnade",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_bracket_band",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_lattice_windows",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_lattice_doors",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_timber_gallery",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_stilts",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_hanging_lanterns",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_name_plaque",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "shape_balustrade",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_balustrade",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_stone_platform",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_grand_stairs",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_hall_zones",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "shape_arch_panel",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_arch_passage",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_arcade",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_battlements",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_stone_courses",
+  "form": [
+   "line 195: fixed value 600.0 (a size taken from one building?)"
+  ],
+  "function": []
+ },
+ {
+  "name": "add_corner_quoins",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_steeple",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_slot_windows",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_floating_box",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_roof_monitors",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_framed_portal",
+  "form": [],
+  "function": []
+ },
+ {
+  "name": "add_paving_pattern",
+  "form": [],
+  "function": []
+ }
+]

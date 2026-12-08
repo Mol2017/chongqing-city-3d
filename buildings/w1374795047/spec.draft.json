@@ -1,0 +1,94 @@
+{
+ "id": "w1374795047",
+ "name": "李宗仁官邸旧址",
+ "name_zh": "李宗仁官邸旧址",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1374795047",
+   "tags": {
+    "building": "yes",
+    "building:levels": "2",
+    "historic": "building",
+    "name": "李宗仁官邸旧址",
+    "start_date": "20世纪20年代"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -11.17,
+     4.88
+    ],
+    [
+     -4.73,
+     -11.17
+    ],
+    [
+     11.17,
+     -4.88
+    ],
+    [
+     4.73,
+     11.17
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -2346.15,
+   -694.65
+  ],
+  "ground_z": 292.15,
+  "terrain_range": [
+   292.1,
+   300.4
+  ],
+  "area_m2": 295.7
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": true,
+   "height_source": "tag:levels",
+   "polygon": {
+    "outer": [
+     [
+      -11.17,
+      4.88
+     ],
+     [
+      -4.73,
+      -11.17
+     ],
+     [
+      11.17,
+      -4.88
+     ],
+     [
+      4.73,
+      11.17
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.8,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.8
+    }
+   ]
+  }
+ ]
+}

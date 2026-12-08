@@ -1,0 +1,37 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chongqing_World_Financial_Center (338.9 m architectural height including the antenna spire, top floor 306.1 m, 72 floors, completed 2014, opened 2015, architect C.Y. Lee, glass and steel)",
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Chongqing (338.9 m, 72 floors, 2015)",
+  "OpenStreetMap way 1314075403 (height=340, building:levels=72, 77 Minzu Road) and way 1423606094 (the podium block wrapping the south-west, south-east and part of the north-east side of the tower)",
+  "model knowledge (appearance: blue-grey glass shaft with silver vertical fins, chamfered corners, top that narrows in steps to a faceted glass crown and a mast) - NOT confirmed by any text source I could open"
+ ],
+ "facts": [
+  "塔尖高度338.9米（含天线桅杆），最高使用楼层标高306.1米，地上72层，2014年竣工、2015年启用，建筑师李祖原",
+  "地图轮廓为46.4米×45.5米的矩形塔楼平面（约2116平方米），整体转角约53度；该轮廓只含塔楼，商业裙楼是另一栋单独测绘的建筑",
+  "屋面线取311米（最高楼层306.1米再加一层），因此把规格中的主体高度由340米改为311米，桅杆把模型顶点带到338.9米",
+  "平面为切角方形（凭模型记忆，未找到文字来源）",
+  "立面为蓝灰色玻璃幕墙加银色竖向翼片；每9层一道金属腰线，共8段（分段数是我的假设）",
+  "顶部做两级浅收分、切角逐级加大，上接多棱面玻璃塔冠和桅杆（塔冠形状只是我的印象，可信度低）",
+  "街面入口放在西北立面，这是唯一没有被裙楼遮挡的长边（写字楼大堂究竟朝哪面未核实）"
+ ],
+ "confidence": "尺寸：中；塔冠造型：低",
+ "declared": {
+  "height_m": 338.9,
+  "storeys": 72,
+  "has_parts": [
+   "mass_shaft",
+   "shaft_glass",
+   "shaft_fins",
+   "belt_bands",
+   "crown_glass",
+   "crown_ribs",
+   "spire",
+   "base_piers",
+   "canopy_main",
+   "door_main"
+  ],
+  "has_joints": [
+   "door_main_spin"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "sources": [
+  "OpenStreetMap way 439938678 (name 金渝大厦, height 228; 62.8 x 39.6 m rectangle; no levels tag)",
+  "https://zh.wikipedia.org/wiki/重庆市摩天大楼列表 (checked: no entry for 金渝大厦, although the list reaches down to 145 m towers)",
+  "3 web searches for 金渝大厦 (层数/高度, 解放碑各路名, 邹容路): no page about this building was found"
+ ],
+ "facts": [
+  "地图标签：名称金渝大厦，高度228米；轮廓为62.8 × 39.6米的矩形，占地约2492平方米；没有层数标签",
+  "位置在解放碑纪念碑东北偏东约120米、重庆环球金融中心以南约130米（由地图坐标推算）",
+  "228米这个高度存疑：中文维基百科《重庆市摩天大楼列表》收录到145米的楼，却没有金渝大厦；3次检索也没有找到任何介绍这栋楼的页面。但我也没有找到可以替代的数字，所以模型仍按地图标签的228米建造",
+  "层数69层是规格草稿按每层3.3米推出来的默认值，没有来源；用途（办公/住宅/酒店）未知",
+  "未能核实：外观的一切，包括裙楼与塔楼的划分、是否切角、立面材料与颜色、顶部形式。模型是一栋通用的裙楼加切角塔楼：米灰色面砖墙开方窗，切角处为竖向玻璃带，顶部两级收进加设备间，均为合理推测而非该楼的已知特征",
+  "场地高差约16.7米（281.0至297.7米），裙楼靠坡一侧埋入地下"
+ ],
+ "confidence": "low",
+ "declared": {"height_m": 228, "storeys": 69,
+  "has_parts": ["podium_wall", "podium_glass", "tower_wall", "tower_windows", "chamfer_glass", "cornice", "roof_plant", "canopy", "door_left", "door_right"],
+  "has_joints": ["door_left_hinge", "door_right_hinge"]}
+}

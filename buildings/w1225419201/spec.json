@@ -1,0 +1,93 @@
+{
+ "id": "w1225419201",
+ "name": "数字展厅",
+ "name_zh": "数字展厅",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1225419201",
+   "tags": {
+    "amenity": "exhibition_centre",
+    "building": "yes",
+    "name": "数字展厅"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -6.42,
+     14.86
+    ],
+    [
+     -14.36,
+     7.62
+    ],
+    [
+     6.42,
+     -14.86
+    ],
+    [
+     14.36,
+     -7.61
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1181.58,
+   839.36
+  ],
+  "ground_z": 198.9,
+  "terrain_range": [
+   198.9,
+   208.6
+  ],
+  "area_m2": 329.2
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -6.42,
+      14.86
+     ],
+     [
+      -14.36,
+      7.62
+     ],
+     [
+      6.42,
+      -14.86
+     ],
+     [
+      14.36,
+      -7.61
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 8.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 8.0
+    }
+   ],
+   "revision": "https://www.news.cn/local/20250616/08d3a44077e54c43922247ec3e53b7b6/c.html 及 https://art.huanqiu.com/article/41HahGzs06X （安达森洋行旧址建筑群：共8栋低矮建筑，土木结构，人字坡小青瓦屋顶）；层数与高度为推断，来源未给出具体数值"
+  }
+ ]
+}

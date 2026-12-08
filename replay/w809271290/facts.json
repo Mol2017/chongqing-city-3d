@@ -1,0 +1,35 @@
+{
+ "sources": [
+  "OpenStreetMap way 809271290 (name 恒大解放碑中心 / Evergrande Liberation Monument Centre Tower 1, height 223, building:levels 46, building:material glass, roof:shape flat; 18-point rounded-square outline)",
+  "https://fangjia.fang.com/cq/process/3111282164.htm (恒大解放碑中心, commercial, 渝中区新华路328号)"
+ ],
+ "facts": [
+  "高度223米、46层、玻璃外立面、平屋顶：全部来自地图标签，未找到第二个来源印证",
+  "项目地址为渝中区解放碑新华路328号，商业/办公性质（房天下）",
+  "地图轮廓为约36 × 36米的圆角正方形（转角半径约2米），整体相对正北旋转约35度",
+  "裙楼在地图上是另一个轮廓（东北偏北约57米），不在本模型内",
+  "未能核实（5次检索无果，CTBUH和维基百科均无此楼条目）：立面分格、玻璃颜色、塔冠形式、避难层位置、入口朝向、原项目名称",
+  "模型按标签做成圆角方形玻璃塔：竖向装饰条幕墙、三道避难/设备层暗色横带、屋顶之上8米高的玻璃围屏和擦窗机，这些是同类超高层的常见做法，不是该楼的已知特征"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 223,
+  "storeys": 46,
+  "has_parts": [
+   "tower_glass",
+   "tower_fins",
+   "tower_louvres",
+   "crown_screen",
+   "crown_roof",
+   "roof_plant",
+   "bmu_crane",
+   "lobby_glass",
+   "canopy",
+   "door_main"
+  ],
+  "has_joints": [
+   "door_main_spin",
+   "bmu_slew"
+  ]
+ }
+}

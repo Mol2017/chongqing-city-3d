@@ -1,0 +1,25 @@
+{
+ "sources": [
+  "https://www.thepaper.cn/newsDetail_forward_4503492 (via web search summary: 何智亚 on the square)",
+  "https://paper.people.com.cn/rmrb/pc/content/202605/10/content_30155828.html (via web search summary)",
+  "spec.json: OpenStreetMap w230583762 and its building:part polygons (levels 3 / 2 / 1)",
+  "model knowledge (stepped prow, river stairs, zero-kilometre marker)"
+ ],
+ "facts": [
+  "朝天门广场位于渝中半岛最前端、长江与嘉陵江交汇处；建成时面积约1.7万平方米，形如巨轮甲板（澎湃新闻引何智亚语，来自搜索摘要）",
+  "人民日报的报道把广场比作“船首”，劈波而立（搜索摘要）",
+  "OSM 基底约2.19万平方米，尖端朝北偏东；地图标注为三级：中央平台3层、其北侧弧形平台2层、最前端弧形平台和南侧部分1层，本模型按此做成逐级跌落的台地",
+  "各级平台的实际标高没有查到：11.1米、7.8米、4.5米是按OSM层数推算的，不是实测",
+  "基底范围内地形高差约25米，靠城一侧（南）被地面掩埋，模型不做地形",
+  "模型知识：船头形观景平台边缘是石栏杆，宽大的台阶环绕船头逐级下到江边；广场中央地面有“重庆公路零公里”圆形标志",
+  "模型知识（未核实位置和尺寸）：广场上有“朝天门”题名石碑；模型中的碑、灯柱和船头旗杆的位置是示意性的",
+  "2019年以后广场南侧建成来福士广场，广场本身也在更新改造，现状细节可能与模型不同"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 15,
+  "storeys": 3,
+  "has_parts": ["mass_part1", "mass_part2", "steps_", "railings", "paving", "plaza_rings", "prow_mast"],
+  "has_joints": []
+ }
+}

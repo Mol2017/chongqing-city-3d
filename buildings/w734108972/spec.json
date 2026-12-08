@@ -1,0 +1,94 @@
+{
+ "id": "w734108972",
+ "name": "Green Lotus Tower",
+ "name_zh": "莲青楼",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w734108972",
+   "tags": {
+    "building": "yes",
+    "name": "莲青楼",
+    "name:en": "Green Lotus Tower",
+    "tourism": "attraction"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -8.84,
+     -10.31
+    ],
+    [
+     -13.63,
+     -0.33
+    ],
+    [
+     8.84,
+     10.31
+    ],
+    [
+     13.63,
+     0.33
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   3305.82,
+   884.34
+  ],
+  "ground_z": 538.52,
+  "terrain_range": [
+   538.5,
+   544.4
+  ],
+  "area_m2": 275.2
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -8.84,
+      -10.31
+     ],
+     [
+      -13.63,
+      -0.33
+     ],
+     [
+      8.84,
+      10.31
+     ],
+     [
+      13.63,
+      0.33
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 8.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 8.0
+    }
+   ],
+   "revision": "按名称推断：黄山抗战遗址“莲青楼”，2层砖木别墅"
+  }
+ ]
+}

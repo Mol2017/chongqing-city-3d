@@ -1,0 +1,30 @@
+{
+ "id": "chaotianmen_bridge",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [
+  "model top 176.5 m is far from the spec height 78.4 m"
+ ],
+ "metrics": {
+  "triangles": 27276,
+  "parts": 29,
+  "joints": 1,
+  "height_m": 176.46,
+  "spec_height_m": 78.4,
+  "storeys": 1,
+  "footprint_iou": 0.852,
+  "bounds": [
+   [
+    -742.08,
+    -75.39,
+    -6.83
+   ],
+   [
+    742.08,
+    75.39,
+    176.46
+   ]
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "sources": [
+  "https://gs.ctrip.com/html5/you/sight/chongqing158/1483726.html (via web search summary; figures unsourced there)",
+  "https://epaper.cqrb.cn/cqrb/2023-09/06/009/cqrb20230906009.pdf (重庆日报, via web search summary)",
+  "https://www.lonelyplanet.com/china/chongqing/attractions/chongqing-ancient-city-gates/a/poi-sig/1438100/355907 (via web search summary)",
+  "spec.json: OpenStreetMap w966988452 (historic=city_gate)",
+  "model knowledge (appearance)"
+ ],
+ "facts": [
+  "东水门是重庆古城“九开八闭”十七座城门中现存的两座之一，位于东水门长江大桥下、东水门老街旁（Lonely Planet）",
+  "明洪武六年（1373年）重庆卫指挥使戴鼎在旧城基础上砌石筑城，东水门城门城墙建于此时（重庆日报）",
+  "城门朝北，未设瓮城，石卷顶结构，门洞宽约3.1米、高约4.5米、厚约6.6米，现存城墙长约230米（携程攻略，原文未注明出处）",
+  "OSM 基底约48平方米（7.6×6.7米），南北向进深约7米，与“厚6.6米”相符；模型的门洞沿南北向贯通",
+  "城台总高没有查到：模型取墙顶6.6米、垛口顶7.6米，是按4.5米门洞推算的",
+  "模型知识：条石砌筑，券门上方嵌“东水门”石匾，墙顶有垛口；垛口朝哪几面没有核实，模型放在北面和东面",
+  "现状城门是否还有门扇没有核实，模型不做门扇，也没有活动关节",
+  "两侧相连的城墙不在这个基底内，模型只做城门本体"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 7.6,
+  "storeys": 1,
+  "has_parts": ["gate_stone", "arch_ring", "battlements", "name_tablet", "stone_courses"],
+  "has_joints": []
+ }
+}

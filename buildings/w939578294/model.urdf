@@ -1,0 +1,147 @@
+<robot name="w939578294">
+  <link name="terrace_walls">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_walls.obj"/></geometry>
+      <material name="terrace_walls_mat"><color rgba="0.478 0.322 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="base_stone">
+    <visual>
+      <geometry><mesh filename="meshes/base_stone.obj"/></geometry>
+      <material name="base_stone_mat"><color rgba="0.490 0.467 0.427 1"/></material>
+    </visual>
+  </link>
+  <link name="stilts">
+    <visual>
+      <geometry><mesh filename="meshes/stilts.obj"/></geometry>
+      <material name="stilts_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="lit_windows">
+    <visual>
+      <geometry><mesh filename="meshes/lit_windows.obj"/></geometry>
+      <material name="lit_windows_mat"><color rgba="0.933 0.714 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="window_lattice">
+    <visual>
+      <geometry><mesh filename="meshes/window_lattice.obj"/></geometry>
+      <material name="window_lattice_mat"><color rgba="0.310 0.196 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_posts">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_posts.obj"/></geometry>
+      <material name="gallery_posts_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_rails">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_rails.obj"/></geometry>
+      <material name="gallery_rails_mat"><color rgba="0.361 0.231 0.157 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_slabs">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_slabs.obj"/></geometry>
+      <material name="gallery_slabs_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="lanterns">
+    <visual>
+      <geometry><mesh filename="meshes/lanterns.obj"/></geometry>
+      <material name="lanterns_mat"><color rgba="0.788 0.204 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tiles.obj"/></geometry>
+      <material name="roof_tiles_mat"><color rgba="0.333 0.357 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ridges.obj"/></geometry>
+      <material name="roof_ridges_mat"><color rgba="0.604 0.612 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/roof_eaves.obj"/></geometry>
+      <material name="roof_eaves_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_gables">
+    <visual>
+      <geometry><mesh filename="meshes/roof_gables.obj"/></geometry>
+      <material name="roof_gables_mat"><color rgba="0.847 0.784 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ribs.obj"/></geometry>
+      <material name="roof_ribs_mat"><color rgba="0.259 0.278 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_walls">
+    <visual>
+      <geometry><mesh filename="meshes/tower_walls.obj"/></geometry>
+      <material name="tower_walls_mat"><color rgba="0.478 0.322 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_board">
+    <visual>
+      <geometry><mesh filename="meshes/sign_board.obj"/></geometry>
+      <material name="sign_board_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_gold">
+    <visual>
+      <geometry><mesh filename="meshes/sign_gold.obj"/></geometry>
+      <material name="sign_gold_mat"><color rgba="0.878 0.690 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.420 0.165 0.118 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.420 0.165 0.118 1"/></material>
+    </visual>
+  </link>
+  <link name="door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/door_frame.obj"/></geometry>
+      <material name="door_frame_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_base_stone" type="fixed"><parent link="terrace_walls"/><child link="base_stone"/></joint>
+  <joint name="fix_stilts" type="fixed"><parent link="terrace_walls"/><child link="stilts"/></joint>
+  <joint name="fix_lit_windows" type="fixed"><parent link="terrace_walls"/><child link="lit_windows"/></joint>
+  <joint name="fix_window_lattice" type="fixed"><parent link="terrace_walls"/><child link="window_lattice"/></joint>
+  <joint name="fix_gallery_posts" type="fixed"><parent link="terrace_walls"/><child link="gallery_posts"/></joint>
+  <joint name="fix_gallery_rails" type="fixed"><parent link="terrace_walls"/><child link="gallery_rails"/></joint>
+  <joint name="fix_gallery_slabs" type="fixed"><parent link="terrace_walls"/><child link="gallery_slabs"/></joint>
+  <joint name="fix_lanterns" type="fixed"><parent link="terrace_walls"/><child link="lanterns"/></joint>
+  <joint name="fix_roof_tiles" type="fixed"><parent link="terrace_walls"/><child link="roof_tiles"/></joint>
+  <joint name="fix_roof_ridges" type="fixed"><parent link="terrace_walls"/><child link="roof_ridges"/></joint>
+  <joint name="fix_roof_eaves" type="fixed"><parent link="terrace_walls"/><child link="roof_eaves"/></joint>
+  <joint name="fix_roof_gables" type="fixed"><parent link="terrace_walls"/><child link="roof_gables"/></joint>
+  <joint name="fix_roof_ribs" type="fixed"><parent link="terrace_walls"/><child link="roof_ribs"/></joint>
+  <joint name="fix_tower_walls" type="fixed"><parent link="terrace_walls"/><child link="tower_walls"/></joint>
+  <joint name="fix_sign_board" type="fixed"><parent link="terrace_walls"/><child link="sign_board"/></joint>
+  <joint name="fix_sign_gold" type="fixed"><parent link="terrace_walls"/><child link="sign_gold"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="terrace_walls"/><child link="door_main_left"/>
+    <origin xyz="-6.209581669664735 28.793954035646536 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="terrace_walls"/><child link="door_main_right"/>
+    <origin xyz="-9.406301947249803 27.635947357394443 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_door_frame" type="fixed"><parent link="terrace_walls"/><child link="door_frame"/></joint>
+</robot>

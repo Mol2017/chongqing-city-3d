@@ -1,0 +1,154 @@
+<robot name="w230583760">
+  <link name="podium_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall.obj"/></geometry>
+      <material name="podium_wall_mat"><color rgba="0.604 0.569 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.149 0.224 0.239 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_bands">
+    <visual>
+      <geometry><mesh filename="meshes/podium_bands.obj"/></geometry>
+      <material name="podium_bands_mat"><color rgba="0.231 0.353 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_podium">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_podium.obj"/></geometry>
+      <material name="cornice_podium_mat"><color rgba="0.902 0.882 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_wall">
+    <visual>
+      <geometry><mesh filename="meshes/tower_wall.obj"/></geometry>
+      <material name="tower_wall_mat"><color rgba="0.824 0.800 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tower_windows.obj"/></geometry>
+      <material name="tower_windows_mat"><color rgba="0.231 0.353 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_windows_ends">
+    <visual>
+      <geometry><mesh filename="meshes/tower_windows_ends.obj"/></geometry>
+      <material name="tower_windows_ends_mat"><color rgba="0.231 0.353 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="corner_glass">
+    <visual>
+      <geometry><mesh filename="meshes/corner_glass.obj"/></geometry>
+      <material name="corner_glass_mat"><color rgba="0.290 0.451 0.463 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_courses">
+    <visual>
+      <geometry><mesh filename="meshes/tower_courses.obj"/></geometry>
+      <material name="tower_courses_mat"><color rgba="0.902 0.882 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_tower">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_tower.obj"/></geometry>
+      <material name="cornice_tower_mat"><color rgba="0.902 0.882 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_wall">
+    <visual>
+      <geometry><mesh filename="meshes/sky_wall.obj"/></geometry>
+      <material name="sky_wall_mat"><color rgba="0.824 0.800 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_lounge_glass">
+    <visual>
+      <geometry><mesh filename="meshes/sky_lounge_glass.obj"/></geometry>
+      <material name="sky_lounge_glass_mat"><color rgba="0.310 0.498 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_sky">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_sky.obj"/></geometry>
+      <material name="cornice_sky_mat"><color rgba="0.902 0.882 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_plant">
+    <visual>
+      <geometry><mesh filename="meshes/roof_plant.obj"/></geometry>
+      <material name="roof_plant_mat"><color rgba="0.580 0.596 0.604 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_sign">
+    <visual>
+      <geometry><mesh filename="meshes/roof_sign.obj"/></geometry>
+      <material name="roof_sign_mat"><color rgba="0.910 0.902 0.875 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_sign_posts">
+    <visual>
+      <geometry><mesh filename="meshes/roof_sign_posts.obj"/></geometry>
+      <material name="roof_sign_posts_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="porte_cochere">
+    <visual>
+      <geometry><mesh filename="meshes/porte_cochere.obj"/></geometry>
+      <material name="porte_cochere_mat"><color rgba="0.902 0.882 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="porte_cochere_columns">
+    <visual>
+      <geometry><mesh filename="meshes/porte_cochere_columns.obj"/></geometry>
+      <material name="porte_cochere_columns_mat"><color rgba="0.604 0.569 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/door_frame.obj"/></geometry>
+      <material name="door_frame_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_left.obj"/></geometry>
+      <material name="door_left_mat"><color rgba="0.149 0.224 0.239 1"/></material>
+    </visual>
+  </link>
+  <link name="door_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_right.obj"/></geometry>
+      <material name="door_right_mat"><color rgba="0.149 0.224 0.239 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_glass" type="fixed"><parent link="podium_wall"/><child link="podium_glass"/></joint>
+  <joint name="fix_podium_bands" type="fixed"><parent link="podium_wall"/><child link="podium_bands"/></joint>
+  <joint name="fix_cornice_podium" type="fixed"><parent link="podium_wall"/><child link="cornice_podium"/></joint>
+  <joint name="fix_tower_wall" type="fixed"><parent link="podium_wall"/><child link="tower_wall"/></joint>
+  <joint name="fix_tower_windows" type="fixed"><parent link="podium_wall"/><child link="tower_windows"/></joint>
+  <joint name="fix_tower_windows_ends" type="fixed"><parent link="podium_wall"/><child link="tower_windows_ends"/></joint>
+  <joint name="fix_corner_glass" type="fixed"><parent link="podium_wall"/><child link="corner_glass"/></joint>
+  <joint name="fix_tower_courses" type="fixed"><parent link="podium_wall"/><child link="tower_courses"/></joint>
+  <joint name="fix_cornice_tower" type="fixed"><parent link="podium_wall"/><child link="cornice_tower"/></joint>
+  <joint name="fix_sky_wall" type="fixed"><parent link="podium_wall"/><child link="sky_wall"/></joint>
+  <joint name="fix_sky_lounge_glass" type="fixed"><parent link="podium_wall"/><child link="sky_lounge_glass"/></joint>
+  <joint name="fix_cornice_sky" type="fixed"><parent link="podium_wall"/><child link="cornice_sky"/></joint>
+  <joint name="fix_roof_plant" type="fixed"><parent link="podium_wall"/><child link="roof_plant"/></joint>
+  <joint name="fix_roof_sign" type="fixed"><parent link="podium_wall"/><child link="roof_sign"/></joint>
+  <joint name="fix_roof_sign_posts" type="fixed"><parent link="podium_wall"/><child link="roof_sign_posts"/></joint>
+  <joint name="fix_porte_cochere" type="fixed"><parent link="podium_wall"/><child link="porte_cochere"/></joint>
+  <joint name="fix_porte_cochere_columns" type="fixed"><parent link="podium_wall"/><child link="porte_cochere_columns"/></joint>
+  <joint name="fix_door_frame" type="fixed"><parent link="podium_wall"/><child link="door_frame"/></joint>
+  <joint name="door_left_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_left"/>
+    <origin xyz="-8.956203579839702 -13.252376556858612 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_right_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_right"/>
+    <origin xyz="-6.703682400638858 -14.550894303079911 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

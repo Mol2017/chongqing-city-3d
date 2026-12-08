@@ -1,0 +1,203 @@
+<robot name="w1309512032">
+  <link name="platform">
+    <visual>
+      <geometry><mesh filename="meshes/platform.obj"/></geometry>
+      <material name="platform_mat"><color rgba="0.659 0.635 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_rail">
+    <visual>
+      <geometry><mesh filename="meshes/platform_rail.obj"/></geometry>
+      <material name="platform_rail_mat"><color rgba="0.553 0.529 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="steps">
+    <visual>
+      <geometry><mesh filename="meshes/steps.obj"/></geometry>
+      <material name="steps_mat"><color rgba="0.659 0.635 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_walls">
+    <visual>
+      <geometry><mesh filename="meshes/hall_walls.obj"/></geometry>
+      <material name="hall_walls_mat"><color rgba="0.816 0.651 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="columns_columns">
+    <visual>
+      <geometry><mesh filename="meshes/columns_columns.obj"/></geometry>
+      <material name="columns_columns_mat"><color rgba="0.639 0.153 0.110 1"/></material>
+    </visual>
+  </link>
+  <link name="columns_bases">
+    <visual>
+      <geometry><mesh filename="meshes/columns_bases.obj"/></geometry>
+      <material name="columns_bases_mat"><color rgba="0.553 0.529 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="columns_beams">
+    <visual>
+      <geometry><mesh filename="meshes/columns_beams.obj"/></geometry>
+      <material name="columns_beams_mat"><color rgba="0.639 0.153 0.110 1"/></material>
+    </visual>
+  </link>
+  <link name="bracket_band">
+    <visual>
+      <geometry><mesh filename="meshes/bracket_band.obj"/></geometry>
+      <material name="bracket_band_mat"><color rgba="0.184 0.353 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="bracket_blocks">
+    <visual>
+      <geometry><mesh filename="meshes/bracket_blocks.obj"/></geometry>
+      <material name="bracket_blocks_mat"><color rgba="0.639 0.153 0.110 1"/></material>
+    </visual>
+  </link>
+  <link name="wall_base">
+    <visual>
+      <geometry><mesh filename="meshes/wall_base.obj"/></geometry>
+      <material name="wall_base_mat"><color rgba="0.553 0.529 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.490 0.141 0.098 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left_lattice">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left_lattice.obj"/></geometry>
+      <material name="door_main_left_lattice_mat"><color rgba="0.788 0.627 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.490 0.141 0.098 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right_lattice">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right_lattice.obj"/></geometry>
+      <material name="door_main_right_lattice_mat"><color rgba="0.788 0.627 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_leaves">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_leaves.obj"/></geometry>
+      <material name="door_main_leaves_mat"><color rgba="0.490 0.141 0.098 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_lattice">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_lattice.obj"/></geometry>
+      <material name="door_main_lattice_mat"><color rgba="0.788 0.627 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_frames">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_frames.obj"/></geometry>
+      <material name="door_main_frames_mat"><color rgba="0.639 0.153 0.110 1"/></material>
+    </visual>
+  </link>
+  <link name="lattice_windows_lit">
+    <visual>
+      <geometry><mesh filename="meshes/lattice_windows_lit.obj"/></geometry>
+      <material name="lattice_windows_lit_mat"><color rgba="0.788 0.627 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="plaque">
+    <visual>
+      <geometry><mesh filename="meshes/plaque.obj"/></geometry>
+      <material name="plaque_mat"><color rgba="0.122 0.227 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="plaque_field">
+    <visual>
+      <geometry><mesh filename="meshes/plaque_field.obj"/></geometry>
+      <material name="plaque_field_mat"><color rgba="0.847 0.678 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tiles.obj"/></geometry>
+      <material name="roof_tiles_mat"><color rgba="0.306 0.325 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ridges.obj"/></geometry>
+      <material name="roof_ridges_mat"><color rgba="0.639 0.651 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/roof_eaves.obj"/></geometry>
+      <material name="roof_eaves_mat"><color rgba="0.490 0.141 0.098 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ribs.obj"/></geometry>
+      <material name="roof_ribs_mat"><color rgba="0.245 0.260 0.273 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_gables">
+    <visual>
+      <geometry><mesh filename="meshes/roof_gables.obj"/></geometry>
+      <material name="roof_gables_mat"><color rgba="0.639 0.153 0.110 1"/></material>
+    </visual>
+  </link>
+  <link name="ridge_finial">
+    <visual>
+      <geometry><mesh filename="meshes/ridge_finial.obj"/></geometry>
+      <material name="ridge_finial_mat"><color rgba="0.847 0.678 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="lanterns">
+    <visual>
+      <geometry><mesh filename="meshes/lanterns.obj"/></geometry>
+      <material name="lanterns_mat"><color rgba="0.788 0.204 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="lanterns_line">
+    <visual>
+      <geometry><mesh filename="meshes/lanterns_line.obj"/></geometry>
+      <material name="lanterns_line_mat"><color rgba="0.263 0.165 0.122 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_platform_rail" type="fixed"><parent link="platform"/><child link="platform_rail"/></joint>
+  <joint name="fix_steps" type="fixed"><parent link="platform"/><child link="steps"/></joint>
+  <joint name="fix_hall_walls" type="fixed"><parent link="platform"/><child link="hall_walls"/></joint>
+  <joint name="fix_columns_columns" type="fixed"><parent link="platform"/><child link="columns_columns"/></joint>
+  <joint name="fix_columns_bases" type="fixed"><parent link="platform"/><child link="columns_bases"/></joint>
+  <joint name="fix_columns_beams" type="fixed"><parent link="platform"/><child link="columns_beams"/></joint>
+  <joint name="fix_bracket_band" type="fixed"><parent link="platform"/><child link="bracket_band"/></joint>
+  <joint name="fix_bracket_blocks" type="fixed"><parent link="platform"/><child link="bracket_blocks"/></joint>
+  <joint name="fix_wall_base" type="fixed"><parent link="platform"/><child link="wall_base"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="platform"/><child link="door_main_left"/>
+    <origin xyz="-0.901513827121784 -7.927441314845026 1.2"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_door_main_left_lattice" type="fixed"><parent link="door_main_left"/><child link="door_main_left_lattice"/></joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="platform"/><child link="door_main_right"/>
+    <origin xyz="2.8753536854998227 -7.446888659783821 1.2"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_door_main_right_lattice" type="fixed"><parent link="door_main_right"/><child link="door_main_right_lattice"/></joint>
+  <joint name="fix_door_main_leaves" type="fixed"><parent link="platform"/><child link="door_main_leaves"/></joint>
+  <joint name="fix_door_main_lattice" type="fixed"><parent link="platform"/><child link="door_main_lattice"/></joint>
+  <joint name="fix_door_main_frames" type="fixed"><parent link="platform"/><child link="door_main_frames"/></joint>
+  <joint name="fix_lattice_windows_lit" type="fixed"><parent link="platform"/><child link="lattice_windows_lit"/></joint>
+  <joint name="fix_plaque" type="fixed"><parent link="platform"/><child link="plaque"/></joint>
+  <joint name="fix_plaque_field" type="fixed"><parent link="platform"/><child link="plaque_field"/></joint>
+  <joint name="fix_roof_tiles" type="fixed"><parent link="platform"/><child link="roof_tiles"/></joint>
+  <joint name="fix_roof_ridges" type="fixed"><parent link="platform"/><child link="roof_ridges"/></joint>
+  <joint name="fix_roof_eaves" type="fixed"><parent link="platform"/><child link="roof_eaves"/></joint>
+  <joint name="fix_roof_ribs" type="fixed"><parent link="platform"/><child link="roof_ribs"/></joint>
+  <joint name="fix_roof_gables" type="fixed"><parent link="platform"/><child link="roof_gables"/></joint>
+  <joint name="fix_ridge_finial" type="fixed"><parent link="platform"/><child link="ridge_finial"/></joint>
+  <joint name="fix_lanterns" type="fixed"><parent link="platform"/><child link="lanterns"/></joint>
+  <joint name="fix_lanterns_line" type="fixed"><parent link="platform"/><child link="lanterns_line"/></joint>
+</robot>

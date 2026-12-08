@@ -1,0 +1,207 @@
+<robot name="chaotianmen_bridge">
+  <link name="arch_chords">
+    <visual>
+      <geometry><mesh filename="meshes/arch_chords.obj"/></geometry>
+      <material name="arch_chords_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="arch_webs">
+    <visual>
+      <geometry><mesh filename="meshes/arch_webs.obj"/></geometry>
+      <material name="arch_webs_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="arch_bracing">
+    <visual>
+      <geometry><mesh filename="meshes/arch_bracing.obj"/></geometry>
+      <material name="arch_bracing_mat"><color rgba="0.663 0.196 0.149 1"/></material>
+    </visual>
+  </link>
+  <link name="hangers">
+    <visual>
+      <geometry><mesh filename="meshes/hangers.obj"/></geometry>
+      <material name="hangers_mat"><color rgba="0.902 0.886 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="tie_girders">
+    <visual>
+      <geometry><mesh filename="meshes/tie_girders.obj"/></geometry>
+      <material name="tie_girders_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_upper">
+    <visual>
+      <geometry><mesh filename="meshes/deck_upper.obj"/></geometry>
+      <material name="deck_upper_mat"><color rgba="0.290 0.302 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_upper_walk">
+    <visual>
+      <geometry><mesh filename="meshes/deck_upper_walk.obj"/></geometry>
+      <material name="deck_upper_walk_mat"><color rgba="0.553 0.561 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_lower">
+    <visual>
+      <geometry><mesh filename="meshes/deck_lower.obj"/></geometry>
+      <material name="deck_lower_mat"><color rgba="0.553 0.561 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="barriers">
+    <visual>
+      <geometry><mesh filename="meshes/barriers.obj"/></geometry>
+      <material name="barriers_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="railings">
+    <visual>
+      <geometry><mesh filename="meshes/railings.obj"/></geometry>
+      <material name="railings_mat"><color rgba="0.835 0.827 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_beams">
+    <visual>
+      <geometry><mesh filename="meshes/deck_beams.obj"/></geometry>
+      <material name="deck_beams_mat"><color rgba="0.663 0.196 0.149 1"/></material>
+    </visual>
+  </link>
+  <link name="rail_tracks">
+    <visual>
+      <geometry><mesh filename="meshes/rail_tracks.obj"/></geometry>
+      <material name="rail_tracks_mat"><color rgba="0.420 0.404 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="rail_steel">
+    <visual>
+      <geometry><mesh filename="meshes/rail_steel.obj"/></geometry>
+      <material name="rail_steel_mat"><color rgba="0.663 0.663 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_main">
+    <visual>
+      <geometry><mesh filename="meshes/pier_main.obj"/></geometry>
+      <material name="pier_main_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_side">
+    <visual>
+      <geometry><mesh filename="meshes/pier_side.obj"/></geometry>
+      <material name="pier_side_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_bearings">
+    <visual>
+      <geometry><mesh filename="meshes/pier_bearings.obj"/></geometry>
+      <material name="pier_bearings_mat"><color rgba="0.639 0.624 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_deck_upper">
+    <visual>
+      <geometry><mesh filename="meshes/approach_deck_upper.obj"/></geometry>
+      <material name="approach_deck_upper_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_deck_lower">
+    <visual>
+      <geometry><mesh filename="meshes/approach_deck_lower.obj"/></geometry>
+      <material name="approach_deck_lower_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_asphalt">
+    <visual>
+      <geometry><mesh filename="meshes/approach_asphalt.obj"/></geometry>
+      <material name="approach_asphalt_mat"><color rgba="0.290 0.302 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_tracks">
+    <visual>
+      <geometry><mesh filename="meshes/approach_tracks.obj"/></geometry>
+      <material name="approach_tracks_mat"><color rgba="0.420 0.404 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_railings">
+    <visual>
+      <geometry><mesh filename="meshes/approach_railings.obj"/></geometry>
+      <material name="approach_railings_mat"><color rgba="0.835 0.827 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_barriers">
+    <visual>
+      <geometry><mesh filename="meshes/approach_barriers.obj"/></geometry>
+      <material name="approach_barriers_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_piers">
+    <visual>
+      <geometry><mesh filename="meshes/approach_piers.obj"/></geometry>
+      <material name="approach_piers_mat"><color rgba="0.725 0.710 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="abutments">
+    <visual>
+      <geometry><mesh filename="meshes/abutments.obj"/></geometry>
+      <material name="abutments_mat"><color rgba="0.639 0.624 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_dark">
+    <visual>
+      <geometry><mesh filename="meshes/portal_dark.obj"/></geometry>
+      <material name="portal_dark_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="lamps">
+    <visual>
+      <geometry><mesh filename="meshes/lamps.obj"/></geometry>
+      <material name="lamps_mat"><color rgba="0.545 0.565 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train.obj"/></geometry>
+      <material name="metro_train_mat"><color rgba="0.890 0.898 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train_glass">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train_glass.obj"/></geometry>
+      <material name="metro_train_glass_mat"><color rgba="0.208 0.259 0.310 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train_stripe">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train_stripe.obj"/></geometry>
+      <material name="metro_train_stripe_mat"><color rgba="0.941 0.769 0.098 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_arch_webs" type="fixed"><parent link="arch_chords"/><child link="arch_webs"/></joint>
+  <joint name="fix_arch_bracing" type="fixed"><parent link="arch_chords"/><child link="arch_bracing"/></joint>
+  <joint name="fix_hangers" type="fixed"><parent link="arch_chords"/><child link="hangers"/></joint>
+  <joint name="fix_tie_girders" type="fixed"><parent link="arch_chords"/><child link="tie_girders"/></joint>
+  <joint name="fix_deck_upper" type="fixed"><parent link="arch_chords"/><child link="deck_upper"/></joint>
+  <joint name="fix_deck_upper_walk" type="fixed"><parent link="arch_chords"/><child link="deck_upper_walk"/></joint>
+  <joint name="fix_deck_lower" type="fixed"><parent link="arch_chords"/><child link="deck_lower"/></joint>
+  <joint name="fix_barriers" type="fixed"><parent link="arch_chords"/><child link="barriers"/></joint>
+  <joint name="fix_railings" type="fixed"><parent link="arch_chords"/><child link="railings"/></joint>
+  <joint name="fix_deck_beams" type="fixed"><parent link="arch_chords"/><child link="deck_beams"/></joint>
+  <joint name="fix_rail_tracks" type="fixed"><parent link="arch_chords"/><child link="rail_tracks"/></joint>
+  <joint name="fix_rail_steel" type="fixed"><parent link="arch_chords"/><child link="rail_steel"/></joint>
+  <joint name="fix_pier_main" type="fixed"><parent link="arch_chords"/><child link="pier_main"/></joint>
+  <joint name="fix_pier_side" type="fixed"><parent link="arch_chords"/><child link="pier_side"/></joint>
+  <joint name="fix_pier_bearings" type="fixed"><parent link="arch_chords"/><child link="pier_bearings"/></joint>
+  <joint name="fix_approach_deck_upper" type="fixed"><parent link="arch_chords"/><child link="approach_deck_upper"/></joint>
+  <joint name="fix_approach_deck_lower" type="fixed"><parent link="arch_chords"/><child link="approach_deck_lower"/></joint>
+  <joint name="fix_approach_asphalt" type="fixed"><parent link="arch_chords"/><child link="approach_asphalt"/></joint>
+  <joint name="fix_approach_tracks" type="fixed"><parent link="arch_chords"/><child link="approach_tracks"/></joint>
+  <joint name="fix_approach_railings" type="fixed"><parent link="arch_chords"/><child link="approach_railings"/></joint>
+  <joint name="fix_approach_barriers" type="fixed"><parent link="arch_chords"/><child link="approach_barriers"/></joint>
+  <joint name="fix_approach_piers" type="fixed"><parent link="arch_chords"/><child link="approach_piers"/></joint>
+  <joint name="fix_abutments" type="fixed"><parent link="arch_chords"/><child link="abutments"/></joint>
+  <joint name="fix_portal_dark" type="fixed"><parent link="arch_chords"/><child link="portal_dark"/></joint>
+  <joint name="fix_lamps" type="fixed"><parent link="arch_chords"/><child link="lamps"/></joint>
+  <joint name="metro_run" type="prismatic">
+    <parent link="arch_chords"/><child link="metro_train"/>
+    <origin xyz="105.57396219622777 5.533364561274197 73.86703821196816"/><axis xyz="-0.9971308280977423 -0.07499350138407272 0.0102998255940423"/><limit lower="-330.0" upper="330.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_metro_train_glass" type="fixed"><parent link="metro_train"/><child link="metro_train_glass"/></joint>
+  <joint name="fix_metro_train_stripe" type="fixed"><parent link="metro_train"/><child link="metro_train_stripe"/></joint>
+</robot>

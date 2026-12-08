@@ -1,0 +1,100 @@
+{
+ "id": "w412742044",
+ "name": "Katie Performing Arts Center",
+ "name_zh": "凯帝演艺中心",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w412742044",
+   "tags": {
+    "amenity": "theatre",
+    "building": "yes",
+    "name": "凯帝演艺中心",
+    "name:en": "Katie Performing Arts Center",
+    "name:zh": "凯帝演艺中心"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -20.56,
+     30.62
+    ],
+    [
+     -26.62,
+     -25.61
+    ],
+    [
+     20.56,
+     -30.63
+    ],
+    [
+     26.62,
+     25.62
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   341.29,
+   -2405.82
+  ],
+  "ground_z": 217.98,
+  "terrain_range": [
+   218.0,
+   230.2
+  ],
+  "area_m2": 2683.4
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -20.56,
+      30.62
+     ],
+     [
+      -26.62,
+      -25.61
+     ],
+     [
+      20.56,
+      -30.63
+     ],
+     [
+      26.62,
+      25.62
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 16.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 10.25
+    },
+    {
+     "name": "L3",
+     "z0": 10.25,
+     "z1": 16.0
+    }
+   ],
+   "revision": "按名称/标签推断：凯帝演艺中心（amenity=theatre），3层约16 m；默认19层不合理"
+  }
+ ]
+}

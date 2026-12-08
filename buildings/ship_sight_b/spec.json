@@ -1,0 +1,110 @@
+{
+ "id": "ship_sight_b",
+ "name": "Two-river sightseeing cruise boat",
+ "name_zh": "观光游船（长江，东水门大桥下）",
+ "tier": "landmark",
+ "structure": true,
+ "ship": true,
+ "ship_type": "sight",
+ "tri_budget": 30000,
+ "osm": [
+  {
+   "id": "ship_sight_b",
+   "tags": {
+    "ship": "sight"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -7.49,
+     -27.75
+    ],
+    [
+     18.95,
+     21.61
+    ],
+    [
+     7.49,
+     27.75
+    ],
+    [
+     -18.95,
+     -21.61
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   420.0,
+   -820.0
+  ],
+  "ground_z": 161.14,
+  "heading_deg": 61.82,
+  "length_m": 56.0,
+  "beam_m": 13.0,
+  "note": "z=0 is the river surface. The bow points along heading_deg. The hull rectangle is the plan envelope (bow at the +heading end); shape the real hull inside it.",
+  "cruise": {
+   "axis": [
+    0.4722,
+    0.8815
+   ],
+   "range_m": 635.3
+  }
+ },
+ "massing": [
+  {
+   "name": "hull",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -7.49,
+      -27.75
+     ],
+     [
+      18.95,
+      21.61
+     ],
+     [
+      7.49,
+      27.75
+     ],
+     [
+      -18.95,
+      -21.61
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 12.8,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.2
+    },
+    {
+     "name": "L2",
+     "z0": 3.2,
+     "z1": 6.4
+    },
+    {
+     "name": "L3",
+     "z0": 6.4,
+     "z1": 9.6
+    },
+    {
+     "name": "L4",
+     "z0": 9.6,
+     "z1": 12.8
+    }
+   ]
+  }
+ ]
+}

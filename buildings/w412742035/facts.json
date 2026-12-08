@@ -1,0 +1,20 @@
+{
+ "sources": [
+  "https://www.skydb.net/building/201264840/sheraton-international-business-center-1-chongqing （喜来登国际商务中心1号楼：南滨路，218 m，地上42层，2010年建成，酒店，后现代风格；2号楼同为218 m）",
+  "去哪儿 / Trip.com / Cvent / Marriott 酒店页面的检索摘要（南滨路78号；金色玻璃双子塔外观；2011年开业；客房371–386间；行政酒廊在36层，客房最高到约41层）",
+  "OpenStreetMap way 412742035（单一轮廓4072 m²，rooms=371，addr:housenumber=78）及 data/district.json 中的道路和水面（南滨路和长江在建筑北侧）",
+  "模型知识（方形切角平面的金色玻璃双塔，顶部逐层收分并有金色尖顶皇冠；细部尺寸为估计）"
+ ],
+ "facts": [
+  "重庆喜来登大酒店位于南岸区南滨路78号，为金色玻璃幕墙双子塔，2010–2011年建成开业，客房约371–386间",
+  "skydb.net 记录两座塔楼各高218米、地上42层；218米很可能含塔冠和尖顶，本模型取主体屋面约165米、塔冠到约190米、尖顶到218米（屋面与塔冠的分界高度为估计，未核实）",
+  "地图只有一个4072平方米的轮廓：南侧为约70×40米的长条，东北侧为约37×25米的体块，再向北伸出约21×15米的门廊；草图默认的5层16.9米只相当于裙楼，已把裙楼改为5层24米，并在代码中拆出两座塔楼",
+  "两座塔楼的平面位置地图上没有：假定并排落在南侧长条上（东西向并列，从江对岸看是并排的双塔），每座约29米见方并切角，净距约9.5米——此布置未核实",
+  "塔身为金色反光玻璃加浅金色竖向线条，上部两次收分，顶部为八角形金色塔冠加尖顶；收分层数和塔冠形状凭印象，未核实",
+  "北侧伸出的部分按落客门廊（雨棚）处理，主入口朝北面向南滨路和长江（朝向依据地图，门廊形式为推测）"
+ ],
+ "confidence": "medium",
+ "declared": {"height_m": 218, "storeys": 42,
+  "has_parts": ["podium_wall", "tower_w_glass", "tower_e_glass", "tower_w_mullions", "tower_w_crown_cap", "tower_e_crown_cap", "tower_w_spire", "tower_e_spire", "canopy_roof", "door_main_left", "sign_hotel"],
+  "has_joints": ["door_main_left_hinge", "door_main_right_hinge"]}
+}

@@ -1,0 +1,21 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chongqing_Science_and_Technology_Museum (floor area 45,300 m2, opened September 2009)",
+  "web search summary of english.cq.gov.cn and an iChongqing article (museum divided into Area A and Area B; total floor area 48,300 m2; stone = 'mountain', glass = 'water'; the heights 57 m / 24 m are given for Area A only)",
+  "OpenStreetMap relation 9817953, outer ring 2 (parallelogram about 60 m x 48 m, 2,902 m2, no height tag)",
+  "no source found for the height, storeys or appearance of this block"
+ ],
+ "facts": [
+  "这是重庆科技馆多边形关系中的第二个轮廓：扇形A区东北端以北约30米处的一个约60米×48米的平行四边形体量，推测是B区（未核实）",
+  "没有查到这一体量的高度、层数和外观资料；默认的54.1米是猜测，明显偏高",
+  "按总建筑面积4.83万平方米扣除A区后估算约5层，高度取26米（估计值）",
+  "外观沿用整座科技馆“石材为山、玻璃为水”的做法：分层错叠的石材体量，朝A区的南面嵌一个外倾的玻璃厅；这是合理推测，不是查证的事实"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 26,
+  "storeys": 5,
+  "has_parts": ["stone_strata", "hall_glass", "hall_mullions", "stone_slots", "door_south_l", "door_south_r"],
+  "has_joints": ["door_south_l_hinge", "door_south_r_hinge"]
+ }
+}

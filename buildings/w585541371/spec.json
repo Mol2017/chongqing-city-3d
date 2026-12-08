@@ -1,0 +1,101 @@
+{
+ "id": "w585541371",
+ "name": "仁爱堂",
+ "name_zh": "仁爱堂",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w585541371",
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "check_date": "2026-02-22",
+    "name": "仁爱堂",
+    "religion": "christian",
+    "wikidata": "Q110106984"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -6.58,
+     9.26
+    ],
+    [
+     11.18,
+     -2.31
+    ],
+    [
+     6.57,
+     -9.26
+    ],
+    [
+     -11.18,
+     2.31
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1557.12,
+   -825.28
+  ],
+  "ground_z": 248.77,
+  "terrain_range": [
+   248.8,
+   254.1
+  ],
+  "area_m2": 176.7
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -6.58,
+      9.26
+     ],
+     [
+      11.18,
+      -2.31
+     ],
+     [
+      6.57,
+      -9.26
+     ],
+     [
+      -11.18,
+      2.31
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 14.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 9.25
+    },
+    {
+     "name": "L3",
+     "z0": 9.25,
+     "z1": 14.0
+    }
+   ],
+   "revision": "按名称/标签推断：仁爱堂（山城巷天主教仁爱堂旧址），钟楼及残存礼拜堂约3层14 m；默认12层不合理"
+  }
+ ]
+}

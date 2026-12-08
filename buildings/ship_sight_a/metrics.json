@@ -1,0 +1,28 @@
+{
+ "id": "ship_sight_a",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 4268,
+  "parts": 28,
+  "joints": 0,
+  "height_m": 15.54,
+  "spec_height_m": 12.8,
+  "storeys": 4,
+  "footprint_iou": 0.9,
+  "bounds": [
+   [
+    -25.66,
+    -17.61,
+    -1.6
+   ],
+   [
+    22.19,
+    21.93,
+    15.54
+   ]
+  ]
+ }
+}

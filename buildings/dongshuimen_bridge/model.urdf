@@ -1,0 +1,214 @@
+<robot name="dongshuimen_bridge">
+  <link name="deck_road">
+    <visual>
+      <geometry><mesh filename="meshes/deck_road.obj"/></geometry>
+      <material name="deck_road_mat"><color rgba="0.710 0.333 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="road_surface">
+    <visual>
+      <geometry><mesh filename="meshes/road_surface.obj"/></geometry>
+      <material name="road_surface_mat"><color rgba="0.294 0.306 0.325 1"/></material>
+    </visual>
+  </link>
+  <link name="sidewalks">
+    <visual>
+      <geometry><mesh filename="meshes/sidewalks.obj"/></geometry>
+      <material name="sidewalks_mat"><color rgba="0.651 0.647 0.624 1"/></material>
+    </visual>
+  </link>
+  <link name="median">
+    <visual>
+      <geometry><mesh filename="meshes/median.obj"/></geometry>
+      <material name="median_mat"><color rgba="0.651 0.647 0.624 1"/></material>
+    </visual>
+  </link>
+  <link name="railings">
+    <visual>
+      <geometry><mesh filename="meshes/railings.obj"/></geometry>
+      <material name="railings_mat"><color rgba="0.839 0.827 0.784 1"/></material>
+    </visual>
+  </link>
+  <link name="truss">
+    <visual>
+      <geometry><mesh filename="meshes/truss.obj"/></geometry>
+      <material name="truss_mat"><color rgba="0.710 0.333 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_rail">
+    <visual>
+      <geometry><mesh filename="meshes/deck_rail.obj"/></geometry>
+      <material name="deck_rail_mat"><color rgba="0.710 0.333 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="rail_tracks">
+    <visual>
+      <geometry><mesh filename="meshes/rail_tracks.obj"/></geometry>
+      <material name="rail_tracks_mat"><color rgba="0.435 0.424 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s.obj"/></geometry>
+      <material name="tower_s_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_cap_s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_cap_s.obj"/></geometry>
+      <material name="tower_cap_s_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_bearings_s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_bearings_s.obj"/></geometry>
+      <material name="tower_bearings_s_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="cables_s">
+    <visual>
+      <geometry><mesh filename="meshes/cables_s.obj"/></geometry>
+      <material name="cables_s_mat"><color rgba="0.922 0.902 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="cable_anchors_s">
+    <visual>
+      <geometry><mesh filename="meshes/cable_anchors_s.obj"/></geometry>
+      <material name="cable_anchors_s_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n.obj"/></geometry>
+      <material name="tower_n_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_cap_n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_cap_n.obj"/></geometry>
+      <material name="tower_cap_n_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_bearings_n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_bearings_n.obj"/></geometry>
+      <material name="tower_bearings_n_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="cables_n">
+    <visual>
+      <geometry><mesh filename="meshes/cables_n.obj"/></geometry>
+      <material name="cables_n_mat"><color rgba="0.922 0.902 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="cable_anchors_n">
+    <visual>
+      <geometry><mesh filename="meshes/cable_anchors_n.obj"/></geometry>
+      <material name="cable_anchors_n_mat"><color rgba="0.702 0.686 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_end_s">
+    <visual>
+      <geometry><mesh filename="meshes/pier_end_s.obj"/></geometry>
+      <material name="pier_end_s_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="pier_end_n">
+    <visual>
+      <geometry><mesh filename="meshes/pier_end_n.obj"/></geometry>
+      <material name="pier_end_n_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_s_deck">
+    <visual>
+      <geometry><mesh filename="meshes/approach_s_deck.obj"/></geometry>
+      <material name="approach_s_deck_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_s_piers">
+    <visual>
+      <geometry><mesh filename="meshes/approach_s_piers.obj"/></geometry>
+      <material name="approach_s_piers_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_n_deck">
+    <visual>
+      <geometry><mesh filename="meshes/approach_n_deck.obj"/></geometry>
+      <material name="approach_n_deck_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_n_rail_viaduct">
+    <visual>
+      <geometry><mesh filename="meshes/approach_n_rail_viaduct.obj"/></geometry>
+      <material name="approach_n_rail_viaduct_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_n_rail_portal">
+    <visual>
+      <geometry><mesh filename="meshes/approach_n_rail_portal.obj"/></geometry>
+      <material name="approach_n_rail_portal_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_n_piers">
+    <visual>
+      <geometry><mesh filename="meshes/approach_n_piers.obj"/></geometry>
+      <material name="approach_n_piers_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="abutments">
+    <visual>
+      <geometry><mesh filename="meshes/abutments.obj"/></geometry>
+      <material name="abutments_mat"><color rgba="0.804 0.784 0.733 1"/></material>
+    </visual>
+  </link>
+  <link name="lamps">
+    <visual>
+      <geometry><mesh filename="meshes/lamps.obj"/></geometry>
+      <material name="lamps_mat"><color rgba="0.553 0.569 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train.obj"/></geometry>
+      <material name="metro_train_mat"><color rgba="0.875 0.882 0.890 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train_windows">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train_windows.obj"/></geometry>
+      <material name="metro_train_windows_mat"><color rgba="0.224 0.278 0.353 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_road_surface" type="fixed"><parent link="deck_road"/><child link="road_surface"/></joint>
+  <joint name="fix_sidewalks" type="fixed"><parent link="deck_road"/><child link="sidewalks"/></joint>
+  <joint name="fix_median" type="fixed"><parent link="deck_road"/><child link="median"/></joint>
+  <joint name="fix_railings" type="fixed"><parent link="deck_road"/><child link="railings"/></joint>
+  <joint name="fix_truss" type="fixed"><parent link="deck_road"/><child link="truss"/></joint>
+  <joint name="fix_deck_rail" type="fixed"><parent link="deck_road"/><child link="deck_rail"/></joint>
+  <joint name="fix_rail_tracks" type="fixed"><parent link="deck_road"/><child link="rail_tracks"/></joint>
+  <joint name="fix_tower_s" type="fixed"><parent link="deck_road"/><child link="tower_s"/></joint>
+  <joint name="fix_tower_cap_s" type="fixed"><parent link="deck_road"/><child link="tower_cap_s"/></joint>
+  <joint name="fix_tower_bearings_s" type="fixed"><parent link="deck_road"/><child link="tower_bearings_s"/></joint>
+  <joint name="fix_cables_s" type="fixed"><parent link="deck_road"/><child link="cables_s"/></joint>
+  <joint name="fix_cable_anchors_s" type="fixed"><parent link="deck_road"/><child link="cable_anchors_s"/></joint>
+  <joint name="fix_tower_n" type="fixed"><parent link="deck_road"/><child link="tower_n"/></joint>
+  <joint name="fix_tower_cap_n" type="fixed"><parent link="deck_road"/><child link="tower_cap_n"/></joint>
+  <joint name="fix_tower_bearings_n" type="fixed"><parent link="deck_road"/><child link="tower_bearings_n"/></joint>
+  <joint name="fix_cables_n" type="fixed"><parent link="deck_road"/><child link="cables_n"/></joint>
+  <joint name="fix_cable_anchors_n" type="fixed"><parent link="deck_road"/><child link="cable_anchors_n"/></joint>
+  <joint name="fix_pier_end_s" type="fixed"><parent link="deck_road"/><child link="pier_end_s"/></joint>
+  <joint name="fix_pier_end_n" type="fixed"><parent link="deck_road"/><child link="pier_end_n"/></joint>
+  <joint name="fix_approach_s_deck" type="fixed"><parent link="deck_road"/><child link="approach_s_deck"/></joint>
+  <joint name="fix_approach_s_piers" type="fixed"><parent link="deck_road"/><child link="approach_s_piers"/></joint>
+  <joint name="fix_approach_n_deck" type="fixed"><parent link="deck_road"/><child link="approach_n_deck"/></joint>
+  <joint name="fix_approach_n_rail_viaduct" type="fixed"><parent link="deck_road"/><child link="approach_n_rail_viaduct"/></joint>
+  <joint name="fix_approach_n_rail_portal" type="fixed"><parent link="deck_road"/><child link="approach_n_rail_portal"/></joint>
+  <joint name="fix_approach_n_piers" type="fixed"><parent link="deck_road"/><child link="approach_n_piers"/></joint>
+  <joint name="fix_abutments" type="fixed"><parent link="deck_road"/><child link="abutments"/></joint>
+  <joint name="fix_lamps" type="fixed"><parent link="deck_road"/><child link="lamps"/></joint>
+  <joint name="metro_run" type="prismatic">
+    <parent link="deck_road"/><child link="metro_train"/>
+    <origin xyz="0.6014554621106352 2.429520626188133 72.49881805674782"/><axis xyz="-0.9580509756959683 0.2864276112905471 -0.009876814182432346"/><limit lower="-355.0" upper="363.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_metro_train_windows" type="fixed"><parent link="metro_train"/><child link="metro_train_windows"/></joint>
+</robot>

@@ -1,0 +1,38 @@
+{
+ "sources": [
+  "https://www.maigoo.com/citiao/181114.html (重庆大都会广场: podium 3 basements + 8 floors, 33 m; tower 1 = five-star hotel, 33 storeys, height printed as '136-65M'; tower 2 = office, 34 storeys, 144.7 m; developer Hutchison Whampoa)",
+  "https://www.hyatt.com (Hyatt Regency Metropolitan Chongqing, 68 Zourong Road; 335 rooms incl. 39 suites, all on floors 17-37; connected to Metropolitan Oriental Plaza) via search summary",
+  "Expedia listing via search summary (1 building, 37 floors; former names Harbour Plaza Chongqing / 重庆海逸酒店; reopened as Hyatt in 2019)",
+  "OpenStreetMap way 230583760 (building=hotel, height 137, 55.2 x 32 m parallelogram, 68 邹容路)"
+ ],
+ "facts": [
+  "现名重庆大都会凯悦酒店（地图标注为凯悦解放碑），邹容路68号，原为重庆海逸酒店，2019年以凯悦品牌重新开业",
+  "属于和记黄埔开发的重庆大都会广场：裙楼地上8层、高33米；1号塔楼为五星级酒店，33层；2号塔楼为34层、144.7米的写字楼（买购网词条）",
+  "高度：地图标签137米；买购网词条把酒店塔楼高度印作“136-65M”，应是136.65米的排版错误，两者吻合",
+  "楼层编号到37层：凯悦官网称335间客房全部位于17至37层，Expedia记为37层；买购网所说的33层应是裙楼以上的塔楼层数。模型采用37层",
+  "地图轮廓为55.2 × 32米的平行四边形（板式），与东北方约150米处的写字楼塔楼轮廓大小相同；大都会广场裙楼在地图上是另一个轮廓，不在本模型内",
+  "未能核实：外立面材料与颜色、屋顶形式、店招位置、入口朝向。模型为1990年代风格的板式酒店：浅色石材墙面开方窗、底部8层为裙楼段、转角竖向玻璃带、屋顶设备层和店招，均为合理推测"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 137,
+  "storeys": 37,
+  "has_parts": [
+   "podium_wall",
+   "podium_glass",
+   "tower_wall",
+   "tower_windows",
+   "tower_corner_glass",
+   "sky_lounge_glass",
+   "roof_plant",
+   "roof_sign",
+   "porte_cochere",
+   "door_left",
+   "door_right"
+  ],
+  "has_joints": [
+   "door_left_hinge",
+   "door_right_hinge"
+  ]
+ }
+}

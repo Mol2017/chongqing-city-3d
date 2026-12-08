@@ -1,0 +1,110 @@
+{
+ "id": "w572053580",
+ "name": "德肋撒堂",
+ "name_zh": "德肋撒堂",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w572053580",
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "德肋撒堂",
+    "religion": "christian"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -20.67,
+     15.11
+    ],
+    [
+     14.68,
+     16.29
+    ],
+    [
+     15.87,
+     -18.87
+    ],
+    [
+     -7.53,
+     -19.65
+    ],
+    [
+     -8.15,
+     -1.58
+    ],
+    [
+     -20.08,
+     -1.98
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -525.9,
+   1625.74
+  ],
+  "ground_z": 239.01,
+  "terrain_range": [
+   239.0,
+   246.6
+  ],
+  "area_m2": 1028.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -20.67,
+      15.11
+     ],
+     [
+      14.68,
+      16.29
+     ],
+     [
+      15.87,
+      -18.87
+     ],
+     [
+      -7.53,
+      -19.65
+     ],
+     [
+      -8.15,
+      -1.58
+     ],
+     [
+      -20.08,
+      -1.98
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 15.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 15.0
+    }
+   ],
+   "revision": "来源 https://en.wikipedia.org/wiki/St._Th%C3%A9r%C3%A8se_of_Lisieux_Church,_Chongqing ：江北德肋撒堂，新罗马式，中殿高15 m、侧廊7 m、钟楼27 m（钟楼需在建模时另加）；2005–2008年迁建"
+  }
+ ]
+}

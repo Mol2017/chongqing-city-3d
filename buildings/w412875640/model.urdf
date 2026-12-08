@@ -1,0 +1,112 @@
+<robot name="w412875640">
+  <link name="gallery_wall">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_wall.obj"/></geometry>
+      <material name="gallery_wall_mat"><color rgba="0.812 0.784 0.718 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_joints">
+    <visual>
+      <geometry><mesh filename="meshes/stone_joints.obj"/></geometry>
+      <material name="stone_joints_mat"><color rgba="0.698 0.671 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="slot_windows">
+    <visual>
+      <geometry><mesh filename="meshes/slot_windows.obj"/></geometry>
+      <material name="slot_windows_mat"><color rgba="0.184 0.239 0.271 1"/></material>
+    </visual>
+  </link>
+  <link name="clerestory_glass">
+    <visual>
+      <geometry><mesh filename="meshes/clerestory_glass.obj"/></geometry>
+      <material name="clerestory_glass_mat"><color rgba="0.353 0.471 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="clerestory_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/clerestory_mullions.obj"/></geometry>
+      <material name="clerestory_mullions_mat"><color rgba="0.341 0.345 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="top_box">
+    <visual>
+      <geometry><mesh filename="meshes/top_box.obj"/></geometry>
+      <material name="top_box_mat"><color rgba="0.341 0.345 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="top_box_seams">
+    <visual>
+      <geometry><mesh filename="meshes/top_box_seams.obj"/></geometry>
+      <material name="top_box_seams_mat"><color rgba="0.424 0.427 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_slab">
+    <visual>
+      <geometry><mesh filename="meshes/roof_slab.obj"/></geometry>
+      <material name="roof_slab_mat"><color rgba="0.557 0.561 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_monitors">
+    <visual>
+      <geometry><mesh filename="meshes/roof_monitors.obj"/></geometry>
+      <material name="roof_monitors_mat"><color rgba="0.341 0.345 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_monitor_glass">
+    <visual>
+      <geometry><mesh filename="meshes/roof_monitor_glass.obj"/></geometry>
+      <material name="roof_monitor_glass_mat"><color rgba="0.525 0.651 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_portal">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_portal.obj"/></geometry>
+      <material name="entrance_portal_mat"><color rgba="0.227 0.231 0.239 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_glass">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_glass.obj"/></geometry>
+      <material name="entrance_glass_mat"><color rgba="0.353 0.471 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.435 0.525 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.435 0.525 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_museum">
+    <visual>
+      <geometry><mesh filename="meshes/sign_museum.obj"/></geometry>
+      <material name="sign_museum_mat"><color rgba="0.780 0.251 0.176 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_stone_joints" type="fixed"><parent link="gallery_wall"/><child link="stone_joints"/></joint>
+  <joint name="fix_slot_windows" type="fixed"><parent link="gallery_wall"/><child link="slot_windows"/></joint>
+  <joint name="fix_clerestory_glass" type="fixed"><parent link="gallery_wall"/><child link="clerestory_glass"/></joint>
+  <joint name="fix_clerestory_mullions" type="fixed"><parent link="gallery_wall"/><child link="clerestory_mullions"/></joint>
+  <joint name="fix_top_box" type="fixed"><parent link="gallery_wall"/><child link="top_box"/></joint>
+  <joint name="fix_top_box_seams" type="fixed"><parent link="gallery_wall"/><child link="top_box_seams"/></joint>
+  <joint name="fix_roof_slab" type="fixed"><parent link="gallery_wall"/><child link="roof_slab"/></joint>
+  <joint name="fix_roof_monitors" type="fixed"><parent link="gallery_wall"/><child link="roof_monitors"/></joint>
+  <joint name="fix_roof_monitor_glass" type="fixed"><parent link="gallery_wall"/><child link="roof_monitor_glass"/></joint>
+  <joint name="fix_entrance_portal" type="fixed"><parent link="gallery_wall"/><child link="entrance_portal"/></joint>
+  <joint name="fix_entrance_glass" type="fixed"><parent link="gallery_wall"/><child link="entrance_glass"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="gallery_wall"/><child link="door_main_left"/>
+    <origin xyz="7.642398766734347 -29.70963639104461 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="gallery_wall"/><child link="door_main_right"/>
+    <origin xyz="10.638200922345385 -28.584838878406767 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_sign_museum" type="fixed"><parent link="gallery_wall"/><child link="sign_museum"/></joint>
+</robot>

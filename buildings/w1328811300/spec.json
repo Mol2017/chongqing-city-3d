@@ -1,0 +1,105 @@
+{
+ "id": "w1328811300",
+ "name": "太平门",
+ "name_zh": "太平门",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1328811300",
+   "tags": {
+    "building": "yes",
+    "historic": "city_gate",
+    "historic:civilization": "imperial_chinese",
+    "name": "太平门"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     3.78,
+     11.49
+    ],
+    [
+     -1.93,
+     5.05
+    ],
+    [
+     -11.14,
+     -4.51
+    ],
+    [
+     -2.93,
+     -11.7
+    ],
+    [
+     5.3,
+     -1.21
+    ],
+    [
+     10.99,
+     6.02
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -11.18,
+   -612.74
+  ],
+  "ground_z": 199.88,
+  "terrain_range": [
+   199.9,
+   202.8
+  ],
+  "area_m2": 218.9
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      3.78,
+      11.49
+     ],
+     [
+      -1.93,
+      5.05
+     ],
+     [
+      -11.14,
+      -4.51
+     ],
+     [
+      -2.93,
+      -11.7
+     ],
+     [
+      5.3,
+      -1.21
+     ],
+     [
+      10.99,
+      6.02
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 8.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 8.0
+    }
+   ],
+   "revision": "名称/标签推断：historic=city_gate，单券洞的石砌城门遗址，按1层计"
+  }
+ ]
+}

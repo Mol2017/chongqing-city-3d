@@ -1,0 +1,33 @@
+{
+ "sources": [
+  "https://zh.wikipedia.org/wiki/重庆市摩天大楼列表 (新华国际, 239 m, 2010; no floor count)",
+  "https://fangjia.fang.com/cq/process/3110788142.htm (新华国际, 民权路27号, 写字楼, 一类超高层, developer 重庆新华集团渝世弟物业发展有限公司)",
+  "OpenStreetMap way 486221602 (height 239, plan 57.1 x 23.4 m rectangle)"
+ ],
+ "facts": [
+  "高度239米（地图标签与中文维基百科《重庆市摩天大楼列表》一致），2010年建成",
+  "位于渝中区解放碑民权路27号，写字楼，一类超高层；开发商为重庆新华集团渝世弟物业发展有限公司（房天下）",
+  "地图轮廓为57.1 × 23.4米的窄长矩形（板式塔楼），长边朝西北和东南",
+  "层数未查到任何公开数据：按写字楼层高约4.2米估算为56层（规格草稿中的72层来自3.3米住宅默认层高），此为估算，不是事实",
+  "未能核实（4次检索无果）：外立面材料与颜色、塔冠形式、是否有收进、入口位置。模型为同等高度的通用板式写字楼：长边玻璃幕墙加竖向装饰条，两端实墙带竖向玻璃槽，顶部两级端部收进、屋顶格栅围屏和直升机停机坪，这些都是合理推测而非该楼的已知特征"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 239,
+  "storeys": 56,
+  "has_parts": [
+   "tower_body_glass",
+   "tower_body_fins",
+   "body_end_wall",
+   "body_end_slot",
+   "crown_screen",
+   "helipad",
+   "podium_wall",
+   "canopy",
+   "door_main"
+  ],
+  "has_joints": [
+   "door_main_spin"
+  ]
+ }
+}

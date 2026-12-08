@@ -1,0 +1,86 @@
+{
+ "id": "w866088565",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w866088565",
+   "tags": {
+    "building": "yes"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -2.06,
+     2.74
+    ],
+    [
+     3.36,
+     0.74
+    ],
+    [
+     2.06,
+     -2.74
+    ],
+    [
+     -3.36,
+     -0.74
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   353.36,
+   32.02
+  ],
+  "ground_z": 226.25,
+  "terrain_range": [
+   226.3,
+   227.2
+  ],
+  "area_m2": 21.4
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -2.06,
+      2.74
+     ],
+     [
+      3.36,
+      0.74
+     ],
+     [
+      2.06,
+      -2.74
+     ],
+     [
+      -3.36,
+      -0.74
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 3.5,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.5
+    }
+   ],
+   "revision": "规则R2：基底21平方米（小于30）是亭子或棚屋，按1层；默认值给了3层"
+  }
+ ]
+}

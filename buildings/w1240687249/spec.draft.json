@@ -1,0 +1,90 @@
+{
+ "id": "w1240687249",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1240687249",
+   "tags": {
+    "building": "temple"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -14.73,
+     1.76
+    ],
+    [
+     10.13,
+     10.76
+    ],
+    [
+     14.73,
+     -1.76
+    ],
+    [
+     -10.14,
+     -10.76
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1016.9,
+   1590.05
+  ],
+  "ground_z": 208.51,
+  "terrain_range": [
+   208.5,
+   212.2
+  ],
+  "area_m2": 352.4
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -14.73,
+      1.76
+     ],
+     [
+      10.13,
+      10.76
+     ],
+     [
+      14.73,
+      -1.76
+     ],
+     [
+      -10.14,
+      -10.76
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.4,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.4
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+<robot name="w486221605">
+  <link name="mass_main">
+    <visual>
+      <geometry><mesh filename="meshes/mass_main.obj"/></geometry>
+      <material name="mass_main_mat"><color rgba="0.827 0.800 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="windows">
+    <visual>
+      <geometry><mesh filename="meshes/windows.obj"/></geometry>
+      <material name="windows_mat"><color rgba="0.227 0.322 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/windows_spandrels.obj"/></geometry>
+      <material name="windows_spandrels_mat"><color rgba="0.827 0.800 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_lit">
+    <visual>
+      <geometry><mesh filename="meshes/windows_lit.obj"/></geometry>
+      <material name="windows_lit_mat"><color rgba="0.553 0.580 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="recess_slots">
+    <visual>
+      <geometry><mesh filename="meshes/recess_slots.obj"/></geometry>
+      <material name="recess_slots_mat"><color rgba="0.357 0.369 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="recess_slots_beams">
+    <visual>
+      <geometry><mesh filename="meshes/recess_slots_beams.obj"/></geometry>
+      <material name="recess_slots_beams_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="ac_niches">
+    <visual>
+      <geometry><mesh filename="meshes/ac_niches.obj"/></geometry>
+      <material name="ac_niches_mat"><color rgba="0.435 0.455 0.467 1"/></material>
+    </visual>
+  </link>
+  <link name="ac_niches_ledges">
+    <visual>
+      <geometry><mesh filename="meshes/ac_niches_ledges.obj"/></geometry>
+      <material name="ac_niches_ledges_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="piers">
+    <visual>
+      <geometry><mesh filename="meshes/piers.obj"/></geometry>
+      <material name="piers_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="refuge_floors">
+    <visual>
+      <geometry><mesh filename="meshes/refuge_floors.obj"/></geometry>
+      <material name="refuge_floors_mat"><color rgba="0.290 0.310 0.325 1"/></material>
+    </visual>
+  </link>
+  <link name="refuge_floors_trim">
+    <visual>
+      <geometry><mesh filename="meshes/refuge_floors_trim.obj"/></geometry>
+      <material name="refuge_floors_trim_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="bay_windows">
+    <visual>
+      <geometry><mesh filename="meshes/bay_windows.obj"/></geometry>
+      <material name="bay_windows_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="bay_windows_glass">
+    <visual>
+      <geometry><mesh filename="meshes/bay_windows_glass.obj"/></geometry>
+      <material name="bay_windows_glass_mat"><color rgba="0.227 0.322 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies">
+    <visual>
+      <geometry><mesh filename="meshes/balconies.obj"/></geometry>
+      <material name="balconies_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_glass">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_glass.obj"/></geometry>
+      <material name="balconies_glass_mat"><color rgba="0.227 0.322 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_void">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_void.obj"/></geometry>
+      <material name="balconies_void_mat"><color rgba="0.333 0.345 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="podium">
+    <visual>
+      <geometry><mesh filename="meshes/podium.obj"/></geometry>
+      <material name="podium_mat"><color rgba="0.608 0.584 0.533 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_openings">
+    <visual>
+      <geometry><mesh filename="meshes/podium_openings.obj"/></geometry>
+      <material name="podium_openings_mat"><color rgba="0.333 0.345 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.200 0.275 0.310 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/roof_parapet.obj"/></geometry>
+      <material name="roof_parapet_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_room">
+    <visual>
+      <geometry><mesh filename="meshes/crown_room.obj"/></geometry>
+      <material name="crown_room_mat"><color rgba="0.827 0.800 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_frame">
+    <visual>
+      <geometry><mesh filename="meshes/crown_frame.obj"/></geometry>
+      <material name="crown_frame_mat"><color rgba="0.894 0.875 0.820 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_windows" type="fixed"><parent link="mass_main"/><child link="windows"/></joint>
+  <joint name="fix_windows_spandrels" type="fixed"><parent link="mass_main"/><child link="windows_spandrels"/></joint>
+  <joint name="fix_windows_lit" type="fixed"><parent link="mass_main"/><child link="windows_lit"/></joint>
+  <joint name="fix_recess_slots" type="fixed"><parent link="mass_main"/><child link="recess_slots"/></joint>
+  <joint name="fix_recess_slots_beams" type="fixed"><parent link="mass_main"/><child link="recess_slots_beams"/></joint>
+  <joint name="fix_ac_niches" type="fixed"><parent link="mass_main"/><child link="ac_niches"/></joint>
+  <joint name="fix_ac_niches_ledges" type="fixed"><parent link="mass_main"/><child link="ac_niches_ledges"/></joint>
+  <joint name="fix_piers" type="fixed"><parent link="mass_main"/><child link="piers"/></joint>
+  <joint name="fix_refuge_floors" type="fixed"><parent link="mass_main"/><child link="refuge_floors"/></joint>
+  <joint name="fix_refuge_floors_trim" type="fixed"><parent link="mass_main"/><child link="refuge_floors_trim"/></joint>
+  <joint name="fix_bay_windows" type="fixed"><parent link="mass_main"/><child link="bay_windows"/></joint>
+  <joint name="fix_bay_windows_glass" type="fixed"><parent link="mass_main"/><child link="bay_windows_glass"/></joint>
+  <joint name="fix_balconies" type="fixed"><parent link="mass_main"/><child link="balconies"/></joint>
+  <joint name="fix_balconies_glass" type="fixed"><parent link="mass_main"/><child link="balconies_glass"/></joint>
+  <joint name="fix_balconies_void" type="fixed"><parent link="mass_main"/><child link="balconies_void"/></joint>
+  <joint name="fix_podium" type="fixed"><parent link="mass_main"/><child link="podium"/></joint>
+  <joint name="fix_podium_openings" type="fixed"><parent link="mass_main"/><child link="podium_openings"/></joint>
+  <joint name="fix_podium_glass" type="fixed"><parent link="mass_main"/><child link="podium_glass"/></joint>
+  <joint name="fix_roof_parapet" type="fixed"><parent link="mass_main"/><child link="roof_parapet"/></joint>
+  <joint name="fix_crown_room" type="fixed"><parent link="mass_main"/><child link="crown_room"/></joint>
+  <joint name="fix_crown_frame" type="fixed"><parent link="mass_main"/><child link="crown_frame"/></joint>
+</robot>

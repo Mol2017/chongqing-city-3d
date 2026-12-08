@@ -1,0 +1,24 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Hongya_Cave",
+  "https://www.trip.com/guide/attraction/hongyadong.html (via web search summary)",
+  "spec.json: OpenStreetMap footprint w939578294 and terrain_range",
+  "model knowledge (appearance: tiers, roofs, materials, lighting)"
+ ],
+ "facts": [
+  "11层巴渝吊脚楼风格建筑群，依崖而建，位于嘉陵江南岸解放碑片区；新建筑群2006年动工（维基百科）",
+  "从江边的嘉滨路到上方的沧白路，11层之间高差约75米（携程/Trip.com 攻略，非工程数据）",
+  "总建筑面积约4.6万平方米（政府及旅游网页，来自搜索摘要）",
+  "基底为约200×69米的长条；188米长的直边朝向北偏西约20度，即临江立面；基底范围内地形高差49米，南侧（靠崖一侧）大约埋到第9层",
+  "模型知识：临江立面是层层叠叠、沿崖后退的木构挑廊，每层台地各有灰瓦歇山顶和起翘的屋角，楼层之间有腰檐，天际线上有楼阁",
+  "模型知识：深褐色木柱、栏杆和梁枋，浅色填充墙，灰瓦，红灯笼；夜间亮灯后立面呈暖金色；底部沿江边道路为吊脚和石砌基座",
+  "各层层高、各台地进深和楼阁位置没有公开资料：开间布局是合理的构图，不是实测"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 75,
+  "storeys": 11,
+  "has_parts": ["roof_tiles", "roof_ridges", "gallery_posts", "gallery_rails", "stilts", "lit_windows", "tower_walls", "lanterns", "door_main"],
+  "has_joints": ["door_main_left_hinge", "door_main_right_hinge"]
+ }
+}

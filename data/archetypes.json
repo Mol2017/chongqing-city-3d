@@ -1,0 +1,2918 @@
+{
+"w176283803": {
+"archetype": "mall_podium",
+"why": "日月光中心广场：商场裙楼，塔楼另有轮廓"
+},
+"w296824570": {
+"archetype": "slab_block",
+"why": "8层，长条33×95米"
+},
+"w412612145": {
+"archetype": "midrise_commercial",
+"why": "6层，building=commercial"
+},
+"w412612146": {
+"archetype": "hotel_tower",
+"why": "扬子岛酒店：31层酒店"
+},
+"w412612147": {
+"archetype": "mall_podium",
+"why": "大都会广场：8层商场裙楼，两座塔楼另有轮廓"
+},
+"w412612148": {
+"archetype": "office_tower",
+"why": "半岛国际大厦：解放碑商务楼（building=commercial）"
+},
+"w412612149": {
+"archetype": "midrise_commercial",
+"why": "9层，building=commercial"
+},
+"w412612150": {
+"archetype": "office_tower",
+"why": "building=commercial，20层"
+},
+"w412612152": {
+"archetype": "mall_podium",
+"why": "基底9069㎡、7层的大平面裙楼"
+},
+"w412612153": {
+"archetype": "mall_podium",
+"why": "重庆百货：百货商场，28米"
+},
+"w412612154": {
+"archetype": "office_tower",
+"why": "building=commercial，25层"
+},
+"w412612155": {
+"archetype": "office_tower",
+"why": "building=commercial，23层"
+},
+"w412612160": {
+"archetype": "mall_podium",
+"why": "英利国际购物中心：英利大厦旁商场裙楼"
+},
+"w439938681": {
+"archetype": "residential_tower",
+"why": "26层，核心区外按住宅塔楼"
+},
+"w439938682": {
+"archetype": "residential_tower",
+"why": "27层，核心区外按住宅塔楼"
+},
+"w439938683": {
+"archetype": "residential_tower",
+"why": "18层，核心区外按住宅塔楼"
+},
+"w439938684": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w439938686": {
+"archetype": "midrise_commercial",
+"why": "10层，核心商务区内"
+},
+"w439938687": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w439938688": {
+"archetype": "residential_tower",
+"why": "23层，核心区外按住宅塔楼"
+},
+"w439938690": {
+"archetype": "residential_tower",
+"why": "25层，核心区外按住宅塔楼"
+},
+"w464928512": {
+"archetype": "office_tower",
+"why": "联合国际大厦：287米67层（OSM部件名称）"
+},
+"w486221601": {
+"archetype": "office_tower",
+"why": "14层，位于解放碑山脊核心区"
+},
+"w486221603": {
+"archetype": "office_tower",
+"why": "23层，位于解放碑山脊核心区"
+},
+"w486221604": {
+"archetype": "office_tower",
+"why": "14层，位于解放碑山脊核心区"
+},
+"w486221605": {
+"archetype": "residential_tower",
+"why": "55层，核心区外按住宅塔楼"
+},
+"w486221606": {
+"archetype": "residential_tower",
+"why": "18层，核心区外按住宅塔楼"
+},
+"w486221616": {
+"archetype": "office_tower",
+"why": "海韵大厦：朝天门24层“大厦”，用途未核实"
+},
+"w486221617": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w486221620": {
+"archetype": "residential_tower",
+"why": "住宅标签，55层点式"
+},
+"w486221623": {
+"archetype": "office_tower",
+"why": "国华金融中心A座：江北嘴办公楼"
+},
+"w486221624": {
+"archetype": "office_tower",
+"why": "国华金融中心B座：江北嘴办公楼"
+},
+"w486221626": {
+"archetype": "office_tower",
+"why": "22层，位于江北嘴"
+},
+"w585541369": {
+"archetype": "office_tower",
+"why": "穆斯林大厦：13层综合楼，用途未核实"
+},
+"w585541370": {
+"archetype": "residential_tower",
+"why": "渝亚大厦：building=apartments，21层"
+},
+"w620331955": {
+"archetype": "residential_tower",
+"why": "21层，核心区外按住宅塔楼"
+},
+"w669062036": {
+"archetype": "office_tower",
+"why": "26层，位于解放碑山脊核心区"
+},
+"w669062037": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w702617705": {
+"archetype": "residential_tower",
+"why": "17层，核心区外按住宅塔楼"
+},
+"w702617706": {
+"archetype": "residential_tower",
+"why": "34层，核心区外按住宅塔楼"
+},
+"w702617707": {
+"archetype": "residential_tower",
+"why": "34层，核心区外按住宅塔楼"
+},
+"w702617708": {
+"archetype": "residential_tower",
+"why": "29层，核心区外按住宅塔楼"
+},
+"w702617709": {
+"archetype": "residential_tower",
+"why": "20层，核心区外按住宅塔楼"
+},
+"w702617712": {
+"archetype": "slab_block",
+"why": "28层，板式12×54米，核心区外按住宅"
+},
+"w702617713": {
+"archetype": "residential_tower",
+"why": "20层，核心区外按住宅塔楼"
+},
+"w702617714": {
+"archetype": "residential_tower",
+"why": "30层，核心区外按住宅塔楼"
+},
+"w702617715": {
+"archetype": "residential_tower",
+"why": "22层，核心区外按住宅塔楼"
+},
+"w702617716": {
+"archetype": "residential_tower",
+"why": "32层，核心区外按住宅塔楼"
+},
+"w704006706": {
+"archetype": "industrial",
+"why": "火柴原料厂旧址：单层老厂房"
+},
+"w704006707": {
+"archetype": "lowrise_shop",
+"why": "1层，基底370㎡，低层街屋"
+},
+"w704006708": {
+"archetype": "lowrise_shop",
+"why": "1层，基底503㎡，低层街屋"
+},
+"w704006709": {
+"archetype": "lowrise_shop",
+"why": "1层，基底816㎡，低层街屋"
+},
+"w704006710": {
+"archetype": "lowrise_shop",
+"why": "维也纳国际酒店：地图标1层，白象街低层街区内，层数存疑"
+},
+"w704006716": {
+"archetype": "lowrise_shop",
+"why": "1层，基底1091㎡，低层街屋"
+},
+"w704006717": {
+"archetype": "residential_tower",
+"why": "长滨大楼：滨江30层高层，按住宅推断"
+},
+"w704006718": {
+"archetype": "lowrise_shop",
+"why": "1层，基底850㎡，低层街屋"
+},
+"w704006719": {
+"archetype": "lowrise_shop",
+"why": "1层，基底833㎡，低层街屋"
+},
+"w704006720": {
+"archetype": "lowrise_shop",
+"why": "1层，基底763㎡，低层街屋"
+},
+"w704006721": {
+"archetype": "lowrise_shop",
+"why": "1层，基底549㎡，低层街屋"
+},
+"w704006722": {
+"archetype": "lowrise_shop",
+"why": "1层，基底397㎡，低层街屋"
+},
+"w704006723": {
+"archetype": "lowrise_shop",
+"why": "1层，基底460㎡，低层街屋"
+},
+"w704006724": {
+"archetype": "lowrise_shop",
+"why": "1层，基底922㎡，低层街屋"
+},
+"w704006725": {
+"archetype": "residential_tower",
+"why": "26层，核心区外按住宅塔楼"
+},
+"w704006912": {
+"archetype": "lowrise_shop",
+"why": "1层，基底483㎡，低层街屋"
+},
+"w704006915": {
+"archetype": "lowrise_shop",
+"why": "1层，基底296㎡，低层街屋"
+},
+"w704006916": {
+"archetype": "lowrise_shop",
+"why": "1层，基底579㎡，低层街屋"
+},
+"w704006917": {
+"archetype": "lowrise_shop",
+"why": "1层，基底430㎡，低层街屋"
+},
+"w704006918": {
+"archetype": "lowrise_shop",
+"why": "1层，基底3190㎡，低层街屋"
+},
+"w704006919": {
+"archetype": "lowrise_shop",
+"why": "1层，基底1051㎡，低层街屋"
+},
+"w704006920": {
+"archetype": "lowrise_shop",
+"why": "1层，基底554㎡，低层街屋"
+},
+"w704006921": {
+"archetype": "lowrise_shop",
+"why": "1层，基底495㎡，低层街屋"
+},
+"w704006926": {
+"archetype": "residential_tower",
+"why": "58层，核心区外按住宅塔楼"
+},
+"w704006928": {
+"archetype": "residential_tower",
+"why": "69层，核心区外按住宅塔楼"
+},
+"w704006929": {
+"archetype": "lowrise_shop",
+"why": "1层，基底1132㎡，低层街屋"
+},
+"w704006931": {
+"archetype": "lowrise_shop",
+"why": "1层，基底1063㎡，低层街屋"
+},
+"w704006933": {
+"archetype": "lowrise_shop",
+"why": "1层，基底656㎡，低层街屋"
+},
+"w704006934": {
+"archetype": "lowrise_shop",
+"why": "1层，基底592㎡，低层街屋"
+},
+"w704024913": {
+"archetype": "hotel_tower",
+"why": "万豪行政公寓：157米酒店式公寓塔楼"
+},
+"w704024914": {
+"archetype": "lowrise_shop",
+"why": "1层，基底845㎡，低层街屋"
+},
+"w704024916": {
+"archetype": "lowrise_shop",
+"why": "1层，基底261㎡，低层街屋"
+},
+"w704024917": {
+"archetype": "lowrise_shop",
+"why": "1层，基底373㎡，低层街屋"
+},
+"w704024918": {
+"archetype": "lowrise_shop",
+"why": "1层，基底482㎡，低层街屋"
+},
+"w704024919": {
+"archetype": "lowrise_shop",
+"why": "1层，基底388㎡，低层街屋"
+},
+"w704024920": {
+"archetype": "lowrise_shop",
+"why": "1层，基底395㎡，低层街屋"
+},
+"w704024921": {
+"archetype": "tenement",
+"why": "7层，基底624㎡，老城步梯楼"
+},
+"w704024922": {
+"archetype": "lowrise_shop",
+"why": "1层，基底159㎡，低层街屋"
+},
+"w704024923": {
+"archetype": "lowrise_shop",
+"why": "1层，基底126㎡，低层街屋"
+},
+"w704024924": {
+"archetype": "lowrise_shop",
+"why": "1层，基底296㎡，低层街屋"
+},
+"w704024925": {
+"archetype": "lowrise_shop",
+"why": "1层，基底270㎡，低层街屋"
+},
+"w704024926": {
+"archetype": "lowrise_shop",
+"why": "1层，基底537㎡，低层街屋"
+},
+"w704024927": {
+"archetype": "lowrise_shop",
+"why": "1层，基底633㎡，低层街屋"
+},
+"w704024928": {
+"archetype": "lowrise_shop",
+"why": "1层，基底542㎡，低层街屋"
+},
+"w704026252": {
+"archetype": "office_tower",
+"why": "国贸中心A栋：161米办公塔楼"
+},
+"w704026253": {
+"archetype": "midrise_commercial",
+"why": "11层，核心商务区内"
+},
+"w704026255": {
+"archetype": "lowrise_shop",
+"why": "1层，基底1841㎡，低层街屋"
+},
+"w705733969": {
+"archetype": "residential_tower",
+"why": "24层，核心区外按住宅塔楼"
+},
+"w706243098": {
+"archetype": "residential_tower",
+"why": "20层，核心区外按住宅塔楼"
+},
+"w748910914": {
+"archetype": "office_tower",
+"why": "基良广场：批发商场裙楼上的30层综合塔楼"
+},
+"w748940001": {
+"archetype": "mall_podium",
+"why": "庆隆海客瀛洲：3层住宅区裙房，塔楼另有轮廓"
+},
+"w748940002": {
+"archetype": "tenement",
+"why": "6层，基底2272㎡，老城步梯楼"
+},
+"w748940003": {
+"archetype": "residential_tower",
+"why": "35层，核心区外按住宅塔楼"
+},
+"w748940004": {
+"archetype": "mall_podium",
+"why": "大平面裙楼（基底9323㎡）上带23层塔楼部件"
+},
+"w749140113": {
+"archetype": "residential_tower",
+"why": "17层，核心区外按住宅塔楼"
+},
+"w749140114": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w749140115": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w749140116": {
+"archetype": "lowrise_shop",
+"why": "3层，基底133㎡，低层街屋"
+},
+"w749140117": {
+"archetype": "tenement",
+"why": "8层，基底316㎡，老城步梯楼"
+},
+"w749140119": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w809248549": {
+"archetype": "residential_tower",
+"why": "住宅标签，50层点式"
+},
+"w809248550": {
+"archetype": "residential_tower",
+"why": "住宅标签，50层点式"
+},
+"w809248551": {
+"archetype": "residential_tower",
+"why": "住宅标签，50层点式"
+},
+"w809248553": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w809248555": {
+"archetype": "tenement",
+"why": "7层，基底201㎡，老城步梯楼"
+},
+"w809248556": {
+"archetype": "tenement",
+"why": "7层，基底234㎡，老城步梯楼"
+},
+"w809248562": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"w809248563": {
+"archetype": "tenement",
+"why": "6层，基底244㎡，老城步梯楼"
+},
+"w809248566": {
+"archetype": "slab_block",
+"why": "住宅标签，25层，板式9×47米"
+},
+"w809248567": {
+"archetype": "slab_block",
+"why": "住宅标签，13层，板式10×49米"
+},
+"w809248568": {
+"archetype": "tenement",
+"why": "9层，基底176㎡，老城步梯楼"
+},
+"w809248569": {
+"archetype": "tenement",
+"why": "8层，基底189㎡，老城步梯楼"
+},
+"w809248570": {
+"archetype": "residential_tower",
+"why": "住宅标签，30层点式"
+},
+"w809271233": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809271241": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w809271242": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w809271243": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"w809271248": {
+"archetype": "slab_block",
+"why": "住宅标签，13层，板式12×45米"
+},
+"w809271249": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"w809271250": {
+"archetype": "slab_block",
+"why": "住宅标签，20层，板式13×70米"
+},
+"w809271251": {
+"archetype": "slab_block",
+"why": "住宅标签，17层，板式13×49米"
+},
+"w809271252": {
+"archetype": "slab_block",
+"why": "住宅标签，19层，板式10×51米"
+},
+"w809271253": {
+"archetype": "tenement",
+"why": "7层，基底231㎡，老城步梯楼"
+},
+"w809271254": {
+"archetype": "tenement",
+"why": "9层，基底137㎡，老城步梯楼"
+},
+"w809271255": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809271256": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w809271257": {
+"archetype": "slab_block",
+"why": "住宅标签，15层，板式22×70米"
+},
+"w809271258": {
+"archetype": "slab_block",
+"why": "9层，长条15×40米"
+},
+"w809271259": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w809271260": {
+"archetype": "tenement",
+"why": "9层，基底303㎡，老城步梯楼"
+},
+"w809271261": {
+"archetype": "residential_tower",
+"why": "19层，核心区外按住宅塔楼"
+},
+"w809271262": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w809271263": {
+"archetype": "tenement",
+"why": "7层，基底276㎡，老城步梯楼"
+},
+"w809271264": {
+"archetype": "slab_block",
+"why": "住宅标签，27层，板式21×51米"
+},
+"w809271265": {
+"archetype": "tenement",
+"why": "8层，基底390㎡，老城步梯楼"
+},
+"w809271266": {
+"archetype": "slab_block",
+"why": "10层，板式19×65米"
+},
+"w809271268": {
+"archetype": "lowrise_shop",
+"why": "3层，基底61㎡，低层街屋"
+},
+"w809271269": {
+"archetype": "tenement",
+"why": "8层，基底206㎡，老城步梯楼"
+},
+"w809271270": {
+"archetype": "tenement",
+"why": "9层，基底193㎡，老城步梯楼"
+},
+"w809271271": {
+"archetype": "lowrise_shop",
+"why": "4层，基底88㎡，低层街屋"
+},
+"w809271272": {
+"archetype": "tenement",
+"why": "6层，基底133㎡，老城步梯楼"
+},
+"w809271273": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w809271274": {
+"archetype": "residential_tower",
+"why": "22层，核心区外按住宅塔楼"
+},
+"w809271275": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"w809271276": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"w809271277": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809271278": {
+"archetype": "tenement",
+"why": "8层，基底1231㎡，老城步梯楼"
+},
+"w809271279": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w809271280": {
+"archetype": "residential_tower",
+"why": "住宅标签，16层点式"
+},
+"w809271281": {
+"archetype": "residential_tower",
+"why": "住宅标签，27层点式"
+},
+"w809271282": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w809271283": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w809271284": {
+"archetype": "tenement",
+"why": "9层，基底228㎡，老城步梯楼"
+},
+"w809271285": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809271286": {
+"archetype": "tenement",
+"why": "9层，基底373㎡，老城步梯楼"
+},
+"w809271287": {
+"archetype": "residential_tower",
+"why": "住宅标签，16层点式"
+},
+"w809271288": {
+"archetype": "heritage_western",
+"why": "韩国光复军总司令部旧址：复原的民国砖石建筑"
+},
+"w809271289": {
+"archetype": "office_tower",
+"why": "恒大解放碑中心附楼：15层，用途未核实"
+},
+"w809273568": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"w809273569": {
+"archetype": "tenement",
+"why": "9层，基底747㎡，老城步梯楼"
+},
+"w809273570": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809273571": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809273572": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809273573": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809273574": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w809273575": {
+"archetype": "slab_block",
+"why": "6层，长条7×90米"
+},
+"w809273576": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w809273577": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w809273580": {
+"archetype": "slab_block",
+"why": "9层，长条17×43米"
+},
+"w809273582": {
+"archetype": "slab_block",
+"why": "住宅标签，19层，板式15×53米"
+},
+"w809273583": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809273584": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809273585": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809273588": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w809273589": {
+"archetype": "tenement",
+"why": "9层，基底198㎡，老城步梯楼"
+},
+"w809273590": {
+"archetype": "lowrise_shop",
+"why": "3层，基底67㎡，低层街屋"
+},
+"w809273591": {
+"archetype": "tenement",
+"why": "6层，基底260㎡，老城步梯楼"
+},
+"w809273592": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"w809273593": {
+"archetype": "tenement",
+"why": "9层，基底148㎡，老城步梯楼"
+},
+"w809273594": {
+"archetype": "tenement",
+"why": "9层，基底139㎡，老城步梯楼"
+},
+"w809273595": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809273596": {
+"archetype": "tenement",
+"why": "9层，基底345㎡，老城步梯楼"
+},
+"w809273597": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809273598": {
+"archetype": "office_tower",
+"why": "22层，位于解放碑山脊核心区"
+},
+"w809273599": {
+"archetype": "office_tower",
+"why": "23层，位于解放碑山脊核心区"
+},
+"w809273600": {
+"archetype": "tenement",
+"why": "6层，基底200㎡，老城步梯楼"
+},
+"w809273601": {
+"archetype": "tenement",
+"why": "8层，基底338㎡，老城步梯楼"
+},
+"w809273602": {
+"archetype": "tenement",
+"why": "7层，基底245㎡，老城步梯楼"
+},
+"w809273603": {
+"archetype": "residential_tower",
+"why": "住宅标签，20层点式"
+},
+"w809713441": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809713444": {
+"archetype": "tenement",
+"why": "9层，基底294㎡，老城步梯楼"
+},
+"w809713447": {
+"archetype": "mall_podium",
+"why": "国泰广场：大平面低层商场"
+},
+"w809713449": {
+"archetype": "slab_block",
+"why": "住宅标签，24层，板式11×47米"
+},
+"w809713450": {
+"archetype": "residential_tower",
+"why": "住宅标签，23层点式"
+},
+"w809713451": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809713452": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809713453": {
+"archetype": "residential_tower",
+"why": "住宅标签，27层点式"
+},
+"w809713456": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809713457": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"w809713458": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w809713460": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w809713461": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713462": {
+"archetype": "tenement",
+"why": "7层，基底380㎡，老城步梯楼"
+},
+"w809713463": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713464": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w809713465": {
+"archetype": "residential_tower",
+"why": "住宅标签，20层点式"
+},
+"w809713466": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w809713467": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w809713468": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809713470": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713471": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w809713472": {
+"archetype": "tenement",
+"why": "9层，基底239㎡，老城步梯楼"
+},
+"w809713473": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809713474": {
+"archetype": "tenement",
+"why": "8层，基底188㎡，老城步梯楼"
+},
+"w809713475": {
+"archetype": "tenement",
+"why": "9层，基底230㎡，老城步梯楼"
+},
+"w809713476": {
+"archetype": "tenement",
+"why": "8层，基底363㎡，老城步梯楼"
+},
+"w809713477": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713478": {
+"archetype": "residential_tower",
+"why": "住宅标签，15层点式"
+},
+"w809713479": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809713480": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w809713482": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"w809713483": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w809713484": {
+"archetype": "tenement",
+"why": "7层，基底297㎡，老城步梯楼"
+},
+"w809713485": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809713486": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809713487": {
+"archetype": "mall_podium",
+"why": "地王广场：民族路裙楼式商场"
+},
+"w809713488": {
+"archetype": "office_tower",
+"why": "18层，位于解放碑山脊核心区"
+},
+"w809713490": {
+"archetype": "midrise_commercial",
+"why": "高盛创富展示中心：2层售楼展示厅，玻璃商业立面"
+},
+"w809713491": {
+"archetype": "residential_tower",
+"why": "住宅标签，29层点式"
+},
+"w809713492": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809713493": {
+"archetype": "residential_tower",
+"why": "文华大厦：building=residential，19层"
+},
+"w809713494": {
+"archetype": "office_tower",
+"why": "28层，位于解放碑山脊核心区"
+},
+"w809713497": {
+"archetype": "tenement",
+"why": "9层，基底176㎡，老城步梯楼"
+},
+"w809713507": {
+"archetype": "slab_block",
+"why": "21层，板式17×55米，核心区外按住宅"
+},
+"w809713509": {
+"archetype": "slab_block",
+"why": "住宅标签，24层，板式20×70米"
+},
+"w809713517": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713518": {
+"archetype": "tenement",
+"why": "9层，基底172㎡，老城步梯楼"
+},
+"w809713519": {
+"archetype": "tenement",
+"why": "9层，基底155㎡，老城步梯楼"
+},
+"w809713520": {
+"archetype": "residential_tower",
+"why": "住宅标签，30层点式"
+},
+"w809713521": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713522": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w809713523": {
+"archetype": "tenement",
+"why": "9层，基底150㎡，老城步梯楼"
+},
+"w809713524": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809713525": {
+"archetype": "tenement",
+"why": "7层，基底243㎡，老城步梯楼"
+},
+"w809713526": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713527": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w809713528": {
+"archetype": "tenement",
+"why": "6层，基底306㎡，老城步梯楼"
+},
+"w809713529": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809713530": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"w809713531": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w809713534": {
+"archetype": "tenement",
+"why": "6层，基底185㎡，老城步梯楼"
+},
+"w809713535": {
+"archetype": "slab_block",
+"why": "住宅标签，17层，板式16×51米"
+},
+"w809713537": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"w809713538": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"w809713539": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"w809713540": {
+"archetype": "tenement",
+"why": "9层，基底239㎡，老城步梯楼"
+},
+"w809713541": {
+"archetype": "residential_tower",
+"why": "住宅标签，23层点式"
+},
+"w809715465": {
+"archetype": "lowrise_shop",
+"why": "2层，基底184㎡，低层街屋"
+},
+"w809887592": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"w809887593": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w809887594": {
+"archetype": "tenement",
+"why": "7层，基底145㎡，老城步梯楼"
+},
+"w809887595": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809887596": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809887597": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809887605": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w809887606": {
+"archetype": "slab_block",
+"why": "住宅标签，21层，板式17×51米"
+},
+"w809887610": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809887611": {
+"archetype": "residential_tower",
+"why": "住宅标签，23层点式"
+},
+"w809887612": {
+"archetype": "tenement",
+"why": "8层，基底303㎡，老城步梯楼"
+},
+"w809887613": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w809887614": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809887616": {
+"archetype": "tenement",
+"why": "9层，基底135㎡，老城步梯楼"
+},
+"w809887617": {
+"archetype": "tenement",
+"why": "6层，基底363㎡，老城步梯楼"
+},
+"w809887618": {
+"archetype": "tenement",
+"why": "8层，基底266㎡，老城步梯楼"
+},
+"w809887619": {
+"archetype": "tenement",
+"why": "9层，基底123㎡，老城步梯楼"
+},
+"w809887620": {
+"archetype": "tenement",
+"why": "6层，基底158㎡，老城步梯楼"
+},
+"w809887621": {
+"archetype": "tenement",
+"why": "8层，基底151㎡，老城步梯楼"
+},
+"w809887622": {
+"archetype": "tenement",
+"why": "9层，基底152㎡，老城步梯楼"
+},
+"w809887623": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809887624": {
+"archetype": "lowrise_shop",
+"why": "3层，基底86㎡，低层街屋"
+},
+"w809887625": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809887626": {
+"archetype": "tenement",
+"why": "9层，基底188㎡，老城步梯楼"
+},
+"w809887627": {
+"archetype": "residential_tower",
+"why": "住宅标签，16层点式"
+},
+"w809887628": {
+"archetype": "tenement",
+"why": "6层，基底121㎡，老城步梯楼"
+},
+"w809887629": {
+"archetype": "tenement",
+"why": "6层，基底205㎡，老城步梯楼"
+},
+"w809887630": {
+"archetype": "tenement",
+"why": "8层，基底350㎡，老城步梯楼"
+},
+"w809887631": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w809887632": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809887633": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809887634": {
+"archetype": "tenement",
+"why": "9层，基底241㎡，老城步梯楼"
+},
+"w809887635": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809887636": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w809889593": {
+"archetype": "residential_tower",
+"why": "住宅标签，23层点式"
+},
+"w809889594": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w809889595": {
+"archetype": "residential_tower",
+"why": "住宅标签，16层点式"
+},
+"w809889596": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w809889618": {
+"archetype": "residential_tower",
+"why": "住宅标签，30层点式"
+},
+"w809889619": {
+"archetype": "residential_tower",
+"why": "下回水沟1号楼：14层住宅"
+},
+"w809889620": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w809889621": {
+"archetype": "residential_tower",
+"why": "住宅标签，20层点式"
+},
+"w810032660": {
+"archetype": "tenement",
+"why": "9层，基底224㎡，老城步梯楼"
+},
+"w810032661": {
+"archetype": "tenement",
+"why": "9层，基底150㎡，老城步梯楼"
+},
+"w810032662": {
+"archetype": "tenement",
+"why": "9层，基底199㎡，老城步梯楼"
+},
+"w810032663": {
+"archetype": "tenement",
+"why": "9层，基底297㎡，老城步梯楼"
+},
+"w810032664": {
+"archetype": "tenement",
+"why": "9层，基底222㎡，老城步梯楼"
+},
+"w810032667": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w810032673": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w810032674": {
+"archetype": "tenement",
+"why": "9层，基底587㎡，老城步梯楼"
+},
+"w810032675": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w810032676": {
+"archetype": "residential_tower",
+"why": "住宅标签，21层点式"
+},
+"w810032677": {
+"archetype": "residential_tower",
+"why": "住宅标签，16层点式"
+},
+"w810032679": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w810032680": {
+"archetype": "residential_tower",
+"why": "住宅标签，49层点式"
+},
+"w810049683": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w810049684": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w810049685": {
+"archetype": "slab_block",
+"why": "住宅标签，28层，板式12×48米"
+},
+"w810049686": {
+"archetype": "tenement",
+"why": "7层，基底398㎡，老城步梯楼"
+},
+"w810049688": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"w810049689": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"w810049699": {
+"archetype": "tenement",
+"why": "8层，基底252㎡，老城步梯楼"
+},
+"w810049700": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"w810049701": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w810049702": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w810049703": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w810049704": {
+"archetype": "tenement",
+"why": "7层，基底253㎡，老城步梯楼"
+},
+"w810049705": {
+"archetype": "lowrise_shop",
+"why": "3层，基底104㎡，低层街屋"
+},
+"w810049706": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w810049707": {
+"archetype": "residential_tower",
+"why": "住宅标签，26层点式"
+},
+"w810335106": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w810335107": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w810335111": {
+"archetype": "pavilion_small",
+"why": "building=roof 雨棚"
+},
+"w810335112": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w810335114": {
+"archetype": "slab_block",
+"why": "8层，长条30×86米"
+},
+"w810335115": {
+"archetype": "tenement",
+"why": "9层，基底187㎡，老城步梯楼"
+},
+"w810335116": {
+"archetype": "residential_tower",
+"why": "住宅标签，27层点式"
+},
+"w810335117": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w810335118": {
+"archetype": "tenement",
+"why": "9层，基底205㎡，老城步梯楼"
+},
+"w810335119": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w810335121": {
+"archetype": "hotel_tower",
+"why": "盛捷长江服务公寓：16层酒店式公寓"
+},
+"w810335124": {
+"archetype": "residential_tower",
+"why": "24层，核心区外按住宅塔楼"
+},
+"w810335125": {
+"archetype": "lowrise_shop",
+"why": "3层，基底1269㎡，低层街屋"
+},
+"w810335128": {
+"archetype": "slab_block",
+"why": "住宅标签，21层，板式18×57米"
+},
+"w810335129": {
+"archetype": "tenement",
+"why": "9层，基底151㎡，老城步梯楼"
+},
+"w810335132": {
+"archetype": "tenement",
+"why": "9层，基底412㎡，老城步梯楼"
+},
+"w810335133": {
+"archetype": "tenement",
+"why": "9层，基底162㎡，老城步梯楼"
+},
+"w810335134": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w810335135": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"w810335136": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w810335137": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w810335138": {
+"archetype": "tenement",
+"why": "7层，基底359㎡，老城步梯楼"
+},
+"w810335980": {
+"archetype": "slab_block",
+"why": "住宅标签，19层，板式13×52米"
+},
+"w810335983": {
+"archetype": "slab_block",
+"why": "住宅标签，25层，板式21×75米"
+},
+"w810335984": {
+"archetype": "tenement",
+"why": "9层，基底212㎡，老城步梯楼"
+},
+"w810335985": {
+"archetype": "lowrise_shop",
+"why": "2层，基底48㎡，低层街屋"
+},
+"w810335986": {
+"archetype": "lowrise_shop",
+"why": "2层，基底40㎡，低层街屋"
+},
+"w810335987": {
+"archetype": "lowrise_shop",
+"why": "4层，基底72㎡，低层街屋"
+},
+"w810335988": {
+"archetype": "lowrise_shop",
+"why": "2层，基底87㎡，低层街屋"
+},
+"w810335989": {
+"archetype": "lowrise_shop",
+"why": "4层，基底88㎡，低层街屋"
+},
+"w810335990": {
+"archetype": "lowrise_shop",
+"why": "3层，基底71㎡，低层街屋"
+},
+"w810335991": {
+"archetype": "lowrise_shop",
+"why": "3层，基底93㎡，低层街屋"
+},
+"w810335995": {
+"archetype": "tenement",
+"why": "9层，基底146㎡，老城步梯楼"
+},
+"w810335996": {
+"archetype": "tenement",
+"why": "7层，基底215㎡，老城步梯楼"
+},
+"w810335997": {
+"archetype": "tenement",
+"why": "9层，基底211㎡，老城步梯楼"
+},
+"w810335998": {
+"archetype": "lowrise_shop",
+"why": "2层，基底47㎡，低层街屋"
+},
+"w810335999": {
+"archetype": "tenement",
+"why": "6层，基底172㎡，老城步梯楼"
+},
+"w810336000": {
+"archetype": "tenement",
+"why": "9层，基底194㎡，老城步梯楼"
+},
+"w810336001": {
+"archetype": "residential_tower",
+"why": "住宅标签，13层点式"
+},
+"w810336002": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w810336003": {
+"archetype": "lowrise_shop",
+"why": "4层，基底87㎡，低层街屋"
+},
+"w810336004": {
+"archetype": "lowrise_shop",
+"why": "3层，基底91㎡，低层街屋"
+},
+"w810336005": {
+"archetype": "lowrise_shop",
+"why": "2层，基底81㎡，低层街屋"
+},
+"w810336006": {
+"archetype": "lowrise_shop",
+"why": "3层，基底112㎡，低层街屋"
+},
+"w810336007": {
+"archetype": "tenement",
+"why": "9层，基底121㎡，老城步梯楼"
+},
+"w810336008": {
+"archetype": "lowrise_shop",
+"why": "2层，基底75㎡，低层街屋"
+},
+"w810336009": {
+"archetype": "lowrise_shop",
+"why": "3层，基底81㎡，低层街屋"
+},
+"w810336010": {
+"archetype": "lowrise_shop",
+"why": "4层，基底86㎡，低层街屋"
+},
+"w810336011": {
+"archetype": "tenement",
+"why": "9层，基底123㎡，老城步梯楼"
+},
+"w810336012": {
+"archetype": "tenement",
+"why": "9层，基底245㎡，老城步梯楼"
+},
+"w810336013": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w810336014": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w810336015": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w810336016": {
+"archetype": "lowrise_shop",
+"why": "4层，基底87㎡，低层街屋"
+},
+"w810336017": {
+"archetype": "tenement",
+"why": "9层，基底155㎡，老城步梯楼"
+},
+"w810336018": {
+"archetype": "tenement",
+"why": "6层，基底179㎡，老城步梯楼"
+},
+"w810336019": {
+"archetype": "lowrise_shop",
+"why": "4层，基底102㎡，低层街屋"
+},
+"w810336020": {
+"archetype": "residential_tower",
+"why": "住宅标签，21层点式"
+},
+"w810336021": {
+"archetype": "tenement",
+"why": "9层，基底224㎡，老城步梯楼"
+},
+"w810336022": {
+"archetype": "tenement",
+"why": "6层，基底143㎡，老城步梯楼"
+},
+"w810336023": {
+"archetype": "lowrise_shop",
+"why": "4层，基底111㎡，低层街屋"
+},
+"w810336024": {
+"archetype": "lowrise_shop",
+"why": "4层，基底116㎡，低层街屋"
+},
+"w810336025": {
+"archetype": "lowrise_shop",
+"why": "2层，基底46㎡，低层街屋"
+},
+"w810336026": {
+"archetype": "tenement",
+"why": "9层，基底218㎡，老城步梯楼"
+},
+"w810336027": {
+"archetype": "lowrise_shop",
+"why": "4层，基底119㎡，低层街屋"
+},
+"w810336028": {
+"archetype": "lowrise_shop",
+"why": "3层，基底100㎡，低层街屋"
+},
+"w810336029": {
+"archetype": "tenement",
+"why": "6层，基底255㎡，老城步梯楼"
+},
+"w810336030": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"w810336031": {
+"archetype": "residential_tower",
+"why": "住宅标签，17层点式"
+},
+"w810336032": {
+"archetype": "tenement",
+"why": "6层，基底201㎡，老城步梯楼"
+},
+"w810336033": {
+"archetype": "tenement",
+"why": "6层，基底137㎡，老城步梯楼"
+},
+"w810336034": {
+"archetype": "lowrise_shop",
+"why": "2层，基底32㎡，低层街屋"
+},
+"w810336035": {
+"archetype": "lowrise_shop",
+"why": "3层，基底69㎡，低层街屋"
+},
+"w810336036": {
+"archetype": "pavilion_small",
+"why": "基底24㎡，亭棚"
+},
+"w810336037": {
+"archetype": "tenement",
+"why": "9层，基底159㎡，老城步梯楼"
+},
+"w810336038": {
+"archetype": "tenement",
+"why": "6层，基底143㎡，老城步梯楼"
+},
+"w810336039": {
+"archetype": "tenement",
+"why": "6层，基底190㎡，老城步梯楼"
+},
+"w810336040": {
+"archetype": "lowrise_shop",
+"why": "2层，基底61㎡，低层街屋"
+},
+"w810336041": {
+"archetype": "lowrise_shop",
+"why": "4层，基底63㎡，低层街屋"
+},
+"w810336059": {
+"archetype": "slab_block",
+"why": "住宅标签，24层，板式20×54米"
+},
+"w810336060": {
+"archetype": "slab_block",
+"why": "住宅标签，26层，板式20×54米"
+},
+"w810336066": {
+"archetype": "slab_block",
+"why": "住宅标签，14层，板式20×54米"
+},
+"w810336074": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w810336075": {
+"archetype": "residential_tower",
+"why": "住宅标签，20层点式"
+},
+"w815816611": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w843677777": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆19米，属同一历史街区"
+},
+"w843677778": {
+"archetype": "tenement",
+"why": "6层，基底203㎡，老城步梯楼"
+},
+"w843677779": {
+"archetype": "heritage_chinese",
+"why": "山城记忆馆：十八梯传统风貌小展馆"
+},
+"w843677780": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆29米，属同一历史街区"
+},
+"w843677781": {
+"archetype": "tenement",
+"why": "9层，基底166㎡，老城步梯楼"
+},
+"w843677782": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆31米，属同一历史街区"
+},
+"w843677783": {
+"archetype": "heritage_chinese",
+"why": "4层低层，距山城记忆馆43米，属同一历史街区"
+},
+"w843677784": {
+"archetype": "tenement",
+"why": "6层，基底190㎡，老城步梯楼"
+},
+"w843677785": {
+"archetype": "heritage_chinese",
+"why": "3层低层，距山城记忆馆44米，属同一历史街区"
+},
+"w843677786": {
+"archetype": "heritage_chinese",
+"why": "3层低层，距山城记忆馆59米，属同一历史街区"
+},
+"w843677787": {
+"archetype": "tenement",
+"why": "9层，基底169㎡，老城步梯楼"
+},
+"w843677788": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆79米，属同一历史街区"
+},
+"w843677789": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆76米，属同一历史街区"
+},
+"w843677790": {
+"archetype": "tenement",
+"why": "7层，基底192㎡，老城步梯楼"
+},
+"w843677791": {
+"archetype": "tenement",
+"why": "7层，基底177㎡，老城步梯楼"
+},
+"w843677792": {
+"archetype": "heritage_chinese",
+"why": "4层低层，距山城记忆馆79米，属同一历史街区"
+},
+"w843677805": {
+"archetype": "lowrise_shop",
+"why": "3层，基底114㎡，低层街屋"
+},
+"w843677806": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w843677807": {
+"archetype": "tenement",
+"why": "9层，基底531㎡，老城步梯楼"
+},
+"w843677808": {
+"archetype": "lowrise_shop",
+"why": "4层，基底113㎡，低层街屋"
+},
+"w843677809": {
+"archetype": "tenement",
+"why": "9层，基底221㎡，老城步梯楼"
+},
+"w843677810": {
+"archetype": "tenement",
+"why": "9层，基底324㎡，老城步梯楼"
+},
+"w843677811": {
+"archetype": "office_tower",
+"why": "29层，位于解放碑山脊核心区"
+},
+"w843677812": {
+"archetype": "midrise_commercial",
+"why": "10层，核心商务区内"
+},
+"w843677813": {
+"archetype": "slab_block",
+"why": "7层，长条13×41米"
+},
+"w843677814": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w843677815": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w843677816": {
+"archetype": "tenement",
+"why": "7层，基底141㎡，老城步梯楼"
+},
+"w843677818": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w843677819": {
+"archetype": "tenement",
+"why": "9层，基底211㎡，老城步梯楼"
+},
+"w843677820": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w843677821": {
+"archetype": "lowrise_shop",
+"why": "3层，基底90㎡，低层街屋"
+},
+"w843677822": {
+"archetype": "residential_tower",
+"why": "21层，核心区外按住宅塔楼"
+},
+"w843677823": {
+"archetype": "tenement",
+"why": "6层，基底247㎡，老城步梯楼"
+},
+"w843677824": {
+"archetype": "slab_block",
+"why": "11层，板式17×71米"
+},
+"w843677825": {
+"archetype": "tenement",
+"why": "8层，基底293㎡，老城步梯楼"
+},
+"w843677826": {
+"archetype": "slab_block",
+"why": "22层，板式15×65米，核心区外按住宅"
+},
+"w843677849": {
+"archetype": "tenement",
+"why": "7层，基底275㎡，老城步梯楼"
+},
+"w843677850": {
+"archetype": "tenement",
+"why": "9层，基底157㎡，老城步梯楼"
+},
+"w843677851": {
+"archetype": "residential_tower",
+"why": "21层，核心区外按住宅塔楼"
+},
+"w843677852": {
+"archetype": "residential_tower",
+"why": "19层，核心区外按住宅塔楼"
+},
+"w843677853": {
+"archetype": "heritage_chinese",
+"why": "4层低层，距山城记忆馆77米，属同一历史街区"
+},
+"w843677854": {
+"archetype": "tenement",
+"why": "7层，基底261㎡，老城步梯楼"
+},
+"w843677855": {
+"archetype": "tenement",
+"why": "9层，基底280㎡，老城步梯楼"
+},
+"w843677856": {
+"archetype": "tenement",
+"why": "9层，基底120㎡，老城步梯楼"
+},
+"w843677857": {
+"archetype": "lowrise_shop",
+"why": "2层，基底43㎡，低层街屋"
+},
+"w843677858": {
+"archetype": "tenement",
+"why": "9层，基底149㎡，老城步梯楼"
+},
+"w843677859": {
+"archetype": "tenement",
+"why": "9层，基底170㎡，老城步梯楼"
+},
+"w843677860": {
+"archetype": "tenement",
+"why": "7层，基底139㎡，老城步梯楼"
+},
+"w843677861": {
+"archetype": "lowrise_shop",
+"why": "4层，基底90㎡，低层街屋"
+},
+"w843677862": {
+"archetype": "lowrise_shop",
+"why": "2层，基底111㎡，低层街屋"
+},
+"w843677863": {
+"archetype": "tenement",
+"why": "9层，基底156㎡，老城步梯楼"
+},
+"w843677864": {
+"archetype": "tenement",
+"why": "9层，基底136㎡，老城步梯楼"
+},
+"w843677867": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w843677869": {
+"archetype": "lowrise_shop",
+"why": "4层，基底105㎡，低层街屋"
+},
+"w843677870": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w843677876": {
+"archetype": "tenement",
+"why": "8层，基底292㎡，老城步梯楼"
+},
+"w843677877": {
+"archetype": "tenement",
+"why": "储奇门小巷子：老城步梯楼"
+},
+"w843677878": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w843677879": {
+"archetype": "residential_tower",
+"why": "19层，核心区外按住宅塔楼"
+},
+"w843677880": {
+"archetype": "residential_tower",
+"why": "17层，核心区外按住宅塔楼"
+},
+"w843677881": {
+"archetype": "residential_tower",
+"why": "18层，核心区外按住宅塔楼"
+},
+"w843677882": {
+"archetype": "tenement",
+"why": "6层，基底207㎡，老城步梯楼"
+},
+"w843677883": {
+"archetype": "lowrise_shop",
+"why": "4层，基底92㎡，低层街屋"
+},
+"w843677884": {
+"archetype": "lowrise_shop",
+"why": "2层，基底42㎡，低层街屋"
+},
+"w843677885": {
+"archetype": "lowrise_shop",
+"why": "2层，基底43㎡，低层街屋"
+},
+"w843677886": {
+"archetype": "tenement",
+"why": "9层，基底203㎡，老城步梯楼"
+},
+"w843677887": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w846586984": {
+"archetype": "midrise_commercial",
+"why": "10层，核心商务区内"
+},
+"w846586985": {
+"archetype": "hotel_tower",
+"why": "酒店标签，18层"
+},
+"w846586986": {
+"archetype": "midrise_commercial",
+"why": "9层，核心区内基底2074㎡"
+},
+"w846586987": {
+"archetype": "office_tower",
+"why": "22层，位于解放碑山脊核心区"
+},
+"w846586989": {
+"archetype": "office_tower",
+"why": "31层，位于解放碑山脊核心区"
+},
+"w846586990": {
+"archetype": "office_tower",
+"why": "24层，位于解放碑山脊核心区"
+},
+"w846586991": {
+"archetype": "office_tower",
+"why": "14层，位于解放碑山脊核心区"
+},
+"w846586992": {
+"archetype": "lowrise_shop",
+"why": "3层，基底134㎡，低层街屋"
+},
+"w846586993": {
+"archetype": "office_tower",
+"why": "26层，位于解放碑山脊核心区"
+},
+"w846586994": {
+"archetype": "midrise_commercial",
+"why": "8层，核心区内基底838㎡"
+},
+"w846586995": {
+"archetype": "office_tower",
+"why": "28层，位于解放碑山脊核心区"
+},
+"w847288591": {
+"archetype": "residential_tower",
+"why": "30层，核心区外按住宅塔楼"
+},
+"w847288592": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w847288593": {
+"archetype": "tenement",
+"why": "9层，基底303㎡，老城步梯楼"
+},
+"w847288594": {
+"archetype": "residential_tower",
+"why": "22层，核心区外按住宅塔楼"
+},
+"w847288595": {
+"archetype": "residential_tower",
+"why": "23层，核心区外按住宅塔楼"
+},
+"w847288596": {
+"archetype": "slab_block",
+"why": "17层，板式17×49米，核心区外按住宅"
+},
+"w847288597": {
+"archetype": "tenement",
+"why": "8层，基底357㎡，老城步梯楼"
+},
+"w847288598": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w847288607": {
+"archetype": "tenement",
+"why": "7层，基底200㎡，老城步梯楼"
+},
+"w847288608": {
+"archetype": "residential_tower",
+"why": "30层，核心区外按住宅塔楼"
+},
+"w847288609": {
+"archetype": "tenement",
+"why": "9层，基底153㎡，老城步梯楼"
+},
+"w847288611": {
+"archetype": "tenement",
+"why": "6层，基底320㎡，老城步梯楼"
+},
+"w847288612": {
+"archetype": "tenement",
+"why": "6层，基底361㎡，老城步梯楼"
+},
+"w847288617": {
+"archetype": "residential_tower",
+"why": "20层，核心区外按住宅塔楼"
+},
+"w847288618": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w847288621": {
+"archetype": "tenement",
+"why": "9层，基底732㎡，老城步梯楼"
+},
+"w847288622": {
+"archetype": "slab_block",
+"why": "16层，板式31×70米，核心区外按住宅"
+},
+"w847288623": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w847288624": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w847288625": {
+"archetype": "tenement",
+"why": "9层，基底162㎡，老城步梯楼"
+},
+"w847288631": {
+"archetype": "tenement",
+"why": "9层，基底149㎡，老城步梯楼"
+},
+"w866088558": {
+"archetype": "lowrise_shop",
+"why": "2层，基底50㎡，低层街屋"
+},
+"w866088559": {
+"archetype": "lowrise_shop",
+"why": "3层，基底71㎡，低层街屋"
+},
+"w866088560": {
+"archetype": "lowrise_shop",
+"why": "3层，基底63㎡，低层街屋"
+},
+"w866088564": {
+"archetype": "pavilion_small",
+"why": "基底25㎡，亭棚"
+},
+"w866088565": {
+"archetype": "pavilion_small",
+"why": "基底21㎡，亭棚"
+},
+"w866088566": {
+"archetype": "pavilion_small",
+"why": "基底8㎡，亭棚"
+},
+"w866088567": {
+"archetype": "lowrise_shop",
+"why": "3层，基底66㎡，低层街屋"
+},
+"w866088568": {
+"archetype": "lowrise_shop",
+"why": "3层，基底78㎡，低层街屋"
+},
+"w866088569": {
+"archetype": "tenement",
+"why": "9层，基底171㎡，老城步梯楼"
+},
+"w866088570": {
+"archetype": "tenement",
+"why": "8层，基底207㎡，老城步梯楼"
+},
+"w866088571": {
+"archetype": "pavilion_small",
+"why": "基底20㎡，亭棚"
+},
+"w866088572": {
+"archetype": "lowrise_shop",
+"why": "3层，基底100㎡，低层街屋"
+},
+"w866088573": {
+"archetype": "lowrise_shop",
+"why": "2层，基底31㎡，低层街屋"
+},
+"w866088576": {
+"archetype": "residential_tower",
+"why": "14层，核心区外按住宅塔楼"
+},
+"w866088577": {
+"archetype": "residential_tower",
+"why": "21层，核心区外按住宅塔楼"
+},
+"w866088578": {
+"archetype": "tenement",
+"why": "9层，基底198㎡，老城步梯楼"
+},
+"w866088579": {
+"archetype": "lowrise_shop",
+"why": "4层，基底85㎡，低层街屋"
+},
+"w866088580": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w866088581": {
+"archetype": "tenement",
+"why": "9层，基底190㎡，老城步梯楼"
+},
+"w866088582": {
+"archetype": "tenement",
+"why": "6层，基底387㎡，老城步梯楼"
+},
+"w866088585": {
+"archetype": "tenement",
+"why": "7层，基底334㎡，老城步梯楼"
+},
+"w866088586": {
+"archetype": "lowrise_shop",
+"why": "3层，基底115㎡，低层街屋"
+},
+"w866088587": {
+"archetype": "lowrise_shop",
+"why": "4层，基底103㎡，低层街屋"
+},
+"w866088588": {
+"archetype": "tenement",
+"why": "7层，基底231㎡，老城步梯楼"
+},
+"w866088589": {
+"archetype": "lowrise_shop",
+"why": "2层，基底41㎡，低层街屋"
+},
+"w866088593": {
+"archetype": "lowrise_shop",
+"why": "3层，基底131㎡，低层街屋"
+},
+"w866088594": {
+"archetype": "tenement",
+"why": "9层，基底165㎡，老城步梯楼"
+},
+"w866088595": {
+"archetype": "tenement",
+"why": "7层，基底247㎡，老城步梯楼"
+},
+"w866088596": {
+"archetype": "tenement",
+"why": "9层，基底142㎡，老城步梯楼"
+},
+"w866088597": {
+"archetype": "tenement",
+"why": "9层，基底169㎡，老城步梯楼"
+},
+"w866088598": {
+"archetype": "tenement",
+"why": "8层，基底300㎡，老城步梯楼"
+},
+"w866088599": {
+"archetype": "tenement",
+"why": "9层，基底132㎡，老城步梯楼"
+},
+"w866088602": {
+"archetype": "tenement",
+"why": "6层，基底195㎡，老城步梯楼"
+},
+"w866088603": {
+"archetype": "tenement",
+"why": "8层，基底212㎡，老城步梯楼"
+},
+"w866088604": {
+"archetype": "tenement",
+"why": "9层，基底183㎡，老城步梯楼"
+},
+"w866088605": {
+"archetype": "lowrise_shop",
+"why": "2层，基底74㎡，低层街屋"
+},
+"w866088606": {
+"archetype": "tenement",
+"why": "9层，基底146㎡，老城步梯楼"
+},
+"w866088607": {
+"archetype": "tenement",
+"why": "9层，基底352㎡，老城步梯楼"
+},
+"w866088608": {
+"archetype": "tenement",
+"why": "7层，基底172㎡，老城步梯楼"
+},
+"w866088609": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w866088610": {
+"archetype": "tenement",
+"why": "9层，基底204㎡，老城步梯楼"
+},
+"w866088615": {
+"archetype": "transport",
+"why": "building=garage 停车库"
+},
+"w866088616": {
+"archetype": "residential_tower",
+"why": "15层，核心区外按住宅塔楼"
+},
+"w866088617": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w866088618": {
+"archetype": "tenement",
+"why": "9层，基底147㎡，老城步梯楼"
+},
+"w866088621": {
+"archetype": "tenement",
+"why": "9层，基底174㎡，老城步梯楼"
+},
+"w866088622": {
+"archetype": "tenement",
+"why": "9层，基底202㎡，老城步梯楼"
+},
+"w866088623": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w866088624": {
+"archetype": "tenement",
+"why": "9层，基底218㎡，老城步梯楼"
+},
+"w866088625": {
+"archetype": "residential_tower",
+"why": "21层，核心区外按住宅塔楼"
+},
+"w866088626": {
+"archetype": "tenement",
+"why": "9层，基底280㎡，老城步梯楼"
+},
+"w870016459": {
+"archetype": "tenement",
+"why": "9层，基底1702㎡，老城步梯楼"
+},
+"w870016460": {
+"archetype": "residential_tower",
+"why": "29层，核心区外按住宅塔楼"
+},
+"w870016461": {
+"archetype": "midrise_commercial",
+"why": "9层，核心区内基底1012㎡"
+},
+"w870022293": {
+"archetype": "lowrise_shop",
+"why": "4层，基底1237㎡，低层街屋"
+},
+"w870022295": {
+"archetype": "residential_tower",
+"why": "住宅标签，28层点式"
+},
+"w870022296": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w870022297": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w870022298": {
+"archetype": "residential_tower",
+"why": "36层，核心区外按住宅塔楼"
+},
+"w870022299": {
+"archetype": "residential_tower",
+"why": "住宅标签，16层点式"
+},
+"w870022300": {
+"archetype": "residential_tower",
+"why": "住宅标签，29层点式"
+},
+"w870022301": {
+"archetype": "slab_block",
+"why": "12层，板式25×65米"
+},
+"w870022302": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w870022303": {
+"archetype": "slab_block",
+"why": "15层，板式16×65米，核心区外按住宅"
+},
+"w870022304": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w870022305": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w870022306": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w870022307": {
+"archetype": "slab_block",
+"why": "14层，板式19×50米，核心区外按住宅"
+},
+"w870026499": {
+"archetype": "residential_tower",
+"why": "29层，核心区外按住宅塔楼"
+},
+"w870026500": {
+"archetype": "residential_tower",
+"why": "28层，核心区外按住宅塔楼"
+},
+"w870026501": {
+"archetype": "lowrise_shop",
+"why": "2层，基底54㎡，低层街屋"
+},
+"w870026502": {
+"archetype": "residential_tower",
+"why": "25层，核心区外按住宅塔楼"
+},
+"w870026503": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w923828978": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w923828980": {
+"archetype": "tenement",
+"why": "7层，基底244㎡，老城步梯楼"
+},
+"w923828981": {
+"archetype": "residential_tower",
+"why": "20层，核心区外按住宅塔楼"
+},
+"w923828982": {
+"archetype": "residential_tower",
+"why": "22层，核心区外按住宅塔楼"
+},
+"w923828983": {
+"archetype": "office_tower",
+"why": "中国人寿大厦：办公塔楼"
+},
+"w923828984": {
+"archetype": "residential_tower",
+"why": "19层，核心区外按住宅塔楼"
+},
+"w923828985": {
+"archetype": "pavilion_small",
+"why": "building=roof 雨棚"
+},
+"w923828986": {
+"archetype": "tenement",
+"why": "9层，基底174㎡，老城步梯楼"
+},
+"w923828987": {
+"archetype": "slab_block",
+"why": "19层，板式21×58米，核心区外按住宅"
+},
+"w923828992": {
+"archetype": "residential_tower",
+"why": "27层，核心区外按住宅塔楼"
+},
+"w923828996": {
+"archetype": "office_tower",
+"why": "泛华大厦：27层办公塔楼"
+},
+"w923829979": {
+"archetype": "mall_podium",
+"why": "基底4779㎡、5层的大平面裙楼"
+},
+"w950180120": {
+"archetype": "office_tower",
+"why": "烟草大厦：20层办公楼"
+},
+"w950181627": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"w950181628": {
+"archetype": "residential_tower",
+"why": "29层，核心区外按住宅塔楼"
+},
+"w950181629": {
+"archetype": "residential_tower",
+"why": "20层，核心区外按住宅塔楼"
+},
+"w950181630": {
+"archetype": "tenement",
+"why": "9层，基底252㎡，老城步梯楼"
+},
+"w950181631": {
+"archetype": "lowrise_shop",
+"why": "3层，基底66㎡，低层街屋"
+},
+"w950181632": {
+"archetype": "residential_tower",
+"why": "11层小高层住宅"
+},
+"w950181633": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w950181634": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w950181635": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w950181636": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w950181637": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w950181638": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"w950181639": {
+"archetype": "residential_tower",
+"why": "时代天骄：32层住宅塔楼"
+},
+"w950181640": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w951637961": {
+"archetype": "tenement",
+"why": "8层，基底1378㎡，老城步梯楼"
+},
+"w951637962": {
+"archetype": "tenement",
+"why": "7层，基底1378㎡，老城步梯楼"
+},
+"w1073325705": {
+"archetype": "heritage_western",
+"why": "民生路99号：鲁祖庙风貌区历史建筑，3层砖木"
+},
+"w1128460274": {
+"archetype": "residential_tower",
+"why": "住宅标签，35层点式"
+},
+"w1128460275": {
+"archetype": "residential_tower",
+"why": "住宅标签，35层点式"
+},
+"w1128462224": {
+"archetype": "slab_block",
+"why": "住宅标签，32层，板式33×96米"
+},
+"w1128467252": {
+"archetype": "slab_block",
+"why": "12层，板式19×55米"
+},
+"w1128467253": {
+"archetype": "slab_block",
+"why": "12层，板式19×58米"
+},
+"w1179975775": {
+"archetype": "mall_podium",
+"why": "解放碑时尚文化城：大平面商场"
+},
+"w1184841474": {
+"archetype": "residential_tower",
+"why": "24层，核心区外按住宅塔楼"
+},
+"w1225419200": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群内的咖啡馆"
+},
+"w1225419201": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群：坡顶青瓦传统风貌建筑"
+},
+"w1225419202": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群：坡顶青瓦传统风貌建筑"
+},
+"w1225419203": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群：坡顶青瓦传统风貌建筑"
+},
+"w1225419204": {
+"archetype": "heritage_chinese",
+"why": "安达森洋行旧址仓库：土木结构，人字坡小青瓦"
+},
+"w1225419206": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群内的餐厅"
+},
+"w1225419207": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群：坡顶青瓦传统风貌建筑"
+},
+"w1225419208": {
+"archetype": "heritage_chinese",
+"why": "故宫南迁纪念馆建筑群内的餐厅"
+},
+"w1255198717": {
+"archetype": "lowrise_shop",
+"why": "4层，基底98㎡，低层街屋"
+},
+"w1255198718": {
+"archetype": "lowrise_shop",
+"why": "2层，基底109㎡，低层街屋"
+},
+"w1255198719": {
+"archetype": "tenement",
+"why": "9层，基底135㎡，老城步梯楼"
+},
+"w1255198720": {
+"archetype": "tenement",
+"why": "9层，基底152㎡，老城步梯楼"
+},
+"w1278748727": {
+"archetype": "transport",
+"why": "原嘉陵江索道北站站房，现为博物馆"
+},
+"w1328811300": {
+"archetype": "heritage_chinese",
+"why": "太平门：石砌古城门遗址"
+},
+"w1374780309": {
+"archetype": "heritage_western",
+"why": "法国领事馆旧址：1898年券廊式砖木建筑"
+},
+"w1374780313": {
+"archetype": "residential_tower",
+"why": "白象街片区T2幢：42层住宅塔楼"
+},
+"w1374780314": {
+"archetype": "residential_tower",
+"why": "白象街片区T1幢：42层住宅塔楼"
+},
+"w1374780315": {
+"archetype": "residential_tower",
+"why": "白象街片区T3A幢：59层住宅塔楼"
+},
+"w1374780316": {
+"archetype": "residential_tower",
+"why": "住宅标签，59层点式"
+},
+"w1374780317": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"w1374948899": {
+"archetype": "mall_podium",
+"why": "万摩购物中心：万豪综合体商场裙楼"
+},
+"w1375053754": {
+"archetype": "heritage_western",
+"why": "国民参政会旧址：1930年民国砖石建筑"
+},
+"w1375242611": {
+"archetype": "midrise_commercial",
+"why": "城建投资公司办公楼：6层办公"
+},
+"w1417501986": {
+"archetype": "slab_block",
+"why": "16层，板式31×71米，核心区外按住宅"
+},
+"w1423606094": {
+"archetype": "office_tower",
+"why": "21层，位于解放碑山脊核心区"
+},
+"w1430301264": {
+"archetype": "office_tower",
+"why": "13层，位于江北嘴"
+},
+"w1430314851": {
+"archetype": "lowrise_shop",
+"why": "3层，基底122㎡，低层街屋"
+},
+"w1430321870": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆68米，属同一历史街区"
+},
+"w1430321871": {
+"archetype": "heritage_chinese",
+"why": "2层低层，距山城记忆馆79米，属同一历史街区"
+},
+"w1430321873": {
+"archetype": "office_tower",
+"why": "building=retail，17层"
+},
+"w1430321874": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w1430534886": {
+"archetype": "office_tower",
+"why": "85层，位于解放碑山脊核心区"
+},
+"w1430576437": {
+"archetype": "midrise_commercial",
+"why": "7层，building=retail"
+},
+"w1443464982": {
+"archetype": "tenement",
+"why": "9层，基底375㎡，老城步梯楼"
+},
+"w1443464983": {
+"archetype": "residential_tower",
+"why": "28层，核心区外按住宅塔楼"
+},
+"w1443464984": {
+"archetype": "residential_tower",
+"why": "13层，核心区外按住宅塔楼"
+},
+"w1443465495": {
+"archetype": "slab_block",
+"why": "14层，板式20×72米，核心区外按住宅"
+},
+"w1446705831": {
+"archetype": "office_tower",
+"why": "13层，位于解放碑山脊核心区"
+},
+"w1446705832": {
+"archetype": "office_tower",
+"why": "29层，位于解放碑山脊核心区"
+},
+"w1446705833": {
+"archetype": "residential_tower",
+"why": "17层，核心区外按住宅塔楼"
+},
+"w1446707827": {
+"archetype": "office_tower",
+"why": "29层，位于解放碑山脊核心区"
+},
+"w1446707828": {
+"archetype": "mall_podium",
+"why": "基底5464㎡、8层的大平面裙楼"
+},
+"w1466350770": {
+"archetype": "residential_tower",
+"why": "住宅标签，55层点式"
+},
+"w1466350771": {
+"archetype": "residential_tower",
+"why": "住宅标签，55层点式"
+},
+"w1466531382": {
+"archetype": "slab_block",
+"why": "20层，板式25×61米，核心区外按住宅"
+},
+"w1466531389": {
+"archetype": "slab_block",
+"why": "20层，板式26×61米，核心区外按住宅"
+},
+"w1467098045": {
+"archetype": "mall_podium",
+"why": "基底4435㎡、6层的大平面裙楼"
+},
+"w1479510814": {
+"archetype": "office_tower",
+"why": "91层，位于解放碑山脊核心区"
+},
+"w1479515567": {
+"archetype": "mall_podium",
+"why": "基底4521㎡、7层的大平面裙楼"
+},
+"w1479516695": {
+"archetype": "office_tower",
+"why": "大都会广场2号写字楼塔楼，145米（按位置推断）"
+},
+"w1500019186": {
+"archetype": "residential_tower",
+"why": "16层，核心区外按住宅塔楼"
+},
+"w1504446988": {
+"archetype": "mall_podium",
+"why": "大平面裙楼（基底9834㎡）上带24层塔楼部件"
+},
+"w1533567437": {
+"archetype": "heritage_western",
+"why": "鲁祖庙73号：砖柱连拱外廊式，清水砖墙"
+},
+"w1533567438": {
+"archetype": "heritage_western",
+"why": "鲁祖庙2号：民国清水砖墙，小青瓦悬山顶"
+},
+"w1533567439": {
+"archetype": "heritage_western",
+"why": "民生路105号：鲁祖庙片区历史建筑"
+},
+"w1533567440": {
+"archetype": "heritage_western",
+"why": "historic=building，鲁祖庙片区民国砖木建筑"
+},
+"w1533567441": {
+"archetype": "heritage_western",
+"why": "historic=building，鲁祖庙片区民国砖木建筑"
+},
+"w1533567445": {
+"archetype": "heritage_western",
+"why": "historic=building，鲁祖庙片区民国砖木建筑"
+},
+"w1533567446": {
+"archetype": "heritage_western",
+"why": "historic=building，鲁祖庙片区民国砖木建筑"
+},
+"w1533567447": {
+"archetype": "heritage_western",
+"why": "historic=building，鲁祖庙片区民国砖木建筑"
+},
+"w1533567448": {
+"archetype": "office_tower",
+"why": "28层，位于解放碑山脊核心区"
+},
+"w1533567449": {
+"archetype": "office_tower",
+"why": "18层，位于解放碑山脊核心区"
+},
+"w1533567450": {
+"archetype": "office_tower",
+"why": "15层，位于解放碑山脊核心区"
+},
+"w1533567451": {
+"archetype": "office_tower",
+"why": "14层，位于解放碑山脊核心区"
+},
+"w1533567452": {
+"archetype": "tenement",
+"why": "6层，基底384㎡，老城步梯楼"
+},
+"w1533567457": {
+"archetype": "heritage_western",
+"why": "2层低层，距民生路99号12米，属同一历史街区"
+},
+"w1533567470": {
+"archetype": "pavilion_small",
+"why": "基底18㎡，亭棚"
+},
+"w1533567473": {
+"archetype": "pavilion_small",
+"why": "building=roof 雨棚"
+},
+"w1533567474": {
+"archetype": "pavilion_small",
+"why": "基底26㎡，亭棚"
+},
+"w1548338129": {
+"archetype": "hotel_tower",
+"why": "国贸格兰维大酒店：国贸中心B塔，161米"
+},
+"w1548338130": {
+"archetype": "midrise_commercial",
+"why": "11层，building=office"
+},
+"w1548338132": {
+"archetype": "pavilion_small",
+"why": "building=roof 雨棚"
+},
+"w1560811273": {
+"archetype": "mall_podium",
+"why": "基底4381㎡、8层的大平面裙楼（shop=mall）"
+},
+"r11151048": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"r11151253": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"r11154723": {
+"archetype": "slab_block",
+"why": "住宅标签，19层，板式25×66米"
+},
+"r11154724": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"r11154725": {
+"archetype": "residential_tower",
+"why": "12层小高层住宅"
+},
+"r11154726": {
+"archetype": "office_tower",
+"why": "18层，位于解放碑山脊核心区"
+},
+"r11155557": {
+"archetype": "residential_tower",
+"why": "住宅标签，24层点式"
+},
+"r11160742": {
+"archetype": "tenement",
+"why": "8层，基底1298㎡，老城步梯楼"
+},
+"r11160766": {
+"archetype": "slab_block",
+"why": "住宅标签，21层，板式23×58米"
+},
+"r11573749": {
+"archetype": "tenement",
+"why": "9层，基底867㎡，老城步梯楼"
+},
+"r11573750": {
+"archetype": "residential_tower",
+"why": "住宅标签，19层点式"
+},
+"r11573751": {
+"archetype": "slab_block",
+"why": "住宅标签，24层，板式21×87米"
+},
+"r11821432": {
+"archetype": "residential_tower",
+"why": "住宅标签，14层点式"
+},
+"r11821433": {
+"archetype": "tenement",
+"why": "8层，基底394㎡，老城步梯楼"
+},
+"r11821434": {
+"archetype": "residential_tower",
+"why": "10层小高层住宅"
+},
+"r11821435": {
+"archetype": "tenement",
+"why": "9层，基底238㎡，老城步梯楼"
+},
+"r11821436": {
+"archetype": "tenement",
+"why": "8层，基底171㎡，老城步梯楼"
+},
+"r11821437": {
+"archetype": "residential_tower",
+"why": "白象居：24层无电梯住宅楼，依山多层入口"
+},
+"r11821438": {
+"archetype": "residential_tower",
+"why": "住宅标签，18层点式"
+},
+"r17829496": {
+"archetype": "residential_tower",
+"why": "住宅标签，25层点式"
+},
+"r17829496_1": {
+"archetype": "residential_tower",
+"why": "住宅标签，22层点式"
+},
+"r17829496_2": {
+"archetype": "slab_block",
+"why": "6层，长条11×44米"
+},
+"r17829496_3": {
+"archetype": "tenement",
+"why": "9层，基底211㎡，老城步梯楼"
+},
+"r17829496_4": {
+"archetype": "tenement",
+"why": "7层，基底158㎡，老城步梯楼"
+},
+"r21044814": {
+"archetype": "heritage_western",
+"why": "柏庐建筑群：鲁祖庙片区民国砖木历史建筑"
+}
+}

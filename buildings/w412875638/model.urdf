@@ -1,0 +1,203 @@
+<robot name="w412875638">
+  <link name="podium_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall.obj"/></geometry>
+      <material name="podium_wall_mat"><color rgba="0.851 0.631 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_base">
+    <visual>
+      <geometry><mesh filename="meshes/podium_base.obj"/></geometry>
+      <material name="podium_base_mat"><color rgba="0.741 0.714 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_windows">
+    <visual>
+      <geometry><mesh filename="meshes/podium_windows.obj"/></geometry>
+      <material name="podium_windows_mat"><color rgba="0.231 0.173 0.157 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_columns">
+    <visual>
+      <geometry><mesh filename="meshes/podium_columns.obj"/></geometry>
+      <material name="podium_columns_mat"><color rgba="0.624 0.169 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_band">
+    <visual>
+      <geometry><mesh filename="meshes/podium_band.obj"/></geometry>
+      <material name="podium_band_mat"><color rgba="0.173 0.373 0.431 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_eave">
+    <visual>
+      <geometry><mesh filename="meshes/podium_eave.obj"/></geometry>
+      <material name="podium_eave_mat"><color rgba="0.314 0.337 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_floor">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_floor.obj"/></geometry>
+      <material name="terrace_floor_mat"><color rgba="0.663 0.643 0.592 1"/></material>
+    </visual>
+  </link>
+  <link name="balustrade_terrace">
+    <visual>
+      <geometry><mesh filename="meshes/balustrade_terrace.obj"/></geometry>
+      <material name="balustrade_terrace_mat"><color rgba="0.851 0.835 0.784 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_plinth.obj"/></geometry>
+      <material name="hall_main_plinth_mat"><color rgba="0.741 0.714 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_wall">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_wall.obj"/></geometry>
+      <material name="hall_main_wall_mat"><color rgba="0.851 0.631 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_columns">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_columns.obj"/></geometry>
+      <material name="hall_main_columns_mat"><color rgba="0.624 0.169 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_doors">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_doors.obj"/></geometry>
+      <material name="hall_main_doors_mat"><color rgba="0.431 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_band">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_band.obj"/></geometry>
+      <material name="hall_main_band_mat"><color rgba="0.173 0.373 0.431 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_roof">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_roof.obj"/></geometry>
+      <material name="hall_main_roof_mat"><color rgba="0.314 0.337 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_ridge.obj"/></geometry>
+      <material name="hall_main_ridge_mat"><color rgba="0.545 0.561 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_main_finial">
+    <visual>
+      <geometry><mesh filename="meshes/hall_main_finial.obj"/></geometry>
+      <material name="hall_main_finial_mat"><color rgba="0.820 0.663 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_plinth.obj"/></geometry>
+      <material name="hall_side_plinth_mat"><color rgba="0.741 0.714 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_wall">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_wall.obj"/></geometry>
+      <material name="hall_side_wall_mat"><color rgba="0.851 0.631 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_columns">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_columns.obj"/></geometry>
+      <material name="hall_side_columns_mat"><color rgba="0.624 0.169 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_doors">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_doors.obj"/></geometry>
+      <material name="hall_side_doors_mat"><color rgba="0.431 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_band">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_band.obj"/></geometry>
+      <material name="hall_side_band_mat"><color rgba="0.173 0.373 0.431 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_roof">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_roof.obj"/></geometry>
+      <material name="hall_side_roof_mat"><color rgba="0.314 0.337 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_ridge.obj"/></geometry>
+      <material name="hall_side_ridge_mat"><color rgba="0.545 0.561 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_side_finial">
+    <visual>
+      <geometry><mesh filename="meshes/hall_side_finial.obj"/></geometry>
+      <material name="hall_side_finial_mat"><color rgba="0.820 0.663 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.624 0.169 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.624 0.169 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_hood">
+    <visual>
+      <geometry><mesh filename="meshes/gate_hood.obj"/></geometry>
+      <material name="gate_hood_mat"><color rgba="0.314 0.337 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_frame">
+    <visual>
+      <geometry><mesh filename="meshes/gate_frame.obj"/></geometry>
+      <material name="gate_frame_mat"><color rgba="0.741 0.714 0.643 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_base" type="fixed"><parent link="podium_wall"/><child link="podium_base"/></joint>
+  <joint name="fix_podium_windows" type="fixed"><parent link="podium_wall"/><child link="podium_windows"/></joint>
+  <joint name="fix_podium_columns" type="fixed"><parent link="podium_wall"/><child link="podium_columns"/></joint>
+  <joint name="fix_podium_band" type="fixed"><parent link="podium_wall"/><child link="podium_band"/></joint>
+  <joint name="fix_podium_eave" type="fixed"><parent link="podium_wall"/><child link="podium_eave"/></joint>
+  <joint name="fix_terrace_floor" type="fixed"><parent link="podium_wall"/><child link="terrace_floor"/></joint>
+  <joint name="fix_balustrade_terrace" type="fixed"><parent link="podium_wall"/><child link="balustrade_terrace"/></joint>
+  <joint name="fix_hall_main_plinth" type="fixed"><parent link="podium_wall"/><child link="hall_main_plinth"/></joint>
+  <joint name="fix_hall_main_wall" type="fixed"><parent link="podium_wall"/><child link="hall_main_wall"/></joint>
+  <joint name="fix_hall_main_columns" type="fixed"><parent link="podium_wall"/><child link="hall_main_columns"/></joint>
+  <joint name="fix_hall_main_doors" type="fixed"><parent link="podium_wall"/><child link="hall_main_doors"/></joint>
+  <joint name="fix_hall_main_band" type="fixed"><parent link="podium_wall"/><child link="hall_main_band"/></joint>
+  <joint name="fix_hall_main_roof" type="fixed"><parent link="podium_wall"/><child link="hall_main_roof"/></joint>
+  <joint name="fix_hall_main_ridge" type="fixed"><parent link="podium_wall"/><child link="hall_main_ridge"/></joint>
+  <joint name="fix_hall_main_finial" type="fixed"><parent link="podium_wall"/><child link="hall_main_finial"/></joint>
+  <joint name="fix_hall_side_plinth" type="fixed"><parent link="podium_wall"/><child link="hall_side_plinth"/></joint>
+  <joint name="fix_hall_side_wall" type="fixed"><parent link="podium_wall"/><child link="hall_side_wall"/></joint>
+  <joint name="fix_hall_side_columns" type="fixed"><parent link="podium_wall"/><child link="hall_side_columns"/></joint>
+  <joint name="fix_hall_side_doors" type="fixed"><parent link="podium_wall"/><child link="hall_side_doors"/></joint>
+  <joint name="fix_hall_side_band" type="fixed"><parent link="podium_wall"/><child link="hall_side_band"/></joint>
+  <joint name="fix_hall_side_roof" type="fixed"><parent link="podium_wall"/><child link="hall_side_roof"/></joint>
+  <joint name="fix_hall_side_ridge" type="fixed"><parent link="podium_wall"/><child link="hall_side_ridge"/></joint>
+  <joint name="fix_hall_side_finial" type="fixed"><parent link="podium_wall"/><child link="hall_side_finial"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_left"/>
+    <origin xyz="-6.355260528411869 -30.71630559615329 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_right"/>
+    <origin xyz="-3.5850265906377774 -31.867741191401525 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_gate_hood" type="fixed"><parent link="podium_wall"/><child link="gate_hood"/></joint>
+  <joint name="fix_gate_frame" type="fixed"><parent link="podium_wall"/><child link="gate_frame"/></joint>
+</robot>

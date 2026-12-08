@@ -1,0 +1,105 @@
+<robot name="w1055574267">
+  <link name="plinth">
+    <visual>
+      <geometry><mesh filename="meshes/plinth.obj"/></geometry>
+      <material name="plinth_mat"><color rgba="0.718 0.694 0.639 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_glass">
+    <visual>
+      <geometry><mesh filename="meshes/hall_glass.obj"/></geometry>
+      <material name="hall_glass_mat"><color rgba="0.282 0.396 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="ribbon_bands">
+    <visual>
+      <geometry><mesh filename="meshes/ribbon_bands.obj"/></geometry>
+      <material name="ribbon_bands_mat"><color rgba="0.910 0.910 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="facade_fins">
+    <visual>
+      <geometry><mesh filename="meshes/facade_fins.obj"/></geometry>
+      <material name="facade_fins_mat"><color rgba="0.835 0.847 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_deck">
+    <visual>
+      <geometry><mesh filename="meshes/roof_deck.obj"/></geometry>
+      <material name="roof_deck_mat"><color rgba="0.663 0.667 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_rail">
+    <visual>
+      <geometry><mesh filename="meshes/roof_rail.obj"/></geometry>
+      <material name="roof_rail_mat"><color rgba="0.561 0.690 0.722 1"/></material>
+    </visual>
+  </link>
+  <link name="skylight">
+    <visual>
+      <geometry><mesh filename="meshes/skylight.obj"/></geometry>
+      <material name="skylight_mat"><color rgba="0.498 0.647 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="skylight_ring">
+    <visual>
+      <geometry><mesh filename="meshes/skylight_ring.obj"/></geometry>
+      <material name="skylight_ring_mat"><color rgba="0.663 0.667 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_garden">
+    <visual>
+      <geometry><mesh filename="meshes/roof_garden.obj"/></geometry>
+      <material name="roof_garden_mat"><color rgba="0.424 0.549 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_portal">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_portal.obj"/></geometry>
+      <material name="entrance_portal_mat"><color rgba="0.910 0.910 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_glass">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_glass.obj"/></geometry>
+      <material name="entrance_glass_mat"><color rgba="0.282 0.396 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_canopy.obj"/></geometry>
+      <material name="entrance_canopy_mat"><color rgba="0.910 0.910 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.184 0.255 0.282 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.184 0.255 0.282 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_hall_glass" type="fixed"><parent link="plinth"/><child link="hall_glass"/></joint>
+  <joint name="fix_ribbon_bands" type="fixed"><parent link="plinth"/><child link="ribbon_bands"/></joint>
+  <joint name="fix_facade_fins" type="fixed"><parent link="plinth"/><child link="facade_fins"/></joint>
+  <joint name="fix_roof_deck" type="fixed"><parent link="plinth"/><child link="roof_deck"/></joint>
+  <joint name="fix_roof_rail" type="fixed"><parent link="plinth"/><child link="roof_rail"/></joint>
+  <joint name="fix_skylight" type="fixed"><parent link="plinth"/><child link="skylight"/></joint>
+  <joint name="fix_skylight_ring" type="fixed"><parent link="plinth"/><child link="skylight_ring"/></joint>
+  <joint name="fix_roof_garden" type="fixed"><parent link="plinth"/><child link="roof_garden"/></joint>
+  <joint name="fix_entrance_portal" type="fixed"><parent link="plinth"/><child link="entrance_portal"/></joint>
+  <joint name="fix_entrance_glass" type="fixed"><parent link="plinth"/><child link="entrance_glass"/></joint>
+  <joint name="fix_entrance_canopy" type="fixed"><parent link="plinth"/><child link="entrance_canopy"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="plinth"/><child link="door_main_left"/>
+    <origin xyz="-24.516011460203917 -19.342013862660657 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="plinth"/><child link="door_main_right"/>
+    <origin xyz="-21.918116201709797 -22.38354969606683 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

@@ -1,0 +1,574 @@
+<robot name="w302764526">
+  <link name="platform_base">
+    <visual>
+      <geometry><mesh filename="meshes/platform_base.obj"/></geometry>
+      <material name="platform_base_mat"><color rgba="0.784 0.761 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="stairs_main">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_main.obj"/></geometry>
+      <material name="stairs_main_mat"><color rgba="0.667 0.647 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_cheeks">
+    <visual>
+      <geometry><mesh filename="meshes/platform_cheeks.obj"/></geometry>
+      <material name="platform_cheeks_mat"><color rgba="0.667 0.647 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="balustrade_stairs">
+    <visual>
+      <geometry><mesh filename="meshes/balustrade_stairs.obj"/></geometry>
+      <material name="balustrade_stairs_mat"><color rgba="0.937 0.925 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_central">
+    <visual>
+      <geometry><mesh filename="meshes/mass_central.obj"/></geometry>
+      <material name="mass_central_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="central_base">
+    <visual>
+      <geometry><mesh filename="meshes/central_base.obj"/></geometry>
+      <material name="central_base_mat"><color rgba="0.784 0.761 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="central_windows">
+    <visual>
+      <geometry><mesh filename="meshes/central_windows.obj"/></geometry>
+      <material name="central_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="central_columns">
+    <visual>
+      <geometry><mesh filename="meshes/central_columns.obj"/></geometry>
+      <material name="central_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="central_band">
+    <visual>
+      <geometry><mesh filename="meshes/central_band.obj"/></geometry>
+      <material name="central_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="central_skirt_roof">
+    <visual>
+      <geometry><mesh filename="meshes/central_skirt_roof.obj"/></geometry>
+      <material name="central_skirt_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="central_terrace">
+    <visual>
+      <geometry><mesh filename="meshes/central_terrace.obj"/></geometry>
+      <material name="central_terrace_mat"><color rgba="0.725 0.706 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="balustrade_terrace">
+    <visual>
+      <geometry><mesh filename="meshes/balustrade_terrace.obj"/></geometry>
+      <material name="balustrade_terrace_mat"><color rgba="0.937 0.925 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_drum_low">
+    <visual>
+      <geometry><mesh filename="meshes/hall_drum_low.obj"/></geometry>
+      <material name="hall_drum_low_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_windows_low">
+    <visual>
+      <geometry><mesh filename="meshes/hall_windows_low.obj"/></geometry>
+      <material name="hall_windows_low_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_columns_low">
+    <visual>
+      <geometry><mesh filename="meshes/hall_columns_low.obj"/></geometry>
+      <material name="hall_columns_low_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_band_low">
+    <visual>
+      <geometry><mesh filename="meshes/hall_band_low.obj"/></geometry>
+      <material name="hall_band_low_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_bandline_low">
+    <visual>
+      <geometry><mesh filename="meshes/hall_bandline_low.obj"/></geometry>
+      <material name="hall_bandline_low_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_drum_mid">
+    <visual>
+      <geometry><mesh filename="meshes/hall_drum_mid.obj"/></geometry>
+      <material name="hall_drum_mid_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_windows_mid">
+    <visual>
+      <geometry><mesh filename="meshes/hall_windows_mid.obj"/></geometry>
+      <material name="hall_windows_mid_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_columns_mid">
+    <visual>
+      <geometry><mesh filename="meshes/hall_columns_mid.obj"/></geometry>
+      <material name="hall_columns_mid_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_band_mid">
+    <visual>
+      <geometry><mesh filename="meshes/hall_band_mid.obj"/></geometry>
+      <material name="hall_band_mid_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_bandline_mid">
+    <visual>
+      <geometry><mesh filename="meshes/hall_bandline_mid.obj"/></geometry>
+      <material name="hall_bandline_mid_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_drum_top">
+    <visual>
+      <geometry><mesh filename="meshes/hall_drum_top.obj"/></geometry>
+      <material name="hall_drum_top_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_windows_top">
+    <visual>
+      <geometry><mesh filename="meshes/hall_windows_top.obj"/></geometry>
+      <material name="hall_windows_top_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_columns_top">
+    <visual>
+      <geometry><mesh filename="meshes/hall_columns_top.obj"/></geometry>
+      <material name="hall_columns_top_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_band_top">
+    <visual>
+      <geometry><mesh filename="meshes/hall_band_top.obj"/></geometry>
+      <material name="hall_band_top_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_bandline_top">
+    <visual>
+      <geometry><mesh filename="meshes/hall_bandline_top.obj"/></geometry>
+      <material name="hall_bandline_top_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_core">
+    <visual>
+      <geometry><mesh filename="meshes/hall_core.obj"/></geometry>
+      <material name="hall_core_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="balustrade_hall">
+    <visual>
+      <geometry><mesh filename="meshes/balustrade_hall.obj"/></geometry>
+      <material name="balustrade_hall_mat"><color rgba="0.937 0.925 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_roof_tier1">
+    <visual>
+      <geometry><mesh filename="meshes/hall_roof_tier1.obj"/></geometry>
+      <material name="hall_roof_tier1_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_roof_tier2">
+    <visual>
+      <geometry><mesh filename="meshes/hall_roof_tier2.obj"/></geometry>
+      <material name="hall_roof_tier2_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_roof_tier3">
+    <visual>
+      <geometry><mesh filename="meshes/hall_roof_tier3.obj"/></geometry>
+      <material name="hall_roof_tier3_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_finial">
+    <visual>
+      <geometry><mesh filename="meshes/hall_finial.obj"/></geometry>
+      <material name="hall_finial_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_wall">
+    <visual>
+      <geometry><mesh filename="meshes/gate_wall.obj"/></geometry>
+      <material name="gate_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_windows">
+    <visual>
+      <geometry><mesh filename="meshes/gate_windows.obj"/></geometry>
+      <material name="gate_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_columns">
+    <visual>
+      <geometry><mesh filename="meshes/gate_columns.obj"/></geometry>
+      <material name="gate_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_band">
+    <visual>
+      <geometry><mesh filename="meshes/gate_band.obj"/></geometry>
+      <material name="gate_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_roof">
+    <visual>
+      <geometry><mesh filename="meshes/gate_roof.obj"/></geometry>
+      <material name="gate_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/gate_ridge.obj"/></geometry>
+      <material name="gate_ridge_mat"><color rgba="0.133 0.416 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.549 0.122 0.094 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.549 0.122 0.094 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_wall">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_wall.obj"/></geometry>
+      <material name="wing_s_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_base">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_base.obj"/></geometry>
+      <material name="wing_s_base_mat"><color rgba="0.784 0.761 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_windows">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_windows.obj"/></geometry>
+      <material name="wing_s_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_columns">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_columns.obj"/></geometry>
+      <material name="wing_s_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_rails">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_rails.obj"/></geometry>
+      <material name="wing_s_rails_mat"><color rgba="0.937 0.925 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_band">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_band.obj"/></geometry>
+      <material name="wing_s_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_roof">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_roof.obj"/></geometry>
+      <material name="wing_s_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_s_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/wing_s_ridge.obj"/></geometry>
+      <material name="wing_s_ridge_mat"><color rgba="0.133 0.416 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_inner_wall">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_inner_wall.obj"/></geometry>
+      <material name="tower_s_inner_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_inner_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_inner_windows.obj"/></geometry>
+      <material name="tower_s_inner_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_inner_columns">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_inner_columns.obj"/></geometry>
+      <material name="tower_s_inner_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_inner_band">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_inner_band.obj"/></geometry>
+      <material name="tower_s_inner_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_inner_roof">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_inner_roof.obj"/></geometry>
+      <material name="tower_s_inner_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_inner_finial">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_inner_finial.obj"/></geometry>
+      <material name="tower_s_inner_finial_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_end_wall">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_end_wall.obj"/></geometry>
+      <material name="tower_s_end_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_end_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_end_windows.obj"/></geometry>
+      <material name="tower_s_end_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_end_columns">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_end_columns.obj"/></geometry>
+      <material name="tower_s_end_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_end_band">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_end_band.obj"/></geometry>
+      <material name="tower_s_end_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_end_roof">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_end_roof.obj"/></geometry>
+      <material name="tower_s_end_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_s_end_finial">
+    <visual>
+      <geometry><mesh filename="meshes/tower_s_end_finial.obj"/></geometry>
+      <material name="tower_s_end_finial_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_wall">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_wall.obj"/></geometry>
+      <material name="wing_n_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_base">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_base.obj"/></geometry>
+      <material name="wing_n_base_mat"><color rgba="0.784 0.761 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_windows">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_windows.obj"/></geometry>
+      <material name="wing_n_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_columns">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_columns.obj"/></geometry>
+      <material name="wing_n_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_rails">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_rails.obj"/></geometry>
+      <material name="wing_n_rails_mat"><color rgba="0.937 0.925 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_band">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_band.obj"/></geometry>
+      <material name="wing_n_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_roof">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_roof.obj"/></geometry>
+      <material name="wing_n_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="wing_n_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/wing_n_ridge.obj"/></geometry>
+      <material name="wing_n_ridge_mat"><color rgba="0.133 0.416 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_inner_wall">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_inner_wall.obj"/></geometry>
+      <material name="tower_n_inner_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_inner_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_inner_windows.obj"/></geometry>
+      <material name="tower_n_inner_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_inner_columns">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_inner_columns.obj"/></geometry>
+      <material name="tower_n_inner_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_inner_band">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_inner_band.obj"/></geometry>
+      <material name="tower_n_inner_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_inner_roof">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_inner_roof.obj"/></geometry>
+      <material name="tower_n_inner_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_inner_finial">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_inner_finial.obj"/></geometry>
+      <material name="tower_n_inner_finial_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_end_wall">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_end_wall.obj"/></geometry>
+      <material name="tower_n_end_wall_mat"><color rgba="0.898 0.855 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_end_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_end_windows.obj"/></geometry>
+      <material name="tower_n_end_windows_mat"><color rgba="0.227 0.184 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_end_columns">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_end_columns.obj"/></geometry>
+      <material name="tower_n_end_columns_mat"><color rgba="0.694 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_end_band">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_end_band.obj"/></geometry>
+      <material name="tower_n_end_band_mat"><color rgba="0.169 0.392 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_end_roof">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_end_roof.obj"/></geometry>
+      <material name="tower_n_end_roof_mat"><color rgba="0.208 0.576 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_n_end_finial">
+    <visual>
+      <geometry><mesh filename="meshes/tower_n_end_finial.obj"/></geometry>
+      <material name="tower_n_end_finial_mat"><color rgba="0.839 0.682 0.227 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_stairs_main" type="fixed"><parent link="platform_base"/><child link="stairs_main"/></joint>
+  <joint name="fix_platform_cheeks" type="fixed"><parent link="platform_base"/><child link="platform_cheeks"/></joint>
+  <joint name="fix_balustrade_stairs" type="fixed"><parent link="platform_base"/><child link="balustrade_stairs"/></joint>
+  <joint name="fix_mass_central" type="fixed"><parent link="platform_base"/><child link="mass_central"/></joint>
+  <joint name="fix_central_base" type="fixed"><parent link="platform_base"/><child link="central_base"/></joint>
+  <joint name="fix_central_windows" type="fixed"><parent link="platform_base"/><child link="central_windows"/></joint>
+  <joint name="fix_central_columns" type="fixed"><parent link="platform_base"/><child link="central_columns"/></joint>
+  <joint name="fix_central_band" type="fixed"><parent link="platform_base"/><child link="central_band"/></joint>
+  <joint name="fix_central_skirt_roof" type="fixed"><parent link="platform_base"/><child link="central_skirt_roof"/></joint>
+  <joint name="fix_central_terrace" type="fixed"><parent link="platform_base"/><child link="central_terrace"/></joint>
+  <joint name="fix_balustrade_terrace" type="fixed"><parent link="platform_base"/><child link="balustrade_terrace"/></joint>
+  <joint name="fix_hall_drum_low" type="fixed"><parent link="platform_base"/><child link="hall_drum_low"/></joint>
+  <joint name="fix_hall_windows_low" type="fixed"><parent link="platform_base"/><child link="hall_windows_low"/></joint>
+  <joint name="fix_hall_columns_low" type="fixed"><parent link="platform_base"/><child link="hall_columns_low"/></joint>
+  <joint name="fix_hall_band_low" type="fixed"><parent link="platform_base"/><child link="hall_band_low"/></joint>
+  <joint name="fix_hall_bandline_low" type="fixed"><parent link="platform_base"/><child link="hall_bandline_low"/></joint>
+  <joint name="fix_hall_drum_mid" type="fixed"><parent link="platform_base"/><child link="hall_drum_mid"/></joint>
+  <joint name="fix_hall_windows_mid" type="fixed"><parent link="platform_base"/><child link="hall_windows_mid"/></joint>
+  <joint name="fix_hall_columns_mid" type="fixed"><parent link="platform_base"/><child link="hall_columns_mid"/></joint>
+  <joint name="fix_hall_band_mid" type="fixed"><parent link="platform_base"/><child link="hall_band_mid"/></joint>
+  <joint name="fix_hall_bandline_mid" type="fixed"><parent link="platform_base"/><child link="hall_bandline_mid"/></joint>
+  <joint name="fix_hall_drum_top" type="fixed"><parent link="platform_base"/><child link="hall_drum_top"/></joint>
+  <joint name="fix_hall_windows_top" type="fixed"><parent link="platform_base"/><child link="hall_windows_top"/></joint>
+  <joint name="fix_hall_columns_top" type="fixed"><parent link="platform_base"/><child link="hall_columns_top"/></joint>
+  <joint name="fix_hall_band_top" type="fixed"><parent link="platform_base"/><child link="hall_band_top"/></joint>
+  <joint name="fix_hall_bandline_top" type="fixed"><parent link="platform_base"/><child link="hall_bandline_top"/></joint>
+  <joint name="fix_hall_core" type="fixed"><parent link="platform_base"/><child link="hall_core"/></joint>
+  <joint name="fix_balustrade_hall" type="fixed"><parent link="platform_base"/><child link="balustrade_hall"/></joint>
+  <joint name="fix_hall_roof_tier1" type="fixed"><parent link="platform_base"/><child link="hall_roof_tier1"/></joint>
+  <joint name="fix_hall_roof_tier2" type="fixed"><parent link="platform_base"/><child link="hall_roof_tier2"/></joint>
+  <joint name="fix_hall_roof_tier3" type="fixed"><parent link="platform_base"/><child link="hall_roof_tier3"/></joint>
+  <joint name="fix_hall_finial" type="fixed"><parent link="platform_base"/><child link="hall_finial"/></joint>
+  <joint name="fix_gate_wall" type="fixed"><parent link="platform_base"/><child link="gate_wall"/></joint>
+  <joint name="fix_gate_windows" type="fixed"><parent link="platform_base"/><child link="gate_windows"/></joint>
+  <joint name="fix_gate_columns" type="fixed"><parent link="platform_base"/><child link="gate_columns"/></joint>
+  <joint name="fix_gate_band" type="fixed"><parent link="platform_base"/><child link="gate_band"/></joint>
+  <joint name="fix_gate_roof" type="fixed"><parent link="platform_base"/><child link="gate_roof"/></joint>
+  <joint name="fix_gate_ridge" type="fixed"><parent link="platform_base"/><child link="gate_ridge"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="platform_base"/><child link="door_main_left"/>
+    <origin xyz="-25.330058042388558 9.299859331778954 5.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="platform_base"/><child link="door_main_right"/>
+    <origin xyz="-26.18804713176652 5.597987545437837 5.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_wing_s_wall" type="fixed"><parent link="platform_base"/><child link="wing_s_wall"/></joint>
+  <joint name="fix_wing_s_base" type="fixed"><parent link="platform_base"/><child link="wing_s_base"/></joint>
+  <joint name="fix_wing_s_windows" type="fixed"><parent link="platform_base"/><child link="wing_s_windows"/></joint>
+  <joint name="fix_wing_s_columns" type="fixed"><parent link="platform_base"/><child link="wing_s_columns"/></joint>
+  <joint name="fix_wing_s_rails" type="fixed"><parent link="platform_base"/><child link="wing_s_rails"/></joint>
+  <joint name="fix_wing_s_band" type="fixed"><parent link="platform_base"/><child link="wing_s_band"/></joint>
+  <joint name="fix_wing_s_roof" type="fixed"><parent link="platform_base"/><child link="wing_s_roof"/></joint>
+  <joint name="fix_wing_s_ridge" type="fixed"><parent link="platform_base"/><child link="wing_s_ridge"/></joint>
+  <joint name="fix_tower_s_inner_wall" type="fixed"><parent link="platform_base"/><child link="tower_s_inner_wall"/></joint>
+  <joint name="fix_tower_s_inner_windows" type="fixed"><parent link="platform_base"/><child link="tower_s_inner_windows"/></joint>
+  <joint name="fix_tower_s_inner_columns" type="fixed"><parent link="platform_base"/><child link="tower_s_inner_columns"/></joint>
+  <joint name="fix_tower_s_inner_band" type="fixed"><parent link="platform_base"/><child link="tower_s_inner_band"/></joint>
+  <joint name="fix_tower_s_inner_roof" type="fixed"><parent link="platform_base"/><child link="tower_s_inner_roof"/></joint>
+  <joint name="fix_tower_s_inner_finial" type="fixed"><parent link="platform_base"/><child link="tower_s_inner_finial"/></joint>
+  <joint name="fix_tower_s_end_wall" type="fixed"><parent link="platform_base"/><child link="tower_s_end_wall"/></joint>
+  <joint name="fix_tower_s_end_windows" type="fixed"><parent link="platform_base"/><child link="tower_s_end_windows"/></joint>
+  <joint name="fix_tower_s_end_columns" type="fixed"><parent link="platform_base"/><child link="tower_s_end_columns"/></joint>
+  <joint name="fix_tower_s_end_band" type="fixed"><parent link="platform_base"/><child link="tower_s_end_band"/></joint>
+  <joint name="fix_tower_s_end_roof" type="fixed"><parent link="platform_base"/><child link="tower_s_end_roof"/></joint>
+  <joint name="fix_tower_s_end_finial" type="fixed"><parent link="platform_base"/><child link="tower_s_end_finial"/></joint>
+  <joint name="fix_wing_n_wall" type="fixed"><parent link="platform_base"/><child link="wing_n_wall"/></joint>
+  <joint name="fix_wing_n_base" type="fixed"><parent link="platform_base"/><child link="wing_n_base"/></joint>
+  <joint name="fix_wing_n_windows" type="fixed"><parent link="platform_base"/><child link="wing_n_windows"/></joint>
+  <joint name="fix_wing_n_columns" type="fixed"><parent link="platform_base"/><child link="wing_n_columns"/></joint>
+  <joint name="fix_wing_n_rails" type="fixed"><parent link="platform_base"/><child link="wing_n_rails"/></joint>
+  <joint name="fix_wing_n_band" type="fixed"><parent link="platform_base"/><child link="wing_n_band"/></joint>
+  <joint name="fix_wing_n_roof" type="fixed"><parent link="platform_base"/><child link="wing_n_roof"/></joint>
+  <joint name="fix_wing_n_ridge" type="fixed"><parent link="platform_base"/><child link="wing_n_ridge"/></joint>
+  <joint name="fix_tower_n_inner_wall" type="fixed"><parent link="platform_base"/><child link="tower_n_inner_wall"/></joint>
+  <joint name="fix_tower_n_inner_windows" type="fixed"><parent link="platform_base"/><child link="tower_n_inner_windows"/></joint>
+  <joint name="fix_tower_n_inner_columns" type="fixed"><parent link="platform_base"/><child link="tower_n_inner_columns"/></joint>
+  <joint name="fix_tower_n_inner_band" type="fixed"><parent link="platform_base"/><child link="tower_n_inner_band"/></joint>
+  <joint name="fix_tower_n_inner_roof" type="fixed"><parent link="platform_base"/><child link="tower_n_inner_roof"/></joint>
+  <joint name="fix_tower_n_inner_finial" type="fixed"><parent link="platform_base"/><child link="tower_n_inner_finial"/></joint>
+  <joint name="fix_tower_n_end_wall" type="fixed"><parent link="platform_base"/><child link="tower_n_end_wall"/></joint>
+  <joint name="fix_tower_n_end_windows" type="fixed"><parent link="platform_base"/><child link="tower_n_end_windows"/></joint>
+  <joint name="fix_tower_n_end_columns" type="fixed"><parent link="platform_base"/><child link="tower_n_end_columns"/></joint>
+  <joint name="fix_tower_n_end_band" type="fixed"><parent link="platform_base"/><child link="tower_n_end_band"/></joint>
+  <joint name="fix_tower_n_end_roof" type="fixed"><parent link="platform_base"/><child link="tower_n_end_roof"/></joint>
+  <joint name="fix_tower_n_end_finial" type="fixed"><parent link="platform_base"/><child link="tower_n_end_finial"/></joint>
+</robot>

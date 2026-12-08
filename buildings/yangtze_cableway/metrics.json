@@ -1,0 +1,31 @@
+{
+ "id": "yangtze_cableway",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [
+  "plan outline matches the map footprint poorly (IoU 0.09)",
+  "model top 133.9 m is far from the spec height 57.3 m"
+ ],
+ "metrics": {
+  "triangles": 9080,
+  "parts": 12,
+  "joints": 2,
+  "height_m": 133.94,
+  "spec_height_m": 57.3,
+  "storeys": 1,
+  "footprint_iou": 0.092,
+  "bounds": [
+   [
+    -518.44,
+    -287.89,
+    54.01
+   ],
+   [
+    518.52,
+    287.88,
+    133.94
+   ]
+  ]
+ }
+}

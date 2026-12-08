@@ -1,0 +1,3723 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-08T05:18:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 39874497,
+  "bounds": {
+    "minlat": 29.5662584,
+    "minlon": 106.5624446,
+    "maxlat": 29.5750626,
+    "maxlon": 106.5635587
+  },
+  "nodes": [
+    478367588,
+    479492934
+  ],
+  "geometry": [
+    { "lat": 29.5750626, "lon": 106.5635587 },
+    { "lat": 29.5662584, "lon": 106.5624446 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "3",
+    "name": "黄花园大桥",
+    "name:en": "Huanghuayuan Bridge of Jialing River",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 39874502,
+  "bounds": {
+    "minlat": 29.5658502,
+    "minlon": 106.5625491,
+    "maxlat": 29.5750504,
+    "maxlon": 106.5637015
+  },
+  "nodes": [
+    478367639,
+    478367647,
+    10752136327,
+    478367486
+  ],
+  "geometry": [
+    { "lat": 29.5658502, "lon": 106.5625491 },
+    { "lat": 29.5738910, "lon": 106.5635759 },
+    { "lat": 29.5747489, "lon": 106.5636795 },
+    { "lat": 29.5750504, "lon": 106.5637015 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "3",
+    "name": "黄花园大桥",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 42503645,
+  "bounds": {
+    "minlat": 29.5626241,
+    "minlon": 106.5959146,
+    "maxlat": 29.5638850,
+    "maxlon": 106.5963533
+  },
+  "nodes": [
+    654985111,
+    654985735
+  ],
+  "geometry": [
+    { "lat": 29.5626241, "lon": 106.5959146 },
+    { "lat": 29.5638850, "lon": 106.5963533 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 49182292,
+  "bounds": {
+    "minlat": 29.5429071,
+    "minlon": 106.5587341,
+    "maxlat": 29.5526801,
+    "maxlon": 106.5600166
+  },
+  "nodes": [
+    623894646,
+    623894622
+  ],
+  "geometry": [
+    { "lat": 29.5526801, "lon": 106.5587341 },
+    { "lat": 29.5429071, "lon": 106.5600166 }
+  ],
+  "tags": {
+    "alt_name": "石板坡长江大桥",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "layer": "2",
+    "name": "重庆长江大桥",
+    "name:en": "Chongqing Yangtze River Bridge",
+    "oneway": "yes",
+    "source": "Yahoo hires",
+    "wikidata": "Q653093"
+  }
+},
+{
+  "type": "way",
+  "id": 49182296,
+  "bounds": {
+    "minlat": 29.5429353,
+    "minlon": 106.5589568,
+    "maxlat": 29.5527123,
+    "maxlon": 106.5602509
+  },
+  "nodes": [
+    2828053543,
+    623894308
+  ],
+  "geometry": [
+    { "lat": 29.5429353, "lon": 106.5602509 },
+    { "lat": 29.5527123, "lon": 106.5589568 }
+  ],
+  "tags": {
+    "alt_name": "石板坡长江大桥",
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "4",
+    "layer": "2",
+    "name": "重庆长江大桥",
+    "name:en": "Chongqing Yangtze River Bridge",
+    "oneway": "yes",
+    "source": "Yahoo hires",
+    "wikidata": "Q653093"
+  }
+},
+{
+  "type": "way",
+  "id": 49182356,
+  "bounds": {
+    "minlat": 29.5532256,
+    "minlon": 106.5588442,
+    "maxlat": 29.5536878,
+    "maxlon": 106.5590318
+  },
+  "nodes": [
+    623894655,
+    623894658
+  ],
+  "geometry": [
+    { "lat": 29.5536878, "lon": 106.5590318 },
+    { "lat": 29.5532256, "lon": 106.5588442 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "1",
+    "name": "五纵线",
+    "oneway": "yes",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 49182359,
+  "bounds": {
+    "minlat": 29.5532272,
+    "minlon": 106.5590174,
+    "maxlat": 29.5536801,
+    "maxlon": 106.5592009
+  },
+  "nodes": [
+    623894313,
+    2435218300,
+    623894314
+  ],
+  "geometry": [
+    { "lat": 29.5532272, "lon": 106.5590174 },
+    { "lat": 29.5534747, "lon": 106.5591138 },
+    { "lat": 29.5536801, "lon": 106.5592009 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "2",
+    "layer": "1",
+    "name": "五纵线",
+    "oneway": "yes",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 49182407,
+  "bounds": {
+    "minlat": 29.5540578,
+    "minlon": 106.5593294,
+    "maxlat": 29.5542180,
+    "maxlon": 106.5604751
+  },
+  "nodes": [
+    623896228,
+    623896229,
+    623896230,
+    623896231,
+    2435218316,
+    623896233,
+    623895737
+  ],
+  "geometry": [
+    { "lat": 29.5541749, "lon": 106.5604751 },
+    { "lat": 29.5541950, "lon": 106.5602976 },
+    { "lat": 29.5542180, "lon": 106.5600937 },
+    { "lat": 29.5542014, "lon": 106.5598989 },
+    { "lat": 29.5541753, "lon": 106.5597305 },
+    { "lat": 29.5541491, "lon": 106.5596184 },
+    { "lat": 29.5540578, "lon": 106.5593294 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "2",
+    "name": "南区路",
+    "oneway": "yes",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 51328938,
+  "bounds": {
+    "minlat": 29.5419024,
+    "minlon": 106.5923123,
+    "maxlat": 29.5442546,
+    "maxlon": 106.5935783
+  },
+  "nodes": [
+    654979240,
+    654979246,
+    654979250,
+    654979253,
+    654979257
+  ],
+  "geometry": [
+    { "lat": 29.5442546, "lon": 106.5935783 },
+    { "lat": 29.5436852, "lon": 106.5933423 },
+    { "lat": 29.5431438, "lon": 106.5930955 },
+    { "lat": 29.5426398, "lon": 106.5928059 },
+    { "lat": 29.5419024, "lon": 106.5923123 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329053,
+  "bounds": {
+    "minlat": 29.5418184,
+    "minlon": 106.5924196,
+    "maxlat": 29.5442079,
+    "maxlon": 106.5937393
+  },
+  "nodes": [
+    654980403,
+    654980404,
+    654980405,
+    654980419
+  ],
+  "geometry": [
+    { "lat": 29.5418184, "lon": 106.5924196 },
+    { "lat": 29.5425838, "lon": 106.5929453 },
+    { "lat": 29.5431905, "lon": 106.5932994 },
+    { "lat": 29.5442079, "lon": 106.5937393 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329069,
+  "bounds": {
+    "minlat": 29.5470453,
+    "minlon": 106.5945117,
+    "maxlat": 29.5512173,
+    "maxlon": 106.5957456
+  },
+  "nodes": [
+    654981450,
+    654981453,
+    654981456,
+    654980866
+  ],
+  "geometry": [
+    { "lat": 29.5512173, "lon": 106.5957456 },
+    { "lat": 29.5499667, "lon": 106.5954130 },
+    { "lat": 29.5486880, "lon": 106.5950589 },
+    { "lat": 29.5470453, "lon": 106.5945117 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "桂花新村大桥",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329078,
+  "bounds": {
+    "minlat": 29.5469987,
+    "minlon": 106.5946727,
+    "maxlat": 29.5511800,
+    "maxlon": 106.5958850
+  },
+  "nodes": [
+    654981224,
+    654981769,
+    654981772,
+    654981774
+  ],
+  "geometry": [
+    { "lat": 29.5469987, "lon": 106.5946727 },
+    { "lat": 29.5486787, "lon": 106.5952306 },
+    { "lat": 29.5498360, "lon": 106.5955632 },
+    { "lat": 29.5511800, "lon": 106.5958850 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "桂花新村大桥",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329096,
+  "bounds": {
+    "minlat": 29.5522486,
+    "minlon": 106.5961613,
+    "maxlat": 29.5532426,
+    "maxlon": 106.5963142
+  },
+  "nodes": [
+    654982448,
+    5473007141,
+    654982449
+  ],
+  "geometry": [
+    { "lat": 29.5522486, "lon": 106.5961613 },
+    { "lat": 29.5526430, "lon": 106.5962329 },
+    { "lat": 29.5532426, "lon": 106.5963142 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329098,
+  "bounds": {
+    "minlat": 29.5522613,
+    "minlon": 106.5959978,
+    "maxlat": 29.5532146,
+    "maxlon": 106.5961747
+  },
+  "nodes": [
+    654982209,
+    5473007142,
+    654982206
+  ],
+  "geometry": [
+    { "lat": 29.5532146, "lon": 106.5961747 },
+    { "lat": 29.5526455, "lon": 106.5960814 },
+    { "lat": 29.5522613, "lon": 106.5959978 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329195,
+  "bounds": {
+    "minlat": 29.5554265,
+    "minlon": 106.5959937,
+    "maxlat": 29.5579465,
+    "maxlon": 106.5962820
+  },
+  "nodes": [
+    654984228,
+    5473007203,
+    5473007140,
+    654983995
+  ],
+  "geometry": [
+    { "lat": 29.5554265, "lon": 106.5962820 },
+    { "lat": 29.5566759, "lon": 106.5961702 },
+    { "lat": 29.5575290, "lon": 106.5960584 },
+    { "lat": 29.5579465, "lon": 106.5959937 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329251,
+  "bounds": {
+    "minlat": 29.5591257,
+    "minlon": 106.5957322,
+    "maxlat": 29.5602865,
+    "maxlon": 106.5958325
+  },
+  "nodes": [
+    654984000,
+    654984004
+  ],
+  "geometry": [
+    { "lat": 29.5591257, "lon": 106.5958325 },
+    { "lat": 29.5602865, "lon": 106.5957322 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329324,
+  "bounds": {
+    "minlat": 29.5591029,
+    "minlon": 106.5955417,
+    "maxlat": 29.5626522,
+    "maxlon": 106.5957778
+  },
+  "nodes": [
+    654985253,
+    654985256,
+    654985259,
+    5473007130,
+    654984989,
+    7830815555,
+    654984793
+  ],
+  "geometry": [
+    { "lat": 29.5626522, "lon": 106.5957778 },
+    { "lat": 29.5620223, "lon": 106.5956409 },
+    { "lat": 29.5612407, "lon": 106.5955444 },
+    { "lat": 29.5607647, "lon": 106.5955417 },
+    { "lat": 29.5602092, "lon": 106.5955675 },
+    { "lat": 29.5597515, "lon": 106.5955810 },
+    { "lat": 29.5591029, "lon": 106.5956688 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51329326,
+  "bounds": {
+    "minlat": 29.5626522,
+    "minlon": 106.5957778,
+    "maxlat": 29.5640519,
+    "maxlon": 106.5962782
+  },
+  "nodes": [
+    654985464,
+    654985253
+  ],
+  "geometry": [
+    { "lat": 29.5640519, "lon": 106.5962782 },
+    { "lat": 29.5626522, "lon": 106.5957778 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 51816117,
+  "bounds": {
+    "minlat": 29.5634478,
+    "minlon": 106.5668786,
+    "maxlat": 29.5638456,
+    "maxlon": 106.5674304
+  },
+  "nodes": [
+    7619295987,
+    5591579078
+  ],
+  "geometry": [
+    { "lat": 29.5638456, "lon": 106.5668786 },
+    { "lat": 29.5634478, "lon": 106.5674304 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "2",
+    "maxspeed": "75",
+    "monorail": "girder",
+    "name": "2号线",
+    "name:en": "Line 2",
+    "name:ja": "2号線",
+    "name:zh": "2号线",
+    "official_name": "重庆轨道交通2号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "monorail",
+    "railway:atc": "TD",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "2",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 82718500,
+  "bounds": {
+    "minlat": 29.5432083,
+    "minlon": 106.5819705,
+    "maxlat": 29.5433842,
+    "maxlon": 106.5834819
+  },
+  "nodes": [
+    963141738,
+    963141736
+  ],
+  "geometry": [
+    { "lat": 29.5432083, "lon": 106.5834819 },
+    { "lat": 29.5433842, "lon": 106.5819705 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "南坪东路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 129498052,
+  "bounds": {
+    "minlat": 29.5555592,
+    "minlon": 106.5791543,
+    "maxlat": 29.5606398,
+    "maxlon": 106.5897965
+  },
+  "nodes": [
+    1872567849,
+    1428673480
+  ],
+  "geometry": [
+    { "lat": 29.5606398, "lon": 106.5791543 },
+    { "lat": 29.5555592, "lon": 106.5897965 }
+  ],
+  "tags": {
+    "aerialway": "cable_car",
+    "aerialway:capacity": "1000",
+    "aerialway:duration": "3.6",
+    "aerialway:heating": "no",
+    "aerialway:occupancy": "80",
+    "historic": "yes",
+    "layer": "1",
+    "name": "长江索道",
+    "name:en": "Yangtze River Cableway",
+    "name:zh": "长江索道",
+    "start_date": "1987-10-24",
+    "wikidata": "Q21051796",
+    "wikipedia": "zh:長江索道"
+  }
+},
+{
+  "type": "way",
+  "id": 176330516,
+  "bounds": {
+    "minlat": 29.5657076,
+    "minlon": 106.5761088,
+    "maxlat": 29.5670496,
+    "maxlon": 106.5806439
+  },
+  "nodes": [
+    1868690846,
+    1868690849,
+    1868690853,
+    12103746625,
+    1868690860,
+    1868690865,
+    9212066313,
+    1868690866,
+    6294449388,
+    1868690872,
+    7759689077,
+    1868690870
+  ],
+  "geometry": [
+    { "lat": 29.5657076, "lon": 106.5761088 },
+    { "lat": 29.5659176, "lon": 106.5770467 },
+    { "lat": 29.5660320, "lon": 106.5776093 },
+    { "lat": 29.5660863, "lon": 106.5779114 },
+    { "lat": 29.5661610, "lon": 106.5781598 },
+    { "lat": 29.5664575, "lon": 106.5784911 },
+    { "lat": 29.5665235, "lon": 106.5786082 },
+    { "lat": 29.5665924, "lon": 106.5787298 },
+    { "lat": 29.5670340, "lon": 106.5799516 },
+    { "lat": 29.5670496, "lon": 106.5801488 },
+    { "lat": 29.5670355, "lon": 106.5803783 },
+    { "lat": 29.5669998, "lon": 106.5806439 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 176330524,
+  "bounds": {
+    "minlat": 29.5660027,
+    "minlon": 106.5773118,
+    "maxlat": 29.5663207,
+    "maxlon": 106.5790371
+  },
+  "nodes": [
+    733201339,
+    14246880227,
+    6294448782,
+    733200843,
+    6294448783,
+    733201229,
+    6294449391
+  ],
+  "geometry": [
+    { "lat": 29.5660027, "lon": 106.5790371 },
+    { "lat": 29.5660452, "lon": 106.5789504 },
+    { "lat": 29.5661596, "lon": 106.5787170 },
+    { "lat": 29.5663086, "lon": 106.5782274 },
+    { "lat": 29.5663207, "lon": 106.5779057 },
+    { "lat": 29.5662845, "lon": 106.5775964 },
+    { "lat": 29.5661954, "lon": 106.5773118 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "2",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 176330526,
+  "bounds": {
+    "minlat": 29.5643658,
+    "minlon": 106.5670726,
+    "maxlat": 29.5644885,
+    "maxlon": 106.5704411
+  },
+  "nodes": [
+    4592565192,
+    4592565193,
+    7570757842,
+    733200850,
+    1868690805,
+    7759689314
+  ],
+  "geometry": [
+    { "lat": 29.5643658, "lon": 106.5670726 },
+    { "lat": 29.5643981, "lon": 106.5684955 },
+    { "lat": 29.5643929, "lon": 106.5688157 },
+    { "lat": 29.5644790, "lon": 106.5693669 },
+    { "lat": 29.5644869, "lon": 106.5697962 },
+    { "lat": 29.5644885, "lon": 106.5704411 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 176330529,
+  "bounds": {
+    "minlat": 29.5592452,
+    "minlon": 106.5833256,
+    "maxlat": 29.5614360,
+    "maxlon": 106.5838881
+  },
+  "nodes": [
+    4100132604,
+    1868690776,
+    1868690779,
+    7756803341,
+    733201256,
+    13733640345,
+    733201196
+  ],
+  "geometry": [
+    { "lat": 29.5592452, "lon": 106.5833256 },
+    { "lat": 29.5600684, "lon": 106.5837439 },
+    { "lat": 29.5603580, "lon": 106.5838222 },
+    { "lat": 29.5607257, "lon": 106.5838881 },
+    { "lat": 29.5610449, "lon": 106.5838632 },
+    { "lat": 29.5611822, "lon": 106.5838338 },
+    { "lat": 29.5614360, "lon": 106.5837604 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "朝天门隧道",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 176330532,
+  "bounds": {
+    "minlat": 29.5592842,
+    "minlon": 106.5832516,
+    "maxlat": 29.5614106,
+    "maxlon": 106.5838173
+  },
+  "nodes": [
+    4100132606,
+    13733640346,
+    1868690785,
+    4592565197,
+    1868690781,
+    1868690778,
+    1868690775,
+    4100132605
+  ],
+  "geometry": [
+    { "lat": 29.5614106, "lon": 106.5836817 },
+    { "lat": 29.5611721, "lon": 106.5837622 },
+    { "lat": 29.5610502, "lon": 106.5837862 },
+    { "lat": 29.5607364, "lon": 106.5838173 },
+    { "lat": 29.5604886, "lon": 106.5837851 },
+    { "lat": 29.5603660, "lon": 106.5837513 },
+    { "lat": 29.5600926, "lon": 106.5836684 },
+    { "lat": 29.5592842, "lon": 106.5832516 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "朝天门隧道",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 230587101,
+  "bounds": {
+    "minlat": 29.5799483,
+    "minlon": 106.5629328,
+    "maxlat": 29.5805018,
+    "maxlon": 106.5639482
+  },
+  "nodes": [
+    2390765360,
+    6214570095,
+    10875008174,
+    2390765357,
+    10875008175,
+    2390765362,
+    8574330638,
+    8574330636,
+    8574330635,
+    2390765367
+  ],
+  "geometry": [
+    { "lat": 29.5799949, "lon": 106.5629328 },
+    { "lat": 29.5799642, "lon": 106.5630939 },
+    { "lat": 29.5799483, "lon": 106.5632239 },
+    { "lat": 29.5799617, "lon": 106.5633860 },
+    { "lat": 29.5800056, "lon": 106.5635134 },
+    { "lat": 29.5800598, "lon": 106.5636291 },
+    { "lat": 29.5801316, "lon": 106.5637196 },
+    { "lat": 29.5802167, "lon": 106.5637937 },
+    { "lat": 29.5803175, "lon": 106.5638570 },
+    { "lat": 29.5805018, "lon": 106.5639482 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "五江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 235468356,
+  "bounds": {
+    "minlat": 29.5431780,
+    "minlon": 106.5617538,
+    "maxlat": 29.5434526,
+    "maxlon": 106.5650782
+  },
+  "nodes": [
+    1420102675,
+    1420102638,
+    2435218074,
+    1420110480,
+    2435218044,
+    2435218033,
+    963135976,
+    963135975,
+    2435218065
+  ],
+  "geometry": [
+    { "lat": 29.5434526, "lon": 106.5617538 },
+    { "lat": 29.5433520, "lon": 106.5622530 },
+    { "lat": 29.5432665, "lon": 106.5627569 },
+    { "lat": 29.5432244, "lon": 106.5631715 },
+    { "lat": 29.5431939, "lon": 106.5636591 },
+    { "lat": 29.5431793, "lon": 106.5640358 },
+    { "lat": 29.5431780, "lon": 106.5643750 },
+    { "lat": 29.5431894, "lon": 106.5646091 },
+    { "lat": 29.5432432, "lon": 106.5650782 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "layer": "1",
+    "name": "南滨路",
+    "name:zh": "南滨路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 327734435,
+  "bounds": {
+    "minlat": 29.5595633,
+    "minlon": 106.5838228,
+    "maxlat": 29.5615203,
+    "maxlon": 106.5912736
+  },
+  "nodes": [
+    3345483010,
+    3345483008
+  ],
+  "geometry": [
+    { "lat": 29.5615203, "lon": 106.5838228 },
+    { "lat": 29.5595633, "lon": 106.5912736 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "东水门大桥",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "2",
+    "maxspeed": "100",
+    "name": "6号线",
+    "name:en": "Line 6",
+    "name:zh": "6号线",
+    "official_name": "重庆轨道交通6号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "6",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 327734436,
+  "bounds": {
+    "minlat": 29.5652711,
+    "minlon": 106.5731583,
+    "maxlat": 29.5726020,
+    "maxlon": 106.5764555
+  },
+  "nodes": [
+    3345483026,
+    13970823896,
+    11250893816,
+    3345483015
+  ],
+  "geometry": [
+    { "lat": 29.5726020, "lon": 106.5731583 },
+    { "lat": 29.5722876, "lon": 106.5733054 },
+    { "lat": 29.5717864, "lon": 106.5735297 },
+    { "lat": 29.5652711, "lon": 106.5764555 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "bridge:name": "千厮门大桥",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "2",
+    "maxspeed": "100",
+    "name": "6号线",
+    "name:en": "Line 6",
+    "name:zh": "6号线",
+    "official_name": "重庆轨道交通6号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "6",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 345984427,
+  "bounds": {
+    "minlat": 29.5655253,
+    "minlon": 106.5731443,
+    "maxlat": 29.5726034,
+    "maxlon": 106.5763201
+  },
+  "nodes": [
+    3525843287,
+    13733640386,
+    13725347643,
+    5359332815,
+    13733640378,
+    13733917822
+  ],
+  "geometry": [
+    { "lat": 29.5726034, "lon": 106.5731443 },
+    { "lat": 29.5723373, "lon": 106.5732699 },
+    { "lat": 29.5705761, "lon": 106.5740542 },
+    { "lat": 29.5698626, "lon": 106.5743757 },
+    { "lat": 29.5658245, "lon": 106.5761877 },
+    { "lat": 29.5655253, "lon": 106.5763201 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "4",
+    "name": "千厮门大桥",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 533423644,
+  "bounds": {
+    "minlat": 29.5596324,
+    "minlon": 106.5837495,
+    "maxlat": 29.5616198,
+    "maxlon": 106.5913012
+  },
+  "nodes": [
+    5175112268,
+    4592547286
+  ],
+  "geometry": [
+    { "lat": 29.5596324, "lon": 106.5913012 },
+    { "lat": 29.5616198, "lon": 106.5837495 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:structure": "suspension",
+    "highway": "primary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "3",
+    "maxspeed": "60",
+    "name": "东水门大桥",
+    "name:en": "Dongshuimen Bridge",
+    "name:zh": "东水门大桥",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 533423646,
+  "bounds": {
+    "minlat": 29.5615315,
+    "minlon": 106.5817991,
+    "maxlat": 29.5618247,
+    "maxlon": 106.5837280
+  },
+  "nodes": [
+    5175112336,
+    5175112275,
+    13646502017,
+    6294448779,
+    5175112250,
+    7527836117,
+    5175112333
+  ],
+  "geometry": [
+    { "lat": 29.5616686, "lon": 106.5817991 },
+    { "lat": 29.5617697, "lon": 106.5820346 },
+    { "lat": 29.5618088, "lon": 106.5821524 },
+    { "lat": 29.5618247, "lon": 106.5823521 },
+    { "lat": 29.5618213, "lon": 106.5825206 },
+    { "lat": 29.5617813, "lon": 106.5827383 },
+    { "lat": 29.5615315, "lon": 106.5837280 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:structure": "suspension",
+    "highway": "primary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "3",
+    "maxspeed": "60",
+    "name": "东水门大桥",
+    "name:en": "Dongshuimen Bridge",
+    "name:zh": "东水门大桥",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 534924935,
+  "bounds": {
+    "minlat": 29.5431358,
+    "minlon": 106.5819471,
+    "maxlat": 29.5433261,
+    "maxlon": 106.5834607
+  },
+  "nodes": [
+    5186526434,
+    6294449421
+  ],
+  "geometry": [
+    { "lat": 29.5433261, "lon": 106.5819471 },
+    { "lat": 29.5431358, "lon": 106.5834607 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "南坪东路",
+    "oneway": "yes",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 584370214,
+  "bounds": {
+    "minlat": 29.5604275,
+    "minlon": 106.5788146,
+    "maxlat": 29.5608904,
+    "maxlon": 106.5793840
+  },
+  "nodes": [
+    5585964074,
+    5585964075,
+    5585964076,
+    5585964077,
+    5585964074
+  ],
+  "geometry": [
+    { "lat": 29.5608904, "lon": 106.5789816 },
+    { "lat": 29.5606119, "lon": 106.5788146 },
+    { "lat": 29.5604275, "lon": 106.5792170 },
+    { "lat": 29.5607059, "lon": 106.5793840 },
+    { "lat": 29.5608904, "lon": 106.5789816 }
+  ],
+  "tags": {
+    "aerialway": "station",
+    "building": "transportation",
+    "name": "新华路",
+    "name:en": "Xinhua Road",
+    "name:zh": "新华路",
+    "public_transport": "station",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 584370215,
+  "bounds": {
+    "minlat": 29.5553988,
+    "minlon": 106.5896412,
+    "maxlat": 29.5557465,
+    "maxlon": 106.5899803
+  },
+  "nodes": [
+    5585964078,
+    5585964079,
+    5585964080,
+    13733878331,
+    13733878330,
+    5585964081,
+    13274659804,
+    5585964078
+  ],
+  "geometry": [
+    { "lat": 29.5557465, "lon": 106.5897738 },
+    { "lat": 29.5555068, "lon": 106.5896412 },
+    { "lat": 29.5553988, "lon": 106.5898966 },
+    { "lat": 29.5555496, "lon": 106.5899801 },
+    { "lat": 29.5555703, "lon": 106.5899312 },
+    { "lat": 29.5556591, "lon": 106.5899803 },
+    { "lat": 29.5557018, "lon": 106.5898794 },
+    { "lat": 29.5557465, "lon": 106.5897738 }
+  ],
+  "tags": {
+    "aerialway": "station",
+    "building": "transportation",
+    "name": "上新街",
+    "name:en": "Shangxin Street",
+    "name:zh": "上新街",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 657729269,
+  "bounds": {
+    "minlat": 29.5553945,
+    "minlon": 106.5958120,
+    "maxlat": 29.5579382,
+    "maxlon": 106.5960920
+  },
+  "nodes": [
+    654983626,
+    7226670406,
+    654983505
+  ],
+  "geometry": [
+    { "lat": 29.5579382, "lon": 106.5958120 },
+    { "lat": 29.5555587, "lon": 106.5960694 },
+    { "lat": 29.5553945, "lon": 106.5960920 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 671051479,
+  "bounds": {
+    "minlat": 29.5676523,
+    "minlon": 106.5902920,
+    "maxlat": 29.5701874,
+    "maxlon": 106.5906639
+  },
+  "nodes": [
+    5175111719,
+    5175112313,
+    5175112329
+  ],
+  "geometry": [
+    { "lat": 29.5676523, "lon": 106.5906639 },
+    { "lat": 29.5686810, "lon": 106.5905127 },
+    { "lat": 29.5701874, "lon": 106.5902920 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "name": "南滨路",
+    "name:en": "Nanbin Road",
+    "name:zh": "南滨路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 671051480,
+  "bounds": {
+    "minlat": 29.5676415,
+    "minlon": 106.5901849,
+    "maxlat": 29.5701698,
+    "maxlon": 106.5905651
+  },
+  "nodes": [
+    963135919,
+    963135924,
+    963135926
+  ],
+  "geometry": [
+    { "lat": 29.5701698, "lon": 106.5901849 },
+    { "lat": 29.5686203, "lon": 106.5904205 },
+    { "lat": 29.5676415, "lon": 106.5905651 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "1",
+    "name": "南滨路",
+    "name:en": "Nanbin Road",
+    "name:zh": "南滨路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 672167672,
+  "bounds": {
+    "minlat": 29.5650520,
+    "minlon": 106.5740101,
+    "maxlat": 29.5657076,
+    "maxlon": 106.5761088
+  },
+  "nodes": [
+    1868690836,
+    6294449386,
+    1868690846
+  ],
+  "geometry": [
+    { "lat": 29.5650520, "lon": 106.5740101 },
+    { "lat": 29.5653766, "lon": 106.5750644 },
+    { "lat": 29.5657076, "lon": 106.5761088 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 672167676,
+  "bounds": {
+    "minlat": 29.5669842,
+    "minlon": 106.5806439,
+    "maxlat": 29.5669998,
+    "maxlon": 106.5807080
+  },
+  "nodes": [
+    1868690870,
+    7646424123
+  ],
+  "geometry": [
+    { "lat": 29.5669998, "lon": 106.5806439 },
+    { "lat": 29.5669842, "lon": 106.5807080 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 672167677,
+  "bounds": {
+    "minlat": 29.5659119,
+    "minlon": 106.5773429,
+    "maxlat": 29.5662481,
+    "maxlon": 106.5789636
+  },
+  "nodes": [
+    1868690859,
+    1868690862,
+    6294449392,
+    12111594747,
+    6294449385,
+    1868690857,
+    1868690850
+  ],
+  "geometry": [
+    { "lat": 29.5661347, "lon": 106.5773429 },
+    { "lat": 29.5662249, "lon": 106.5776593 },
+    { "lat": 29.5662481, "lon": 106.5779788 },
+    { "lat": 29.5662230, "lon": 106.5782429 },
+    { "lat": 29.5661500, "lon": 106.5784776 },
+    { "lat": 29.5660716, "lon": 106.5786816 },
+    { "lat": 29.5659119, "lon": 106.5789636 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "2",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 672167678,
+  "bounds": {
+    "minlat": 29.5658221,
+    "minlon": 106.5762627,
+    "maxlat": 29.5661954,
+    "maxlon": 106.5773118
+  },
+  "nodes": [
+    6294449391,
+    733200957
+  ],
+  "geometry": [
+    { "lat": 29.5661954, "lon": 106.5773118 },
+    { "lat": 29.5658221, "lon": 106.5762627 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 672167680,
+  "bounds": {
+    "minlat": 29.5642090,
+    "minlon": 106.5661611,
+    "maxlat": 29.5645089,
+    "maxlon": 106.5688977
+  },
+  "nodes": [
+    6294449397,
+    4592565191,
+    733201117,
+    7619295965,
+    6294449396
+  ],
+  "geometry": [
+    { "lat": 29.5645089, "lon": 106.5688977 },
+    { "lat": 29.5644684, "lon": 106.5671971 },
+    { "lat": 29.5644483, "lon": 106.5667905 },
+    { "lat": 29.5643751, "lon": 106.5664934 },
+    { "lat": 29.5642090, "lon": 106.5661611 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "魁星桥",
+    "oneway": "yes",
+    "sidewalk": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 672167683,
+  "bounds": {
+    "minlat": 29.5645735,
+    "minlon": 106.5665237,
+    "maxlat": 29.5646503,
+    "maxlon": 106.5706420
+  },
+  "nodes": [
+    733201090,
+    13451904316,
+    4592565194,
+    6294449398,
+    7570757843,
+    733201081,
+    733200791,
+    6294449395
+  ],
+  "geometry": [
+    { "lat": 29.5645857, "lon": 106.5706420 },
+    { "lat": 29.5645788, "lon": 106.5697906 },
+    { "lat": 29.5645735, "lon": 106.5693773 },
+    { "lat": 29.5645754, "lon": 106.5693229 },
+    { "lat": 29.5646108, "lon": 106.5688312 },
+    { "lat": 29.5646111, "lon": 106.5682724 },
+    { "lat": 29.5646353, "lon": 106.5673759 },
+    { "lat": 29.5646503, "lon": 106.5665237 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 754858720,
+  "bounds": {
+    "minlat": 29.5671164,
+    "minlon": 106.5800941,
+    "maxlat": 29.5675971,
+    "maxlon": 106.5808478
+  },
+  "nodes": [
+    7527836171,
+    7759689091,
+    7759689092,
+    6294449390
+  ],
+  "geometry": [
+    { "lat": 29.5675971, "lon": 106.5808478 },
+    { "lat": 29.5674618, "lon": 106.5806735 },
+    { "lat": 29.5673069, "lon": 106.5804459 },
+    { "lat": 29.5671164, "lon": 106.5800941 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "朝千路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 754858727,
+  "bounds": {
+    "minlat": 29.5696159,
+    "minlon": 106.5832588,
+    "maxlat": 29.5699503,
+    "maxlon": 106.5833198
+  },
+  "nodes": [
+    13736859425,
+    13736859426,
+    7051571275
+  ],
+  "geometry": [
+    { "lat": 29.5699503, "lon": 106.5833198 },
+    { "lat": 29.5697709, "lon": 106.5832784 },
+    { "lat": 29.5696159, "lon": 106.5832588 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "朝天门码头观光缆车",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 754858728,
+  "bounds": {
+    "minlat": 29.5696159,
+    "minlon": 106.5832588,
+    "maxlat": 29.5699442,
+    "maxlon": 106.5833607
+  },
+  "nodes": [
+    13736859424,
+    13736859427,
+    7051571275
+  ],
+  "geometry": [
+    { "lat": 29.5699442, "lon": 106.5833607 },
+    { "lat": 29.5697645, "lon": 106.5833116 },
+    { "lat": 29.5696159, "lon": 106.5832588 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "朝天门码头观光缆车",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 774532924,
+  "bounds": {
+    "minlat": 29.5640519,
+    "minlon": 106.5962782,
+    "maxlat": 29.5661199,
+    "maxlon": 106.5971557
+  },
+  "nodes": [
+    7226655584,
+    7226655544,
+    530761720,
+    5473007222,
+    654985464
+  ],
+  "geometry": [
+    { "lat": 29.5661199, "lon": 106.5971557 },
+    { "lat": 29.5658694, "lon": 106.5970398 },
+    { "lat": 29.5656860, "lon": 106.5969549 },
+    { "lat": 29.5653913, "lon": 106.5968158 },
+    { "lat": 29.5640519, "lon": 106.5962782 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 775318792,
+  "bounds": {
+    "minlat": 29.5634781,
+    "minlon": 106.5669068,
+    "maxlat": 29.5638684,
+    "maxlon": 106.5674532
+  },
+  "nodes": [
+    7619295986,
+    7619295988
+  ],
+  "geometry": [
+    { "lat": 29.5634781, "lon": 106.5674532 },
+    { "lat": 29.5638684, "lon": 106.5669068 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "2",
+    "maxspeed": "75",
+    "monorail": "girder",
+    "name": "2号线",
+    "name:en": "Line 2",
+    "name:ja": "2号線",
+    "name:zh": "2号线",
+    "official_name": "重庆轨道交通2号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "monorail",
+    "railway:atc": "TD",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "2",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 782676527,
+  "bounds": {
+    "minlat": 29.5212672,
+    "minlon": 106.5745291,
+    "maxlat": 29.5420327,
+    "maxlon": 106.5864843
+  },
+  "nodes": [
+    7706138764,
+    6168960160,
+    7706138763,
+    6168960159,
+    7706138762,
+    5175082780,
+    7706138761,
+    6168960158,
+    5175082847,
+    7706138751,
+    10180121955,
+    7706138750,
+    5175082837,
+    7706138749,
+    6168960165,
+    6168960166,
+    6168960167,
+    6168960168,
+    7309070475,
+    7318760297,
+    7223643064,
+    7223643065,
+    10180121965,
+    7223643066,
+    7223643063,
+    7223643070,
+    10180121966,
+    5175082607,
+    10180121967,
+    6168960170,
+    10180065208
+  ],
+  "geometry": [
+    { "lat": 29.5420327, "lon": 106.5864843 },
+    { "lat": 29.5410471, "lon": 106.5850758 },
+    { "lat": 29.5407675, "lon": 106.5847053 },
+    { "lat": 29.5404551, "lon": 106.5843703 },
+    { "lat": 29.5401993, "lon": 106.5841392 },
+    { "lat": 29.5398973, "lon": 106.5839390 },
+    { "lat": 29.5395960, "lon": 106.5837715 },
+    { "lat": 29.5392250, "lon": 106.5836040 },
+    { "lat": 29.5388662, "lon": 106.5834908 },
+    { "lat": 29.5382797, "lon": 106.5834079 },
+    { "lat": 29.5374779, "lon": 106.5833428 },
+    { "lat": 29.5366781, "lon": 106.5832688 },
+    { "lat": 29.5361698, "lon": 106.5831944 },
+    { "lat": 29.5357163, "lon": 106.5830344 },
+    { "lat": 29.5353272, "lon": 106.5828685 },
+    { "lat": 29.5349270, "lon": 106.5826427 },
+    { "lat": 29.5342286, "lon": 106.5821510 },
+    { "lat": 29.5330253, "lon": 106.5812389 },
+    { "lat": 29.5322590, "lon": 106.5807736 },
+    { "lat": 29.5319854, "lon": 106.5806360 },
+    { "lat": 29.5308493, "lon": 106.5800518 },
+    { "lat": 29.5299281, "lon": 106.5795750 },
+    { "lat": 29.5291687, "lon": 106.5791868 },
+    { "lat": 29.5282891, "lon": 106.5787610 },
+    { "lat": 29.5276716, "lon": 106.5784560 },
+    { "lat": 29.5227748, "lon": 106.5760091 },
+    { "lat": 29.5224493, "lon": 106.5758247 },
+    { "lat": 29.5220950, "lon": 106.5755838 },
+    { "lat": 29.5218084, "lon": 106.5752921 },
+    { "lat": 29.5215132, "lon": 106.5749429 },
+    { "lat": 29.5212672, "lon": 106.5745291 }
+  ],
+  "tags": {
+    "alt_ref": "98",
+    "bridge": "yes",
+    "colour": "#A89968",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "环线",
+    "name:en": "Loop line",
+    "name:zh": "环线",
+    "name:zh-Hans": "环线",
+    "name:zh-Hant": "環線",
+    "official_name": "重庆轨道交通环线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "0",
+    "route_ref": "环",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 783584512,
+  "bounds": {
+    "minlat": 29.5211381,
+    "minlon": 106.5746252,
+    "maxlat": 29.5420034,
+    "maxlon": 106.5865300
+  },
+  "nodes": [
+    10180065207,
+    7318760288,
+    7318760289,
+    7318760290,
+    7318760291,
+    7318760292,
+    7318760293,
+    7318760294,
+    7318760295,
+    10180121964,
+    7318760296,
+    7706138748,
+    7706138752,
+    7706138753,
+    7706138754,
+    7706138755,
+    7706138756,
+    7706138757,
+    7706138758,
+    10180121956,
+    7706138759,
+    7706138760,
+    7706138765,
+    7706138766,
+    7706138767,
+    7706138768,
+    7706138769,
+    6168960162
+  ],
+  "geometry": [
+    { "lat": 29.5211381, "lon": 106.5746252 },
+    { "lat": 29.5214249, "lon": 106.5750837 },
+    { "lat": 29.5217673, "lon": 106.5755156 },
+    { "lat": 29.5220149, "lon": 106.5757758 },
+    { "lat": 29.5223085, "lon": 106.5760156 },
+    { "lat": 29.5226800, "lon": 106.5762433 },
+    { "lat": 29.5232354, "lon": 106.5765238 },
+    { "lat": 29.5274379, "lon": 106.5785403 },
+    { "lat": 29.5282361, "lon": 106.5789182 },
+    { "lat": 29.5291162, "lon": 106.5793504 },
+    { "lat": 29.5298746, "lon": 106.5797162 },
+    { "lat": 29.5319608, "lon": 106.5806785 },
+    { "lat": 29.5322644, "lon": 106.5808401 },
+    { "lat": 29.5330069, "lon": 106.5812776 },
+    { "lat": 29.5349395, "lon": 106.5827040 },
+    { "lat": 29.5353523, "lon": 106.5829720 },
+    { "lat": 29.5358214, "lon": 106.5831754 },
+    { "lat": 29.5361806, "lon": 106.5833296 },
+    { "lat": 29.5366630, "lon": 106.5834097 },
+    { "lat": 29.5374725, "lon": 106.5834909 },
+    { "lat": 29.5382828, "lon": 106.5835596 },
+    { "lat": 29.5387323, "lon": 106.5836100 },
+    { "lat": 29.5392522, "lon": 106.5837425 },
+    { "lat": 29.5398339, "lon": 106.5840105 },
+    { "lat": 29.5402547, "lon": 106.5842813 },
+    { "lat": 29.5407452, "lon": 106.5847619 },
+    { "lat": 29.5410157, "lon": 106.5851129 },
+    { "lat": 29.5420034, "lon": 106.5865300 }
+  ],
+  "tags": {
+    "alt_ref": "98",
+    "bridge": "yes",
+    "colour": "#A89968",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "环线",
+    "name:en": "Loop line",
+    "name:zh": "环线",
+    "name:zh-Hans": "环线",
+    "name:zh-Hant": "環線",
+    "official_name": "重庆轨道交通环线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "0",
+    "route_ref": "环",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 804790926,
+  "bounds": {
+    "minlat": 29.5595288,
+    "minlon": 106.5837280,
+    "maxlat": 29.5615315,
+    "maxlon": 106.5912644
+  },
+  "nodes": [
+    5175112333,
+    5175111712
+  ],
+  "geometry": [
+    { "lat": 29.5615315, "lon": 106.5837280 },
+    { "lat": 29.5595288, "lon": 106.5912644 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:structure": "suspension",
+    "highway": "primary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "3",
+    "maxspeed": "60",
+    "name": "东水门大桥",
+    "name:en": "Dongshuimen Bridge",
+    "name:zh": "东水门大桥",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 804790927,
+  "bounds": {
+    "minlat": 29.5616198,
+    "minlon": 106.5817624,
+    "maxlat": 29.5619263,
+    "maxlon": 106.5837495
+  },
+  "nodes": [
+    4592547286,
+    5175112247,
+    13646502018,
+    6294448781,
+    6294448780,
+    13732630556,
+    5175112290,
+    5175112235
+  ],
+  "geometry": [
+    { "lat": 29.5616198, "lon": 106.5837495 },
+    { "lat": 29.5618670, "lon": 106.5827775 },
+    { "lat": 29.5619103, "lon": 106.5825762 },
+    { "lat": 29.5619263, "lon": 106.5823578 },
+    { "lat": 29.5619074, "lon": 106.5822182 },
+    { "lat": 29.5618822, "lon": 106.5821276 },
+    { "lat": 29.5618501, "lon": 106.5820125 },
+    { "lat": 29.5617474, "lon": 106.5817624 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:structure": "suspension",
+    "highway": "primary",
+    "horse": "no",
+    "lanes": "2",
+    "layer": "3",
+    "maxspeed": "60",
+    "name": "东水门大桥",
+    "name:en": "Dongshuimen Bridge",
+    "name:zh": "东水门大桥",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 804790928,
+  "bounds": {
+    "minlat": 29.5652628,
+    "minlon": 106.5732332,
+    "maxlat": 29.5726303,
+    "maxlon": 106.5765429
+  },
+  "nodes": [
+    7527836126,
+    7527836123,
+    3525843283,
+    13733640384,
+    13733640385,
+    3525843282
+  ],
+  "geometry": [
+    { "lat": 29.5652628, "lon": 106.5765429 },
+    { "lat": 29.5658514, "lon": 106.5762709 },
+    { "lat": 29.5698996, "lon": 106.5744743 },
+    { "lat": 29.5706007, "lon": 106.5741524 },
+    { "lat": 29.5723675, "lon": 106.5733591 },
+    { "lat": 29.5726303, "lon": 106.5732332 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "4",
+    "name": "千厮门大桥",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 804790944,
+  "bounds": {
+    "minlat": 29.5658221,
+    "minlon": 106.5762627,
+    "maxlat": 29.5671164,
+    "maxlon": 106.5800941
+  },
+  "nodes": [
+    6294449390,
+    1868690873,
+    733201327,
+    12103746626,
+    1868690864,
+    1868690863,
+    13733301306,
+    733200957
+  ],
+  "geometry": [
+    { "lat": 29.5671164, "lon": 106.5800941 },
+    { "lat": 29.5670692, "lon": 106.5799078 },
+    { "lat": 29.5666599, "lon": 106.5787828 },
+    { "lat": 29.5665441, "lon": 106.5783716 },
+    { "lat": 29.5663885, "lon": 106.5777523 },
+    { "lat": 29.5662475, "lon": 106.5772488 },
+    { "lat": 29.5660788, "lon": 106.5767637 },
+    { "lat": 29.5658221, "lon": 106.5762627 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 804790947,
+  "bounds": {
+    "minlat": 29.5669998,
+    "minlon": 106.5805535,
+    "maxlat": 29.5675597,
+    "maxlon": 106.5816349
+  },
+  "nodes": [
+    7759689088,
+    8796326234,
+    7759689087,
+    8796326233,
+    7759689086,
+    7759689085,
+    7759689084,
+    7759689083,
+    7759689082,
+    14214589395,
+    7759689081,
+    14214589394,
+    7759689080,
+    14214589393,
+    7527836163,
+    7527836164,
+    14214589392,
+    7635964484,
+    7527836165,
+    7759689078,
+    1868690870
+  ],
+  "geometry": [
+    { "lat": 29.5673160, "lon": 106.5816349 },
+    { "lat": 29.5672924, "lon": 106.5815454 },
+    { "lat": 29.5672877, "lon": 106.5814920 },
+    { "lat": 29.5672941, "lon": 106.5814304 },
+    { "lat": 29.5673117, "lon": 106.5813760 },
+    { "lat": 29.5673345, "lon": 106.5813341 },
+    { "lat": 29.5673706, "lon": 106.5813019 },
+    { "lat": 29.5674886, "lon": 106.5812237 },
+    { "lat": 29.5675288, "lon": 106.5811869 },
+    { "lat": 29.5675500, "lon": 106.5811467 },
+    { "lat": 29.5675597, "lon": 106.5810921 },
+    { "lat": 29.5675551, "lon": 106.5810246 },
+    { "lat": 29.5675345, "lon": 106.5809530 },
+    { "lat": 29.5675048, "lon": 106.5808937 },
+    { "lat": 29.5674377, "lon": 106.5807996 },
+    { "lat": 29.5672364, "lon": 106.5805876 },
+    { "lat": 29.5671934, "lon": 106.5805613 },
+    { "lat": 29.5671495, "lon": 106.5805535 },
+    { "lat": 29.5671100, "lon": 106.5805599 },
+    { "lat": 29.5670754, "lon": 106.5805754 },
+    { "lat": 29.5669998, "lon": 106.5806439 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "信义街",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 813604281,
+  "bounds": {
+    "minlat": 29.5415571,
+    "minlon": 106.5692497,
+    "maxlat": 29.5418003,
+    "maxlon": 106.5704344
+  },
+  "nodes": [
+    7599855138,
+    7599855143,
+    12731474626,
+    12731474628,
+    7599855144,
+    7601419164,
+    7599855142
+  ],
+  "geometry": [
+    { "lat": 29.5418003, "lon": 106.5704344 },
+    { "lat": 29.5417912, "lon": 106.5697346 },
+    { "lat": 29.5417748, "lon": 106.5696180 },
+    { "lat": 29.5417394, "lon": 106.5695083 },
+    { "lat": 29.5416823, "lon": 106.5693940 },
+    { "lat": 29.5416188, "lon": 106.5693089 },
+    { "lat": 29.5415571, "lon": 106.5692497 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "福红路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 813604283,
+  "bounds": {
+    "minlat": 29.5415038,
+    "minlon": 106.5693131,
+    "maxlat": 29.5417317,
+    "maxlon": 106.5704262
+  },
+  "nodes": [
+    7599855146,
+    7601419165,
+    12731474629,
+    7599855148,
+    12731474627,
+    7599855147,
+    2552160114
+  ],
+  "geometry": [
+    { "lat": 29.5415038, "lon": 106.5693131 },
+    { "lat": 29.5415636, "lon": 106.5693695 },
+    { "lat": 29.5416196, "lon": 106.5694484 },
+    { "lat": 29.5416677, "lon": 106.5695457 },
+    { "lat": 29.5416954, "lon": 106.5696448 },
+    { "lat": 29.5417081, "lon": 106.5697306 },
+    { "lat": 29.5417317, "lon": 106.5704262 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "1",
+    "name": "福红路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 815816609,
+  "bounds": {
+    "minlat": 29.5634939,
+    "minlon": 106.5388113,
+    "maxlat": 29.5693373,
+    "maxlon": 106.5665319
+  },
+  "nodes": [
+    7619295989,
+    7619295985,
+    13996472346,
+    7619295984,
+    13996472349,
+    13996472348,
+    7619295983,
+    7619295982,
+    7619295981,
+    7619295979,
+    7619295978,
+    7619295980,
+    13996472350,
+    13996472353,
+    7619295977,
+    13996472355,
+    7691923872,
+    13996472357,
+    7619295976,
+    7619295975,
+    13996472358,
+    7619295974,
+    13996472360,
+    7619295973,
+    13996472361,
+    7619295972,
+    7619295950,
+    7619295949,
+    7619295948,
+    13996472366,
+    13996472365,
+    7619295946,
+    7619295945,
+    7619295944,
+    7691923874,
+    7619295941,
+    7619295940,
+    7619295939,
+    7619295938,
+    7619295937,
+    13996472367,
+    7619295936,
+    7619295935,
+    7619295930,
+    7619295929,
+    7619295927,
+    13996472370,
+    13996472371,
+    7619295925,
+    7619295924,
+    7619295923,
+    13996472374,
+    7619295922,
+    7619295921,
+    7619295920,
+    13996472378,
+    13996472379,
+    13996472380,
+    7619295918,
+    7619295917,
+    7691923876,
+    7619295916,
+    7619295915,
+    13996472396,
+    13996472395,
+    13996472394,
+    7619295914,
+    13996472393,
+    13996472392,
+    7619295913,
+    7619295912,
+    13996472391,
+    7619295911,
+    13996472390,
+    7619295910,
+    13996472389,
+    7619295906,
+    13996472398,
+    7619295902,
+    7619295903,
+    13996472399,
+    13996472400,
+    13996475401,
+    13996475402,
+    13996475406,
+    7619295901,
+    13996475407,
+    7619295897,
+    7619295896,
+    7619295893,
+    7619295892
+  ],
+  "geometry": [
+    { "lat": 29.5641337, "lon": 106.5665319 },
+    { "lat": 29.5642533, "lon": 106.5663642 },
+    { "lat": 29.5644667, "lon": 106.5660591 },
+    { "lat": 29.5645834, "lon": 106.5658734 },
+    { "lat": 29.5646429, "lon": 106.5657628 },
+    { "lat": 29.5646983, "lon": 106.5656535 },
+    { "lat": 29.5647537, "lon": 106.5655361 },
+    { "lat": 29.5648353, "lon": 106.5653303 },
+    { "lat": 29.5649601, "lon": 106.5649682 },
+    { "lat": 29.5651299, "lon": 106.5644552 },
+    { "lat": 29.5652115, "lon": 106.5642131 },
+    { "lat": 29.5653486, "lon": 106.5637719 },
+    { "lat": 29.5654215, "lon": 106.5635285 },
+    { "lat": 29.5658484, "lon": 106.5620942 },
+    { "lat": 29.5659219, "lon": 106.5618508 },
+    { "lat": 29.5660234, "lon": 106.5615296 },
+    { "lat": 29.5661319, "lon": 106.5612090 },
+    { "lat": 29.5662468, "lon": 106.5608932 },
+    { "lat": 29.5663681, "lon": 106.5605814 },
+    { "lat": 29.5664958, "lon": 106.5602689 },
+    { "lat": 29.5666288, "lon": 106.5599638 },
+    { "lat": 29.5667682, "lon": 106.5596607 },
+    { "lat": 29.5669157, "lon": 106.5593590 },
+    { "lat": 29.5670668, "lon": 106.5590646 },
+    { "lat": 29.5672243, "lon": 106.5587723 },
+    { "lat": 29.5673468, "lon": 106.5585550 },
+    { "lat": 29.5680338, "lon": 106.5573393 },
+    { "lat": 29.5682828, "lon": 106.5568860 },
+    { "lat": 29.5683820, "lon": 106.5566748 },
+    { "lat": 29.5684351, "lon": 106.5565467 },
+    { "lat": 29.5684840, "lon": 106.5564166 },
+    { "lat": 29.5685284, "lon": 106.5562885 },
+    { "lat": 29.5686153, "lon": 106.5559821 },
+    { "lat": 29.5687150, "lon": 106.5555462 },
+    { "lat": 29.5688748, "lon": 106.5548160 },
+    { "lat": 29.5690638, "lon": 106.5539537 },
+    { "lat": 29.5691128, "lon": 106.5537331 },
+    { "lat": 29.5691524, "lon": 106.5535319 },
+    { "lat": 29.5691839, "lon": 106.5533488 },
+    { "lat": 29.5692043, "lon": 106.5531832 },
+    { "lat": 29.5692201, "lon": 106.5530182 },
+    { "lat": 29.5692300, "lon": 106.5528513 },
+    { "lat": 29.5692341, "lon": 106.5526863 },
+    { "lat": 29.5692329, "lon": 106.5525173 },
+    { "lat": 29.5692250, "lon": 106.5523534 },
+    { "lat": 29.5692043, "lon": 106.5521043 },
+    { "lat": 29.5691606, "lon": 106.5517378 },
+    { "lat": 29.5691396, "lon": 106.5515742 },
+    { "lat": 29.5690801, "lon": 106.5510428 },
+    { "lat": 29.5690632, "lon": 106.5507779 },
+    { "lat": 29.5690638, "lon": 106.5505499 },
+    { "lat": 29.5690824, "lon": 106.5502254 },
+    { "lat": 29.5691355, "lon": 106.5497527 },
+    { "lat": 29.5692792, "lon": 106.5486012 },
+    { "lat": 29.5693151, "lon": 106.5482922 },
+    { "lat": 29.5693297, "lon": 106.5481071 },
+    { "lat": 29.5693350, "lon": 106.5479214 },
+    { "lat": 29.5693373, "lon": 106.5477329 },
+    { "lat": 29.5693326, "lon": 106.5475458 },
+    { "lat": 29.5693128, "lon": 106.5472361 },
+    { "lat": 29.5692527, "lon": 106.5464327 },
+    { "lat": 29.5692002, "lon": 106.5457541 },
+    { "lat": 29.5691787, "lon": 106.5454960 },
+    { "lat": 29.5691521, "lon": 106.5452700 },
+    { "lat": 29.5691169, "lon": 106.5450456 },
+    { "lat": 29.5690731, "lon": 106.5448232 },
+    { "lat": 29.5690209, "lon": 106.5446033 },
+    { "lat": 29.5689603, "lon": 106.5443861 },
+    { "lat": 29.5688915, "lon": 106.5441723 },
+    { "lat": 29.5688146, "lon": 106.5439621 },
+    { "lat": 29.5687297, "lon": 106.5437560 },
+    { "lat": 29.5686370, "lon": 106.5435544 },
+    { "lat": 29.5685368, "lon": 106.5433577 },
+    { "lat": 29.5684290, "lon": 106.5431662 },
+    { "lat": 29.5683141, "lon": 106.5429804 },
+    { "lat": 29.5681922, "lon": 106.5428005 },
+    { "lat": 29.5680635, "lon": 106.5426270 },
+    { "lat": 29.5679090, "lon": 106.5424379 },
+    { "lat": 29.5660345, "lon": 106.5401436 },
+    { "lat": 29.5659062, "lon": 106.5399975 },
+    { "lat": 29.5658350, "lon": 106.5399264 },
+    { "lat": 29.5657615, "lon": 106.5398627 },
+    { "lat": 29.5656845, "lon": 106.5398050 },
+    { "lat": 29.5656029, "lon": 106.5397527 },
+    { "lat": 29.5655218, "lon": 106.5397091 },
+    { "lat": 29.5653509, "lon": 106.5396360 },
+    { "lat": 29.5649485, "lon": 106.5394791 },
+    { "lat": 29.5646055, "lon": 106.5393430 },
+    { "lat": 29.5643221, "lon": 106.5392163 },
+    { "lat": 29.5639904, "lon": 106.5390549 },
+    { "lat": 29.5634939, "lon": 106.5388113 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "2",
+    "maxspeed": "75",
+    "monorail": "girder",
+    "name": "2号线",
+    "name:en": "Line 2",
+    "name:ja": "2号線",
+    "name:zh": "2号线",
+    "official_name": "重庆轨道交通2号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "monorail",
+    "railway:atc": "TD",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "2",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 815816610,
+  "bounds": {
+    "minlat": 29.5634816,
+    "minlon": 106.5388468,
+    "maxlat": 29.5693041,
+    "maxlon": 106.5665020
+  },
+  "nodes": [
+    661045151,
+    13996475405,
+    13996475404,
+    661045150,
+    13996475403,
+    7619295899,
+    661045147,
+    661045146,
+    13996472397,
+    661045145,
+    13996472387,
+    661045144,
+    13996472386,
+    7619295907,
+    13996472385,
+    661045143,
+    13996472388,
+    661045141,
+    13996472384,
+    7619295908,
+    13996472383,
+    13996472382,
+    13996472381,
+    7619295909,
+    661044867,
+    7691923877,
+    661044865,
+    661044864,
+    13996472377,
+    13996472376,
+    13996472375,
+    7619295919,
+    661044863,
+    5324215606,
+    13996472373,
+    7619295926,
+    661044862,
+    661044861,
+    13996472372,
+    13996472369,
+    661044860,
+    7619295928,
+    661044859,
+    5324215605,
+    661044858,
+    7619295934,
+    13996472368,
+    7619295933,
+    7619295932,
+    7619295931,
+    1866825538,
+    7691923875,
+    7619295943,
+    5324215601,
+    661044856,
+    13996472364,
+    13996472363,
+    7619295947,
+    6610732971,
+    7619295953,
+    7619295954,
+    13996472362,
+    7619295955,
+    7619295956,
+    7619295957,
+    13996472359,
+    7619295958,
+    7619295959,
+    13996472356,
+    7691923873,
+    13996472354,
+    7619295960,
+    13996472352,
+    7619295961,
+    13996472351,
+    7619295962,
+    7619295963,
+    7619295964,
+    7619295966,
+    7619295967,
+    13996472347,
+    7619295968,
+    13996472345,
+    7619295969,
+    7619295990
+  ],
+  "geometry": [
+    { "lat": 29.5634816, "lon": 106.5388468 },
+    { "lat": 29.5654489, "lon": 106.5398131 },
+    { "lat": 29.5656974, "lon": 106.5399425 },
+    { "lat": 29.5658140, "lon": 106.5400182 },
+    { "lat": 29.5658779, "lon": 106.5400655 },
+    { "lat": 29.5659382, "lon": 106.5401182 },
+    { "lat": 29.5660432, "lon": 106.5402187 },
+    { "lat": 29.5662316, "lon": 106.5404407 },
+    { "lat": 29.5678539, "lon": 106.5424255 },
+    { "lat": 29.5680673, "lon": 106.5426937 },
+    { "lat": 29.5681898, "lon": 106.5428610 },
+    { "lat": 29.5683060, "lon": 106.5430342 },
+    { "lat": 29.5684155, "lon": 106.5432129 },
+    { "lat": 29.5685183, "lon": 106.5433968 },
+    { "lat": 29.5686142, "lon": 106.5435857 },
+    { "lat": 29.5687030, "lon": 106.5437791 },
+    { "lat": 29.5687844, "lon": 106.5439767 },
+    { "lat": 29.5688585, "lon": 106.5441783 },
+    { "lat": 29.5689250, "lon": 106.5443835 },
+    { "lat": 29.5689838, "lon": 106.5445917 },
+    { "lat": 29.5690348, "lon": 106.5448026 },
+    { "lat": 29.5690778, "lon": 106.5450158 },
+    { "lat": 29.5691129, "lon": 106.5452310 },
+    { "lat": 29.5691399, "lon": 106.5454477 },
+    { "lat": 29.5691714, "lon": 106.5458065 },
+    { "lat": 29.5692177, "lon": 106.5464361 },
+    { "lat": 29.5692761, "lon": 106.5471992 },
+    { "lat": 29.5692996, "lon": 106.5475877 },
+    { "lat": 29.5693041, "lon": 106.5477517 },
+    { "lat": 29.5693023, "lon": 106.5479167 },
+    { "lat": 29.5692953, "lon": 106.5480830 },
+    { "lat": 29.5692848, "lon": 106.5482473 },
+    { "lat": 29.5692414, "lon": 106.5486353 },
+    { "lat": 29.5691008, "lon": 106.5497620 },
+    { "lat": 29.5690480, "lon": 106.5502321 },
+    { "lat": 29.5690305, "lon": 106.5505332 },
+    { "lat": 29.5690305, "lon": 106.5507967 },
+    { "lat": 29.5690474, "lon": 106.5510777 },
+    { "lat": 29.5691052, "lon": 106.5515678 },
+    { "lat": 29.5691250, "lon": 106.5517234 },
+    { "lat": 29.5691714, "lon": 106.5521120 },
+    { "lat": 29.5691930, "lon": 106.5523784 },
+    { "lat": 29.5692002, "lon": 106.5525348 },
+    { "lat": 29.5692002, "lon": 106.5526937 },
+    { "lat": 29.5691973, "lon": 106.5528499 },
+    { "lat": 29.5691880, "lon": 106.5530068 },
+    { "lat": 29.5691722, "lon": 106.5531638 },
+    { "lat": 29.5691518, "lon": 106.5533200 },
+    { "lat": 29.5691198, "lon": 106.5535198 },
+    { "lat": 29.5690754, "lon": 106.5537424 },
+    { "lat": 29.5690276, "lon": 106.5539617 },
+    { "lat": 29.5688421, "lon": 106.5548039 },
+    { "lat": 29.5686864, "lon": 106.5555228 },
+    { "lat": 29.5685797, "lon": 106.5559807 },
+    { "lat": 29.5684922, "lon": 106.5562905 },
+    { "lat": 29.5684502, "lon": 106.5564086 },
+    { "lat": 29.5684053, "lon": 106.5565272 },
+    { "lat": 29.5683587, "lon": 106.5566419 },
+    { "lat": 29.5682502, "lon": 106.5568739 },
+    { "lat": 29.5680006, "lon": 106.5573286 },
+    { "lat": 29.5673193, "lon": 106.5585329 },
+    { "lat": 29.5671957, "lon": 106.5587521 },
+    { "lat": 29.5670394, "lon": 106.5590418 },
+    { "lat": 29.5668866, "lon": 106.5593402 },
+    { "lat": 29.5667402, "lon": 106.5596393 },
+    { "lat": 29.5665996, "lon": 106.5599450 },
+    { "lat": 29.5664655, "lon": 106.5602528 },
+    { "lat": 29.5663383, "lon": 106.5605640 },
+    { "lat": 29.5662164, "lon": 106.5608764 },
+    { "lat": 29.5661010, "lon": 106.5611943 },
+    { "lat": 29.5659931, "lon": 106.5615155 },
+    { "lat": 29.5658898, "lon": 106.5618387 },
+    { "lat": 29.5658158, "lon": 106.5620808 },
+    { "lat": 29.5653906, "lon": 106.5635157 },
+    { "lat": 29.5653165, "lon": 106.5637612 },
+    { "lat": 29.5651794, "lon": 106.5641990 },
+    { "lat": 29.5650995, "lon": 106.5644424 },
+    { "lat": 29.5649374, "lon": 106.5649279 },
+    { "lat": 29.5647998, "lon": 106.5653316 },
+    { "lat": 29.5647070, "lon": 106.5655489 },
+    { "lat": 29.5646411, "lon": 106.5656883 },
+    { "lat": 29.5645705, "lon": 106.5658218 },
+    { "lat": 29.5644381, "lon": 106.5660390 },
+    { "lat": 29.5642136, "lon": 106.5663622 },
+    { "lat": 29.5641139, "lon": 106.5665020 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "electrified": "rail",
+    "frequency": "0",
+    "layer": "2",
+    "maxspeed": "75",
+    "monorail": "girder",
+    "name": "2号线",
+    "name:en": "Line 2",
+    "name:ja": "2号線",
+    "name:zh": "2号线",
+    "official_name": "重庆轨道交通2号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "monorail",
+    "railway:atc": "TD",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "2",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 831047009,
+  "bounds": {
+    "minlat": 29.5651127,
+    "minlon": 106.5739720,
+    "maxlat": 29.5658221,
+    "maxlon": 106.5762627
+  },
+  "nodes": [
+    733200957,
+    733201313,
+    1868690837
+  ],
+  "geometry": [
+    { "lat": 29.5658221, "lon": 106.5762627 },
+    { "lat": 29.5654369, "lon": 106.5750384 },
+    { "lat": 29.5651127, "lon": 106.5739720 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 831047010,
+  "bounds": {
+    "minlat": 29.5657076,
+    "minlon": 106.5761088,
+    "maxlat": 29.5661347,
+    "maxlon": 106.5773429
+  },
+  "nodes": [
+    1868690846,
+    1868690859
+  ],
+  "geometry": [
+    { "lat": 29.5657076, "lon": 106.5761088 },
+    { "lat": 29.5661347, "lon": 106.5773429 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "2",
+    "layer": "1",
+    "name": "嘉陵江滨江路",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 878019566,
+  "bounds": {
+    "minlat": 29.5420500,
+    "minlon": 106.5630816,
+    "maxlat": 29.5528218,
+    "maxlon": 106.5652427
+  },
+  "nodes": [
+    5186526655,
+    13956661550,
+    13956664207,
+    13956664213,
+    13956661551,
+    8169006375
+  ],
+  "geometry": [
+    { "lat": 29.5528218, "lon": 106.5630816 },
+    { "lat": 29.5521297, "lon": 106.5632354 },
+    { "lat": 29.5457142, "lon": 106.5645171 },
+    { "lat": 29.5426837, "lon": 106.5651225 },
+    { "lat": 29.5425065, "lon": 106.5651579 },
+    { "lat": 29.5420500, "lon": 106.5652427 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "5",
+    "maxspeed": "100",
+    "name": "10号线",
+    "name:en": "Line 10",
+    "name:zh": "10号线",
+    "name:zh-Hans": "10号线",
+    "name:zh-Hant": "10號線",
+    "official_name": "重庆轨道交通10号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "10",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 1134456893,
+  "bounds": {
+    "minlat": 29.5420673,
+    "minlon": 106.5631888,
+    "maxlat": 29.5528376,
+    "maxlon": 106.5653564
+  },
+  "nodes": [
+    10576237997,
+    13956661552,
+    13956664209,
+    13956664204,
+    13956661549,
+    10576238001
+  ],
+  "geometry": [
+    { "lat": 29.5420673, "lon": 106.5653564 },
+    { "lat": 29.5425235, "lon": 106.5652585 },
+    { "lat": 29.5430197, "lon": 106.5651594 },
+    { "lat": 29.5460500, "lon": 106.5645540 },
+    { "lat": 29.5522604, "lon": 106.5633132 },
+    { "lat": 29.5528376, "lon": 106.5631888 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "5",
+    "maxspeed": "100",
+    "name": "10号线",
+    "name:en": "Line 10",
+    "name:zh": "10号线",
+    "name:zh-Hans": "10号线",
+    "name:zh-Hant": "10號線",
+    "official_name": "重庆轨道交通10号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "10",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 1156518216,
+  "bounds": {
+    "minlat": 29.5794670,
+    "minlon": 106.5679569,
+    "maxlat": 29.5794681,
+    "maxlon": 106.5688317
+  },
+  "nodes": [
+    10755254218,
+    12768322982
+  ],
+  "geometry": [
+    { "lat": 29.5794681, "lon": 106.5688317 },
+    { "lat": 29.5794670, "lon": 106.5679569 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "residential",
+    "layer": "1",
+    "name": "庆云路",
+    "name:en": "Qingyun Road",
+    "name:zh": "庆云路"
+  }
+},
+{
+  "type": "way",
+  "id": 1214317361,
+  "bounds": {
+    "minlat": 29.5652857,
+    "minlon": 106.5732030,
+    "maxlat": 29.5726209,
+    "maxlon": 106.5765013
+  },
+  "nodes": [
+    11250893802,
+    11250893805,
+    13970823895,
+    11250893806
+  ],
+  "geometry": [
+    { "lat": 29.5652857, "lon": 106.5765013 },
+    { "lat": 29.5718029, "lon": 106.5735742 },
+    { "lat": 29.5723951, "lon": 106.5733095 },
+    { "lat": 29.5726209, "lon": 106.5732030 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "bridge:name": "千厮门大桥",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "2",
+    "maxspeed": "100",
+    "name": "6号线",
+    "name:en": "Line 6",
+    "name:zh": "6号线",
+    "official_name": "重庆轨道交通6号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "6",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 1214317363,
+  "bounds": {
+    "minlat": 29.5595459,
+    "minlon": 106.5838420,
+    "maxlat": 29.5615715,
+    "maxlon": 106.5915436
+  },
+  "nodes": [
+    11250893821,
+    11250893819
+  ],
+  "geometry": [
+    { "lat": 29.5595459, "lon": 106.5915436 },
+    { "lat": 29.5615715, "lon": 106.5838420 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "bridge:name": "东水门大桥",
+    "electrified": "contact_line",
+    "frequency": "0",
+    "gauge": "1435",
+    "layer": "2",
+    "maxspeed": "100",
+    "name": "6号线",
+    "name:en": "Line 6",
+    "name:zh": "6号线",
+    "official_name": "重庆轨道交通6号线",
+    "operator": "重庆轨道交通运营",
+    "operator:wikidata": "Q136485962",
+    "railway": "subway",
+    "railway:ato": "sto",
+    "railway:cbtc": "RF",
+    "railway:preferred_direction": "forward",
+    "ref": "6",
+    "usage": "main",
+    "voltage": "1500"
+  }
+},
+{
+  "type": "way",
+  "id": 1255686315,
+  "bounds": {
+    "minlat": 29.5594730,
+    "minlon": 106.5837558,
+    "maxlat": 29.5616719,
+    "maxlon": 106.5913184
+  },
+  "nodes": [
+    11672944437,
+    11672944438,
+    11672944439,
+    13733640335,
+    13733640334,
+    11672944440,
+    11672944437
+  ],
+  "geometry": [
+    { "lat": 29.5616719, "lon": 106.5838303 },
+    { "lat": 29.5614569, "lon": 106.5837558 },
+    { "lat": 29.5594730, "lon": 106.5912438 },
+    { "lat": 29.5594911, "lon": 106.5912501 },
+    { "lat": 29.5596679, "lon": 106.5913114 },
+    { "lat": 29.5596880, "lon": 106.5913184 },
+    { "lat": 29.5616719, "lon": 106.5838303 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "东水门长江大桥",
+    "name:en": "Dongshuimen Bridge",
+    "wikidata": "Q17001296"
+  }
+},
+{
+  "type": "way",
+  "id": 1255686316,
+  "bounds": {
+    "minlat": 29.5430317,
+    "minlon": 106.5586058,
+    "maxlat": 29.5527164,
+    "maxlon": 106.5603498
+  },
+  "nodes": [
+    11672944441,
+    11672944442,
+    13987604232,
+    11672944443,
+    11672944444,
+    11672944441
+  ],
+  "geometry": [
+    { "lat": 29.5430317, "lon": 106.5598851 },
+    { "lat": 29.5430788, "lon": 106.5603498 },
+    { "lat": 29.5491625, "lon": 106.5595423 },
+    { "lat": 29.5527164, "lon": 106.5590705 },
+    { "lat": 29.5526693, "lon": 106.5586058 },
+    { "lat": 29.5430317, "lon": 106.5598851 }
+  ],
+  "tags": {
+    "alt_name": "石板坡长江大桥",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "重庆长江大桥"
+  }
+},
+{
+  "type": "way",
+  "id": 1257167362,
+  "bounds": {
+    "minlat": 29.5651671,
+    "minlon": 106.5732560,
+    "maxlat": 29.5720634,
+    "maxlon": 106.5767139
+  },
+  "nodes": [
+    11687965434,
+    11687965445,
+    11687965446,
+    11687965435,
+    13017509985,
+    11687965436,
+    11687965437,
+    11687965438,
+    11687965439,
+    11687965440,
+    11687965441,
+    11687965444,
+    11687965443,
+    13017509984,
+    11687965434
+  ],
+  "geometry": [
+    { "lat": 29.5718457, "lon": 106.5733010 },
+    { "lat": 29.5719122, "lon": 106.5732560 },
+    { "lat": 29.5720634, "lon": 106.5736942 },
+    { "lat": 29.5719739, "lon": 106.5737327 },
+    { "lat": 29.5713350, "lon": 106.5740192 },
+    { "lat": 29.5709634, "lon": 106.5741782 },
+    { "lat": 29.5699152, "lon": 106.5745413 },
+    { "lat": 29.5659596, "lon": 106.5763120 },
+    { "lat": 29.5652824, "lon": 106.5767139 },
+    { "lat": 29.5651671, "lon": 106.5763751 },
+    { "lat": 29.5654357, "lon": 106.5762747 },
+    { "lat": 29.5696558, "lon": 106.5743867 },
+    { "lat": 29.5707241, "lon": 106.5738172 },
+    { "lat": 29.5712148, "lon": 106.5735818 },
+    { "lat": 29.5718457, "lon": 106.5733010 }
+  ],
+  "tags": {
+    "bridge:structure": "cable-stayed",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "千厮门嘉陵江大桥"
+  }
+},
+{
+  "type": "way",
+  "id": 1257167363,
+  "bounds": {
+    "minlat": 29.5655031,
+    "minlon": 106.5621512,
+    "maxlat": 29.5750698,
+    "maxlon": 106.5638490
+  },
+  "nodes": [
+    11687965448,
+    11687965449,
+    13026863144,
+    478367588,
+    478367486,
+    10752136326,
+    13026863145,
+    13026863146,
+    13026863147,
+    11687965450,
+    11222847353,
+    11687965451,
+    13026863129,
+    13026863130,
+    13026863131,
+    13026863132,
+    13026863133,
+    13026863134,
+    11687965448
+  ],
+  "geometry": [
+    { "lat": 29.5658757, "lon": 106.5622816 },
+    { "lat": 29.5750698, "lon": 106.5634589 },
+    { "lat": 29.5750682, "lon": 106.5634814 },
+    { "lat": 29.5750626, "lon": 106.5635587 },
+    { "lat": 29.5750504, "lon": 106.5637015 },
+    { "lat": 29.5750422, "lon": 106.5637860 },
+    { "lat": 29.5750352, "lon": 106.5638242 },
+    { "lat": 29.5750317, "lon": 106.5638490 },
+    { "lat": 29.5738758, "lon": 106.5637015 },
+    { "lat": 29.5738817, "lon": 106.5636444 },
+    { "lat": 29.5716495, "lon": 106.5633613 },
+    { "lat": 29.5658449, "lon": 106.5626252 },
+    { "lat": 29.5656956, "lon": 106.5626487 },
+    { "lat": 29.5655720, "lon": 106.5627319 },
+    { "lat": 29.5655031, "lon": 106.5626581 },
+    { "lat": 29.5655521, "lon": 106.5622504 },
+    { "lat": 29.5656175, "lon": 106.5621512 },
+    { "lat": 29.5657108, "lon": 106.5622289 },
+    { "lat": 29.5658757, "lon": 106.5622816 }
+  ],
+  "tags": {
+    "layer": "3",
+    "man_made": "bridge",
+    "name": "黄花园嘉陵江大桥",
+    "wikidata": "Q67931638",
+    "wikipedia": "zh:黃花園嘉陵江大橋"
+  }
+},
+{
+  "type": "way",
+  "id": 1283276315,
+  "bounds": {
+    "minlat": 29.5685884,
+    "minlon": 106.5984020,
+    "maxlat": 29.5687615,
+    "maxlon": 106.5984744
+  },
+  "nodes": [
+    530759029,
+    11907166506
+  ],
+  "geometry": [
+    { "lat": 29.5685884, "lon": 106.5984020 },
+    { "lat": 29.5687615, "lon": 106.5984744 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1283276317,
+  "bounds": {
+    "minlat": 29.5686245,
+    "minlon": 106.5982267,
+    "maxlat": 29.5687985,
+    "maxlon": 106.5982991
+  },
+  "nodes": [
+    11907166507,
+    530761716
+  ],
+  "geometry": [
+    { "lat": 29.5687985, "lon": 106.5982991 },
+    { "lat": 29.5686245, "lon": 106.5982267 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1297385297,
+  "bounds": {
+    "minlat": 29.5420396,
+    "minlon": 106.5630189,
+    "maxlat": 29.5528481,
+    "maxlon": 106.5654147
+  },
+  "nodes": [
+    12020469614,
+    12020469617,
+    12020469616,
+    12020469615,
+    12020469614
+  ],
+  "geometry": [
+    { "lat": 29.5528134, "lon": 106.5630189 },
+    { "lat": 29.5420396, "lon": 106.5651866 },
+    { "lat": 29.5420744, "lon": 106.5654147 },
+    { "lat": 29.5528481, "lon": 106.5632469 },
+    { "lat": 29.5528134, "lon": 106.5630189 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "南纪门轨道大桥"
+  }
+},
+{
+  "type": "way",
+  "id": 1304014868,
+  "bounds": {
+    "minlat": 29.5536841,
+    "minlon": 106.5584857,
+    "maxlat": 29.5540578,
+    "maxlon": 106.5593294
+  },
+  "nodes": [
+    623895737,
+    623895740
+  ],
+  "geometry": [
+    { "lat": 29.5540578, "lon": 106.5593294 },
+    { "lat": 29.5536841, "lon": 106.5584857 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "secondary",
+    "layer": "2",
+    "name": "南区路",
+    "oneway": "yes",
+    "source": "Yahoo hires"
+  }
+},
+{
+  "type": "way",
+  "id": 1416554081,
+  "bounds": {
+    "minlat": 29.5652548,
+    "minlon": 106.5736540,
+    "maxlat": 29.5725289,
+    "maxlon": 106.5766962
+  },
+  "nodes": [
+    13017510002,
+    13017510001,
+    13017510000,
+    13017509999,
+    13017509998,
+    13017509997,
+    13017509996,
+    13017509995,
+    13733640380,
+    13017509994,
+    13017509993,
+    13017509992,
+    13017509989,
+    13017509988,
+    13017509987,
+    13017509986,
+    13020906279
+  ],
+  "geometry": [
+    { "lat": 29.5725289, "lon": 106.5739557 },
+    { "lat": 29.5724399, "lon": 106.5738009 },
+    { "lat": 29.5723886, "lon": 106.5737370 },
+    { "lat": 29.5723260, "lon": 106.5736940 },
+    { "lat": 29.5722593, "lon": 106.5736678 },
+    { "lat": 29.5721940, "lon": 106.5736540 },
+    { "lat": 29.5721262, "lon": 106.5736581 },
+    { "lat": 29.5720446, "lon": 106.5736780 },
+    { "lat": 29.5716554, "lon": 106.5738594 },
+    { "lat": 29.5713323, "lon": 106.5740046 },
+    { "lat": 29.5709533, "lon": 106.5741682 },
+    { "lat": 29.5698983, "lon": 106.5745305 },
+    { "lat": 29.5659535, "lon": 106.5762950 },
+    { "lat": 29.5655799, "lon": 106.5765218 },
+    { "lat": 29.5654083, "lon": 106.5766221 },
+    { "lat": 29.5652992, "lon": 106.5766746 },
+    { "lat": 29.5652548, "lon": 106.5766962 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "4",
+    "name": "千厮门大桥"
+  }
+},
+{
+  "type": "way",
+  "id": 1416554082,
+  "bounds": {
+    "minlat": 29.5652159,
+    "minlon": 106.5736072,
+    "maxlat": 29.5711946,
+    "maxlon": 106.5763662
+  },
+  "nodes": [
+    13020906254,
+    13733640379,
+    13733640377,
+    13017510005,
+    14132902249,
+    13017510004,
+    13161323566
+  ],
+  "geometry": [
+    { "lat": 29.5652159, "lon": 106.5763662 },
+    { "lat": 29.5654397, "lon": 106.5762924 },
+    { "lat": 29.5696639, "lon": 106.5744090 },
+    { "lat": 29.5699224, "lon": 106.5742786 },
+    { "lat": 29.5699751, "lon": 106.5742493 },
+    { "lat": 29.5708022, "lon": 106.5737902 },
+    { "lat": 29.5711946, "lon": 106.5736072 }
+  ],
+  "tags": {
+    "access": "no",
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "4",
+    "name": "千厮门大桥",
+    "note": "In 2025-09 the western sidewalk over the bridge was blocked."
+  }
+},
+{
+  "type": "way",
+  "id": 1486738398,
+  "bounds": {
+    "minlat": 29.5671872,
+    "minlon": 106.5977873,
+    "maxlat": 29.5678654,
+    "maxlon": 106.5980882
+  },
+  "nodes": [
+    530759027,
+    530759028
+  ],
+  "geometry": [
+    { "lat": 29.5671872, "lon": 106.5977873 },
+    { "lat": 29.5678654, "lon": 106.5980882 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1486738400,
+  "bounds": {
+    "minlat": 29.5672383,
+    "minlon": 106.5976293,
+    "maxlat": 29.5679142,
+    "maxlon": 106.5979406
+  },
+  "nodes": [
+    530761717,
+    530761719
+  ],
+  "geometry": [
+    { "lat": 29.5679142, "lon": 106.5979406 },
+    { "lat": 29.5672383, "lon": 106.5976293 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "包茂高速",
+    "oneway": "yes",
+    "ref": "G65",
+    "source": "Yahoo hires",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1486764999,
+  "bounds": {
+    "minlat": 29.5777236,
+    "minlon": 106.6009480,
+    "maxlat": 29.5778449,
+    "maxlon": 106.6015649
+  },
+  "nodes": [
+    13628855227,
+    13628855226,
+    13629049494
+  ],
+  "geometry": [
+    { "lat": 29.5778449, "lon": 106.6009480 },
+    { "lat": 29.5777691, "lon": 106.6013235 },
+    { "lat": 29.5777236, "lon": 106.6015649 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "footway",
+    "layer": "1",
+    "name": "指月峰步道",
+    "name:en": "Zhiyue Peak Trail",
+    "name:zh": "指月峰步道",
+    "surface": "sett"
+  }
+},
+{
+  "type": "way",
+  "id": 1499776086,
+  "bounds": {
+    "minlat": 29.5596679,
+    "minlon": 106.5820722,
+    "maxlat": 29.5621750,
+    "maxlon": 106.5913114
+  },
+  "nodes": [
+    13733640334,
+    13733640312,
+    13733640333,
+    13733640332,
+    13733640331,
+    13733640330,
+    13733640329
+  ],
+  "geometry": [
+    { "lat": 29.5596679, "lon": 106.5913114 },
+    { "lat": 29.5597175, "lon": 106.5911243 },
+    { "lat": 29.5616482, "lon": 106.5838473 },
+    { "lat": 29.5618727, "lon": 106.5831893 },
+    { "lat": 29.5620930, "lon": 106.5822941 },
+    { "lat": 29.5621252, "lon": 106.5821554 },
+    { "lat": 29.5621750, "lon": 106.5820722 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "3",
+    "name": "东水门大桥",
+    "name:en": "Dongshuimen Bridge",
+    "name:zh": "东水门大桥"
+  }
+},
+{
+  "type": "way",
+  "id": 1499776090,
+  "bounds": {
+    "minlat": 29.5594911,
+    "minlon": 106.5818240,
+    "maxlat": 29.5616885,
+    "maxlon": 106.5912501
+  },
+  "nodes": [
+    13733640341,
+    13733640340,
+    13733640339,
+    13733640338,
+    13733640347,
+    13733640337,
+    13733640336,
+    13733640335
+  ],
+  "geometry": [
+    { "lat": 29.5615385, "lon": 106.5818240 },
+    { "lat": 29.5616484, "lon": 106.5820904 },
+    { "lat": 29.5616836, "lon": 106.5823561 },
+    { "lat": 29.5616885, "lon": 106.5825764 },
+    { "lat": 29.5615668, "lon": 106.5830815 },
+    { "lat": 29.5615273, "lon": 106.5832566 },
+    { "lat": 29.5614872, "lon": 106.5837119 },
+    { "lat": 29.5594911, "lon": 106.5912501 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "layer": "3",
+    "name": "东水门大桥",
+    "name:en": "Dongshuimen Bridge",
+    "name:zh": "东水门大桥"
+  }
+},
+{
+  "type": "way",
+  "id": 1499800768,
+  "bounds": {
+    "minlat": 29.5652301,
+    "minlon": 106.5763201,
+    "maxlat": 29.5655253,
+    "maxlon": 106.5764359
+  },
+  "nodes": [
+    13733917822,
+    3525843277
+  ],
+  "geometry": [
+    { "lat": 29.5655253, "lon": 106.5763201 },
+    { "lat": 29.5652301, "lon": 106.5764359 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "primary",
+    "lanes": "3",
+    "layer": "4",
+    "name": "千厮门大桥",
+    "oneway": "yes",
+    "placement": "transition"
+  }
+},
+{
+  "type": "way",
+  "id": 1499802147,
+  "bounds": {
+    "minlat": 29.5555000,
+    "minlon": 106.5791173,
+    "maxlat": 29.5605806,
+    "maxlon": 106.5897595
+  },
+  "nodes": [
+    13733878333,
+    13733878332
+  ],
+  "geometry": [
+    { "lat": 29.5605806, "lon": 106.5791173 },
+    { "lat": 29.5555000, "lon": 106.5897595 }
+  ],
+  "tags": {
+    "aerialway": "cable_car",
+    "aerialway:capacity": "1000",
+    "aerialway:duration": "3.6",
+    "aerialway:heating": "no",
+    "aerialway:occupancy": "80",
+    "historic": "yes",
+    "layer": "1",
+    "name": "长江索道",
+    "name:en": "Yangtze River Cableway",
+    "name:zh": "长江索道",
+    "start_date": "1987-10-24",
+    "wikidata": "Q21051796",
+    "wikipedia": "zh:長江索道"
+  }
+},
+{
+  "type": "way",
+  "id": 1500157007,
+  "bounds": {
+    "minlat": 29.5687583,
+    "minlon": 106.5818474,
+    "maxlat": 29.5692053,
+    "maxlon": 106.5822368
+  },
+  "nodes": [
+    13736843832,
+    13736843833
+  ],
+  "geometry": [
+    { "lat": 29.5692053, "lon": 106.5818474 },
+    { "lat": 29.5687583, "lon": 106.5822368 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "重庆港朝天门客运设施",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1500157008,
+  "bounds": {
+    "minlat": 29.5688442,
+    "minlon": 106.5819582,
+    "maxlat": 29.5692807,
+    "maxlon": 106.5823475
+  },
+  "nodes": [
+    13736843834,
+    13736843835
+  ],
+  "geometry": [
+    { "lat": 29.5692807, "lon": 106.5819582 },
+    { "lat": 29.5688442, "lon": 106.5823475 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "重庆港朝天门客运设施",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1500157009,
+  "bounds": {
+    "minlat": 29.5688991,
+    "minlon": 106.5820333,
+    "maxlat": 29.5693383,
+    "maxlon": 106.5824258
+  },
+  "nodes": [
+    13736843836,
+    13736843837
+  ],
+  "geometry": [
+    { "lat": 29.5693383, "lon": 106.5820333 },
+    { "lat": 29.5688991, "lon": 106.5824258 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "重庆港朝天门客运设施",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1500157010,
+  "bounds": {
+    "minlat": 29.5689783,
+    "minlon": 106.5821442,
+    "maxlat": 29.5694090,
+    "maxlon": 106.5825328
+  },
+  "nodes": [
+    13736843838,
+    13736843839
+  ],
+  "geometry": [
+    { "lat": 29.5694090, "lon": 106.5821442 },
+    { "lat": 29.5689783, "lon": 106.5825328 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "重庆港朝天门客运设施",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1500158811,
+  "bounds": {
+    "minlat": 29.5694568,
+    "minlon": 106.5832206,
+    "maxlat": 29.5696159,
+    "maxlon": 106.5832588
+  },
+  "nodes": [
+    7051571275,
+    13736859428
+  ],
+  "geometry": [
+    { "lat": 29.5696159, "lon": 106.5832588 },
+    { "lat": 29.5694568, "lon": 106.5832206 }
+  ],
+  "tags": {
+    "abandoned": "funicular",
+    "abandoned:railway": "funicular",
+    "bridge": "yes",
+    "layer": "1",
+    "name": "朝天门码头观光缆车",
+    "railway": "abandoned",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1504290471,
+  "bounds": {
+    "minlat": 29.5694605,
+    "minlon": 106.5832006,
+    "maxlat": 29.5705402,
+    "maxlon": 106.5834634
+  },
+  "nodes": [
+    7051571272,
+    13736859425,
+    13765630252
+  ],
+  "geometry": [
+    { "lat": 29.5705402, "lon": 106.5834634 },
+    { "lat": 29.5699503, "lon": 106.5833198 },
+    { "lat": 29.5694605, "lon": 106.5832006 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "disused": "funicular",
+    "disused:railway": "funicular",
+    "layer": "1",
+    "name": "朝天门码头观光缆车",
+    "railway": "disused",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1504290472,
+  "bounds": {
+    "minlat": 29.5694531,
+    "minlon": 106.5832414,
+    "maxlat": 29.5705343,
+    "maxlon": 106.5835039
+  },
+  "nodes": [
+    7051571274,
+    13736859424,
+    13765630251
+  ],
+  "geometry": [
+    { "lat": 29.5705343, "lon": 106.5835039 },
+    { "lat": 29.5699442, "lon": 106.5833607 },
+    { "lat": 29.5694531, "lon": 106.5832414 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "disused": "funicular",
+    "disused:railway": "funicular",
+    "layer": "1",
+    "name": "朝天门码头观光缆车",
+    "railway": "disused",
+    "railway:traffic_mode": "passenger"
+  }
+},
+{
+  "type": "way",
+  "id": 1527185283,
+  "bounds": {
+    "minlat": 29.5640182,
+    "minlon": 106.5621067,
+    "maxlat": 29.5641859,
+    "maxlon": 106.5621291
+  },
+  "nodes": [
+    478367575,
+    13968729968,
+    7646424109
+  ],
+  "geometry": [
+    { "lat": 29.5641859, "lon": 106.5621291 },
+    { "lat": 29.5641180, "lon": 106.5621201 },
+    { "lat": 29.5640182, "lon": 106.5621067 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "3",
+    "name": "黄花园大桥",
+    "name:en": "Huanghuayuan Bridge of Jialing River",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1531447154,
+  "bounds": {
+    "minlat": 29.5641285,
+    "minlon": 106.5623266,
+    "maxlat": 29.5658502,
+    "maxlon": 106.5625491
+  },
+  "nodes": [
+    478367638,
+    478367639
+  ],
+  "geometry": [
+    { "lat": 29.5641285, "lon": 106.5623266 },
+    { "lat": 29.5658502, "lon": 106.5625491 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "3",
+    "name": "黄花园大桥",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1531447205,
+  "bounds": {
+    "minlat": 29.5641859,
+    "minlon": 106.5621291,
+    "maxlat": 29.5662584,
+    "maxlon": 106.5624446
+  },
+  "nodes": [
+    479492934,
+    478367575
+  ],
+  "geometry": [
+    { "lat": 29.5662584, "lon": 106.5624446 },
+    { "lat": 29.5641859, "lon": 106.5621291 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk",
+    "lanes": "3",
+    "layer": "3",
+    "name": "黄花园大桥",
+    "name:en": "Huanghuayuan Bridge of Jialing River",
+    "oneway": "yes"
+  }
+}
+
+  ]
+}

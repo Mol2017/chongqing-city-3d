@@ -1,0 +1,193 @@
+<robot name="w412612151">
+  <link name="mass_podium">
+    <visual>
+      <geometry><mesh filename="meshes/mass_podium.obj"/></geometry>
+      <material name="mass_podium_mat"><color rgba="0.667 0.651 0.612 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.220 0.337 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_piers">
+    <visual>
+      <geometry><mesh filename="meshes/podium_piers.obj"/></geometry>
+      <material name="podium_piers_mat"><color rgba="0.561 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_fascia">
+    <visual>
+      <geometry><mesh filename="meshes/podium_fascia.obj"/></geometry>
+      <material name="podium_fascia_mat"><color rgba="0.561 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_bands">
+    <visual>
+      <geometry><mesh filename="meshes/podium_bands.obj"/></geometry>
+      <material name="podium_bands_mat"><color rgba="0.220 0.337 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_floor_bands">
+    <visual>
+      <geometry><mesh filename="meshes/podium_floor_bands.obj"/></geometry>
+      <material name="podium_floor_bands_mat"><color rgba="0.561 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/podium_parapet.obj"/></geometry>
+      <material name="podium_parapet_mat"><color rgba="0.667 0.651 0.612 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_roof">
+    <visual>
+      <geometry><mesh filename="meshes/podium_roof.obj"/></geometry>
+      <material name="podium_roof_mat"><color rgba="0.435 0.455 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main.obj"/></geometry>
+      <material name="canopy_main_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main_columns">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main_columns.obj"/></geometry>
+      <material name="canopy_main_columns_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_drum">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_drum.obj"/></geometry>
+      <material name="door_main_drum_mat"><color rgba="0.220 0.337 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_head">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_head.obj"/></geometry>
+      <material name="door_main_head_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main">
+    <visual>
+      <geometry><mesh filename="meshes/door_main.obj"/></geometry>
+      <material name="door_main_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_tower">
+    <visual>
+      <geometry><mesh filename="meshes/mass_tower.obj"/></geometry>
+      <material name="mass_tower_mat"><color rgba="0.180 0.282 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass.obj"/></geometry>
+      <material name="tower_glass_mat"><color rgba="0.329 0.502 0.624 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_fins.obj"/></geometry>
+      <material name="tower_fins_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="belt_mech">
+    <visual>
+      <geometry><mesh filename="meshes/belt_mech.obj"/></geometry>
+      <material name="belt_mech_mat"><color rgba="0.231 0.251 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="belt_mech_trim">
+    <visual>
+      <geometry><mesh filename="meshes/belt_mech_trim.obj"/></geometry>
+      <material name="belt_mech_trim_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_lobby_glass">
+    <visual>
+      <geometry><mesh filename="meshes/sky_lobby_glass.obj"/></geometry>
+      <material name="sky_lobby_glass_mat"><color rgba="0.498 0.651 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_lobby_glass_trim">
+    <visual>
+      <geometry><mesh filename="meshes/sky_lobby_glass_trim.obj"/></geometry>
+      <material name="sky_lobby_glass_trim_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof.obj"/></geometry>
+      <material name="tower_roof_mat"><color rgba="0.435 0.455 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_fins">
+    <visual>
+      <geometry><mesh filename="meshes/crown_fins.obj"/></geometry>
+      <material name="crown_fins_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="core_top">
+    <visual>
+      <geometry><mesh filename="meshes/core_top.obj"/></geometry>
+      <material name="core_top_mat"><color rgba="0.231 0.251 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="core_top_louvres">
+    <visual>
+      <geometry><mesh filename="meshes/core_top_louvres.obj"/></geometry>
+      <material name="core_top_louvres_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="helipad">
+    <visual>
+      <geometry><mesh filename="meshes/helipad.obj"/></geometry>
+      <material name="helipad_mat"><color rgba="0.365 0.384 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="helipad_struts">
+    <visual>
+      <geometry><mesh filename="meshes/helipad_struts.obj"/></geometry>
+      <material name="helipad_struts_mat"><color rgba="0.365 0.384 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="helipad_mark">
+    <visual>
+      <geometry><mesh filename="meshes/helipad_mark.obj"/></geometry>
+      <material name="helipad_mark_mat"><color rgba="0.910 0.824 0.290 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_glass" type="fixed"><parent link="mass_podium"/><child link="podium_glass"/></joint>
+  <joint name="fix_podium_piers" type="fixed"><parent link="mass_podium"/><child link="podium_piers"/></joint>
+  <joint name="fix_podium_fascia" type="fixed"><parent link="mass_podium"/><child link="podium_fascia"/></joint>
+  <joint name="fix_podium_bands" type="fixed"><parent link="mass_podium"/><child link="podium_bands"/></joint>
+  <joint name="fix_podium_floor_bands" type="fixed"><parent link="mass_podium"/><child link="podium_floor_bands"/></joint>
+  <joint name="fix_podium_parapet" type="fixed"><parent link="mass_podium"/><child link="podium_parapet"/></joint>
+  <joint name="fix_podium_roof" type="fixed"><parent link="mass_podium"/><child link="podium_roof"/></joint>
+  <joint name="fix_canopy_main" type="fixed"><parent link="mass_podium"/><child link="canopy_main"/></joint>
+  <joint name="fix_canopy_main_columns" type="fixed"><parent link="mass_podium"/><child link="canopy_main_columns"/></joint>
+  <joint name="fix_door_main_drum" type="fixed"><parent link="mass_podium"/><child link="door_main_drum"/></joint>
+  <joint name="fix_door_main_head" type="fixed"><parent link="mass_podium"/><child link="door_main_head"/></joint>
+  <joint name="door_main_spin" type="continuous">
+    <parent link="mass_podium"/><child link="door_main"/>
+    <origin xyz="41.737266961300904 -26.851173823349896 0.0"/><axis xyz="0.0 0.0 1.0"/>
+  </joint>
+  <joint name="fix_mass_tower" type="fixed"><parent link="mass_podium"/><child link="mass_tower"/></joint>
+  <joint name="fix_tower_glass" type="fixed"><parent link="mass_podium"/><child link="tower_glass"/></joint>
+  <joint name="fix_tower_fins" type="fixed"><parent link="mass_podium"/><child link="tower_fins"/></joint>
+  <joint name="fix_belt_mech" type="fixed"><parent link="mass_podium"/><child link="belt_mech"/></joint>
+  <joint name="fix_belt_mech_trim" type="fixed"><parent link="mass_podium"/><child link="belt_mech_trim"/></joint>
+  <joint name="fix_sky_lobby_glass" type="fixed"><parent link="mass_podium"/><child link="sky_lobby_glass"/></joint>
+  <joint name="fix_sky_lobby_glass_trim" type="fixed"><parent link="mass_podium"/><child link="sky_lobby_glass_trim"/></joint>
+  <joint name="fix_tower_roof" type="fixed"><parent link="mass_podium"/><child link="tower_roof"/></joint>
+  <joint name="fix_crown_fins" type="fixed"><parent link="mass_podium"/><child link="crown_fins"/></joint>
+  <joint name="fix_core_top" type="fixed"><parent link="mass_podium"/><child link="core_top"/></joint>
+  <joint name="fix_core_top_louvres" type="fixed"><parent link="mass_podium"/><child link="core_top_louvres"/></joint>
+  <joint name="fix_helipad" type="fixed"><parent link="mass_podium"/><child link="helipad"/></joint>
+  <joint name="fix_helipad_struts" type="fixed"><parent link="mass_podium"/><child link="helipad_struts"/></joint>
+  <joint name="fix_helipad_mark" type="fixed"><parent link="mass_podium"/><child link="helipad_mark"/></joint>
+</robot>

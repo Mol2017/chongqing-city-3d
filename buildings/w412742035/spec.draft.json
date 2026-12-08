@@ -1,0 +1,168 @@
+{
+ "id": "w412742035",
+ "name": "Sheraton Chongqing Hotel",
+ "name_zh": "喜来登",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w412742035",
+   "tags": {
+    "addr:city": "Chongqing",
+    "addr:district": "Nan'an",
+    "addr:housenumber": "78",
+    "addr:postcode": "400060",
+    "addr:province": "Chongqing",
+    "addr:street": "Nanbin Road",
+    "brand": "喜来登",
+    "brand:en": "Sheraton",
+    "brand:wikidata": "Q634831",
+    "brand:zh": "喜来登",
+    "building": "yes",
+    "name": "喜来登大酒店(重庆)",
+    "name:en": "Sheraton Chongqing Hotel",
+    "name:zh": "喜来登",
+    "rooms": "371",
+    "tourism": "hotel"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -41.03,
+     4.95
+    ],
+    [
+     -37.41,
+     -35.04
+    ],
+    [
+     32.83,
+     -28.76
+    ],
+    [
+     26.94,
+     36.17
+    ],
+    [
+     19.27,
+     35.48
+    ],
+    [
+     17.87,
+     50.9
+    ],
+    [
+     -2.68,
+     49.07
+    ],
+    [
+     -1.19,
+     32.65
+    ],
+    [
+     -9.94,
+     31.87
+    ],
+    [
+     -7.77,
+     7.93
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   366.34,
+   -1631.35
+  ],
+  "ground_z": 179.17,
+  "terrain_range": [
+   179.2,
+   192.0
+  ],
+  "area_m2": 4072.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -41.03,
+      4.95
+     ],
+     [
+      -37.41,
+      -35.04
+     ],
+     [
+      32.83,
+      -28.76
+     ],
+     [
+      26.94,
+      36.17
+     ],
+     [
+      19.27,
+      35.48
+     ],
+     [
+      17.87,
+      50.9
+     ],
+     [
+      -2.68,
+      49.07
+     ],
+     [
+      -1.19,
+      32.65
+     ],
+     [
+      -9.94,
+      31.87
+     ],
+     [
+      -7.77,
+      7.93
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 16.9,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.6
+    },
+    {
+     "name": "L3",
+     "z0": 7.6,
+     "z1": 10.7
+    },
+    {
+     "name": "L4",
+     "z0": 10.7,
+     "z1": 13.8
+    },
+    {
+     "name": "L5",
+     "z0": 13.8,
+     "z1": 16.9
+    }
+   ]
+  }
+ ]
+}

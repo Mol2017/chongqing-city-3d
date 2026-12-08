@@ -1,0 +1,86 @@
+{
+ "id": "w1548338132",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1548338132",
+   "tags": {
+    "building": "roof",
+    "layer": "1"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     8.88,
+     9.11
+    ],
+    [
+     11.36,
+     5.79
+    ],
+    [
+     -8.86,
+     -9.11
+    ],
+    [
+     -11.35,
+     -5.78
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -859.48,
+   -220.61
+  ],
+  "ground_z": 270.79,
+  "terrain_range": [
+   270.8,
+   273.2
+  ],
+  "area_m2": 104.2
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      8.88,
+      9.11
+     ],
+     [
+      11.36,
+      5.79
+     ],
+     [
+      -8.86,
+      -9.11
+     ],
+     [
+      -11.35,
+      -5.78
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 3.97,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.97
+    }
+   ]
+  }
+ ]
+}

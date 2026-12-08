@@ -1,0 +1,132 @@
+<robot name="w486221629">
+  <link name="plinth">
+    <visual>
+      <geometry><mesh filename="meshes/plinth.obj"/></geometry>
+      <material name="plinth_mat"><color rgba="0.667 0.647 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="plinth_coping">
+    <visual>
+      <geometry><mesh filename="meshes/plinth_coping.obj"/></geometry>
+      <material name="plinth_coping_mat"><color rgba="0.761 0.745 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="plinth_slot">
+    <visual>
+      <geometry><mesh filename="meshes/plinth_slot.obj"/></geometry>
+      <material name="plinth_slot_mat"><color rgba="0.290 0.310 0.298 1"/></material>
+    </visual>
+  </link>
+  <link name="stairs_west">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_west.obj"/></geometry>
+      <material name="stairs_west_mat"><color rgba="0.761 0.745 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="stairs_east">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_east.obj"/></geometry>
+      <material name="stairs_east_mat"><color rgba="0.761 0.745 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="shard_glass">
+    <visual>
+      <geometry><mesh filename="meshes/shard_glass.obj"/></geometry>
+      <material name="shard_glass_mat"><color rgba="0.490 0.694 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="shard_strips">
+    <visual>
+      <geometry><mesh filename="meshes/shard_strips.obj"/></geometry>
+      <material name="shard_strips_mat"><color rgba="0.765 0.882 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="shard_joints">
+    <visual>
+      <geometry><mesh filename="meshes/shard_joints.obj"/></geometry>
+      <material name="shard_joints_mat"><color rgba="0.180 0.290 0.263 1"/></material>
+    </visual>
+  </link>
+  <link name="shard_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/shard_ribs.obj"/></geometry>
+      <material name="shard_ribs_mat"><color rgba="0.310 0.522 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="foyer_glass_west">
+    <visual>
+      <geometry><mesh filename="meshes/foyer_glass_west.obj"/></geometry>
+      <material name="foyer_glass_west_mat"><color rgba="0.184 0.353 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="foyer_frame_west">
+    <visual>
+      <geometry><mesh filename="meshes/foyer_frame_west.obj"/></geometry>
+      <material name="foyer_frame_west_mat"><color rgba="0.835 0.847 0.824 1"/></material>
+    </visual>
+  </link>
+  <link name="door_west_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_west_l.obj"/></geometry>
+      <material name="door_west_l_mat"><color rgba="0.231 0.333 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="door_west_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_west_r.obj"/></geometry>
+      <material name="door_west_r_mat"><color rgba="0.231 0.333 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="foyer_glass_east">
+    <visual>
+      <geometry><mesh filename="meshes/foyer_glass_east.obj"/></geometry>
+      <material name="foyer_glass_east_mat"><color rgba="0.184 0.353 0.353 1"/></material>
+    </visual>
+  </link>
+  <link name="foyer_frame_east">
+    <visual>
+      <geometry><mesh filename="meshes/foyer_frame_east.obj"/></geometry>
+      <material name="foyer_frame_east_mat"><color rgba="0.835 0.847 0.824 1"/></material>
+    </visual>
+  </link>
+  <link name="door_east_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_east_l.obj"/></geometry>
+      <material name="door_east_l_mat"><color rgba="0.231 0.333 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="door_east_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_east_r.obj"/></geometry>
+      <material name="door_east_r_mat"><color rgba="0.231 0.333 0.322 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_plinth_coping" type="fixed"><parent link="plinth"/><child link="plinth_coping"/></joint>
+  <joint name="fix_plinth_slot" type="fixed"><parent link="plinth"/><child link="plinth_slot"/></joint>
+  <joint name="fix_stairs_west" type="fixed"><parent link="plinth"/><child link="stairs_west"/></joint>
+  <joint name="fix_stairs_east" type="fixed"><parent link="plinth"/><child link="stairs_east"/></joint>
+  <joint name="fix_shard_glass" type="fixed"><parent link="plinth"/><child link="shard_glass"/></joint>
+  <joint name="fix_shard_strips" type="fixed"><parent link="plinth"/><child link="shard_strips"/></joint>
+  <joint name="fix_shard_joints" type="fixed"><parent link="plinth"/><child link="shard_joints"/></joint>
+  <joint name="fix_shard_ribs" type="fixed"><parent link="plinth"/><child link="shard_ribs"/></joint>
+  <joint name="fix_foyer_glass_west" type="fixed"><parent link="plinth"/><child link="foyer_glass_west"/></joint>
+  <joint name="fix_foyer_frame_west" type="fixed"><parent link="plinth"/><child link="foyer_frame_west"/></joint>
+  <joint name="door_west_l_hinge" type="revolute">
+    <parent link="plinth"/><child link="door_west_l"/>
+    <origin xyz="-111.91292618629174 -0.6499999999999999 7.2"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_west_r_hinge" type="revolute">
+    <parent link="plinth"/><child link="door_west_r"/>
+    <origin xyz="-111.91292618629174 -2.85 7.2"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_foyer_glass_east" type="fixed"><parent link="plinth"/><child link="foyer_glass_east"/></joint>
+  <joint name="fix_foyer_frame_east" type="fixed"><parent link="plinth"/><child link="foyer_frame_east"/></joint>
+  <joint name="door_east_l_hinge" type="revolute">
+    <parent link="plinth"/><child link="door_east_l"/>
+    <origin xyz="103.32496498054473 -2.85 7.2"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_east_r_hinge" type="revolute">
+    <parent link="plinth"/><child link="door_east_r"/>
+    <origin xyz="103.32496498054473 -0.6499999999999999 7.2"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

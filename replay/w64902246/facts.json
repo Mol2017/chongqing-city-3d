@@ -1,0 +1,39 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chongqing_World_Trade_Center (283.1 m to the top of the spire, 262 m without the spire, 60 floors, 2 basement floors, 12 lifts, built 2002-2005, retail podium with an exit of Linjiangmen station)",
+  "https://skyscraperpage.com/b24166 (roof 860 ft = 262 m, spire 929 ft = 283 m, 60 floors, 131 Zourong Road, Chongqing Architectural Design Institute, uses: office, observation, parking, retail)",
+  "OpenStreetMap way 64902246 (height=262, building:levels=60, whole block 5113 m2) and way 1430534886 (height=283, 1487 m2: the tower plate inside the block, a six-sided outline with three long and three short faces)",
+  "model knowledge (appearance: blue glass tower with light metal corner piers, stepped crown, central mast) - NOT confirmed by any text source I could open"
+ ],
+ "facts": [
+  "不含塔尖高262米，含塔尖283.1米；地上60层、地下2层；2002年开工、2005年竣工；设计单位为重庆市建筑设计院",
+  "地图上的大轮廓（5113平方米）是整个街区，含商业裙楼；塔楼平面取自地图中套在其内的另一条轮廓（way 1430534886，1487平方米，标注高度283米）",
+  "塔楼平面是切去三个角的三角形：三条长边各约35米，三条短边约11至16米",
+  "裙楼取6层（约26米），这是我的假设；裙楼内有轻轨2号线临江门站出口（维基百科）",
+  "塔身按第7至54层建模，顶部第55至60层做三级收分塔冠，冠顶262米，其上桅杆到283.1米（塔冠的台阶形式凭记忆，未核实）",
+  "立面为蓝色玻璃幕墙加浅色金属竖向翼片，三个短边做成实墙角柱并伸出屋面（凭记忆，未核实）",
+  "主入口、雨篷和大屏放在朝邹容路的东北立面（门牌为邹容路131号；具体入口位置未核实）",
+  "注意：数据集中 way 1430534886 另有一个独立的建筑文件夹，与本楼塔楼重叠，需由总控去重"
+ ],
+ "confidence": "高度与平面：中高；塔冠与立面细部：低",
+ "declared": {
+  "height_m": 283.1,
+  "storeys": 60,
+  "has_parts": [
+   "mass_podium",
+   "mass_tower",
+   "tower_glass",
+   "tower_fins",
+   "pylons_tower",
+   "mass_crown1",
+   "mass_crown3",
+   "spire",
+   "canopy_main",
+   "door_main",
+   "screen_main"
+  ],
+  "has_joints": [
+   "door_main_spin"
+  ]
+ }
+}

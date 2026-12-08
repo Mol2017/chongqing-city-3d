@@ -1,0 +1,39 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chongqing_Poly_Tower (286.8 m, 61 floors + 6 basements, office/hotel/retail, ECADI, 235 Minsheng Road, topped out 2010, completed 2013)",
+  "https://www.skyscrapercenter.com/chongqing/chongqing-poly-tower/579/ (CTBUH via search summary: 286.8 m, 61 floors, all-concrete, also called HNA & Poly International Centre)",
+  "https://zh.wikipedia.org/wiki/重庆市摩天大楼列表 (海航保利国际中心, 287 m, office and hotel)",
+  "OpenStreetMap way 486221582 (plan shape: 20-point outline, convex curved south-east front, concave bite between two horns on the north-west side)",
+  "model knowledge (sloping top, blue-silver glass with horizontal banding; NOT verified against a photo)"
+ ],
+ "facts": [
+  "建筑高度286.8米，地上61层（CTBUH、维基百科、地图标签一致）",
+  "综合体：写字楼、酒店客房、商业；2013年竣工；建筑与结构设计均为华东建筑设计研究院（ECADI）",
+  "地图轮廓为约45 × 58米的圆角盾形：南侧和东侧为外凸的弧形正面，北端和西北端各有一个尖角，两角之间为内凹的一边",
+  "凭记忆，可信度中低：塔顶为斜切面，屋顶线向一侧升高成尖（帆形）",
+  "未能核实：屋顶最高点在哪一侧（模型放在北端尖角）、屋顶低侧的高度（模型取约254米）、玻璃颜色、三道设备/避难层暗色横带（百米以上高层的规范做法，位置为假定）、入口朝向",
+  "4次检索均未找到关于立面或塔冠的公开文字描述"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 286.8,
+  "storeys": 61,
+  "has_parts": [
+   "tower_glass",
+   "tower_fins",
+   "tower_louvres",
+   "crown_wall",
+   "crown_glass",
+   "crown_roof",
+   "crown_coping",
+   "lobby_wall",
+   "canopy",
+   "door_left",
+   "door_right"
+  ],
+  "has_joints": [
+   "door_left_hinge",
+   "door_right_hinge"
+  ]
+ }
+}

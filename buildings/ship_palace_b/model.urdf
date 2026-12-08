@@ -1,0 +1,190 @@
+<robot name="ship_palace_b">
+  <link name="hull_bottom">
+    <visual>
+      <geometry><mesh filename="meshes/hull_bottom.obj"/></geometry>
+      <material name="hull_bottom_mat"><color rgba="0.290 0.184 0.173 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_stripe">
+    <visual>
+      <geometry><mesh filename="meshes/hull_stripe.obj"/></geometry>
+      <material name="hull_stripe_mat"><color rgba="0.702 0.149 0.118 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_topsides">
+    <visual>
+      <geometry><mesh filename="meshes/hull_topsides.obj"/></geometry>
+      <material name="hull_topsides_mat"><color rgba="0.902 0.882 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_deck">
+    <visual>
+      <geometry><mesh filename="meshes/hull_deck.obj"/></geometry>
+      <material name="hull_deck_mat"><color rgba="0.561 0.435 0.298 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_bulwark">
+    <visual>
+      <geometry><mesh filename="meshes/hull_bulwark.obj"/></geometry>
+      <material name="hull_bulwark_mat"><color rgba="0.902 0.882 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="gunwale_lights">
+    <visual>
+      <geometry><mesh filename="meshes/gunwale_lights.obj"/></geometry>
+      <material name="gunwale_lights_mat"><color rgba="1.000 0.753 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="tier_walls">
+    <visual>
+      <geometry><mesh filename="meshes/tier_walls.obj"/></geometry>
+      <material name="tier_walls_mat"><color rgba="0.639 0.153 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="tier_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tier_windows.obj"/></geometry>
+      <material name="tier_windows_mat"><color rgba="0.247 0.298 0.333 1"/></material>
+    </visual>
+  </link>
+  <link name="tier_columns">
+    <visual>
+      <geometry><mesh filename="meshes/tier_columns.obj"/></geometry>
+      <material name="tier_columns_mat"><color rgba="0.722 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="tier_frieze">
+    <visual>
+      <geometry><mesh filename="meshes/tier_frieze.obj"/></geometry>
+      <material name="tier_frieze_mat"><color rgba="0.184 0.435 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="tier_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/tier_eaves.obj"/></geometry>
+      <material name="tier_eaves_mat"><color rgba="0.824 0.627 0.173 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_floors">
+    <visual>
+      <geometry><mesh filename="meshes/deck_floors.obj"/></geometry>
+      <material name="deck_floors_mat"><color rgba="0.561 0.435 0.298 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_balustrades">
+    <visual>
+      <geometry><mesh filename="meshes/deck_balustrades.obj"/></geometry>
+      <material name="deck_balustrades_mat"><color rgba="0.890 0.780 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="rail_lights">
+    <visual>
+      <geometry><mesh filename="meshes/rail_lights.obj"/></geometry>
+      <material name="rail_lights_mat"><color rgba="1.000 0.690 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="eave_lights">
+    <visual>
+      <geometry><mesh filename="meshes/eave_lights.obj"/></geometry>
+      <material name="eave_lights_mat"><color rgba="1.000 0.824 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="column_lights">
+    <visual>
+      <geometry><mesh filename="meshes/column_lights.obj"/></geometry>
+      <material name="column_lights_mat"><color rgba="1.000 0.353 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="lanterns">
+    <visual>
+      <geometry><mesh filename="meshes/lanterns.obj"/></geometry>
+      <material name="lanterns_mat"><color rgba="1.000 0.188 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="pavilion_walls">
+    <visual>
+      <geometry><mesh filename="meshes/pavilion_walls.obj"/></geometry>
+      <material name="pavilion_walls_mat"><color rgba="0.639 0.153 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="pavilion_windows">
+    <visual>
+      <geometry><mesh filename="meshes/pavilion_windows.obj"/></geometry>
+      <material name="pavilion_windows_mat"><color rgba="0.247 0.298 0.333 1"/></material>
+    </visual>
+  </link>
+  <link name="pavilion_columns">
+    <visual>
+      <geometry><mesh filename="meshes/pavilion_columns.obj"/></geometry>
+      <material name="pavilion_columns_mat"><color rgba="0.722 0.165 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="pavilion_roofs">
+    <visual>
+      <geometry><mesh filename="meshes/pavilion_roofs.obj"/></geometry>
+      <material name="pavilion_roofs_mat"><color rgba="0.824 0.627 0.173 1"/></material>
+    </visual>
+  </link>
+  <link name="pavilion_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/pavilion_ridges.obj"/></geometry>
+      <material name="pavilion_ridges_mat"><color rgba="0.722 0.502 0.118 1"/></material>
+    </visual>
+  </link>
+  <link name="name_board">
+    <visual>
+      <geometry><mesh filename="meshes/name_board.obj"/></geometry>
+      <material name="name_board_mat"><color rgba="0.878 0.157 0.110 1"/></material>
+    </visual>
+  </link>
+  <link name="name_glyphs">
+    <visual>
+      <geometry><mesh filename="meshes/name_glyphs.obj"/></geometry>
+      <material name="name_glyphs_mat"><color rgba="1.000 0.824 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="bow_dragon">
+    <visual>
+      <geometry><mesh filename="meshes/bow_dragon.obj"/></geometry>
+      <material name="bow_dragon_mat"><color rgba="0.847 0.667 0.180 1"/></material>
+    </visual>
+  </link>
+  <link name="bow_phoenix">
+    <visual>
+      <geometry><mesh filename="meshes/bow_phoenix.obj"/></geometry>
+      <material name="bow_phoenix_mat"><color rgba="0.847 0.392 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="stern_flag">
+    <visual>
+      <geometry><mesh filename="meshes/stern_flag.obj"/></geometry>
+      <material name="stern_flag_mat"><color rgba="0.702 0.149 0.118 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_hull_stripe" type="fixed"><parent link="hull_bottom"/><child link="hull_stripe"/></joint>
+  <joint name="fix_hull_topsides" type="fixed"><parent link="hull_bottom"/><child link="hull_topsides"/></joint>
+  <joint name="fix_hull_deck" type="fixed"><parent link="hull_bottom"/><child link="hull_deck"/></joint>
+  <joint name="fix_hull_bulwark" type="fixed"><parent link="hull_bottom"/><child link="hull_bulwark"/></joint>
+  <joint name="fix_gunwale_lights" type="fixed"><parent link="hull_bottom"/><child link="gunwale_lights"/></joint>
+  <joint name="fix_tier_walls" type="fixed"><parent link="hull_bottom"/><child link="tier_walls"/></joint>
+  <joint name="fix_tier_windows" type="fixed"><parent link="hull_bottom"/><child link="tier_windows"/></joint>
+  <joint name="fix_tier_columns" type="fixed"><parent link="hull_bottom"/><child link="tier_columns"/></joint>
+  <joint name="fix_tier_frieze" type="fixed"><parent link="hull_bottom"/><child link="tier_frieze"/></joint>
+  <joint name="fix_tier_eaves" type="fixed"><parent link="hull_bottom"/><child link="tier_eaves"/></joint>
+  <joint name="fix_deck_floors" type="fixed"><parent link="hull_bottom"/><child link="deck_floors"/></joint>
+  <joint name="fix_deck_balustrades" type="fixed"><parent link="hull_bottom"/><child link="deck_balustrades"/></joint>
+  <joint name="fix_rail_lights" type="fixed"><parent link="hull_bottom"/><child link="rail_lights"/></joint>
+  <joint name="fix_eave_lights" type="fixed"><parent link="hull_bottom"/><child link="eave_lights"/></joint>
+  <joint name="fix_column_lights" type="fixed"><parent link="hull_bottom"/><child link="column_lights"/></joint>
+  <joint name="fix_lanterns" type="fixed"><parent link="hull_bottom"/><child link="lanterns"/></joint>
+  <joint name="fix_pavilion_walls" type="fixed"><parent link="hull_bottom"/><child link="pavilion_walls"/></joint>
+  <joint name="fix_pavilion_windows" type="fixed"><parent link="hull_bottom"/><child link="pavilion_windows"/></joint>
+  <joint name="fix_pavilion_columns" type="fixed"><parent link="hull_bottom"/><child link="pavilion_columns"/></joint>
+  <joint name="fix_pavilion_roofs" type="fixed"><parent link="hull_bottom"/><child link="pavilion_roofs"/></joint>
+  <joint name="fix_pavilion_ridges" type="fixed"><parent link="hull_bottom"/><child link="pavilion_ridges"/></joint>
+  <joint name="fix_name_board" type="fixed"><parent link="hull_bottom"/><child link="name_board"/></joint>
+  <joint name="fix_name_glyphs" type="fixed"><parent link="hull_bottom"/><child link="name_glyphs"/></joint>
+  <joint name="fix_bow_dragon" type="fixed"><parent link="hull_bottom"/><child link="bow_dragon"/></joint>
+  <joint name="fix_bow_phoenix" type="fixed"><parent link="hull_bottom"/><child link="bow_phoenix"/></joint>
+  <joint name="fix_stern_flag" type="fixed"><parent link="hull_bottom"/><child link="stern_flag"/></joint>
+</robot>

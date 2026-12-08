@@ -1,0 +1,153 @@
+{
+ "id": "w1448227568",
+ "name": "Chongqing Financial Convention and Exhibition Center",
+ "name_zh": "重庆金融会展中心",
+ "tier": "landmark",
+ "osm": [
+  {
+   "id": "w1448227568",
+   "tags": {
+    "amenity": "conference_centre",
+    "building": "yes",
+    "name": "重庆金融会展中心",
+    "name:en": "Chongqing Financial Convention and Exhibition Center",
+    "name:zh": "重庆金融会展中心"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -58.08,
+     12.86
+    ],
+    [
+     -58.54,
+     -9.12
+    ],
+    [
+     -28.5,
+     -15.85
+    ],
+    [
+     12.16,
+     -15.18
+    ],
+    [
+     32.48,
+     -21.9
+    ],
+    [
+     55.51,
+     -16.06
+    ],
+    [
+     52.13,
+     13.3
+    ],
+    [
+     32.02,
+     19.13
+    ],
+    [
+     14.19,
+     13.08
+    ],
+    [
+     -29.4,
+     19.81
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1298.55,
+   1286.8
+  ],
+  "ground_z": 185.24,
+  "terrain_range": [
+   185.2,
+   195.4
+  ],
+  "area_m2": 3614.2
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -58.08,
+      12.86
+     ],
+     [
+      -58.54,
+      -9.12
+     ],
+     [
+      -28.5,
+      -15.85
+     ],
+     [
+      12.16,
+      -15.18
+     ],
+     [
+      32.48,
+      -21.9
+     ],
+     [
+      55.51,
+      -16.06
+     ],
+     [
+      52.13,
+      13.3
+     ],
+     [
+      32.02,
+      19.13
+     ],
+     [
+      14.19,
+      13.08
+     ],
+     [
+      -29.4,
+      19.81
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 24.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 11.0
+    },
+    {
+     "name": "L3",
+     "z0": 11.0,
+     "z1": 17.5
+    },
+    {
+     "name": "L4",
+     "z0": 17.5,
+     "z1": 24.0
+    }
+   ],
+   "revision": "no published height; GFA about 14,300 m2 (cnfin.com) over a 3,614 m2 footprint gives 4 floors; default 88 m was a guess"
+  }
+ ]
+}

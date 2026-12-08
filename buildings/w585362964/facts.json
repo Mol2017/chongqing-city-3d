@@ -1,0 +1,22 @@
+{
+ "sources": [
+  "web search summary of the Trip.com page 'Fuyin Church' (au.trip.com/travel-guide/chongqing/fuyin-church-west-gate-15131433): Gothic-style church in the Central Park of Jiangbeicheng; founded by a Methodist missionary around 1876; rebuilt because of the Jiangbeicheng demolition (2006), new church near the old site opened 1 December 2009; total floor area 1,430 m2, sanctuary 700 m2 - the page itself returned an error, only the search summary was read",
+  "OpenStreetMap way 585362964 (amenity=place_of_worship, religion=christian, fan-shaped outline 710 m2: 33 m wide at the north end, 4 m wide at the south tip, no height tag)",
+  "no source found for the height, the tower or spire, the materials or the colours"
+ ],
+ "facts": [
+  "江北福音堂位于江北城中央公园，是哥特式风格的基督教堂",
+  "约1876年由美以美会传教士创办；因江北城拆迁改造，2006年起在原址附近重建，新堂2009年12月1日启用",
+  "新堂总建筑面积1430平方米，其中礼拜堂700平方米；地图轮廓710平方米，折合两层",
+  "没有查到高度：默认的85.1米明显不对。模型取墙身檐口13米、屋脊最高22米、钟楼22米、尖顶连十字架到35米；这些全是估计值",
+  "地图轮廓呈扇形：北端宽约33米，向南收到约4米宽的尖端",
+  "未能核实：钟楼和尖顶是否存在及其位置（模型放在南侧尖端）、入口朝向、墙面和屋面的材料颜色（模型用浅米灰石墙、深灰坡屋顶）。尖券窗、扶壁、玫瑰窗是按“哥特式”做的常规推测"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 35,
+  "storeys": 2,
+  "has_parts": ["nave_wall", "nave_roof", "nave_lancets", "nave_buttresses", "gable_wall", "rose_window", "tower_shaft", "tower_spire", "tower_pinnacles", "spire_cross", "door_main_l", "door_main_r"],
+  "has_joints": ["door_main_l_hinge", "door_main_r_hinge"]
+ }
+}

@@ -1,0 +1,284 @@
+<robot name="w412612144">
+  <link name="mass_podium">
+    <visual>
+      <geometry><mesh filename="meshes/mass_podium.obj"/></geometry>
+      <material name="mass_podium_mat"><color rgba="0.788 0.761 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_podium_glass.obj"/></geometry>
+      <material name="shopfront_podium_glass_mat"><color rgba="0.208 0.345 0.416 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_podium_piers">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_podium_piers.obj"/></geometry>
+      <material name="shopfront_podium_piers_mat"><color rgba="0.659 0.631 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_podium_fascia">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_podium_fascia.obj"/></geometry>
+      <material name="shopfront_podium_fascia_mat"><color rgba="0.659 0.631 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="bands_podium">
+    <visual>
+      <geometry><mesh filename="meshes/bands_podium.obj"/></geometry>
+      <material name="bands_podium_mat"><color rgba="0.208 0.345 0.416 1"/></material>
+    </visual>
+  </link>
+  <link name="spandrels_podium">
+    <visual>
+      <geometry><mesh filename="meshes/spandrels_podium.obj"/></geometry>
+      <material name="spandrels_podium_mat"><color rgba="0.659 0.631 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="parapet_podium">
+    <visual>
+      <geometry><mesh filename="meshes/parapet_podium.obj"/></geometry>
+      <material name="parapet_podium_mat"><color rgba="0.788 0.761 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_podium">
+    <visual>
+      <geometry><mesh filename="meshes/roof_podium.obj"/></geometry>
+      <material name="roof_podium_mat"><color rgba="0.435 0.455 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_square_glass">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_square_glass.obj"/></geometry>
+      <material name="atrium_square_glass_mat"><color rgba="0.353 0.557 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_square_frame">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_square_frame.obj"/></geometry>
+      <material name="atrium_square_frame_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_square_frame">
+    <visual>
+      <geometry><mesh filename="meshes/screen_square_frame.obj"/></geometry>
+      <material name="screen_square_frame_mat"><color rgba="0.231 0.251 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_square">
+    <visual>
+      <geometry><mesh filename="meshes/screen_square.obj"/></geometry>
+      <material name="screen_square_mat"><color rgba="0.094 0.133 0.180 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_main">
+    <visual>
+      <geometry><mesh filename="meshes/sign_main.obj"/></geometry>
+      <material name="sign_main_mat"><color rgba="0.780 0.635 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main.obj"/></geometry>
+      <material name="canopy_main_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main_rods">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main_rods.obj"/></geometry>
+      <material name="canopy_main_rods_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_drum">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_drum.obj"/></geometry>
+      <material name="door_main_drum_mat"><color rgba="0.208 0.345 0.416 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_head">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_head.obj"/></geometry>
+      <material name="door_main_head_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main">
+    <visual>
+      <geometry><mesh filename="meshes/door_main.obj"/></geometry>
+      <material name="door_main_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_minzu_frame">
+    <visual>
+      <geometry><mesh filename="meshes/screen_minzu_frame.obj"/></geometry>
+      <material name="screen_minzu_frame_mat"><color rgba="0.231 0.251 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_minzu">
+    <visual>
+      <geometry><mesh filename="meshes/screen_minzu.obj"/></geometry>
+      <material name="screen_minzu_mat"><color rgba="0.094 0.133 0.180 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_tower">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_tower.obj"/></geometry>
+      <material name="canopy_tower_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_tower_rods">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_tower_rods.obj"/></geometry>
+      <material name="canopy_tower_rods_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_plant">
+    <visual>
+      <geometry><mesh filename="meshes/podium_plant.obj"/></geometry>
+      <material name="podium_plant_mat"><color rgba="0.231 0.251 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_plant_louvres">
+    <visual>
+      <geometry><mesh filename="meshes/podium_plant_louvres.obj"/></geometry>
+      <material name="podium_plant_louvres_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_tower">
+    <visual>
+      <geometry><mesh filename="meshes/mass_tower.obj"/></geometry>
+      <material name="mass_tower_mat"><color rgba="0.835 0.827 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="bands_tower">
+    <visual>
+      <geometry><mesh filename="meshes/bands_tower.obj"/></geometry>
+      <material name="bands_tower_mat"><color rgba="0.298 0.498 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="piers_tower">
+    <visual>
+      <geometry><mesh filename="meshes/piers_tower.obj"/></geometry>
+      <material name="piers_tower_mat"><color rgba="0.761 0.753 0.714 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tower">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tower.obj"/></geometry>
+      <material name="roof_tower_mat"><color rgba="0.435 0.455 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_crown1">
+    <visual>
+      <geometry><mesh filename="meshes/mass_crown1.obj"/></geometry>
+      <material name="mass_crown1_mat"><color rgba="0.835 0.827 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="bands_crown1">
+    <visual>
+      <geometry><mesh filename="meshes/bands_crown1.obj"/></geometry>
+      <material name="bands_crown1_mat"><color rgba="0.298 0.498 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="piers_crown1">
+    <visual>
+      <geometry><mesh filename="meshes/piers_crown1.obj"/></geometry>
+      <material name="piers_crown1_mat"><color rgba="0.761 0.753 0.714 1"/></material>
+    </visual>
+  </link>
+  <link name="parapet_crown1">
+    <visual>
+      <geometry><mesh filename="meshes/parapet_crown1.obj"/></geometry>
+      <material name="parapet_crown1_mat"><color rgba="0.835 0.827 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_crown1">
+    <visual>
+      <geometry><mesh filename="meshes/roof_crown1.obj"/></geometry>
+      <material name="roof_crown1_mat"><color rgba="0.435 0.455 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_crown2">
+    <visual>
+      <geometry><mesh filename="meshes/mass_crown2.obj"/></geometry>
+      <material name="mass_crown2_mat"><color rgba="0.835 0.827 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="bands_crown2">
+    <visual>
+      <geometry><mesh filename="meshes/bands_crown2.obj"/></geometry>
+      <material name="bands_crown2_mat"><color rgba="0.298 0.498 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="piers_crown2">
+    <visual>
+      <geometry><mesh filename="meshes/piers_crown2.obj"/></geometry>
+      <material name="piers_crown2_mat"><color rgba="0.761 0.753 0.714 1"/></material>
+    </visual>
+  </link>
+  <link name="parapet_crown2">
+    <visual>
+      <geometry><mesh filename="meshes/parapet_crown2.obj"/></geometry>
+      <material name="parapet_crown2_mat"><color rgba="0.835 0.827 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_crown2">
+    <visual>
+      <geometry><mesh filename="meshes/roof_crown2.obj"/></geometry>
+      <material name="roof_crown2_mat"><color rgba="0.435 0.455 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_copings">
+    <visual>
+      <geometry><mesh filename="meshes/crown_copings.obj"/></geometry>
+      <material name="crown_copings_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_fins">
+    <visual>
+      <geometry><mesh filename="meshes/crown_fins.obj"/></geometry>
+      <material name="crown_fins_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_shopfront_podium_glass" type="fixed"><parent link="mass_podium"/><child link="shopfront_podium_glass"/></joint>
+  <joint name="fix_shopfront_podium_piers" type="fixed"><parent link="mass_podium"/><child link="shopfront_podium_piers"/></joint>
+  <joint name="fix_shopfront_podium_fascia" type="fixed"><parent link="mass_podium"/><child link="shopfront_podium_fascia"/></joint>
+  <joint name="fix_bands_podium" type="fixed"><parent link="mass_podium"/><child link="bands_podium"/></joint>
+  <joint name="fix_spandrels_podium" type="fixed"><parent link="mass_podium"/><child link="spandrels_podium"/></joint>
+  <joint name="fix_parapet_podium" type="fixed"><parent link="mass_podium"/><child link="parapet_podium"/></joint>
+  <joint name="fix_roof_podium" type="fixed"><parent link="mass_podium"/><child link="roof_podium"/></joint>
+  <joint name="fix_atrium_square_glass" type="fixed"><parent link="mass_podium"/><child link="atrium_square_glass"/></joint>
+  <joint name="fix_atrium_square_frame" type="fixed"><parent link="mass_podium"/><child link="atrium_square_frame"/></joint>
+  <joint name="fix_screen_square_frame" type="fixed"><parent link="mass_podium"/><child link="screen_square_frame"/></joint>
+  <joint name="fix_screen_square" type="fixed"><parent link="mass_podium"/><child link="screen_square"/></joint>
+  <joint name="fix_sign_main" type="fixed"><parent link="mass_podium"/><child link="sign_main"/></joint>
+  <joint name="fix_canopy_main" type="fixed"><parent link="mass_podium"/><child link="canopy_main"/></joint>
+  <joint name="fix_canopy_main_rods" type="fixed"><parent link="mass_podium"/><child link="canopy_main_rods"/></joint>
+  <joint name="fix_door_main_drum" type="fixed"><parent link="mass_podium"/><child link="door_main_drum"/></joint>
+  <joint name="fix_door_main_head" type="fixed"><parent link="mass_podium"/><child link="door_main_head"/></joint>
+  <joint name="door_main_spin" type="continuous">
+    <parent link="mass_podium"/><child link="door_main"/>
+    <origin xyz="-20.869892391989737 -45.75675638291634 0.0"/><axis xyz="0.0 0.0 1.0"/>
+  </joint>
+  <joint name="fix_screen_minzu_frame" type="fixed"><parent link="mass_podium"/><child link="screen_minzu_frame"/></joint>
+  <joint name="fix_screen_minzu" type="fixed"><parent link="mass_podium"/><child link="screen_minzu"/></joint>
+  <joint name="fix_canopy_tower" type="fixed"><parent link="mass_podium"/><child link="canopy_tower"/></joint>
+  <joint name="fix_canopy_tower_rods" type="fixed"><parent link="mass_podium"/><child link="canopy_tower_rods"/></joint>
+  <joint name="fix_podium_plant" type="fixed"><parent link="mass_podium"/><child link="podium_plant"/></joint>
+  <joint name="fix_podium_plant_louvres" type="fixed"><parent link="mass_podium"/><child link="podium_plant_louvres"/></joint>
+  <joint name="fix_mass_tower" type="fixed"><parent link="mass_podium"/><child link="mass_tower"/></joint>
+  <joint name="fix_bands_tower" type="fixed"><parent link="mass_podium"/><child link="bands_tower"/></joint>
+  <joint name="fix_piers_tower" type="fixed"><parent link="mass_podium"/><child link="piers_tower"/></joint>
+  <joint name="fix_roof_tower" type="fixed"><parent link="mass_podium"/><child link="roof_tower"/></joint>
+  <joint name="fix_mass_crown1" type="fixed"><parent link="mass_podium"/><child link="mass_crown1"/></joint>
+  <joint name="fix_bands_crown1" type="fixed"><parent link="mass_podium"/><child link="bands_crown1"/></joint>
+  <joint name="fix_piers_crown1" type="fixed"><parent link="mass_podium"/><child link="piers_crown1"/></joint>
+  <joint name="fix_parapet_crown1" type="fixed"><parent link="mass_podium"/><child link="parapet_crown1"/></joint>
+  <joint name="fix_roof_crown1" type="fixed"><parent link="mass_podium"/><child link="roof_crown1"/></joint>
+  <joint name="fix_mass_crown2" type="fixed"><parent link="mass_podium"/><child link="mass_crown2"/></joint>
+  <joint name="fix_bands_crown2" type="fixed"><parent link="mass_podium"/><child link="bands_crown2"/></joint>
+  <joint name="fix_piers_crown2" type="fixed"><parent link="mass_podium"/><child link="piers_crown2"/></joint>
+  <joint name="fix_parapet_crown2" type="fixed"><parent link="mass_podium"/><child link="parapet_crown2"/></joint>
+  <joint name="fix_roof_crown2" type="fixed"><parent link="mass_podium"/><child link="roof_crown2"/></joint>
+  <joint name="fix_crown_copings" type="fixed"><parent link="mass_podium"/><child link="crown_copings"/></joint>
+  <joint name="fix_crown_fins" type="fixed"><parent link="mass_podium"/><child link="crown_fins"/></joint>
+</robot>

@@ -1,0 +1,113 @@
+{
+ "id": "w704006866",
+ "name": "Teenagers' Palace",
+ "name_zh": "少年宫",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w704006866",
+   "tags": {
+    "building": "yes",
+    "building:levels": "6",
+    "name": "少年宫",
+    "name:en": "Teenagers' Palace"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -22.06,
+     0.09
+    ],
+    [
+     -1.83,
+     21.83
+    ],
+    [
+     22.06,
+     -0.09
+    ],
+    [
+     1.83,
+     -21.83
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -2662.94,
+   -295.21
+  ],
+  "ground_z": 263.88,
+  "terrain_range": [
+   263.9,
+   270.0
+  ],
+  "area_m2": 963.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": true,
+   "height_source": "tag:levels",
+   "polygon": {
+    "outer": [
+     [
+      -22.06,
+      0.09
+     ],
+     [
+      -1.83,
+      21.83
+     ],
+     [
+      22.06,
+      -0.09
+     ],
+     [
+      1.83,
+      -21.83
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 21.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.8
+    },
+    {
+     "name": "L3",
+     "z0": 7.8,
+     "z1": 11.1
+    },
+    {
+     "name": "L4",
+     "z0": 11.1,
+     "z1": 14.4
+    },
+    {
+     "name": "L5",
+     "z0": 14.4,
+     "z1": 17.7
+    },
+    {
+     "name": "L6",
+     "z0": 17.7,
+     "z1": 21.0
+    }
+   ]
+  }
+ ]
+}

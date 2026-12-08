@@ -1,0 +1,172 @@
+<robot name="w704026256">
+  <link name="mass_tier_a">
+    <visual>
+      <geometry><mesh filename="meshes/mass_tier_a.obj"/></geometry>
+      <material name="mass_tier_a_mat"><color rgba="0.490 0.596 0.671 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_tier_b">
+    <visual>
+      <geometry><mesh filename="meshes/mass_tier_b.obj"/></geometry>
+      <material name="mass_tier_b_mat"><color rgba="0.490 0.596 0.671 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_tier_c">
+    <visual>
+      <geometry><mesh filename="meshes/mass_tier_c.obj"/></geometry>
+      <material name="mass_tier_c_mat"><color rgba="0.490 0.596 0.671 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_a_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_a_glass.obj"/></geometry>
+      <material name="tower_a_glass_mat"><color rgba="0.302 0.463 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_a_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_a_fins.obj"/></geometry>
+      <material name="tower_a_fins_mat"><color rgba="0.839 0.863 0.878 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_b_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_b_glass.obj"/></geometry>
+      <material name="tower_b_glass_mat"><color rgba="0.302 0.463 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_b_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_b_fins.obj"/></geometry>
+      <material name="tower_b_fins_mat"><color rgba="0.839 0.863 0.878 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_c_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_c_glass.obj"/></geometry>
+      <material name="tower_c_glass_mat"><color rgba="0.302 0.463 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_c_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_c_fins.obj"/></geometry>
+      <material name="tower_c_fins_mat"><color rgba="0.839 0.863 0.878 1"/></material>
+    </visual>
+  </link>
+  <link name="shoulder_b_glass">
+    <visual>
+      <geometry><mesh filename="meshes/shoulder_b_glass.obj"/></geometry>
+      <material name="shoulder_b_glass_mat"><color rgba="0.302 0.463 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="shoulder_c_glass">
+    <visual>
+      <geometry><mesh filename="meshes/shoulder_c_glass.obj"/></geometry>
+      <material name="shoulder_c_glass_mat"><color rgba="0.302 0.463 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glass.obj"/></geometry>
+      <material name="crown_glass_mat"><color rgba="0.247 0.400 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/crown_ribs.obj"/></geometry>
+      <material name="crown_ribs_mat"><color rgba="0.890 0.906 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_diagrid">
+    <visual>
+      <geometry><mesh filename="meshes/crown_diagrid.obj"/></geometry>
+      <material name="crown_diagrid_mat"><color rgba="0.890 0.906 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_pinnacle">
+    <visual>
+      <geometry><mesh filename="meshes/crown_pinnacle.obj"/></geometry>
+      <material name="crown_pinnacle_mat"><color rgba="0.890 0.906 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_pilasters">
+    <visual>
+      <geometry><mesh filename="meshes/tower_pilasters.obj"/></geometry>
+      <material name="tower_pilasters_mat"><color rgba="0.839 0.863 0.878 1"/></material>
+    </visual>
+  </link>
+  <link name="lobby_wall">
+    <visual>
+      <geometry><mesh filename="meshes/lobby_wall.obj"/></geometry>
+      <material name="lobby_wall_mat"><color rgba="0.541 0.557 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="lobby_glass">
+    <visual>
+      <geometry><mesh filename="meshes/lobby_glass.obj"/></geometry>
+      <material name="lobby_glass_mat"><color rgba="0.184 0.290 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="lobby_fascia">
+    <visual>
+      <geometry><mesh filename="meshes/lobby_fascia.obj"/></geometry>
+      <material name="lobby_fascia_mat"><color rgba="0.541 0.557 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy">
+    <visual>
+      <geometry><mesh filename="meshes/canopy.obj"/></geometry>
+      <material name="canopy_mat"><color rgba="0.839 0.863 0.878 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_rods">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_rods.obj"/></geometry>
+      <material name="canopy_rods_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_drum">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_drum.obj"/></geometry>
+      <material name="door_main_drum_mat"><color rgba="0.184 0.290 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_head">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_head.obj"/></geometry>
+      <material name="door_main_head_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main">
+    <visual>
+      <geometry><mesh filename="meshes/door_main.obj"/></geometry>
+      <material name="door_main_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_mass_tier_b" type="fixed"><parent link="mass_tier_a"/><child link="mass_tier_b"/></joint>
+  <joint name="fix_mass_tier_c" type="fixed"><parent link="mass_tier_a"/><child link="mass_tier_c"/></joint>
+  <joint name="fix_tower_a_glass" type="fixed"><parent link="mass_tier_a"/><child link="tower_a_glass"/></joint>
+  <joint name="fix_tower_a_fins" type="fixed"><parent link="mass_tier_a"/><child link="tower_a_fins"/></joint>
+  <joint name="fix_tower_b_glass" type="fixed"><parent link="mass_tier_a"/><child link="tower_b_glass"/></joint>
+  <joint name="fix_tower_b_fins" type="fixed"><parent link="mass_tier_a"/><child link="tower_b_fins"/></joint>
+  <joint name="fix_tower_c_glass" type="fixed"><parent link="mass_tier_a"/><child link="tower_c_glass"/></joint>
+  <joint name="fix_tower_c_fins" type="fixed"><parent link="mass_tier_a"/><child link="tower_c_fins"/></joint>
+  <joint name="fix_shoulder_b_glass" type="fixed"><parent link="mass_tier_a"/><child link="shoulder_b_glass"/></joint>
+  <joint name="fix_shoulder_c_glass" type="fixed"><parent link="mass_tier_a"/><child link="shoulder_c_glass"/></joint>
+  <joint name="fix_crown_glass" type="fixed"><parent link="mass_tier_a"/><child link="crown_glass"/></joint>
+  <joint name="fix_crown_ribs" type="fixed"><parent link="mass_tier_a"/><child link="crown_ribs"/></joint>
+  <joint name="fix_crown_diagrid" type="fixed"><parent link="mass_tier_a"/><child link="crown_diagrid"/></joint>
+  <joint name="fix_crown_pinnacle" type="fixed"><parent link="mass_tier_a"/><child link="crown_pinnacle"/></joint>
+  <joint name="fix_tower_pilasters" type="fixed"><parent link="mass_tier_a"/><child link="tower_pilasters"/></joint>
+  <joint name="fix_lobby_wall" type="fixed"><parent link="mass_tier_a"/><child link="lobby_wall"/></joint>
+  <joint name="fix_lobby_glass" type="fixed"><parent link="mass_tier_a"/><child link="lobby_glass"/></joint>
+  <joint name="fix_lobby_fascia" type="fixed"><parent link="mass_tier_a"/><child link="lobby_fascia"/></joint>
+  <joint name="fix_canopy" type="fixed"><parent link="mass_tier_a"/><child link="canopy"/></joint>
+  <joint name="fix_canopy_rods" type="fixed"><parent link="mass_tier_a"/><child link="canopy_rods"/></joint>
+  <joint name="fix_door_main_drum" type="fixed"><parent link="mass_tier_a"/><child link="door_main_drum"/></joint>
+  <joint name="fix_door_main_head" type="fixed"><parent link="mass_tier_a"/><child link="door_main_head"/></joint>
+  <joint name="door_main_spin" type="continuous">
+    <parent link="mass_tier_a"/><child link="door_main"/>
+    <origin xyz="-9.061623319362244 -14.930342244755288 0.0"/><axis xyz="0.0 0.0 1.0"/>
+  </joint>
+</robot>

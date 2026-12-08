@@ -1,0 +1,39 @@
+{
+ "sources": [
+  "https://www.skyscrapercenter.com/building/yingli-international-finance-centre/426 (CTBUH, via search summary: 288 m, 58 floors above ground, 5 below, completed 2012)",
+  "https://en.wikipedia.org/wiki/Yingli_Tower (roof 285 m, 65 floors; design paragraph on setbacks, corners, crown, podium roof)",
+  "https://zh.wikipedia.org/wiki/重庆市摩天大楼列表 (288 m, 58 floors, office)",
+  "https://skyscraperpage.com/b85522 (architect AECOM, via search summary)",
+  "model knowledge (glass colour, vertical emphasis; not verified against a photo)"
+ ],
+ "facts": [
+  "建筑高度288米（CTBUH）；英文维基百科记屋顶高度285米",
+  "地上58层（CTBUH与中文维基百科）；英文维基百科和地图标签记为65层，本模型采用58层",
+  "写字楼塔楼，底部为独立的商业裙楼（购物中心在地图上是另一个轮廓，不在本模型内），2012年竣工",
+  "塔身随高度逐级收进，以分段的退台使竖向主体逐渐变细（英文维基百科）",
+  "外侧转角的退台呈向外的弧形（英文维基百科）",
+  "顶部向内弯曲收成单一尖顶，由菱形网格拼成（英文维基百科）",
+  "据称与香港国际金融中心二期相似；基座转角和中央塔身带有含蓄的装饰艺术（Art Deco）母题（英文维基百科）",
+  "地图上的塔楼轮廓为34.8 × 31.1米的矩形（OpenStreetMap）",
+  "未能核实：各级转角退台的确切高度和级数、玻璃颜色（凭记忆做成蓝灰色玻璃加银色竖向装饰条）、入口位置"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 288,
+  "storeys": 58,
+  "has_parts": [
+   "tower_glass",
+   "tower_fins",
+   "shoulder",
+   "crown_glass",
+   "crown_diagrid",
+   "crown_pinnacle",
+   "lobby_glass",
+   "canopy",
+   "door_main"
+  ],
+  "has_joints": [
+   "door_main_spin"
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "id": "w1026722347",
+ "name": "2",
+ "name_zh": "2",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1026722347",
+   "tags": {
+    "building": "transportation",
+    "name": "2"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -4.02,
+     7.52
+    ],
+    [
+     4.11,
+     7.47
+    ],
+    [
+     4.02,
+     -7.52
+    ],
+    [
+     0.08,
+     -7.49
+    ],
+    [
+     -4.11,
+     -7.47
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1057.78,
+   1775.25
+  ],
+  "ground_z": 249.36,
+  "terrain_range": [
+   249.4,
+   251.0
+  ],
+  "area_m2": 121.8
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -4.02,
+      7.52
+     ],
+     [
+      4.11,
+      7.47
+     ],
+     [
+      4.02,
+      -7.52
+     ],
+     [
+      0.08,
+      -7.49
+     ],
+     [
+      -4.11,
+      -7.47
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 4.5,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    }
+   ],
+   "revision": "按名称/标签推断：building=transportation、名称“2”，为轨道站2号出入口，单层"
+  }
+ ]
+}

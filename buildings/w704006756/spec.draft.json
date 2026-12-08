@@ -1,0 +1,86 @@
+{
+ "id": "w704006756",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w704006756",
+   "tags": {
+    "building": "yes",
+    "building:levels": "1"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     4.5,
+     11.62
+    ],
+    [
+     12.0,
+     3.6
+    ],
+    [
+     -4.49,
+     -11.62
+    ],
+    [
+     -12.0,
+     -3.6
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1640.38,
+   -467.15
+  ],
+  "ground_z": 311.13,
+  "terrain_range": [
+   311.1,
+   314.2
+  ],
+  "area_m2": 246.3
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": true,
+   "height_source": "tag:levels",
+   "polygon": {
+    "outer": [
+     [
+      4.5,
+      11.62
+     ],
+     [
+      12.0,
+      3.6
+     ],
+     [
+      -4.49,
+      -11.62
+     ],
+     [
+      -12.0,
+      -3.6
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 4.5,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    }
+   ]
+  }
+ ]
+}

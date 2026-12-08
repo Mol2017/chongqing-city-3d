@@ -1,0 +1,686 @@
+[
+ {
+  "name": "shape_tile_roof",
+  "module": "trad_roofs",
+  "level": "L5",
+  "doc": "Chinese tiled roof over a rectangle: gable / hip / hip_gable / pyramid, upturned eaves, detail 0-2",
+  "merged_from": [
+   "w939578294:shape_chinese_roof",
+   "w1309512032:shape_chinese_roof",
+   "w302764526:shape_curved_hip_roof",
+   "w412875638:shape_curved_hip_roof",
+   "w302764526:shape_ridge_beam",
+   "w412875638:shape_ridge_beam",
+   "w302764526:shape_rect_ring",
+   "w412875638:shape_rect_ring"
+  ],
+  "demo": {
+   "length": 12.0,
+   "width": 8.0,
+   "form": "hip_gable",
+   "detail": 1
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_tile_roof",
+  "module": "trad_roofs",
+  "level": "L4",
+  "doc": "Tiled roof on a zone (one roof per wing on L/T/U plans, or fit='outline' for irregular plots)",
+  "merged_from": [
+   "w939578294:add_roof_over",
+   "w939578294:shape_chinese_roof",
+   "w1309512032:shape_chinese_roof",
+   "w302764526:shape_curved_hip_roof",
+   "w412875638:shape_curved_hip_roof",
+   "w585362964:shape_ridge_roof",
+   "w412875638:largest_inscribed_rect"
+  ],
+  "demo": {
+   "form": "hip_gable",
+   "pitch": 0.3
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "shape_skirt_roof",
+  "module": "trad_roofs",
+  "level": "L5",
+  "doc": "Skirt roof: ring of tiled slope round a rectangular core, hipped upturned corners",
+  "merged_from": [
+   "w939578294:shape_skirt_roof",
+   "w1309512032:shape_skirt_roof",
+   "w302764526:shape_curved_hip_roof",
+   "w412875638:shape_curved_hip_roof"
+  ],
+  "demo": {
+   "length": 12.0,
+   "width": 8.0,
+   "depth": 1.5,
+   "rise": 0.8
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_skirt_eave",
+  "module": "trad_roofs",
+  "level": "L4",
+  "doc": "Tiled pent eave round a zone at floor lines (any outline), or only on chosen walls",
+  "merged_from": [
+   "w939578294:shape_skirt_roof",
+   "w1309512032:shape_skirt_roof",
+   "w939578294:shape_wall_eave",
+   "w1309512032:shape_wall_eave",
+   "w939578294:add_gallery_face",
+   "w412875638:add_temple_podium",
+   "w939578294:eave_band",
+   "w1309512032:eave_band"
+  ],
+  "demo": {
+   "level": 1,
+   "depth": 1.2
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_double_eave_roof",
+  "module": "trad_roofs",
+  "level": "L4",
+  "doc": "Double-eaved roof (chongyan): skirt roof round the walls + main tiled roof on top",
+  "merged_from": [
+   "w1309512032:add_double_eave_roof",
+   "w412875638:add_temple_hall",
+   "w302764526:add_gate_pavilion"
+  ],
+  "demo": {
+   "skirt_depth": 2.0,
+   "form": "hip_gable"
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "shape_pavilion_roof",
+  "module": "trad_roofs",
+  "level": "L5",
+  "doc": "Single-apex roof: pyramidal over a polygon (upturned corners) or conical; optional truncated tier and finial",
+  "merged_from": [
+   "w939578294:shape_pavilion_roof",
+   "w1309512032:shape_pavilion_roof",
+   "w302764526:shape_ribbed_cone_roof",
+   "w1466663825:shape_pyramid_roof",
+   "w302764526:shape_curved_hip_roof"
+  ],
+  "demo": {
+   "radius": 4.0,
+   "height": 3.0,
+   "sides": 4,
+   "finial": 1.0
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_pavilion_roof",
+  "module": "trad_roofs",
+  "level": "L4",
+  "doc": "Pyramidal / conical / bell-cast roof on a zone, with finial; top_scale for tiers of a tiered roof",
+  "merged_from": [
+   "w939578294:shape_pavilion_roof",
+   "w1309512032:shape_pavilion_roof",
+   "w302764526:shape_ribbed_cone_roof",
+   "w302764526:add_tiered_cone_roof",
+   "w1466663825:shape_pyramid_roof",
+   "w1466663825:shape_finial_rod"
+  ],
+  "demo": {
+   "pitch": 0.5,
+   "overhang": 0.8
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "shape_roof_finial",
+  "module": "trad_roofs",
+  "level": "L5",
+  "doc": "Apex ornament: baoding, ball-and-rod, or cross",
+  "merged_from": [
+   "w302764526:shape_finial",
+   "w1466663825:shape_finial_rod",
+   "w585362964:shape_cross",
+   "w412875638:add_temple_hall"
+  ],
+  "demo": {
+   "height": 1.5,
+   "style": "baoding"
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_tiered_pavilion",
+  "module": "trad_roofs",
+  "level": "L4",
+  "doc": "Multi-storey pavilion / pagoda: shrinking storeys, skirt eaves between, top roof; whole zone or on a roof",
+  "merged_from": [
+   "w939578294:add_pavilion_tower",
+   "w939578294:shape_pavilion_storey",
+   "w302764526:add_pavilion_tower",
+   "w302764526:add_drum_tier",
+   "w302764526:add_gate_pavilion"
+  ],
+  "demo": {
+   "tiers": 3,
+   "shrink": 1.2
+  },
+  "makes_mass": true,
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_colonnade",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Round columns on drum bases along the walls of a zone, with tie beam",
+  "merged_from": [
+   "w1309512032:shape_colonnade",
+   "w302764526:shape_wall_colonnade",
+   "w412875638:shape_wall_colonnade",
+   "w302764526:shape_column",
+   "w412875638:shape_column",
+   "w302764526:add_ring_colonnade",
+   "w1309512032:add_hall_body"
+  ],
+  "demo": {
+   "bay": 3.6,
+   "out": 0.3
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_bracket_band",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Painted beam band under the eave with dougong bracket blocks",
+  "merged_from": [
+   "w1309512032:shape_bracket_band",
+   "w1309512032:add_hall_body",
+   "w302764526:add_gallery_wing",
+   "w412875638:add_temple_podium"
+  ],
+  "demo": {
+   "spacing": 2.4
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_lattice_windows",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Lit lattice windows per bay per storey (flat panels, semantic window)",
+  "merged_from": [
+   "w939578294:shape_lattice_windows",
+   "w939578294:add_boundary_windows",
+   "w939578294:add_gallery_face"
+  ],
+  "demo": {
+   "bay": 3.0,
+   "bars": 1
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_lattice_doors",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Screen of lattice door leaves across a front, hinged centre pair",
+  "merged_from": [
+   "w1309512032:shape_lattice_doors",
+   "w1309512032:add_double_door",
+   "w1309512032:add_hall_body",
+   "w412875638:add_temple_hall"
+  ],
+  "demo": {
+   "bay": 2.6
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_timber_gallery",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Open timber balcony on each storey: slab, posts, beam, railing, lanterns",
+  "merged_from": [
+   "w939578294:shape_timber_gallery",
+   "w939578294:add_gallery_face",
+   "w939578294:bay_positions",
+   "w302764526:add_gallery_wing"
+  ],
+  "demo": {
+   "depth": 1.4,
+   "first_level": 2,
+   "last_level": 4,
+   "lantern_every": 2
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_stilts",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Stilt (diaojiao) frame in front of a wall: post rows, ties, braces",
+  "merged_from": [
+   "w939578294:shape_stilts",
+   "w939578294:add_cliff_terraces"
+  ],
+  "demo": {
+   "levels": 1,
+   "depth": 3.0
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_hanging_lanterns",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "String of red lanterns along a wall (semantic sign)",
+  "merged_from": [
+   "w1309512032:build_building",
+   "w939578294:shape_timber_gallery"
+  ],
+  "demo": {
+   "spacing": 3.6
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_name_plaque",
+  "module": "trad_timber",
+  "level": "L4",
+  "doc": "Name board with gilded field over the middle of a wall (semantic sign)",
+  "merged_from": [
+   "w1309512032:add_hall_body",
+   "w939578294:build_building",
+   "w966988452:build_building"
+  ],
+  "demo": {
+   "height": 1.1
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "shape_balustrade",
+  "module": "trad_platform",
+  "level": "L5",
+  "doc": "Stone balustrade: posts, top rail, solid panel",
+  "merged_from": [
+   "w1309512032:shape_balustrade",
+   "w302764526:shape_balustrade",
+   "w412875638:shape_balustrade",
+   "w230583762:shape_balustrade"
+  ],
+  "demo": {
+   "length": 6.0,
+   "height": 1.1
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_balustrade",
+  "module": "trad_platform",
+  "level": "L4",
+  "doc": "Balustrade along the edge of a zone at a level, optional gap and lamp posts",
+  "merged_from": [
+   "w230583762:add_rim_railings",
+   "w302764526:shape_ring_balustrade",
+   "w302764526:shape_balustrade",
+   "w412875638:add_temple_podium"
+  ],
+  "demo": {
+   "inset": 0.3,
+   "lamp_spacing": 12.0
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_stone_platform",
+  "module": "trad_platform",
+  "level": "L4",
+  "doc": "Stone platform (taiji) under a hall with front steps and rim balustrade",
+  "merged_from": [
+   "w1309512032:add_platform",
+   "w1309512032:shape_steps",
+   "w412875638:add_temple_hall"
+  ],
+  "demo": {
+   "height": 1.2,
+   "margin": 1.5
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_grand_stairs",
+  "module": "trad_platform",
+  "level": "L4",
+  "doc": "Ceremonial multi-flight stair with landings, cheek terraces and balustrades",
+  "merged_from": [
+   "w302764526:add_grand_stairs",
+   "w302764526:shape_stair_flight",
+   "w1309512032:shape_steps"
+  ],
+  "demo": {
+   "flights": 2,
+   "steps_per_flight": 8
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_hall_zones",
+  "module": "trad_platform",
+  "level": "L4",
+  "doc": "Register hall zones on the largest rectangles inside an irregular plot (temple precinct, courtyard)",
+  "merged_from": [
+   "w412875638:largest_inscribed_rect",
+   "w412875638:shape_rect",
+   "w412875638:long_edge_angle",
+   "w412875638:build_building"
+  ],
+  "demo": {
+   "count": 2,
+   "height": 5.0
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "shape_arch_panel",
+  "module": "trad_gate",
+  "level": "L5",
+  "doc": "Round or pointed arched panel for a wall (door, window, blind arch, lancet)",
+  "merged_from": [
+   "w1466663825:shape_arched_panel",
+   "w585362964:shape_lancet",
+   "w585362964:lancet_outline",
+   "w585362964:shape_wall_poly",
+   "w966988452:arch_profile"
+  ],
+  "demo": {
+   "width": 2.0,
+   "height": 3.5,
+   "thickness": 0.1
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_arch_passage",
+  "module": "trad_gate",
+  "level": "L4",
+  "doc": "Gate block with a real arched tunnel cut through, voussoir rings, paved floor",
+  "merged_from": [
+   "w966988452:shape_arch_tunnel",
+   "w966988452:shape_arch_ring",
+   "w966988452:lay_along",
+   "w966988452:arch_profile"
+  ],
+  "demo": {
+   "width": 3.0,
+   "height": 4.5
+  },
+  "makes_mass": true,
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_arcade",
+  "module": "trad_gate",
+  "level": "L4",
+  "doc": "Arched openings per bay / per wall as dark panels: arcade, belfry, lancets with buttresses",
+  "merged_from": [
+   "w230583762:add_arcades",
+   "w585362964:add_lancet_bays",
+   "w1466663825:shape_arched_panel",
+   "w585362964:add_bell_tower"
+  ],
+  "demo": {
+   "bay": 5.0,
+   "trim": [
+    0.75,
+    0.72,
+    0.66
+   ]
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_battlements",
+  "module": "trad_gate",
+  "level": "L4",
+  "doc": "Crenellated parapet on the walls of a zone",
+  "merged_from": [
+   "w966988452:add_battlements"
+  ],
+  "demo": {
+   "merlon": 0.9,
+   "gap": 0.55
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_stone_courses",
+  "module": "trad_gate",
+  "level": "L4",
+  "doc": "Coursed stone joints (horizontal + staggered vertical) and projecting base course",
+  "merged_from": [
+   "w966988452:add_stone_courses",
+   "w966988452:add_plinth",
+   "w412875640:add_stone_joints"
+  ],
+  "demo": {
+   "course": 0.45,
+   "joint": 1.3,
+   "base_height": 0.7
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_corner_quoins",
+  "module": "civic_tower",
+  "level": "L4",
+  "doc": "Alternating long/short corner blocks on every wall",
+  "merged_from": [
+   "w1466663825:add_corner_quoins"
+  ],
+  "demo": {
+   "course": 0.6
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_steeple",
+  "module": "civic_tower",
+  "level": "L4",
+  "doc": "Octagonal spire with corner pinnacles and cross on a tower zone",
+  "merged_from": [
+   "w585362964:add_bell_tower",
+   "w585362964:shape_cross"
+  ],
+  "demo": {
+   "sides": 8
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_slot_windows",
+  "module": "civic_museum",
+  "level": "L4",
+  "doc": "Sparse tall slot windows on a blank wall",
+  "merged_from": [
+   "w412875640:add_slot_windows"
+  ],
+  "demo": {
+   "bay": 3.0,
+   "density": 4
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_floating_box",
+  "module": "civic_museum",
+  "level": "L4",
+  "doc": "Top volume floating over a recessed glass band (builds the whole zone)",
+  "merged_from": [
+   "w412875640:add_floating_box",
+   "w412875640:add_recessed_glass_band"
+  ],
+  "demo": {
+   "levels": 1,
+   "overhang": 0.6
+  },
+  "makes_mass": true,
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_roof_monitors",
+  "module": "civic_museum",
+  "level": "L4",
+  "doc": "Row of saw-tooth north-light roof monitors",
+  "merged_from": [
+   "w412875640:add_roof_monitors",
+   "w412875640:shape_sawtooth_monitor"
+  ],
+  "demo": {
+   "width": 3.0,
+   "height": 2.0
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_framed_portal",
+  "module": "civic_museum",
+  "level": "L4",
+  "doc": "Monumental framed entrance (or pointed doorway) with hinged doors",
+  "merged_from": [
+   "w412875640:add_wall_portal",
+   "w1055574267:add_entrance_portal",
+   "w585362964:add_pointed_portal"
+  ],
+  "demo": {
+   "width": 6.0,
+   "height": 4.5,
+   "canopy": 1.5
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ },
+ {
+  "name": "add_paving_pattern",
+  "module": "civic_museum",
+  "level": "L4",
+  "doc": "Concentric paving bands, axial band and centre disc on a plaza deck",
+  "merged_from": [
+   "w230583762:add_paving_pattern",
+   "w230583762:add_plaza_rings"
+  ],
+  "demo": {
+   "rings": 3,
+   "axis_width": 3.0,
+   "centre_radius": 1.5
+  },
+  "replay": {
+   "building": "pending",
+   "result": "pending"
+  }
+ }
+]

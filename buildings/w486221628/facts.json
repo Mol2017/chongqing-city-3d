@@ -1,0 +1,22 @@
+{
+ "sources": [
+  "https://skyscrapercenter.com/building/chongqing-rural-commercial-bank-financial-building/11927 (CTBUH: Chongqing Rural Commercial Bank Financial Building, 218 m, 42 floors above ground, completed) - read through the web search summary",
+  "https://www.nbd.com.cn/articles/2019-10-30/1382206.html (每日经济新闻 2019: nearly 50 floors, over 200 m, grade-A office tower in Jiangbeizui, wrapped in a light blue glass curtain wall, red '重庆农村商业银行' sign at the top) - read through the web search summary",
+  "OpenStreetMap way 486221628 (height 218, building:levels 42, square outline about 37.5 m x 35 m turned about 57 degrees)",
+  "no written source found for the massing or the crown"
+ ],
+ "facts": [
+  "重庆农村商业银行大厦位于江北嘴，CTBUH数据为高218米、地上42层，与地图标注一致",
+  "媒体报道称其“近50层、高逾200米”，层数与CTBUH的42层不一致；模型按规格取42层",
+  "外立面为浅蓝色玻璃幕墙，楼顶有醒目的红色“重庆农村商业银行”字样",
+  "218米配42层，平均层高约5.2米，说明顶部应有较高的塔冠；模型把42层放在193米以下，其上为玻璃塔冠（这是推断）",
+  "未能核实：体量和塔冠的具体造型。模型做成被一条竖向凹槽分开的两片玻璃板楼，两片顶部一高一低，高的一片顶部挂红色标识；这是合理推测，不是查证的事实"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 218,
+  "storeys": 42,
+  "has_parts": ["slab_a_glass", "slab_b_glass", "slot_glass", "crown_a_glass", "crown_b_glass", "sign_bank", "canopy_main", "door_main_l", "door_main_r"],
+  "has_joints": ["door_main_l_hinge", "door_main_r_hinge"]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ship_liner_a",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 7376,
+  "parts": 37,
+  "joints": 0,
+  "height_m": 24.98,
+  "spec_height_m": 20.4,
+  "storeys": 6,
+  "footprint_iou": 0.945,
+  "bounds": [
+   [
+    -28.27,
+    -74.44,
+    -2.5
+   ],
+   [
+    32.85,
+    71.47,
+    24.98
+   ]
+  ]
+ }
+}

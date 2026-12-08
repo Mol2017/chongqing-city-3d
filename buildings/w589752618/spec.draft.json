@@ -1,0 +1,267 @@
+{
+ "id": "w589752618",
+ "name": "People's Liberation Monument",
+ "name_zh": "抗战胜利纪功碑暨人民解放纪念碑",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w589752618",
+   "tags": {
+    "alt_name": "重庆人民解放纪念碑",
+    "alt_name:en": "Anti-Japanese War Victory Monument",
+    "building": "tower",
+    "height": "27.5",
+    "heritage": "2",
+    "heritage:operator": "ncha",
+    "heritage:operator:wikidata": "Q7603002",
+    "heritage:operator:wikipedia": "zh:国家文物局",
+    "heritage:since": "1987",
+    "historic": "monument",
+    "historic:civilization": "modern_chinese",
+    "historic:period": "modern;1947",
+    "material": "concrete",
+    "memorial": "war_memorial",
+    "name": "抗战胜利纪功碑暨人民解放纪念碑",
+    "name:en": "People's Liberation Monument",
+    "name:es": "Monumento a la Liberación del Pueblo",
+    "name:zh": "抗战胜利纪功碑暨人民解放纪念碑",
+    "ncha:inscription_date": "2013-03-05",
+    "ncha:name": "抗战胜利纪功碑暨人民解放纪念碑",
+    "ncha:type": "近现代重要史迹及代表性建筑",
+    "old_name": "抗战胜利纪功碑;精神堡垒",
+    "protection_title": "全国重点文物保护单位",
+    "ref:heritage:CN": "7-1885-5-278",
+    "short_name": "解放碑",
+    "start_date": "1947-10-10",
+    "wikidata": "Q6683399",
+    "wikipedia": "zh:抗战胜利纪功碑暨人民解放纪念碑"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -1.34,
+     -11.72
+    ],
+    [
+     2.51,
+     -11.52
+    ],
+    [
+     6.1,
+     -10.12
+    ],
+    [
+     9.05,
+     -7.63
+    ],
+    [
+     11.03,
+     -4.35
+    ],
+    [
+     11.86,
+     -0.6
+    ],
+    [
+     11.42,
+     3.22
+    ],
+    [
+     9.77,
+     6.69
+    ],
+    [
+     7.1,
+     9.45
+    ],
+    [
+     3.66,
+     11.22
+    ],
+    [
+     -0.24,
+     11.79
+    ],
+    [
+     -4.12,
+     11.05
+    ],
+    [
+     -7.55,
+     9.11
+    ],
+    [
+     -10.13,
+     6.14
+    ],
+    [
+     -11.61,
+     2.5
+    ],
+    [
+     -11.79,
+     -1.42
+    ],
+    [
+     -10.67,
+     -5.17
+    ],
+    [
+     -8.37,
+     -8.37
+    ],
+    [
+     -5.14,
+     -10.62
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -546.42,
+   -99.37
+  ],
+  "ground_z": 272.1,
+  "terrain_range": [
+   272.1,
+   275.6
+  ],
+  "area_m2": 431.8
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": true,
+   "height_source": "tag:height",
+   "polygon": {
+    "outer": [
+     [
+      -1.34,
+      -11.72
+     ],
+     [
+      2.51,
+      -11.52
+     ],
+     [
+      6.1,
+      -10.12
+     ],
+     [
+      9.05,
+      -7.63
+     ],
+     [
+      11.03,
+      -4.35
+     ],
+     [
+      11.86,
+      -0.6
+     ],
+     [
+      11.42,
+      3.22
+     ],
+     [
+      9.77,
+      6.69
+     ],
+     [
+      7.1,
+      9.45
+     ],
+     [
+      3.66,
+      11.22
+     ],
+     [
+      -0.24,
+      11.79
+     ],
+     [
+      -4.12,
+      11.05
+     ],
+     [
+      -7.55,
+      9.11
+     ],
+     [
+      -10.13,
+      6.14
+     ],
+     [
+      -11.61,
+      2.5
+     ],
+     [
+      -11.79,
+      -1.42
+     ],
+     [
+      -10.67,
+      -5.17
+     ],
+     [
+      -8.37,
+      -8.37
+     ],
+     [
+      -5.14,
+      -10.62
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 27.5,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.79
+    },
+    {
+     "name": "L3",
+     "z0": 7.79,
+     "z1": 11.07
+    },
+    {
+     "name": "L4",
+     "z0": 11.07,
+     "z1": 14.36
+    },
+    {
+     "name": "L5",
+     "z0": 14.36,
+     "z1": 17.64
+    },
+    {
+     "name": "L6",
+     "z0": 17.64,
+     "z1": 20.93
+    },
+    {
+     "name": "L7",
+     "z0": 20.93,
+     "z1": 24.21
+    },
+    {
+     "name": "L8",
+     "z0": 24.21,
+     "z1": 27.5
+    }
+   ]
+  }
+ ]
+}

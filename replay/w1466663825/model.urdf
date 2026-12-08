@@ -1,0 +1,205 @@
+<robot name="w1466663825">
+  <link name="tower_base">
+    <visual>
+      <geometry><mesh filename="meshes/tower_base.obj"/></geometry>
+      <material name="tower_base_mat"><color rgba="0.804 0.769 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_shaft">
+    <visual>
+      <geometry><mesh filename="meshes/tower_shaft.obj"/></geometry>
+      <material name="tower_shaft_mat"><color rgba="0.604 0.627 0.616 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_base_courses">
+    <visual>
+      <geometry><mesh filename="meshes/tower_base_courses.obj"/></geometry>
+      <material name="tower_base_courses_mat"><color rgba="0.702 0.667 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="door_arch_openings">
+    <visual>
+      <geometry><mesh filename="meshes/door_arch_openings.obj"/></geometry>
+      <material name="door_arch_openings_mat"><color rgba="0.231 0.247 0.259 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main">
+    <visual>
+      <geometry><mesh filename="meshes/door_main.obj"/></geometry>
+      <material name="door_main_mat"><color rgba="0.357 0.239 0.157 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_base">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_base.obj"/></geometry>
+      <material name="cornice_base_mat"><color rgba="0.804 0.769 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_quoins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_quoins.obj"/></geometry>
+      <material name="tower_quoins_mat"><color rgba="0.647 0.337 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_strings">
+    <visual>
+      <geometry><mesh filename="meshes/tower_strings.obj"/></geometry>
+      <material name="tower_strings_mat"><color rgba="0.647 0.337 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="shaft_windows_openings">
+    <visual>
+      <geometry><mesh filename="meshes/shaft_windows_openings.obj"/></geometry>
+      <material name="shaft_windows_openings_mat"><color rgba="0.231 0.247 0.259 1"/></material>
+    </visual>
+  </link>
+  <link name="belfry_trim">
+    <visual>
+      <geometry><mesh filename="meshes/belfry_trim.obj"/></geometry>
+      <material name="belfry_trim_mat"><color rgba="0.647 0.337 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="belfry_openings">
+    <visual>
+      <geometry><mesh filename="meshes/belfry_openings.obj"/></geometry>
+      <material name="belfry_openings_mat"><color rgba="0.231 0.247 0.259 1"/></material>
+    </visual>
+  </link>
+  <link name="belfry_louvres">
+    <visual>
+      <geometry><mesh filename="meshes/belfry_louvres.obj"/></geometry>
+      <material name="belfry_louvres_mat"><color rgba="0.702 0.667 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="belfry_quoins">
+    <visual>
+      <geometry><mesh filename="meshes/belfry_quoins.obj"/></geometry>
+      <material name="belfry_quoins_mat"><color rgba="0.647 0.337 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_low">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_low.obj"/></geometry>
+      <material name="cornice_low_mat"><color rgba="0.804 0.769 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_top">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_top.obj"/></geometry>
+      <material name="cornice_top_mat"><color rgba="0.804 0.769 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_dial">
+    <visual>
+      <geometry><mesh filename="meshes/clock_dial.obj"/></geometry>
+      <material name="clock_dial_mat"><color rgba="0.945 0.925 0.859 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_rim">
+    <visual>
+      <geometry><mesh filename="meshes/clock_rim.obj"/></geometry>
+      <material name="clock_rim_mat"><color rgba="0.173 0.184 0.200 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_marks">
+    <visual>
+      <geometry><mesh filename="meshes/clock_marks.obj"/></geometry>
+      <material name="clock_marks_mat"><color rgba="0.118 0.125 0.137 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_hour">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_hour.obj"/></geometry>
+      <material name="clock_hand_hour_mat"><color rgba="0.118 0.125 0.137 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_minute_0">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_minute_0.obj"/></geometry>
+      <material name="clock_hand_minute_0_mat"><color rgba="0.118 0.125 0.137 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_minute_1">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_minute_1.obj"/></geometry>
+      <material name="clock_hand_minute_1_mat"><color rgba="0.118 0.125 0.137 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_minute_2">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_minute_2.obj"/></geometry>
+      <material name="clock_hand_minute_2_mat"><color rgba="0.118 0.125 0.137 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_minute_3">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_minute_3.obj"/></geometry>
+      <material name="clock_hand_minute_3_mat"><color rgba="0.118 0.125 0.137 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ridges.obj"/></geometry>
+      <material name="roof_ridges_mat"><color rgba="0.290 0.329 0.357 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/roof_eaves.obj"/></geometry>
+      <material name="roof_eaves_mat"><color rgba="0.290 0.329 0.357 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_finial">
+    <visual>
+      <geometry><mesh filename="meshes/roof_finial.obj"/></geometry>
+      <material name="roof_finial_mat"><color rgba="0.788 0.643 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_pyramid">
+    <visual>
+      <geometry><mesh filename="meshes/roof_pyramid.obj"/></geometry>
+      <material name="roof_pyramid_mat"><color rgba="0.290 0.329 0.357 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_tower_shaft" type="fixed"><parent link="tower_base"/><child link="tower_shaft"/></joint>
+  <joint name="fix_tower_base_courses" type="fixed"><parent link="tower_base"/><child link="tower_base_courses"/></joint>
+  <joint name="fix_door_arch_openings" type="fixed"><parent link="tower_base"/><child link="door_arch_openings"/></joint>
+  <joint name="door_main_hinge" type="revolute">
+    <parent link="tower_base"/><child link="door_main"/>
+    <origin xyz="-4.919470988743956 -2.859327571521008 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_cornice_base" type="fixed"><parent link="tower_base"/><child link="cornice_base"/></joint>
+  <joint name="fix_tower_quoins" type="fixed"><parent link="tower_base"/><child link="tower_quoins"/></joint>
+  <joint name="fix_tower_strings" type="fixed"><parent link="tower_base"/><child link="tower_strings"/></joint>
+  <joint name="fix_shaft_windows_openings" type="fixed"><parent link="tower_base"/><child link="shaft_windows_openings"/></joint>
+  <joint name="fix_belfry_trim" type="fixed"><parent link="tower_base"/><child link="belfry_trim"/></joint>
+  <joint name="fix_belfry_openings" type="fixed"><parent link="tower_base"/><child link="belfry_openings"/></joint>
+  <joint name="fix_belfry_louvres" type="fixed"><parent link="tower_base"/><child link="belfry_louvres"/></joint>
+  <joint name="fix_belfry_quoins" type="fixed"><parent link="tower_base"/><child link="belfry_quoins"/></joint>
+  <joint name="fix_cornice_low" type="fixed"><parent link="tower_base"/><child link="cornice_low"/></joint>
+  <joint name="fix_cornice_top" type="fixed"><parent link="tower_base"/><child link="cornice_top"/></joint>
+  <joint name="fix_clock_dial" type="fixed"><parent link="tower_base"/><child link="clock_dial"/></joint>
+  <joint name="fix_clock_rim" type="fixed"><parent link="tower_base"/><child link="clock_rim"/></joint>
+  <joint name="fix_clock_marks" type="fixed"><parent link="tower_base"/><child link="clock_marks"/></joint>
+  <joint name="fix_clock_hand_hour" type="fixed"><parent link="tower_base"/><child link="clock_hand_hour"/></joint>
+  <joint name="clock_minute_0" type="continuous">
+    <parent link="tower_base"/><child link="clock_hand_minute_0"/>
+    <origin xyz="3.386901535975981 -3.796716998692033 27.450000000000003"/><axis xyz="0.6600042719352992 -0.7512618458481408 0.0"/>
+  </joint>
+  <joint name="clock_minute_1" type="continuous">
+    <parent link="tower_base"/><child link="clock_hand_minute_1"/>
+    <origin xyz="3.9985429493108664 3.5154855172612116 27.450000000000003"/><axis xyz="0.7459718617756461 0.6659774631614619 0.0"/>
+  </joint>
+  <joint name="clock_minute_2" type="continuous">
+    <parent link="tower_base"/><child link="clock_hand_minute_2"/>
+    <origin xyz="-3.386901535975981 3.796716998692033 27.450000000000003"/><axis xyz="-0.6600042719352992 0.7512618458481408 0.0"/>
+  </joint>
+  <joint name="clock_minute_3" type="continuous">
+    <parent link="tower_base"/><child link="clock_hand_minute_3"/>
+    <origin xyz="-3.9985429493108664 -3.5154855172612116 27.450000000000003"/><axis xyz="-0.7459718617756461 -0.6659774631614619 0.0"/>
+  </joint>
+  <joint name="fix_roof_ridges" type="fixed"><parent link="tower_base"/><child link="roof_ridges"/></joint>
+  <joint name="fix_roof_eaves" type="fixed"><parent link="tower_base"/><child link="roof_eaves"/></joint>
+  <joint name="fix_roof_finial" type="fixed"><parent link="tower_base"/><child link="roof_finial"/></joint>
+  <joint name="fix_roof_pyramid" type="fixed"><parent link="tower_base"/><child link="roof_pyramid"/></joint>
+</robot>

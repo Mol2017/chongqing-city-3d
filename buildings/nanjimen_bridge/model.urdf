@@ -1,0 +1,137 @@
+<robot name="nanjimen_bridge">
+  <link name="pylon_high">
+    <visual>
+      <geometry><mesh filename="meshes/pylon_high.obj"/></geometry>
+      <material name="pylon_high_mat"><color rgba="0.824 0.812 0.776 1"/></material>
+    </visual>
+  </link>
+  <link name="pylon_low">
+    <visual>
+      <geometry><mesh filename="meshes/pylon_low.obj"/></geometry>
+      <material name="pylon_low_mat"><color rgba="0.824 0.812 0.776 1"/></material>
+    </visual>
+  </link>
+  <link name="piers">
+    <visual>
+      <geometry><mesh filename="meshes/piers.obj"/></geometry>
+      <material name="piers_mat"><color rgba="0.741 0.725 0.686 1"/></material>
+    </visual>
+  </link>
+  <link name="abutments">
+    <visual>
+      <geometry><mesh filename="meshes/abutments.obj"/></geometry>
+      <material name="abutments_mat"><color rgba="0.682 0.667 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="pylon_caps">
+    <visual>
+      <geometry><mesh filename="meshes/pylon_caps.obj"/></geometry>
+      <material name="pylon_caps_mat"><color rgba="0.682 0.667 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="girder">
+    <visual>
+      <geometry><mesh filename="meshes/girder.obj"/></geometry>
+      <material name="girder_mat"><color rgba="0.725 0.745 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_girder">
+    <visual>
+      <geometry><mesh filename="meshes/approach_girder.obj"/></geometry>
+      <material name="approach_girder_mat"><color rgba="0.741 0.725 0.686 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_plate">
+    <visual>
+      <geometry><mesh filename="meshes/deck_plate.obj"/></geometry>
+      <material name="deck_plate_mat"><color rgba="0.561 0.569 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="parapets">
+    <visual>
+      <geometry><mesh filename="meshes/parapets.obj"/></geometry>
+      <material name="parapets_mat"><color rgba="0.835 0.827 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="track_beds">
+    <visual>
+      <geometry><mesh filename="meshes/track_beds.obj"/></geometry>
+      <material name="track_beds_mat"><color rgba="0.420 0.404 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="rails">
+    <visual>
+      <geometry><mesh filename="meshes/rails.obj"/></geometry>
+      <material name="rails_mat"><color rgba="0.663 0.663 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="contact_wires">
+    <visual>
+      <geometry><mesh filename="meshes/contact_wires.obj"/></geometry>
+      <material name="contact_wires_mat"><color rgba="0.498 0.522 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="ocs_gantries">
+    <visual>
+      <geometry><mesh filename="meshes/ocs_gantries.obj"/></geometry>
+      <material name="ocs_gantries_mat"><color rgba="0.498 0.522 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="stay_cables">
+    <visual>
+      <geometry><mesh filename="meshes/stay_cables.obj"/></geometry>
+      <material name="stay_cables_mat"><color rgba="0.925 0.922 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="stay_anchors">
+    <visual>
+      <geometry><mesh filename="meshes/stay_anchors.obj"/></geometry>
+      <material name="stay_anchors_mat"><color rgba="0.725 0.745 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="pylon_anchor_zone">
+    <visual>
+      <geometry><mesh filename="meshes/pylon_anchor_zone.obj"/></geometry>
+      <material name="pylon_anchor_zone_mat"><color rgba="0.663 0.659 0.639 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train.obj"/></geometry>
+      <material name="metro_train_mat"><color rgba="0.890 0.898 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train_glass">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train_glass.obj"/></geometry>
+      <material name="metro_train_glass_mat"><color rgba="0.208 0.259 0.310 1"/></material>
+    </visual>
+  </link>
+  <link name="metro_train_stripe">
+    <visual>
+      <geometry><mesh filename="meshes/metro_train_stripe.obj"/></geometry>
+      <material name="metro_train_stripe_mat"><color rgba="0.416 0.239 0.604 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_pylon_low" type="fixed"><parent link="pylon_high"/><child link="pylon_low"/></joint>
+  <joint name="fix_piers" type="fixed"><parent link="pylon_high"/><child link="piers"/></joint>
+  <joint name="fix_abutments" type="fixed"><parent link="pylon_high"/><child link="abutments"/></joint>
+  <joint name="fix_pylon_caps" type="fixed"><parent link="pylon_high"/><child link="pylon_caps"/></joint>
+  <joint name="fix_girder" type="fixed"><parent link="pylon_high"/><child link="girder"/></joint>
+  <joint name="fix_approach_girder" type="fixed"><parent link="pylon_high"/><child link="approach_girder"/></joint>
+  <joint name="fix_deck_plate" type="fixed"><parent link="pylon_high"/><child link="deck_plate"/></joint>
+  <joint name="fix_parapets" type="fixed"><parent link="pylon_high"/><child link="parapets"/></joint>
+  <joint name="fix_track_beds" type="fixed"><parent link="pylon_high"/><child link="track_beds"/></joint>
+  <joint name="fix_rails" type="fixed"><parent link="pylon_high"/><child link="rails"/></joint>
+  <joint name="fix_contact_wires" type="fixed"><parent link="pylon_high"/><child link="contact_wires"/></joint>
+  <joint name="fix_ocs_gantries" type="fixed"><parent link="pylon_high"/><child link="ocs_gantries"/></joint>
+  <joint name="fix_stay_cables" type="fixed"><parent link="pylon_high"/><child link="stay_cables"/></joint>
+  <joint name="fix_stay_anchors" type="fixed"><parent link="pylon_high"/><child link="stay_anchors"/></joint>
+  <joint name="fix_pylon_anchor_zone" type="fixed"><parent link="pylon_high"/><child link="pylon_anchor_zone"/></joint>
+  <joint name="metro_run" type="prismatic">
+    <parent link="pylon_high"/><child link="metro_train"/>
+    <origin xyz="12.978946023101708 -43.08691577318635 78.20525606186729"/><axis xyz="-0.17361132469439852 0.9846242271953745 -0.019345261894518698"/><limit lower="-420.0" upper="420.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_metro_train_glass" type="fixed"><parent link="metro_train"/><child link="metro_train_glass"/></joint>
+  <joint name="fix_metro_train_stripe" type="fixed"><parent link="metro_train"/><child link="metro_train_stripe"/></joint>
+</robot>

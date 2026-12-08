@@ -1,0 +1,28 @@
+{
+ "id": "raffles_city",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 131560,
+  "parts": 106,
+  "joints": 4,
+  "height_m": 354.75,
+  "spec_height_m": 350.0,
+  "storeys": 79,
+  "footprint_iou": 0.986,
+  "bounds": [
+   [
+    -217.68,
+    -187.43,
+    0.0
+   ],
+   [
+    173.71,
+    150.84,
+    354.75
+   ]
+  ]
+ }
+}

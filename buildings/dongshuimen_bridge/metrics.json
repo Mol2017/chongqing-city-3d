@@ -1,0 +1,30 @@
+{
+ "id": "dongshuimen_bridge",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [
+  "model top 186.2 m is far from the spec height 78.3 m"
+ ],
+ "metrics": {
+  "triangles": 25044,
+  "parts": 30,
+  "joints": 1,
+  "height_m": 186.19,
+  "spec_height_m": 78.3,
+  "storeys": 1,
+  "footprint_iou": 0.985,
+  "bounds": [
+   [
+    -580.28,
+    -186.01,
+    -7.78
+   ],
+   [
+    578.08,
+    160.44,
+    186.19
+   ]
+  ]
+ }
+}

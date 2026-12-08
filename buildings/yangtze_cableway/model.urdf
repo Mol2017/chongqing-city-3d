@@ -1,0 +1,91 @@
+<robot name="yangtze_cableway">
+  <link name="track_ropes">
+    <visual>
+      <geometry><mesh filename="meshes/track_ropes.obj"/></geometry>
+      <material name="track_ropes_mat"><color rgba="0.247 0.259 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="haul_ropes">
+    <visual>
+      <geometry><mesh filename="meshes/haul_ropes.obj"/></geometry>
+      <material name="haul_ropes_mat"><color rgba="0.247 0.259 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="frame_xinhua">
+    <visual>
+      <geometry><mesh filename="meshes/frame_xinhua.obj"/></geometry>
+      <material name="frame_xinhua_mat"><color rgba="0.776 0.761 0.714 1"/></material>
+    </visual>
+  </link>
+  <link name="frame_shangxin">
+    <visual>
+      <geometry><mesh filename="meshes/frame_shangxin.obj"/></geometry>
+      <material name="frame_shangxin_mat"><color rgba="0.776 0.761 0.714 1"/></material>
+    </visual>
+  </link>
+  <link name="saddles">
+    <visual>
+      <geometry><mesh filename="meshes/saddles.obj"/></geometry>
+      <material name="saddles_mat"><color rgba="0.541 0.561 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="sheaves">
+    <visual>
+      <geometry><mesh filename="meshes/sheaves.obj"/></geometry>
+      <material name="sheaves_mat"><color rgba="0.541 0.561 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a">
+    <visual>
+      <geometry><mesh filename="meshes/cabin_a.obj"/></geometry>
+      <material name="cabin_a_mat"><color rgba="0.761 0.231 0.188 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_glass">
+    <visual>
+      <geometry><mesh filename="meshes/cabin_a_glass.obj"/></geometry>
+      <material name="cabin_a_glass_mat"><color rgba="0.184 0.243 0.302 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_hanger">
+    <visual>
+      <geometry><mesh filename="meshes/cabin_a_hanger.obj"/></geometry>
+      <material name="cabin_a_hanger_mat"><color rgba="0.541 0.561 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b">
+    <visual>
+      <geometry><mesh filename="meshes/cabin_b.obj"/></geometry>
+      <material name="cabin_b_mat"><color rgba="0.761 0.231 0.188 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_glass">
+    <visual>
+      <geometry><mesh filename="meshes/cabin_b_glass.obj"/></geometry>
+      <material name="cabin_b_glass_mat"><color rgba="0.184 0.243 0.302 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_hanger">
+    <visual>
+      <geometry><mesh filename="meshes/cabin_b_hanger.obj"/></geometry>
+      <material name="cabin_b_hanger_mat"><color rgba="0.541 0.561 0.580 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_haul_ropes" type="fixed"><parent link="track_ropes"/><child link="haul_ropes"/></joint>
+  <joint name="fix_frame_xinhua" type="fixed"><parent link="track_ropes"/><child link="frame_xinhua"/></joint>
+  <joint name="fix_frame_shangxin" type="fixed"><parent link="track_ropes"/><child link="frame_shangxin"/></joint>
+  <joint name="fix_saddles" type="fixed"><parent link="track_ropes"/><child link="saddles"/></joint>
+  <joint name="fix_sheaves" type="fixed"><parent link="track_ropes"/><child link="sheaves"/></joint>
+  <joint name="cabin_a_run" type="prismatic">
+    <parent link="track_ropes"/><child link="cabin_a"/>
+    <origin xyz="-198.495001924444 112.28643758643595 94.77878768900408"/><axis xyz="0.875401165644895 -0.477044455435704 -0.07811137385561458"/><limit lower="-352.72915060744924" upper="808.1107764658303" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_cabin_a_glass" type="fixed"><parent link="cabin_a"/><child link="cabin_a_glass"/></joint>
+  <joint name="fix_cabin_a_hanger" type="fixed"><parent link="cabin_a"/><child link="cabin_a_hanger"/></joint>
+  <joint name="cabin_b_run" type="prismatic">
+    <parent link="track_ropes"/><child link="cabin_b"/>
+    <origin xyz="201.64534937724096 -114.00319996239833 76.04588857248487"/><axis xyz="0.878079536801849 -0.47850401724595043 -0.003198832496009505"/><limit lower="-812.8577038667969" upper="347.98222320648273" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_cabin_b_glass" type="fixed"><parent link="cabin_b"/><child link="cabin_b_glass"/></joint>
+  <joint name="fix_cabin_b_hanger" type="fixed"><parent link="cabin_b"/><child link="cabin_b_hanger"/></joint>
+</robot>

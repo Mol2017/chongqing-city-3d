@@ -1,0 +1,148 @@
+<robot name="w230583762">
+  <link name="mass_part1">
+    <visual>
+      <geometry><mesh filename="meshes/mass_part1.obj"/></geometry>
+      <material name="mass_part1_mat"><color rgba="0.639 0.604 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_part2">
+    <visual>
+      <geometry><mesh filename="meshes/mass_part2.obj"/></geometry>
+      <material name="mass_part2_mat"><color rgba="0.639 0.604 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_fill2">
+    <visual>
+      <geometry><mesh filename="meshes/mass_fill2.obj"/></geometry>
+      <material name="mass_fill2_mat"><color rgba="0.639 0.604 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_fill1">
+    <visual>
+      <geometry><mesh filename="meshes/mass_fill1.obj"/></geometry>
+      <material name="mass_fill1_mat"><color rgba="0.639 0.604 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="paving">
+    <visual>
+      <geometry><mesh filename="meshes/paving.obj"/></geometry>
+      <material name="paving_mat"><color rgba="0.812 0.784 0.722 1"/></material>
+    </visual>
+  </link>
+  <link name="steps_part1">
+    <visual>
+      <geometry><mesh filename="meshes/steps_part1.obj"/></geometry>
+      <material name="steps_part1_mat"><color rgba="0.561 0.529 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="steps_part2">
+    <visual>
+      <geometry><mesh filename="meshes/steps_part2.obj"/></geometry>
+      <material name="steps_part2_mat"><color rgba="0.561 0.529 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="steps_river">
+    <visual>
+      <geometry><mesh filename="meshes/steps_river.obj"/></geometry>
+      <material name="steps_river_mat"><color rgba="0.561 0.529 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="arcades_openings">
+    <visual>
+      <geometry><mesh filename="meshes/arcades_openings.obj"/></geometry>
+      <material name="arcades_openings_mat"><color rgba="0.267 0.278 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="string_courses">
+    <visual>
+      <geometry><mesh filename="meshes/string_courses.obj"/></geometry>
+      <material name="string_courses_mat"><color rgba="0.522 0.490 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="railings">
+    <visual>
+      <geometry><mesh filename="meshes/railings.obj"/></geometry>
+      <material name="railings_mat"><color rgba="0.902 0.882 0.839 1"/></material>
+    </visual>
+  </link>
+  <link name="railings_lamps">
+    <visual>
+      <geometry><mesh filename="meshes/railings_lamps.obj"/></geometry>
+      <material name="railings_lamps_mat"><color rgba="0.227 0.239 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="railings_globes">
+    <visual>
+      <geometry><mesh filename="meshes/railings_globes.obj"/></geometry>
+      <material name="railings_globes_mat"><color rgba="0.949 0.902 0.722 1"/></material>
+    </visual>
+  </link>
+  <link name="paving_bands">
+    <visual>
+      <geometry><mesh filename="meshes/paving_bands.obj"/></geometry>
+      <material name="paving_bands_mat"><color rgba="0.690 0.643 0.561 1"/></material>
+    </visual>
+  </link>
+  <link name="plaza_rings">
+    <visual>
+      <geometry><mesh filename="meshes/plaza_rings.obj"/></geometry>
+      <material name="plaza_rings_mat"><color rgba="0.549 0.353 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="plaza_rings_inner">
+    <visual>
+      <geometry><mesh filename="meshes/plaza_rings_inner.obj"/></geometry>
+      <material name="plaza_rings_inner_mat"><color rgba="0.839 0.812 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="plaza_rings_core">
+    <visual>
+      <geometry><mesh filename="meshes/plaza_rings_core.obj"/></geometry>
+      <material name="plaza_rings_core_mat"><color rgba="0.604 0.482 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="stele">
+    <visual>
+      <geometry><mesh filename="meshes/stele.obj"/></geometry>
+      <material name="stele_mat"><color rgba="0.557 0.231 0.180 1"/></material>
+    </visual>
+  </link>
+  <link name="stele_gold">
+    <visual>
+      <geometry><mesh filename="meshes/stele_gold.obj"/></geometry>
+      <material name="stele_gold_mat"><color rgba="0.847 0.678 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="prow_mast">
+    <visual>
+      <geometry><mesh filename="meshes/prow_mast.obj"/></geometry>
+      <material name="prow_mast_mat"><color rgba="0.788 0.808 0.824 1"/></material>
+    </visual>
+  </link>
+  <link name="prow_flag">
+    <visual>
+      <geometry><mesh filename="meshes/prow_flag.obj"/></geometry>
+      <material name="prow_flag_mat"><color rgba="0.788 0.204 0.165 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_mass_part2" type="fixed"><parent link="mass_part1"/><child link="mass_part2"/></joint>
+  <joint name="fix_mass_fill2" type="fixed"><parent link="mass_part1"/><child link="mass_fill2"/></joint>
+  <joint name="fix_mass_fill1" type="fixed"><parent link="mass_part1"/><child link="mass_fill1"/></joint>
+  <joint name="fix_paving" type="fixed"><parent link="mass_part1"/><child link="paving"/></joint>
+  <joint name="fix_steps_part1" type="fixed"><parent link="mass_part1"/><child link="steps_part1"/></joint>
+  <joint name="fix_steps_part2" type="fixed"><parent link="mass_part1"/><child link="steps_part2"/></joint>
+  <joint name="fix_steps_river" type="fixed"><parent link="mass_part1"/><child link="steps_river"/></joint>
+  <joint name="fix_arcades_openings" type="fixed"><parent link="mass_part1"/><child link="arcades_openings"/></joint>
+  <joint name="fix_string_courses" type="fixed"><parent link="mass_part1"/><child link="string_courses"/></joint>
+  <joint name="fix_railings" type="fixed"><parent link="mass_part1"/><child link="railings"/></joint>
+  <joint name="fix_railings_lamps" type="fixed"><parent link="mass_part1"/><child link="railings_lamps"/></joint>
+  <joint name="fix_railings_globes" type="fixed"><parent link="mass_part1"/><child link="railings_globes"/></joint>
+  <joint name="fix_paving_bands" type="fixed"><parent link="mass_part1"/><child link="paving_bands"/></joint>
+  <joint name="fix_plaza_rings" type="fixed"><parent link="mass_part1"/><child link="plaza_rings"/></joint>
+  <joint name="fix_plaza_rings_inner" type="fixed"><parent link="mass_part1"/><child link="plaza_rings_inner"/></joint>
+  <joint name="fix_plaza_rings_core" type="fixed"><parent link="mass_part1"/><child link="plaza_rings_core"/></joint>
+  <joint name="fix_stele" type="fixed"><parent link="mass_part1"/><child link="stele"/></joint>
+  <joint name="fix_stele_gold" type="fixed"><parent link="mass_part1"/><child link="stele_gold"/></joint>
+  <joint name="fix_prow_mast" type="fixed"><parent link="mass_part1"/><child link="prow_mast"/></joint>
+  <joint name="fix_prow_flag" type="fixed"><parent link="mass_part1"/><child link="prow_flag"/></joint>
+</robot>

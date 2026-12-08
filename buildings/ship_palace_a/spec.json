@@ -1,0 +1,110 @@
+{
+ "id": "ship_palace_a",
+ "name": "Palace-style two-river cruise boat",
+ "name_zh": "两江游船（嘉陵江，洪崖洞前）",
+ "tier": "landmark",
+ "structure": true,
+ "ship": true,
+ "ship_type": "palace",
+ "tri_budget": 30000,
+ "osm": [
+  {
+   "id": "ship_palace_a",
+   "tags": {
+    "ship": "palace"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -33.88,
+     -8.48
+    ],
+    [
+     34.11,
+     -7.51
+    ],
+    [
+     33.88,
+     8.48
+    ],
+    [
+     -34.11,
+     7.51
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1150.0,
+   760.0
+  ],
+  "ground_z": 161.14,
+  "heading_deg": 0.82,
+  "length_m": 68.0,
+  "beam_m": 16.0,
+  "note": "z=0 is the river surface. The bow points along heading_deg. The hull rectangle is the plan envelope (bow at the +heading end); shape the real hull inside it.",
+  "cruise": {
+   "axis": [
+    0.9999,
+    0.0143
+   ],
+   "range_m": 700.1
+  }
+ },
+ "massing": [
+  {
+   "name": "hull",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -33.88,
+      -8.48
+     ],
+     [
+      34.11,
+      -7.51
+     ],
+     [
+      33.88,
+      8.48
+     ],
+     [
+      -34.11,
+      7.51
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 14.4,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.6
+    },
+    {
+     "name": "L2",
+     "z0": 3.6,
+     "z1": 7.2
+    },
+    {
+     "name": "L3",
+     "z0": 7.2,
+     "z1": 10.8
+    },
+    {
+     "name": "L4",
+     "z0": 10.8,
+     "z1": 14.4
+    }
+   ]
+  }
+ ]
+}

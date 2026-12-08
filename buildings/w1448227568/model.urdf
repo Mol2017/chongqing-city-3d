@@ -1,0 +1,77 @@
+<robot name="w1448227568">
+  <link name="base_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/base_plinth.obj"/></geometry>
+      <material name="base_plinth_mat"><color rgba="0.604 0.616 0.612 1"/></material>
+    </visual>
+  </link>
+  <link name="gem_glass">
+    <visual>
+      <geometry><mesh filename="meshes/gem_glass.obj"/></geometry>
+      <material name="gem_glass_mat"><color rgba="0.373 0.616 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="gem_metal">
+    <visual>
+      <geometry><mesh filename="meshes/gem_metal.obj"/></geometry>
+      <material name="gem_metal_mat"><color rgba="0.812 0.831 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="gem_table">
+    <visual>
+      <geometry><mesh filename="meshes/gem_table.obj"/></geometry>
+      <material name="gem_table_mat"><color rgba="0.682 0.714 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="gem_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/gem_ribs.obj"/></geometry>
+      <material name="gem_ribs_mat"><color rgba="0.902 0.914 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_frame.obj"/></geometry>
+      <material name="portal_frame_mat"><color rgba="0.749 0.769 0.780 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portal_glass.obj"/></geometry>
+      <material name="portal_glass_mat"><color rgba="0.173 0.275 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/portal_canopy.obj"/></geometry>
+      <material name="portal_canopy_mat"><color rgba="0.875 0.886 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_l.obj"/></geometry>
+      <material name="door_main_l_mat"><color rgba="0.208 0.376 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_r.obj"/></geometry>
+      <material name="door_main_r_mat"><color rgba="0.208 0.376 0.478 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_gem_glass" type="fixed"><parent link="base_plinth"/><child link="gem_glass"/></joint>
+  <joint name="fix_gem_metal" type="fixed"><parent link="base_plinth"/><child link="gem_metal"/></joint>
+  <joint name="fix_gem_table" type="fixed"><parent link="base_plinth"/><child link="gem_table"/></joint>
+  <joint name="fix_gem_ribs" type="fixed"><parent link="base_plinth"/><child link="gem_ribs"/></joint>
+  <joint name="fix_portal_frame" type="fixed"><parent link="base_plinth"/><child link="portal_frame"/></joint>
+  <joint name="fix_portal_glass" type="fixed"><parent link="base_plinth"/><child link="portal_glass"/></joint>
+  <joint name="fix_portal_canopy" type="fixed"><parent link="base_plinth"/><child link="portal_canopy"/></joint>
+  <joint name="door_main_l_hinge" type="revolute">
+    <parent link="base_plinth"/><child link="door_main_l"/>
+    <origin xyz="-4.2 14.62272213731739 0.05"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_r_hinge" type="revolute">
+    <parent link="base_plinth"/><child link="door_main_r"/>
+    <origin xyz="-6.6000000000000005 14.62272213731739 0.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

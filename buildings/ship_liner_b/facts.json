@@ -1,0 +1,27 @@
+{
+ "sources": [
+  "https://lxs.cncn.com/62777/n543196 （欣欣旅游网/旅行社页面：世纪传奇、世纪神话号参数）",
+  "https://www.cruisemapper.com/ships/Century-Paragon-859 、https://www.cruisingjournal.com/en/century-cruises/century-paragon （Century Paragon / Legend 参数）",
+  "https://www.travelagewest.com/Cruise/Century-Cruises/Century-Legend （客舱带私人阳台、行政楼层在5层和阳光甲板）",
+  "https://www.chinatravel.com/yangtze-river-cruise/yangtze-gold-3 、https://lxs.cncn.com/62777/n552954 （长江黄金3号、6号参数）",
+  "model knowledge"
+ ],
+ "facts": [
+  "【类型】本模型是“长江三峡豪华游轮”这一类船的典型样子，不是某一艘具名船；主要参照世纪游轮“世纪传奇/世纪神话”号和“长江黄金”系列",
+  "世纪传奇/世纪神话号（2013年）：船长141.8米、宽19.8米、高24.6米，7层甲板，吃水2.8米，196间客房，载客约400人，船员约150人（旅行社页面、Cruising Journal）",
+  "长江黄金系列（2011—2013年）：长136—149.98米、型宽19.6—24米；黄金3号、6号约149.95米 × 24米，6层甲板，所有客房带独立观景阳台，黄金6号尾部顶层设直升机停机坪（旅行社页面）",
+  "世纪传奇号客舱均带私人阳台，船内有贯通多层的中庭大堂和两部观光电梯，顶层为阳光甲板（Travel Age West、cruiseline.com）",
+  "本模型取 spec 的 150 米 × 22 米、6 层甲板（每层 3.4 米）；尺寸落在上述两个系列之间",
+  "【类型特征，模型自身知识】白色长而低的船体，船体内一层舷窗客舱；2—5层为成排的阳台客舱；前部是圆弧形、逐层后退的玻璃公共区（大堂、餐厅、观景厅）；船中有通高玻璃中庭；顶层前端为驾驶室，中部天窗厅，后部遮阳棚和流线型烟囱",
+  "【类型特征】夜间：每层甲板边缘暖白色灯带，顶层栏杆蓝色灯带，顶层两侧立红色发光船名字，烟囱上有发光标志",
+  "【偏差】吃水按任务要求取 2.5 米（真实船约 2.6—2.8 米）；直升机停机坪只是黄金系列个别船的特征，本模型未做",
+  "【未能查证】烟囱的具体外形、各层前端后退的尺寸、中庭在船长方向的位置、客舱开间（模型取 3.9 米）均为按该类船常见做法的假设；桅顶高取 25 米，与“高24.6米”同量级"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 25.0,
+  "storeys": 6,
+  "has_parts": ["hull_bottom", "hull_stripe", "hull_topsides", "hull_deck", "hull_windows", "cabin_walls", "cabin_windows", "balcony_slabs", "balcony_glass", "balcony_fins", "lounge_walls", "lounge_glass", "atrium_glass", "wheelhouse", "sky_lounge", "funnel", "sun_canopy", "deck_lights", "name_glyphs", "mast"],
+  "has_joints": []
+ }
+}

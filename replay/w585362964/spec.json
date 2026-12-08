@@ -1,0 +1,110 @@
+{
+ "id": "w585362964",
+ "name": "福音堂",
+ "name_zh": "福音堂",
+ "tier": "landmark",
+ "osm": [
+  {
+   "id": "w585362964",
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "福音堂",
+    "religion": "christian"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -16.82,
+     11.35
+    ],
+    [
+     15.75,
+     12.12
+    ],
+    [
+     18.43,
+     8.6
+    ],
+    [
+     2.8,
+     -19.92
+    ],
+    [
+     -1.16,
+     -20.02
+    ],
+    [
+     -18.89,
+     7.28
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -565.49,
+   1552.8
+  ],
+  "ground_z": 244.17,
+  "terrain_range": [
+   244.2,
+   249.5
+  ],
+  "area_m2": 709.6
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -16.82,
+      11.35
+     ],
+     [
+      15.75,
+      12.12
+     ],
+     [
+      18.43,
+      8.6
+     ],
+     [
+      2.8,
+      -19.92
+     ],
+     [
+      -1.16,
+      -20.02
+     ],
+     [
+      -18.89,
+      7.28
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 13.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 13.0
+    }
+   ],
+   "revision": "small rebuilt church, total floor area 1,430 m2 (trip.com) on a 710 m2 footprint = 2 floors; nave eaves about 13 m (estimate); tower and spire are added in code; default 85 m was a guess"
+  }
+ ]
+}

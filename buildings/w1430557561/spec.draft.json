@@ -1,0 +1,90 @@
+{
+ "id": "w1430557561",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1430557561",
+   "tags": {
+    "building": "retail"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -5.4,
+     -6.07
+    ],
+    [
+     7.95,
+     -1.79
+    ],
+    [
+     5.4,
+     6.07
+    ],
+    [
+     -7.95,
+     1.79
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   355.66,
+   2177.06
+  ],
+  "ground_z": 204.97,
+  "terrain_range": [
+   205.0,
+   209.2
+  ],
+  "area_m2": 115.9
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -5.4,
+      -6.07
+     ],
+     [
+      7.95,
+      -1.79
+     ],
+     [
+      5.4,
+      6.07
+     ],
+     [
+      -7.95,
+      1.79
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.6,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.6
+    }
+   ]
+  }
+ ]
+}

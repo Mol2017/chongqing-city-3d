@@ -1,0 +1,90 @@
+{
+ "id": "w810335985",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w810335985",
+   "tags": {
+    "building": "residential"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -4.93,
+     0.33
+    ],
+    [
+     0.54,
+     4.88
+    ],
+    [
+     4.93,
+     -0.33
+    ],
+    [
+     -0.54,
+     -4.88
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1198.54,
+   -842.34
+  ],
+  "ground_z": 248.81,
+  "terrain_range": [
+   248.8,
+   249.7
+  ],
+  "area_m2": 48.5
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -4.93,
+      0.33
+     ],
+     [
+      0.54,
+      4.88
+     ],
+     [
+      4.93,
+      -0.33
+     ],
+     [
+      -0.54,
+      -4.88
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.6,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.6
+    }
+   ]
+  }
+ ]
+}

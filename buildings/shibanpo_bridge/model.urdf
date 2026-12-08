@@ -1,0 +1,155 @@
+<robot name="shibanpo_bridge">
+  <link name="old_expansion_joints">
+    <visual>
+      <geometry><mesh filename="meshes/old_expansion_joints.obj"/></geometry>
+      <material name="old_expansion_joints_mat"><color rgba="0.184 0.188 0.200 1"/></material>
+    </visual>
+  </link>
+  <link name="old_piers">
+    <visual>
+      <geometry><mesh filename="meshes/old_piers.obj"/></geometry>
+      <material name="old_piers_mat"><color rgba="0.690 0.675 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="old_girder">
+    <visual>
+      <geometry><mesh filename="meshes/old_girder.obj"/></geometry>
+      <material name="old_girder_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="old_suspended_spans">
+    <visual>
+      <geometry><mesh filename="meshes/old_suspended_spans.obj"/></geometry>
+      <material name="old_suspended_spans_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="old_slab">
+    <visual>
+      <geometry><mesh filename="meshes/old_slab.obj"/></geometry>
+      <material name="old_slab_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="new_girder">
+    <visual>
+      <geometry><mesh filename="meshes/new_girder.obj"/></geometry>
+      <material name="new_girder_mat"><color rgba="0.776 0.765 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="new_steel_box">
+    <visual>
+      <geometry><mesh filename="meshes/new_steel_box.obj"/></geometry>
+      <material name="new_steel_box_mat"><color rgba="0.682 0.706 0.722 1"/></material>
+    </visual>
+  </link>
+  <link name="new_slab">
+    <visual>
+      <geometry><mesh filename="meshes/new_slab.obj"/></geometry>
+      <material name="new_slab_mat"><color rgba="0.776 0.765 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="new_piers">
+    <visual>
+      <geometry><mesh filename="meshes/new_piers.obj"/></geometry>
+      <material name="new_piers_mat"><color rgba="0.690 0.675 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="pile_caps">
+    <visual>
+      <geometry><mesh filename="meshes/pile_caps.obj"/></geometry>
+      <material name="pile_caps_mat"><color rgba="0.620 0.604 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_asphalt">
+    <visual>
+      <geometry><mesh filename="meshes/deck_asphalt.obj"/></geometry>
+      <material name="deck_asphalt_mat"><color rgba="0.290 0.302 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="sidewalks">
+    <visual>
+      <geometry><mesh filename="meshes/sidewalks.obj"/></geometry>
+      <material name="sidewalks_mat"><color rgba="0.604 0.608 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="barriers">
+    <visual>
+      <geometry><mesh filename="meshes/barriers.obj"/></geometry>
+      <material name="barriers_mat"><color rgba="0.812 0.800 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="railings">
+    <visual>
+      <geometry><mesh filename="meshes/railings.obj"/></geometry>
+      <material name="railings_mat"><color rgba="0.835 0.827 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="lane_lines">
+    <visual>
+      <geometry><mesh filename="meshes/lane_lines.obj"/></geometry>
+      <material name="lane_lines_mat"><color rgba="0.894 0.886 0.855 1"/></material>
+    </visual>
+  </link>
+  <link name="lamps">
+    <visual>
+      <geometry><mesh filename="meshes/lamps.obj"/></geometry>
+      <material name="lamps_mat"><color rgba="0.545 0.565 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="abutments">
+    <visual>
+      <geometry><mesh filename="meshes/abutments.obj"/></geometry>
+      <material name="abutments_mat"><color rgba="0.620 0.604 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="statue_summer">
+    <visual>
+      <geometry><mesh filename="meshes/statue_summer.obj"/></geometry>
+      <material name="statue_summer_mat"><color rgba="0.788 0.800 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="statue_autumn">
+    <visual>
+      <geometry><mesh filename="meshes/statue_autumn.obj"/></geometry>
+      <material name="statue_autumn_mat"><color rgba="0.788 0.800 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="statue_spring">
+    <visual>
+      <geometry><mesh filename="meshes/statue_spring.obj"/></geometry>
+      <material name="statue_spring_mat"><color rgba="0.788 0.800 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="statue_winter">
+    <visual>
+      <geometry><mesh filename="meshes/statue_winter.obj"/></geometry>
+      <material name="statue_winter_mat"><color rgba="0.788 0.800 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="statue_plinths">
+    <visual>
+      <geometry><mesh filename="meshes/statue_plinths.obj"/></geometry>
+      <material name="statue_plinths_mat"><color rgba="0.655 0.624 0.565 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_old_piers" type="fixed"><parent link="old_expansion_joints"/><child link="old_piers"/></joint>
+  <joint name="fix_old_girder" type="fixed"><parent link="old_expansion_joints"/><child link="old_girder"/></joint>
+  <joint name="fix_old_suspended_spans" type="fixed"><parent link="old_expansion_joints"/><child link="old_suspended_spans"/></joint>
+  <joint name="fix_old_slab" type="fixed"><parent link="old_expansion_joints"/><child link="old_slab"/></joint>
+  <joint name="fix_new_girder" type="fixed"><parent link="old_expansion_joints"/><child link="new_girder"/></joint>
+  <joint name="fix_new_steel_box" type="fixed"><parent link="old_expansion_joints"/><child link="new_steel_box"/></joint>
+  <joint name="fix_new_slab" type="fixed"><parent link="old_expansion_joints"/><child link="new_slab"/></joint>
+  <joint name="fix_new_piers" type="fixed"><parent link="old_expansion_joints"/><child link="new_piers"/></joint>
+  <joint name="fix_pile_caps" type="fixed"><parent link="old_expansion_joints"/><child link="pile_caps"/></joint>
+  <joint name="fix_deck_asphalt" type="fixed"><parent link="old_expansion_joints"/><child link="deck_asphalt"/></joint>
+  <joint name="fix_sidewalks" type="fixed"><parent link="old_expansion_joints"/><child link="sidewalks"/></joint>
+  <joint name="fix_barriers" type="fixed"><parent link="old_expansion_joints"/><child link="barriers"/></joint>
+  <joint name="fix_railings" type="fixed"><parent link="old_expansion_joints"/><child link="railings"/></joint>
+  <joint name="fix_lane_lines" type="fixed"><parent link="old_expansion_joints"/><child link="lane_lines"/></joint>
+  <joint name="fix_lamps" type="fixed"><parent link="old_expansion_joints"/><child link="lamps"/></joint>
+  <joint name="fix_abutments" type="fixed"><parent link="old_expansion_joints"/><child link="abutments"/></joint>
+  <joint name="fix_statue_summer" type="fixed"><parent link="old_expansion_joints"/><child link="statue_summer"/></joint>
+  <joint name="fix_statue_autumn" type="fixed"><parent link="old_expansion_joints"/><child link="statue_autumn"/></joint>
+  <joint name="fix_statue_spring" type="fixed"><parent link="old_expansion_joints"/><child link="statue_spring"/></joint>
+  <joint name="fix_statue_winter" type="fixed"><parent link="old_expansion_joints"/><child link="statue_winter"/></joint>
+  <joint name="fix_statue_plinths" type="fixed"><parent link="old_expansion_joints"/><child link="statue_plinths"/></joint>
+</robot>

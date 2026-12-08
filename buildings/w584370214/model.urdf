@@ -1,0 +1,154 @@
+<robot name="w584370214">
+  <link name="mass_main">
+    <visual>
+      <geometry><mesh filename="meshes/mass_main.obj"/></geometry>
+      <material name="mass_main_mat"><color rgba="0.847 0.827 0.776 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_lining">
+    <visual>
+      <geometry><mesh filename="meshes/hall_lining.obj"/></geometry>
+      <material name="hall_lining_mat"><color rgba="0.467 0.451 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_rails">
+    <visual>
+      <geometry><mesh filename="meshes/hall_rails.obj"/></geometry>
+      <material name="hall_rails_mat"><color rgba="0.541 0.561 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="bands_main">
+    <visual>
+      <geometry><mesh filename="meshes/bands_main.obj"/></geometry>
+      <material name="bands_main_mat"><color rgba="0.239 0.333 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="spandrels_main">
+    <visual>
+      <geometry><mesh filename="meshes/spandrels_main.obj"/></geometry>
+      <material name="spandrels_main_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="mullions_main">
+    <visual>
+      <geometry><mesh filename="meshes/mullions_main.obj"/></geometry>
+      <material name="mullions_main_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="bands_front">
+    <visual>
+      <geometry><mesh filename="meshes/bands_front.obj"/></geometry>
+      <material name="bands_front_mat"><color rgba="0.239 0.333 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="spandrels_front">
+    <visual>
+      <geometry><mesh filename="meshes/spandrels_front.obj"/></geometry>
+      <material name="spandrels_front_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_frame">
+    <visual>
+      <geometry><mesh filename="meshes/hall_frame.obj"/></geometry>
+      <material name="hall_frame_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="parapet_main">
+    <visual>
+      <geometry><mesh filename="meshes/parapet_main.obj"/></geometry>
+      <material name="parapet_main_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="mass_core">
+    <visual>
+      <geometry><mesh filename="meshes/mass_core.obj"/></geometry>
+      <material name="mass_core_mat"><color rgba="0.847 0.827 0.776 1"/></material>
+    </visual>
+  </link>
+  <link name="core_cap">
+    <visual>
+      <geometry><mesh filename="meshes/core_cap.obj"/></geometry>
+      <material name="core_cap_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_river">
+    <visual>
+      <geometry><mesh filename="meshes/sign_river.obj"/></geometry>
+      <material name="sign_river_mat"><color rgba="0.722 0.196 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_street">
+    <visual>
+      <geometry><mesh filename="meshes/sign_street.obj"/></geometry>
+      <material name="sign_street_mat"><color rgba="0.722 0.196 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_posts">
+    <visual>
+      <geometry><mesh filename="meshes/sign_posts.obj"/></geometry>
+      <material name="sign_posts_mat"><color rgba="0.541 0.561 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="street_sign">
+    <visual>
+      <geometry><mesh filename="meshes/street_sign.obj"/></geometry>
+      <material name="street_sign_mat"><color rgba="0.722 0.196 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="street_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/street_glazing.obj"/></geometry>
+      <material name="street_glazing_mat"><color rgba="0.239 0.333 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="street_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/street_canopy.obj"/></geometry>
+      <material name="street_canopy_mat"><color rgba="0.725 0.706 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="street_landing">
+    <visual>
+      <geometry><mesh filename="meshes/street_landing.obj"/></geometry>
+      <material name="street_landing_mat"><color rgba="0.616 0.604 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="door_street_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_street_left.obj"/></geometry>
+      <material name="door_street_left_mat"><color rgba="0.318 0.376 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="door_street_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_street_right.obj"/></geometry>
+      <material name="door_street_right_mat"><color rgba="0.318 0.376 0.420 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_hall_lining" type="fixed"><parent link="mass_main"/><child link="hall_lining"/></joint>
+  <joint name="fix_hall_rails" type="fixed"><parent link="mass_main"/><child link="hall_rails"/></joint>
+  <joint name="fix_bands_main" type="fixed"><parent link="mass_main"/><child link="bands_main"/></joint>
+  <joint name="fix_spandrels_main" type="fixed"><parent link="mass_main"/><child link="spandrels_main"/></joint>
+  <joint name="fix_mullions_main" type="fixed"><parent link="mass_main"/><child link="mullions_main"/></joint>
+  <joint name="fix_bands_front" type="fixed"><parent link="mass_main"/><child link="bands_front"/></joint>
+  <joint name="fix_spandrels_front" type="fixed"><parent link="mass_main"/><child link="spandrels_front"/></joint>
+  <joint name="fix_hall_frame" type="fixed"><parent link="mass_main"/><child link="hall_frame"/></joint>
+  <joint name="fix_parapet_main" type="fixed"><parent link="mass_main"/><child link="parapet_main"/></joint>
+  <joint name="fix_mass_core" type="fixed"><parent link="mass_main"/><child link="mass_core"/></joint>
+  <joint name="fix_core_cap" type="fixed"><parent link="mass_main"/><child link="core_cap"/></joint>
+  <joint name="fix_sign_river" type="fixed"><parent link="mass_main"/><child link="sign_river"/></joint>
+  <joint name="fix_sign_street" type="fixed"><parent link="mass_main"/><child link="sign_street"/></joint>
+  <joint name="fix_sign_posts" type="fixed"><parent link="mass_main"/><child link="sign_posts"/></joint>
+  <joint name="fix_street_sign" type="fixed"><parent link="mass_main"/><child link="street_sign"/></joint>
+  <joint name="fix_street_glazing" type="fixed"><parent link="mass_main"/><child link="street_glazing"/></joint>
+  <joint name="fix_street_canopy" type="fixed"><parent link="mass_main"/><child link="street_canopy"/></joint>
+  <joint name="fix_street_landing" type="fixed"><parent link="mass_main"/><child link="street_landing"/></joint>
+  <joint name="door_street_left_swing" type="revolute">
+    <parent link="mass_main"/><child link="door_street_left"/>
+    <origin xyz="-19.097499548007356 11.233962655587533 8.52"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.57" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_street_right_swing" type="revolute">
+    <parent link="mass_main"/><child link="door_street_right"/>
+    <origin xyz="-20.120394466471215 9.286223970398778 8.52"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.57" effort="1" velocity="1"/>
+  </joint>
+</robot>

@@ -1,0 +1,113 @@
+{
+ "id": "w1278748727",
+ "name": "Chongqing Jialing River Cableway Museum",
+ "name_zh": "重庆嘉陵江索道博物馆",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1278748727",
+   "tags": {
+    "building": "yes",
+    "museum": "history",
+    "name": "重庆嘉陵江索道博物馆",
+    "name:en": "Chongqing Jialing River Cableway Museum",
+    "name:zh": "重庆嘉陵江索道博物馆",
+    "tourism": "museum",
+    "was:aerialway": "station",
+    "was:alt_name": "金沙街",
+    "was:name": "北站",
+    "was:public_transport": "station"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -13.31,
+     11.55
+    ],
+    [
+     -7.94,
+     -15.68
+    ],
+    [
+     3.03,
+     -13.55
+    ],
+    [
+     13.32,
+     -11.54
+    ],
+    [
+     7.93,
+     15.68
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -367.6,
+   1156.99
+  ],
+  "ground_z": 196.37,
+  "terrain_range": [
+   196.4,
+   205.0
+  ],
+  "area_m2": 600.8
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -13.31,
+      11.55
+     ],
+     [
+      -7.94,
+      -15.68
+     ],
+     [
+      3.03,
+      -13.55
+     ],
+     [
+      13.32,
+      -11.54
+     ],
+     [
+      7.93,
+      15.68
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 15.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 9.75
+    },
+    {
+     "name": "L3",
+     "z0": 9.75,
+     "z1": 15.0
+    }
+   ],
+   "revision": "名称/标签推断：原嘉陵江索道北站改建的博物馆（was:aerialway=station），是低矮的站房，不是17层楼"
+  }
+ ]
+}

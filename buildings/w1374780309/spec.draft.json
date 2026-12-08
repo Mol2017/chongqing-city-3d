@@ -1,0 +1,99 @@
+{
+ "id": "w1374780309",
+ "name": "法国领事馆旧址",
+ "name_zh": "法国领事馆旧址",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1374780309",
+   "tags": {
+    "addr:district": "渝中区",
+    "addr:housenumber": "31号",
+    "addr:province": "重庆市",
+    "addr:street": "凤凰台路",
+    "alt_name": "同盟国驻渝外交机构旧址群 法国领事馆旧址",
+    "building": "yes",
+    "historic": "building",
+    "name": "法国领事馆旧址",
+    "name:zh": "法国领事馆旧址",
+    "start_date": "1898"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -6.38,
+     16.87
+    ],
+    [
+     -11.14,
+     -14.23
+    ],
+    [
+     6.38,
+     -16.87
+    ],
+    [
+     11.14,
+     14.23
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1128.62,
+   -895.85
+  ],
+  "ground_z": 212.36,
+  "terrain_range": [
+   212.4,
+   214.1
+  ],
+  "area_m2": 557.4
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -6.38,
+      16.87
+     ],
+     [
+      -11.14,
+      -14.23
+     ],
+     [
+      6.38,
+      -16.87
+     ],
+     [
+      11.14,
+      14.23
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.98,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.98
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "id": "r20433574_4",
+ "name": "大韩民国临时政府旧址",
+ "name_zh": "大韩民国临时政府旧址",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "r20433574_4",
+   "tags": {
+    "building": "historic",
+    "historic": "building",
+    "name": "大韩民国临时政府旧址",
+    "name:ko": "대한민국 임시정부 유적지",
+    "type": "multipolygon",
+    "wikidata": "Q55735173"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     1.36,
+     5.19
+    ],
+    [
+     5.07,
+     1.84
+    ],
+    [
+     -1.36,
+     -5.19
+    ],
+    [
+     -5.07,
+     -1.84
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -1265.19,
+   -280.26
+  ],
+  "ground_z": 287.03,
+  "terrain_range": [
+   287.0,
+   288.6
+  ],
+  "area_m2": 47.7
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      1.36,
+      5.19
+     ],
+     [
+      5.07,
+      1.84
+     ],
+     [
+      -1.36,
+      -5.19
+     ],
+     [
+      -5.07,
+      -1.84
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 8.98,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 8.98
+    }
+   ]
+  }
+ ]
+}

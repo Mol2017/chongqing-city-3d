@@ -1,0 +1,87 @@
+{
+ "id": "w1432254169",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1432254169",
+   "tags": {
+    "building": "bridge",
+    "layer": "1"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -24.47,
+     -10.18
+    ],
+    [
+     19.48,
+     -2.85
+    ],
+    [
+     17.73,
+     9.97
+    ],
+    [
+     -12.26,
+     4.8
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   399.74,
+   2307.02
+  ],
+  "ground_z": 218.72,
+  "terrain_range": [
+   218.7,
+   225.0
+  ],
+  "area_m2": 481.2
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -24.47,
+      -10.18
+     ],
+     [
+      19.48,
+      -2.85
+     ],
+     [
+      17.73,
+      9.97
+     ],
+     [
+      -12.26,
+      4.8
+     ]
+    ],
+    "inners": []
+   },
+   "base": 5.5,
+   "top": 10.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 5.5,
+     "z1": 10.0
+    }
+   ],
+   "revision": "[U3] 按标签推断：building=bridge 且 layer=1，为楼间连廊，取离地5.5 m、1层"
+  }
+ ]
+}

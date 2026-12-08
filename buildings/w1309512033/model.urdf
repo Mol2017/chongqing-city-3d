@@ -1,0 +1,165 @@
+<robot name="w1309512033">
+  <link name="podium_wall_1">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall_1.obj"/></geometry>
+      <material name="podium_wall_1_mat"><color rgba="0.725 0.698 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_bands_1">
+    <visual>
+      <geometry><mesh filename="meshes/podium_bands_1.obj"/></geometry>
+      <material name="podium_bands_1_mat"><color rgba="0.243 0.353 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_wall_2">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall_2.obj"/></geometry>
+      <material name="podium_wall_2_mat"><color rgba="0.725 0.698 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_bands_2">
+    <visual>
+      <geometry><mesh filename="meshes/podium_bands_2.obj"/></geometry>
+      <material name="podium_bands_2_mat"><color rgba="0.243 0.353 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_deck_1">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_deck_1.obj"/></geometry>
+      <material name="terrace_deck_1_mat"><color rgba="0.553 0.604 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_rail_1">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_rail_1.obj"/></geometry>
+      <material name="terrace_rail_1_mat"><color rgba="0.663 0.769 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_wall_3">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall_3.obj"/></geometry>
+      <material name="podium_wall_3_mat"><color rgba="0.725 0.698 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_bands_3">
+    <visual>
+      <geometry><mesh filename="meshes/podium_bands_3.obj"/></geometry>
+      <material name="podium_bands_3_mat"><color rgba="0.243 0.353 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_deck_2">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_deck_2.obj"/></geometry>
+      <material name="terrace_deck_2_mat"><color rgba="0.553 0.604 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_rail_2">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_rail_2.obj"/></geometry>
+      <material name="terrace_rail_2_mat"><color rgba="0.663 0.769 0.796 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_roof">
+    <visual>
+      <geometry><mesh filename="meshes/podium_roof.obj"/></geometry>
+      <material name="podium_roof_mat"><color rgba="0.416 0.443 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.169 0.239 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_body">
+    <visual>
+      <geometry><mesh filename="meshes/tower_body.obj"/></geometry>
+      <material name="tower_body_mat"><color rgba="0.537 0.639 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass.obj"/></geometry>
+      <material name="tower_glass_mat"><color rgba="0.333 0.498 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/tower_ridges.obj"/></geometry>
+      <material name="tower_ridges_mat"><color rgba="0.882 0.902 0.910 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_fins.obj"/></geometry>
+      <material name="tower_fins_mat"><color rgba="0.882 0.902 0.910 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/crown_parapet.obj"/></geometry>
+      <material name="crown_parapet_mat"><color rgba="0.333 0.498 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_roof">
+    <visual>
+      <geometry><mesh filename="meshes/crown_roof.obj"/></geometry>
+      <material name="crown_roof_mat"><color rgba="0.416 0.443 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_plant">
+    <visual>
+      <geometry><mesh filename="meshes/roof_plant.obj"/></geometry>
+      <material name="roof_plant_mat"><color rgba="0.545 0.573 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy">
+    <visual>
+      <geometry><mesh filename="meshes/canopy.obj"/></geometry>
+      <material name="canopy_mat"><color rgba="0.882 0.902 0.910 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_rods">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_rods.obj"/></geometry>
+      <material name="canopy_rods_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_drum">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_drum.obj"/></geometry>
+      <material name="door_main_drum_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main">
+    <visual>
+      <geometry><mesh filename="meshes/door_main.obj"/></geometry>
+      <material name="door_main_mat"><color rgba="0.169 0.239 0.278 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_bands_1" type="fixed"><parent link="podium_wall_1"/><child link="podium_bands_1"/></joint>
+  <joint name="fix_podium_wall_2" type="fixed"><parent link="podium_wall_1"/><child link="podium_wall_2"/></joint>
+  <joint name="fix_podium_bands_2" type="fixed"><parent link="podium_wall_1"/><child link="podium_bands_2"/></joint>
+  <joint name="fix_terrace_deck_1" type="fixed"><parent link="podium_wall_1"/><child link="terrace_deck_1"/></joint>
+  <joint name="fix_terrace_rail_1" type="fixed"><parent link="podium_wall_1"/><child link="terrace_rail_1"/></joint>
+  <joint name="fix_podium_wall_3" type="fixed"><parent link="podium_wall_1"/><child link="podium_wall_3"/></joint>
+  <joint name="fix_podium_bands_3" type="fixed"><parent link="podium_wall_1"/><child link="podium_bands_3"/></joint>
+  <joint name="fix_terrace_deck_2" type="fixed"><parent link="podium_wall_1"/><child link="terrace_deck_2"/></joint>
+  <joint name="fix_terrace_rail_2" type="fixed"><parent link="podium_wall_1"/><child link="terrace_rail_2"/></joint>
+  <joint name="fix_podium_roof" type="fixed"><parent link="podium_wall_1"/><child link="podium_roof"/></joint>
+  <joint name="fix_podium_glass" type="fixed"><parent link="podium_wall_1"/><child link="podium_glass"/></joint>
+  <joint name="fix_tower_body" type="fixed"><parent link="podium_wall_1"/><child link="tower_body"/></joint>
+  <joint name="fix_tower_glass" type="fixed"><parent link="podium_wall_1"/><child link="tower_glass"/></joint>
+  <joint name="fix_tower_ridges" type="fixed"><parent link="podium_wall_1"/><child link="tower_ridges"/></joint>
+  <joint name="fix_tower_fins" type="fixed"><parent link="podium_wall_1"/><child link="tower_fins"/></joint>
+  <joint name="fix_crown_parapet" type="fixed"><parent link="podium_wall_1"/><child link="crown_parapet"/></joint>
+  <joint name="fix_crown_roof" type="fixed"><parent link="podium_wall_1"/><child link="crown_roof"/></joint>
+  <joint name="fix_roof_plant" type="fixed"><parent link="podium_wall_1"/><child link="roof_plant"/></joint>
+  <joint name="fix_canopy" type="fixed"><parent link="podium_wall_1"/><child link="canopy"/></joint>
+  <joint name="fix_canopy_rods" type="fixed"><parent link="podium_wall_1"/><child link="canopy_rods"/></joint>
+  <joint name="fix_door_main_drum" type="fixed"><parent link="podium_wall_1"/><child link="door_main_drum"/></joint>
+  <joint name="door_main_spin" type="continuous">
+    <parent link="podium_wall_1"/><child link="door_main"/>
+    <origin xyz="-19.250002742799058 15.106274697212859 0.0"/><axis xyz="0.0 0.0 1.0"/>
+  </joint>
+</robot>

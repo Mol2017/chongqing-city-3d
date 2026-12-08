@@ -1,0 +1,28 @@
+{
+ "id": "r9817953",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 8924,
+  "parts": 13,
+  "joints": 2,
+  "height_m": 57.0,
+  "spec_height_m": 57.0,
+  "storeys": 4,
+  "footprint_iou": 0.979,
+  "bounds": [
+   [
+    -68.61,
+    -64.4,
+    -0.03
+   ],
+   [
+    63.55,
+    63.7,
+    57.0
+   ]
+  ]
+ }
+}

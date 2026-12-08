@@ -1,0 +1,316 @@
+<robot name="r11821437">
+  <link name="mass_main">
+    <visual>
+      <geometry><mesh filename="meshes/mass_main.obj"/></geometry>
+      <material name="mass_main_mat"><color rgba="0.741 0.722 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="windows">
+    <visual>
+      <geometry><mesh filename="meshes/windows.obj"/></geometry>
+      <material name="windows_mat"><color rgba="0.275 0.345 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/windows_spandrels.obj"/></geometry>
+      <material name="windows_spandrels_mat"><color rgba="0.741 0.722 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_lit">
+    <visual>
+      <geometry><mesh filename="meshes/windows_lit.obj"/></geometry>
+      <material name="windows_lit_mat"><color rgba="0.541 0.561 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_river">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_river.obj"/></geometry>
+      <material name="balconies_river_mat"><color rgba="0.784 0.757 0.678 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_river_glass">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_river_glass.obj"/></geometry>
+      <material name="balconies_river_glass_mat"><color rgba="0.275 0.345 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_river_void">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_river_void.obj"/></geometry>
+      <material name="balconies_river_void_mat"><color rgba="0.290 0.275 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_hill">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_hill.obj"/></geometry>
+      <material name="balconies_hill_mat"><color rgba="0.784 0.757 0.678 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_hill_glass">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_hill_glass.obj"/></geometry>
+      <material name="balconies_hill_glass_mat"><color rgba="0.275 0.345 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="balconies_hill_void">
+    <visual>
+      <geometry><mesh filename="meshes/balconies_hill_void.obj"/></geometry>
+      <material name="balconies_hill_void_mat"><color rgba="0.290 0.275 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="floor_lines">
+    <visual>
+      <geometry><mesh filename="meshes/floor_lines.obj"/></geometry>
+      <material name="floor_lines_mat"><color rgba="0.659 0.639 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="corridor_10">
+    <visual>
+      <geometry><mesh filename="meshes/corridor_10.obj"/></geometry>
+      <material name="corridor_10_mat"><color rgba="0.784 0.757 0.678 1"/></material>
+    </visual>
+  </link>
+  <link name="corridor_10_shadow">
+    <visual>
+      <geometry><mesh filename="meshes/corridor_10_shadow.obj"/></geometry>
+      <material name="corridor_10_shadow_mat"><color rgba="0.290 0.275 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="corridor_10_doors">
+    <visual>
+      <geometry><mesh filename="meshes/corridor_10_doors.obj"/></geometry>
+      <material name="corridor_10_doors_mat"><color rgba="0.180 0.173 0.161 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_bridge_10">
+    <visual>
+      <geometry><mesh filename="meshes/sky_bridge_10.obj"/></geometry>
+      <material name="sky_bridge_10_mat"><color rgba="0.655 0.639 0.600 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_bridge_10_rails">
+    <visual>
+      <geometry><mesh filename="meshes/sky_bridge_10_rails.obj"/></geometry>
+      <material name="sky_bridge_10_rails_mat"><color rgba="0.557 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_bridge_10_door">
+    <visual>
+      <geometry><mesh filename="meshes/sky_bridge_10_door.obj"/></geometry>
+      <material name="sky_bridge_10_door_mat"><color rgba="0.180 0.173 0.161 1"/></material>
+    </visual>
+  </link>
+  <link name="corridor_15">
+    <visual>
+      <geometry><mesh filename="meshes/corridor_15.obj"/></geometry>
+      <material name="corridor_15_mat"><color rgba="0.784 0.757 0.678 1"/></material>
+    </visual>
+  </link>
+  <link name="corridor_15_shadow">
+    <visual>
+      <geometry><mesh filename="meshes/corridor_15_shadow.obj"/></geometry>
+      <material name="corridor_15_shadow_mat"><color rgba="0.290 0.275 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="corridor_15_doors">
+    <visual>
+      <geometry><mesh filename="meshes/corridor_15_doors.obj"/></geometry>
+      <material name="corridor_15_doors_mat"><color rgba="0.180 0.173 0.161 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_bridge_15">
+    <visual>
+      <geometry><mesh filename="meshes/sky_bridge_15.obj"/></geometry>
+      <material name="sky_bridge_15_mat"><color rgba="0.655 0.639 0.600 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_bridge_15_rails">
+    <visual>
+      <geometry><mesh filename="meshes/sky_bridge_15_rails.obj"/></geometry>
+      <material name="sky_bridge_15_rails_mat"><color rgba="0.557 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_bridge_15_door">
+    <visual>
+      <geometry><mesh filename="meshes/sky_bridge_15_door.obj"/></geometry>
+      <material name="sky_bridge_15_door_mat"><color rgba="0.180 0.173 0.161 1"/></material>
+    </visual>
+  </link>
+  <link name="slope_base">
+    <visual>
+      <geometry><mesh filename="meshes/slope_base.obj"/></geometry>
+      <material name="slope_base_mat"><color rgba="0.522 0.490 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="slope_base_openings">
+    <visual>
+      <geometry><mesh filename="meshes/slope_base_openings.obj"/></geometry>
+      <material name="slope_base_openings_mat"><color rgba="0.290 0.275 0.247 1"/></material>
+    </visual>
+  </link>
+  <link name="ac_units">
+    <visual>
+      <geometry><mesh filename="meshes/ac_units.obj"/></geometry>
+      <material name="ac_units_mat"><color rgba="0.839 0.839 0.812 1"/></material>
+    </visual>
+  </link>
+  <link name="security_cages">
+    <visual>
+      <geometry><mesh filename="meshes/security_cages.obj"/></geometry>
+      <material name="security_cages_mat"><color rgba="0.553 0.565 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="awnings_0">
+    <visual>
+      <geometry><mesh filename="meshes/awnings_0.obj"/></geometry>
+      <material name="awnings_0_mat"><color rgba="0.373 0.498 0.620 1"/></material>
+    </visual>
+  </link>
+  <link name="awnings_1">
+    <visual>
+      <geometry><mesh filename="meshes/awnings_1.obj"/></geometry>
+      <material name="awnings_1_mat"><color rgba="0.427 0.561 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="awnings_2">
+    <visual>
+      <geometry><mesh filename="meshes/awnings_2.obj"/></geometry>
+      <material name="awnings_2_mat"><color rgba="0.541 0.416 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="laundry_rails">
+    <visual>
+      <geometry><mesh filename="meshes/laundry_rails.obj"/></geometry>
+      <material name="laundry_rails_mat"><color rgba="0.557 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="laundry_cloth_0">
+    <visual>
+      <geometry><mesh filename="meshes/laundry_cloth_0.obj"/></geometry>
+      <material name="laundry_cloth_0_mat"><color rgba="0.725 0.314 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="laundry_cloth_1">
+    <visual>
+      <geometry><mesh filename="meshes/laundry_cloth_1.obj"/></geometry>
+      <material name="laundry_cloth_1_mat"><color rgba="0.851 0.831 0.769 1"/></material>
+    </visual>
+  </link>
+  <link name="laundry_cloth_2">
+    <visual>
+      <geometry><mesh filename="meshes/laundry_cloth_2.obj"/></geometry>
+      <material name="laundry_cloth_2_mat"><color rgba="0.302 0.435 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="drain_pipes">
+    <visual>
+      <geometry><mesh filename="meshes/drain_pipes.obj"/></geometry>
+      <material name="drain_pipes_mat"><color rgba="0.455 0.467 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="weather_streaks">
+    <visual>
+      <geometry><mesh filename="meshes/weather_streaks.obj"/></geometry>
+      <material name="weather_streaks_mat"><color rgba="0.659 0.639 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/roof_parapet.obj"/></geometry>
+      <material name="roof_parapet_mat"><color rgba="0.741 0.722 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_bulkheads">
+    <visual>
+      <geometry><mesh filename="meshes/roof_bulkheads.obj"/></geometry>
+      <material name="roof_bulkheads_mat"><color rgba="0.741 0.722 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_bulkheads_lids">
+    <visual>
+      <geometry><mesh filename="meshes/roof_bulkheads_lids.obj"/></geometry>
+      <material name="roof_bulkheads_lids_mat"><color rgba="0.659 0.639 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_bulkheads_river">
+    <visual>
+      <geometry><mesh filename="meshes/roof_bulkheads_river.obj"/></geometry>
+      <material name="roof_bulkheads_river_mat"><color rgba="0.741 0.722 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_bulkheads_river_lids">
+    <visual>
+      <geometry><mesh filename="meshes/roof_bulkheads_river_lids.obj"/></geometry>
+      <material name="roof_bulkheads_river_lids_mat"><color rgba="0.659 0.639 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tanks">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tanks.obj"/></geometry>
+      <material name="roof_tanks_mat"><color rgba="0.604 0.627 0.639 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_sheds">
+    <visual>
+      <geometry><mesh filename="meshes/roof_sheds.obj"/></geometry>
+      <material name="roof_sheds_mat"><color rgba="0.702 0.678 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_shed_roofs">
+    <visual>
+      <geometry><mesh filename="meshes/roof_shed_roofs.obj"/></geometry>
+      <material name="roof_shed_roofs_mat"><color rgba="0.310 0.451 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_rails">
+    <visual>
+      <geometry><mesh filename="meshes/roof_rails.obj"/></geometry>
+      <material name="roof_rails_mat"><color rgba="0.557 0.545 0.510 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_windows" type="fixed"><parent link="mass_main"/><child link="windows"/></joint>
+  <joint name="fix_windows_spandrels" type="fixed"><parent link="mass_main"/><child link="windows_spandrels"/></joint>
+  <joint name="fix_windows_lit" type="fixed"><parent link="mass_main"/><child link="windows_lit"/></joint>
+  <joint name="fix_balconies_river" type="fixed"><parent link="mass_main"/><child link="balconies_river"/></joint>
+  <joint name="fix_balconies_river_glass" type="fixed"><parent link="mass_main"/><child link="balconies_river_glass"/></joint>
+  <joint name="fix_balconies_river_void" type="fixed"><parent link="mass_main"/><child link="balconies_river_void"/></joint>
+  <joint name="fix_balconies_hill" type="fixed"><parent link="mass_main"/><child link="balconies_hill"/></joint>
+  <joint name="fix_balconies_hill_glass" type="fixed"><parent link="mass_main"/><child link="balconies_hill_glass"/></joint>
+  <joint name="fix_balconies_hill_void" type="fixed"><parent link="mass_main"/><child link="balconies_hill_void"/></joint>
+  <joint name="fix_floor_lines" type="fixed"><parent link="mass_main"/><child link="floor_lines"/></joint>
+  <joint name="fix_corridor_10" type="fixed"><parent link="mass_main"/><child link="corridor_10"/></joint>
+  <joint name="fix_corridor_10_shadow" type="fixed"><parent link="mass_main"/><child link="corridor_10_shadow"/></joint>
+  <joint name="fix_corridor_10_doors" type="fixed"><parent link="mass_main"/><child link="corridor_10_doors"/></joint>
+  <joint name="fix_sky_bridge_10" type="fixed"><parent link="mass_main"/><child link="sky_bridge_10"/></joint>
+  <joint name="fix_sky_bridge_10_rails" type="fixed"><parent link="mass_main"/><child link="sky_bridge_10_rails"/></joint>
+  <joint name="fix_sky_bridge_10_door" type="fixed"><parent link="mass_main"/><child link="sky_bridge_10_door"/></joint>
+  <joint name="fix_corridor_15" type="fixed"><parent link="mass_main"/><child link="corridor_15"/></joint>
+  <joint name="fix_corridor_15_shadow" type="fixed"><parent link="mass_main"/><child link="corridor_15_shadow"/></joint>
+  <joint name="fix_corridor_15_doors" type="fixed"><parent link="mass_main"/><child link="corridor_15_doors"/></joint>
+  <joint name="fix_sky_bridge_15" type="fixed"><parent link="mass_main"/><child link="sky_bridge_15"/></joint>
+  <joint name="fix_sky_bridge_15_rails" type="fixed"><parent link="mass_main"/><child link="sky_bridge_15_rails"/></joint>
+  <joint name="fix_sky_bridge_15_door" type="fixed"><parent link="mass_main"/><child link="sky_bridge_15_door"/></joint>
+  <joint name="fix_slope_base" type="fixed"><parent link="mass_main"/><child link="slope_base"/></joint>
+  <joint name="fix_slope_base_openings" type="fixed"><parent link="mass_main"/><child link="slope_base_openings"/></joint>
+  <joint name="fix_ac_units" type="fixed"><parent link="mass_main"/><child link="ac_units"/></joint>
+  <joint name="fix_security_cages" type="fixed"><parent link="mass_main"/><child link="security_cages"/></joint>
+  <joint name="fix_awnings_0" type="fixed"><parent link="mass_main"/><child link="awnings_0"/></joint>
+  <joint name="fix_awnings_1" type="fixed"><parent link="mass_main"/><child link="awnings_1"/></joint>
+  <joint name="fix_awnings_2" type="fixed"><parent link="mass_main"/><child link="awnings_2"/></joint>
+  <joint name="fix_laundry_rails" type="fixed"><parent link="mass_main"/><child link="laundry_rails"/></joint>
+  <joint name="fix_laundry_cloth_0" type="fixed"><parent link="mass_main"/><child link="laundry_cloth_0"/></joint>
+  <joint name="fix_laundry_cloth_1" type="fixed"><parent link="mass_main"/><child link="laundry_cloth_1"/></joint>
+  <joint name="fix_laundry_cloth_2" type="fixed"><parent link="mass_main"/><child link="laundry_cloth_2"/></joint>
+  <joint name="fix_drain_pipes" type="fixed"><parent link="mass_main"/><child link="drain_pipes"/></joint>
+  <joint name="fix_weather_streaks" type="fixed"><parent link="mass_main"/><child link="weather_streaks"/></joint>
+  <joint name="fix_roof_parapet" type="fixed"><parent link="mass_main"/><child link="roof_parapet"/></joint>
+  <joint name="fix_roof_bulkheads" type="fixed"><parent link="mass_main"/><child link="roof_bulkheads"/></joint>
+  <joint name="fix_roof_bulkheads_lids" type="fixed"><parent link="mass_main"/><child link="roof_bulkheads_lids"/></joint>
+  <joint name="fix_roof_bulkheads_river" type="fixed"><parent link="mass_main"/><child link="roof_bulkheads_river"/></joint>
+  <joint name="fix_roof_bulkheads_river_lids" type="fixed"><parent link="mass_main"/><child link="roof_bulkheads_river_lids"/></joint>
+  <joint name="fix_roof_tanks" type="fixed"><parent link="mass_main"/><child link="roof_tanks"/></joint>
+  <joint name="fix_roof_sheds" type="fixed"><parent link="mass_main"/><child link="roof_sheds"/></joint>
+  <joint name="fix_roof_shed_roofs" type="fixed"><parent link="mass_main"/><child link="roof_shed_roofs"/></joint>
+  <joint name="fix_roof_rails" type="fixed"><parent link="mass_main"/><child link="roof_rails"/></joint>
+</robot>

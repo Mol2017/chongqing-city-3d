@@ -1,0 +1,133 @@
+<robot name="w1133763615">
+  <link name="podium_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall.obj"/></geometry>
+      <material name="podium_wall_mat"><color rgba="0.612 0.576 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.149 0.231 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_cornice">
+    <visual>
+      <geometry><mesh filename="meshes/podium_cornice.obj"/></geometry>
+      <material name="podium_cornice_mat"><color rgba="0.788 0.753 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_wall">
+    <visual>
+      <geometry><mesh filename="meshes/tower_wall.obj"/></geometry>
+      <material name="tower_wall_mat"><color rgba="0.725 0.682 0.616 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_windows">
+    <visual>
+      <geometry><mesh filename="meshes/tower_windows.obj"/></geometry>
+      <material name="tower_windows_mat"><color rgba="0.184 0.275 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_piers">
+    <visual>
+      <geometry><mesh filename="meshes/tower_piers.obj"/></geometry>
+      <material name="tower_piers_mat"><color rgba="0.824 0.788 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_cornice">
+    <visual>
+      <geometry><mesh filename="meshes/tower_cornice.obj"/></geometry>
+      <material name="tower_cornice_mat"><color rgba="0.788 0.753 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="upper_wall">
+    <visual>
+      <geometry><mesh filename="meshes/upper_wall.obj"/></geometry>
+      <material name="upper_wall_mat"><color rgba="0.725 0.682 0.616 1"/></material>
+    </visual>
+  </link>
+  <link name="upper_windows">
+    <visual>
+      <geometry><mesh filename="meshes/upper_windows.obj"/></geometry>
+      <material name="upper_windows_mat"><color rgba="0.184 0.275 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="upper_piers">
+    <visual>
+      <geometry><mesh filename="meshes/upper_piers.obj"/></geometry>
+      <material name="upper_piers_mat"><color rgba="0.824 0.788 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="upper_cornice">
+    <visual>
+      <geometry><mesh filename="meshes/upper_cornice.obj"/></geometry>
+      <material name="upper_cornice_mat"><color rgba="0.788 0.753 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="recess_glass">
+    <visual>
+      <geometry><mesh filename="meshes/recess_glass.obj"/></geometry>
+      <material name="recess_glass_mat"><color rgba="0.251 0.392 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="recess_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/recess_mullions.obj"/></geometry>
+      <material name="recess_mullions_mat"><color rgba="0.824 0.788 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glass.obj"/></geometry>
+      <material name="crown_glass_mat"><color rgba="0.353 0.498 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_fins">
+    <visual>
+      <geometry><mesh filename="meshes/crown_fins.obj"/></geometry>
+      <material name="crown_fins_mat"><color rgba="0.824 0.788 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main.obj"/></geometry>
+      <material name="canopy_main_mat"><color rgba="0.851 0.863 0.859 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_l.obj"/></geometry>
+      <material name="door_main_l_mat"><color rgba="0.165 0.251 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_r.obj"/></geometry>
+      <material name="door_main_r_mat"><color rgba="0.165 0.251 0.314 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_glass" type="fixed"><parent link="podium_wall"/><child link="podium_glass"/></joint>
+  <joint name="fix_podium_cornice" type="fixed"><parent link="podium_wall"/><child link="podium_cornice"/></joint>
+  <joint name="fix_tower_wall" type="fixed"><parent link="podium_wall"/><child link="tower_wall"/></joint>
+  <joint name="fix_tower_windows" type="fixed"><parent link="podium_wall"/><child link="tower_windows"/></joint>
+  <joint name="fix_tower_piers" type="fixed"><parent link="podium_wall"/><child link="tower_piers"/></joint>
+  <joint name="fix_tower_cornice" type="fixed"><parent link="podium_wall"/><child link="tower_cornice"/></joint>
+  <joint name="fix_upper_wall" type="fixed"><parent link="podium_wall"/><child link="upper_wall"/></joint>
+  <joint name="fix_upper_windows" type="fixed"><parent link="podium_wall"/><child link="upper_windows"/></joint>
+  <joint name="fix_upper_piers" type="fixed"><parent link="podium_wall"/><child link="upper_piers"/></joint>
+  <joint name="fix_upper_cornice" type="fixed"><parent link="podium_wall"/><child link="upper_cornice"/></joint>
+  <joint name="fix_recess_glass" type="fixed"><parent link="podium_wall"/><child link="recess_glass"/></joint>
+  <joint name="fix_recess_mullions" type="fixed"><parent link="podium_wall"/><child link="recess_mullions"/></joint>
+  <joint name="fix_crown_glass" type="fixed"><parent link="podium_wall"/><child link="crown_glass"/></joint>
+  <joint name="fix_crown_fins" type="fixed"><parent link="podium_wall"/><child link="crown_fins"/></joint>
+  <joint name="fix_canopy_main" type="fixed"><parent link="podium_wall"/><child link="canopy_main"/></joint>
+  <joint name="door_main_l_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_l"/>
+    <origin xyz="18.665132379673594 -13.012706836374017 0.05"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_r_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_r"/>
+    <origin xyz="19.852222048533633 -11.160460060675442 0.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

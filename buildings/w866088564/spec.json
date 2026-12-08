@@ -1,0 +1,86 @@
+{
+ "id": "w866088564",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w866088564",
+   "tags": {
+    "building": "yes"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -2.02,
+     3.01
+    ],
+    [
+     3.51,
+     0.97
+    ],
+    [
+     2.02,
+     -3.01
+    ],
+    [
+     -3.51,
+     -0.97
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   342.38,
+   48.34
+  ],
+  "ground_z": 228.36,
+  "terrain_range": [
+   228.4,
+   229.3
+  ],
+  "area_m2": 25.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -2.02,
+      3.01
+     ],
+     [
+      3.51,
+      0.97
+     ],
+     [
+      2.02,
+      -3.01
+     ],
+     [
+      -3.51,
+      -0.97
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 3.5,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.5
+    }
+   ],
+   "revision": "规则R2：基底25平方米（小于30）是亭子或棚屋，按1层；默认值给了4层"
+  }
+ ]
+}

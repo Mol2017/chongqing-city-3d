@@ -1,0 +1,87 @@
+{
+ "id": "w892932138",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w892932138",
+   "tags": {
+    "building": "roof",
+    "layer": "1"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -14.65,
+     15.63
+    ],
+    [
+     6.66,
+     20.29
+    ],
+    [
+     14.64,
+     -15.63
+    ],
+    [
+     -6.65,
+     -20.3
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   2186.9,
+   3388.53
+  ],
+  "ground_z": 207.54,
+  "terrain_range": [
+   207.5,
+   209.7
+  ],
+  "area_m2": 802.4
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -14.65,
+      15.63
+     ],
+     [
+      6.66,
+      20.29
+     ],
+     [
+      14.64,
+      -15.63
+     ],
+     [
+      -6.65,
+      -20.3
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 5.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 5.0
+    }
+   ],
+   "revision": "[U1] 按标签推断：building=roof 为单层雨棚/顶盖，取1层5 m"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "sources": [
+  "https://www.skyscrapercenter.com/chongqing/financial-street-westin-hotel/8900/ (CTBUH: Forebase Financial Plaza, also listed as The Westin Chongqing Liberation Square / Financial Street II; 245.3 m architectural = helipad level, highest occupied floor 229.8 m, observatory 227.1 m, 54 floors above ground and 6 below, completed 2014, hotel + office, all-concrete, 336 rooms, Chongqing Architectural Design Institute with Tanghua Architect & Associates, developer Forebase Group)",
+  "web search results: China Daily 2014-07-19 'Standing tall in the city' (246 m property, hotel on floors 34 to 55); hotel listings (222 Xinhua Road, lobby on the 51st floor with a 10 m ceiling, restaurants on floors 50, 51, 53-54)",
+  "OpenStreetMap way 412612151 (height=245, rooms=333, whole plot 6282 m2) and the street centrelines in data/district.json (Xinhua Road runs along the south-east side of the plot)",
+  "model knowledge (appearance: blue-grey glass slab with rounded ends and silver vertical fins) - NOT confirmed by any text source I could open; low confidence"
+ ],
+ "facts": [
+  "建筑高度245.3米（即直升机停机坪标高），最高使用楼层229.8米，地上54层、地下6层，2014年竣工（CTBUH，项目名为申基金融广场）",
+  "酒店占第34至55层，共336间客房；空中大堂在51层，层高约10米；下部为写字楼",
+  "规格中的主体高度由245米改为233.5米（最高使用楼层之上再加一层的屋面线），层数由74改为54；停机坪另行建到245.3米",
+  "地图轮廓（6282平方米）是整个地块，含裙楼；塔楼的位置和平面在地图上没有，是我的推定：56米×34米的圆角板式平面，长边平行新华路，靠地块东南侧",
+  "裙楼取5层（约21.8米），这是我的假设",
+  "立面为蓝灰色玻璃幕墙加银色竖向翼片；33层设一道设备层腰线，把写字楼段和酒店段分开；50至51层为通高的空中大堂玻璃带（位置依据酒店资料，做法是我的假设）",
+  "屋顶为幕墙上延形成的翼片塔冠，中间核心筒顶托起圆形停机坪（停机坪有来源，塔冠形式未核实）",
+  "塔楼外形（圆角板式）只是我的印象，未能核实，可信度低"
+ ],
+ "confidence": "高度与层数：高；塔楼位置与外形：低",
+ "declared": {"height_m": 245.3, "storeys": 54,
+  "has_parts": ["mass_podium", "mass_tower", "bands_tower", "fins_tower", "sky_lobby_glass", "crown_fins", "helipad", "canopy_main", "door_main"],
+  "has_joints": ["door_main_spin"]}
+}

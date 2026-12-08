@@ -1,0 +1,24 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Luohan_Temple_(Chongqing)",
+  "spec.json: OpenStreetMap footprint w1309512032 (source:geometry = Bing Aerial Imagery)",
+  "model knowledge (general form of a Mahavira Hall; no measured drawing found)"
+ ],
+ "facts": [
+  "重庆罗汉寺始建于北宋治平年间（1064—1067年），原名治平寺；1939年5月4日日机轰炸后大部被焚，仅存山门和古佛岩（维基百科）",
+  "大雄宝殿在宗仙法师主持下于1947年重建完成；殿内正中供释迦牟尼像，后为西方三圣，两侧为十六尊者（维基百科）",
+  "基底为24.8×23.4米的近正方形，长边朝南北，轴线偏东约7度；轮廓描自航拍影像，按屋顶（檐口）外轮廓处理",
+  "草稿高度3.4米是缺少标签时的默认值，明显偏低；本模型取正脊约14.6米、含宝顶约16.5米，是按平面尺寸推算的，没有实测数据",
+  "屋顶形制没有查到可靠资料：本模型按重檐歇山顶（下檐一圈副阶、上檐歇山）处理，这是推断，可信度低",
+  "模型知识：石砌台基带踏步和栏杆，红色圆柱一圈，正面满开隔扇门，黄色墙身，灰瓦，屋角起翘，正脊中央有宝顶",
+  "殿的朝向没有核实：本模型假定正面朝南",
+  "瓦的颜色（灰瓦还是黄琉璃瓦）没有核实"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 16,
+  "storeys": 1,
+  "has_parts": ["platform", "steps", "columns", "roof_tiles", "roof_ridges", "roof_gables", "door_main", "plaque"],
+  "has_joints": ["door_main_left_hinge", "door_main_right_hinge"]
+ }
+}

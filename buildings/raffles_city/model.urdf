@@ -1,0 +1,755 @@
+<robot name="raffles_city">
+  <link name="podium_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall.obj"/></geometry>
+      <material name="podium_wall_mat"><color rgba="0.882 0.859 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_2_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_2_wall.obj"/></geometry>
+      <material name="podium_terrace_2_wall_mat"><color rgba="0.882 0.859 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_3_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_3_wall.obj"/></geometry>
+      <material name="podium_terrace_3_wall_mat"><color rgba="0.882 0.859 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_1_joints">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_1_joints.obj"/></geometry>
+      <material name="podium_terrace_1_joints_mat"><color rgba="0.788 0.761 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_1_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_1_parapet.obj"/></geometry>
+      <material name="podium_terrace_1_parapet_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_1_shopfront">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_1_shopfront.obj"/></geometry>
+      <material name="podium_terrace_1_shopfront_mat"><color rgba="0.490 0.604 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_2_joints">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_2_joints.obj"/></geometry>
+      <material name="podium_terrace_2_joints_mat"><color rgba="0.788 0.761 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_2_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_2_parapet.obj"/></geometry>
+      <material name="podium_terrace_2_parapet_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_2_shopfront">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_2_shopfront.obj"/></geometry>
+      <material name="podium_terrace_2_shopfront_mat"><color rgba="0.490 0.604 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_3_joints">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_3_joints.obj"/></geometry>
+      <material name="podium_terrace_3_joints_mat"><color rgba="0.788 0.761 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_3_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_3_parapet.obj"/></geometry>
+      <material name="podium_terrace_3_parapet_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_terrace_3_shopfront">
+    <visual>
+      <geometry><mesh filename="meshes/podium_terrace_3_shopfront.obj"/></geometry>
+      <material name="podium_terrace_3_shopfront_mat"><color rgba="0.490 0.604 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t1.obj"/></geometry>
+      <material name="tower_glass_t1_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t1.obj"/></geometry>
+      <material name="tower_north_glass_t1_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t1.obj"/></geometry>
+      <material name="tower_spandrels_t1_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t1">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t1.obj"/></geometry>
+      <material name="sail_fins_t1_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t1">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t1.obj"/></geometry>
+      <material name="sail_screen_t1_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t1">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t1.obj"/></geometry>
+      <material name="sail_light_t1_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t1">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t1.obj"/></geometry>
+      <material name="tower_roof_t1_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t2.obj"/></geometry>
+      <material name="tower_glass_t2_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t2.obj"/></geometry>
+      <material name="tower_north_glass_t2_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t2.obj"/></geometry>
+      <material name="tower_spandrels_t2_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t2">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t2.obj"/></geometry>
+      <material name="sail_fins_t2_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t2">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t2.obj"/></geometry>
+      <material name="sail_screen_t2_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t2">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t2.obj"/></geometry>
+      <material name="sail_light_t2_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t2">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t2.obj"/></geometry>
+      <material name="tower_roof_t2_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t3s.obj"/></geometry>
+      <material name="tower_glass_t3s_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t3s.obj"/></geometry>
+      <material name="tower_north_glass_t3s_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t3s.obj"/></geometry>
+      <material name="tower_spandrels_t3s_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t3s.obj"/></geometry>
+      <material name="sail_fins_t3s_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t3s.obj"/></geometry>
+      <material name="sail_screen_t3s_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t3s.obj"/></geometry>
+      <material name="sail_light_t3s_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t3s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t3s.obj"/></geometry>
+      <material name="tower_roof_t3s_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t3n.obj"/></geometry>
+      <material name="tower_glass_t3n_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t3n.obj"/></geometry>
+      <material name="tower_north_glass_t3n_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t3n.obj"/></geometry>
+      <material name="tower_spandrels_t3n_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t3n.obj"/></geometry>
+      <material name="sail_fins_t3n_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t3n.obj"/></geometry>
+      <material name="sail_screen_t3n_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t3n.obj"/></geometry>
+      <material name="sail_light_t3n_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t3n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t3n.obj"/></geometry>
+      <material name="tower_roof_t3n_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t4s.obj"/></geometry>
+      <material name="tower_glass_t4s_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t4s.obj"/></geometry>
+      <material name="tower_north_glass_t4s_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t4s.obj"/></geometry>
+      <material name="tower_spandrels_t4s_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t4s.obj"/></geometry>
+      <material name="sail_fins_t4s_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t4s.obj"/></geometry>
+      <material name="sail_screen_t4s_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t4s.obj"/></geometry>
+      <material name="sail_light_t4s_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t4s">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t4s.obj"/></geometry>
+      <material name="tower_roof_t4s_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t4n.obj"/></geometry>
+      <material name="tower_glass_t4n_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t4n.obj"/></geometry>
+      <material name="tower_north_glass_t4n_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t4n.obj"/></geometry>
+      <material name="tower_spandrels_t4n_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t4n.obj"/></geometry>
+      <material name="sail_fins_t4n_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t4n.obj"/></geometry>
+      <material name="sail_screen_t4n_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t4n.obj"/></geometry>
+      <material name="sail_light_t4n_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t4n">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t4n.obj"/></geometry>
+      <material name="tower_roof_t4n_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t5">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t5.obj"/></geometry>
+      <material name="tower_glass_t5_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t5">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t5.obj"/></geometry>
+      <material name="tower_north_glass_t5_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t5">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t5.obj"/></geometry>
+      <material name="tower_spandrels_t5_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t5">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t5.obj"/></geometry>
+      <material name="sail_fins_t5_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t5">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t5.obj"/></geometry>
+      <material name="sail_screen_t5_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t5">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t5.obj"/></geometry>
+      <material name="sail_light_t5_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t5">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t5.obj"/></geometry>
+      <material name="tower_roof_t5_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass_t6">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass_t6.obj"/></geometry>
+      <material name="tower_glass_t6_mat"><color rgba="0.620 0.698 0.753 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_north_glass_t6">
+    <visual>
+      <geometry><mesh filename="meshes/tower_north_glass_t6.obj"/></geometry>
+      <material name="tower_north_glass_t6_mat"><color rgba="0.561 0.647 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels_t6">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels_t6.obj"/></geometry>
+      <material name="tower_spandrels_t6_mat"><color rgba="0.776 0.820 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_fins_t6">
+    <visual>
+      <geometry><mesh filename="meshes/sail_fins_t6.obj"/></geometry>
+      <material name="sail_fins_t6_mat"><color rgba="0.992 0.992 0.980 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_screen_t6">
+    <visual>
+      <geometry><mesh filename="meshes/sail_screen_t6.obj"/></geometry>
+      <material name="sail_screen_t6_mat"><color rgba="0.925 0.937 0.933 1"/></material>
+    </visual>
+  </link>
+  <link name="sail_light_t6">
+    <visual>
+      <geometry><mesh filename="meshes/sail_light_t6.obj"/></geometry>
+      <material name="sail_light_t6_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_roof_t6">
+    <visual>
+      <geometry><mesh filename="meshes/tower_roof_t6.obj"/></geometry>
+      <material name="tower_roof_t6_mat"><color rgba="0.706 0.733 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_hull">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_hull.obj"/></geometry>
+      <material name="crystal_hull_mat"><color rgba="0.855 0.867 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_glass.obj"/></geometry>
+      <material name="crystal_glass_mat"><color rgba="0.702 0.839 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_deck">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_deck.obj"/></geometry>
+      <material name="crystal_deck_mat"><color rgba="0.769 0.737 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_ribs.obj"/></geometry>
+      <material name="crystal_ribs_mat"><color rgba="0.965 0.969 0.953 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_rim_light">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_rim_light.obj"/></geometry>
+      <material name="crystal_rim_light_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_pool">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_pool.obj"/></geometry>
+      <material name="crystal_pool_mat"><color rgba="0.290 0.639 0.722 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_trees">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_trees.obj"/></geometry>
+      <material name="crystal_trees_mat"><color rgba="0.333 0.486 0.286 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_rail">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_rail.obj"/></geometry>
+      <material name="crystal_rail_mat"><color rgba="0.663 0.824 0.859 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_viewing_deck">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_viewing_deck.obj"/></geometry>
+      <material name="crystal_viewing_deck_mat"><color rgba="0.663 0.824 0.859 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_viewing_rail">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_viewing_rail.obj"/></geometry>
+      <material name="crystal_viewing_rail_mat"><color rgba="0.965 0.969 0.953 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_link_3n_glass">
+    <visual>
+      <geometry><mesh filename="meshes/sky_link_3n_glass.obj"/></geometry>
+      <material name="sky_link_3n_glass_mat"><color rgba="0.702 0.839 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_link_3n">
+    <visual>
+      <geometry><mesh filename="meshes/sky_link_3n.obj"/></geometry>
+      <material name="sky_link_3n_mat"><color rgba="0.855 0.867 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_link_4n_glass">
+    <visual>
+      <geometry><mesh filename="meshes/sky_link_4n_glass.obj"/></geometry>
+      <material name="sky_link_4n_glass_mat"><color rgba="0.702 0.839 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_link_4n">
+    <visual>
+      <geometry><mesh filename="meshes/sky_link_4n.obj"/></geometry>
+      <material name="sky_link_4n_mat"><color rgba="0.855 0.867 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="skylights">
+    <visual>
+      <geometry><mesh filename="meshes/skylights.obj"/></geometry>
+      <material name="skylights_mat"><color rgba="0.663 0.824 0.859 1"/></material>
+    </visual>
+  </link>
+  <link name="skylights_curb">
+    <visual>
+      <geometry><mesh filename="meshes/skylights_curb.obj"/></geometry>
+      <material name="skylights_curb_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_glass.obj"/></geometry>
+      <material name="atrium_glass_mat"><color rgba="0.612 0.765 0.812 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_ribs.obj"/></geometry>
+      <material name="atrium_ribs_mat"><color rgba="0.965 0.969 0.953 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_garden_1">
+    <visual>
+      <geometry><mesh filename="meshes/roof_garden_1.obj"/></geometry>
+      <material name="roof_garden_1_mat"><color rgba="0.490 0.604 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="garden_trees_1">
+    <visual>
+      <geometry><mesh filename="meshes/garden_trees_1.obj"/></geometry>
+      <material name="garden_trees_1_mat"><color rgba="0.333 0.486 0.286 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_garden_2">
+    <visual>
+      <geometry><mesh filename="meshes/roof_garden_2.obj"/></geometry>
+      <material name="roof_garden_2_mat"><color rgba="0.490 0.604 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="garden_trees_2">
+    <visual>
+      <geometry><mesh filename="meshes/garden_trees_2.obj"/></geometry>
+      <material name="garden_trees_2_mat"><color rgba="0.333 0.486 0.286 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_garden_3">
+    <visual>
+      <geometry><mesh filename="meshes/roof_garden_3.obj"/></geometry>
+      <material name="roof_garden_3_mat"><color rgba="0.490 0.604 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="garden_trees_3">
+    <visual>
+      <geometry><mesh filename="meshes/garden_trees_3.obj"/></geometry>
+      <material name="garden_trees_3_mat"><color rgba="0.333 0.486 0.286 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_east_glass">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_east_glass.obj"/></geometry>
+      <material name="atrium_east_glass_mat"><color rgba="0.612 0.765 0.812 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_east_frame">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_east_frame.obj"/></geometry>
+      <material name="atrium_east_frame_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_stair">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_stair.obj"/></geometry>
+      <material name="entrance_stair_mat"><color rgba="0.882 0.859 0.808 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_canopy.obj"/></geometry>
+      <material name="entrance_canopy_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_1">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_1.obj"/></geometry>
+      <material name="door_main_1_mat"><color rgba="0.227 0.322 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_2">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_2.obj"/></geometry>
+      <material name="door_main_2_mat"><color rgba="0.227 0.322 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_3">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_3.obj"/></geometry>
+      <material name="door_main_3_mat"><color rgba="0.227 0.322 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_4">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_4.obj"/></geometry>
+      <material name="door_main_4_mat"><color rgba="0.227 0.322 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_north_glass">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_north_glass.obj"/></geometry>
+      <material name="atrium_north_glass_mat"><color rgba="0.612 0.765 0.812 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_north_frame">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_north_frame.obj"/></geometry>
+      <material name="atrium_north_frame_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_west_glass">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_west_glass.obj"/></geometry>
+      <material name="atrium_west_glass_mat"><color rgba="0.612 0.765 0.812 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_west_frame">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_west_frame.obj"/></geometry>
+      <material name="atrium_west_frame_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_south_glass">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_south_glass.obj"/></geometry>
+      <material name="atrium_south_glass_mat"><color rgba="0.612 0.765 0.812 1"/></material>
+    </visual>
+  </link>
+  <link name="atrium_south_frame">
+    <visual>
+      <geometry><mesh filename="meshes/atrium_south_frame.obj"/></geometry>
+      <material name="atrium_south_frame_mat"><color rgba="0.925 0.910 0.867 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_terrace_2_wall" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_2_wall"/></joint>
+  <joint name="fix_podium_terrace_3_wall" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_3_wall"/></joint>
+  <joint name="fix_podium_terrace_1_joints" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_1_joints"/></joint>
+  <joint name="fix_podium_terrace_1_parapet" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_1_parapet"/></joint>
+  <joint name="fix_podium_terrace_1_shopfront" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_1_shopfront"/></joint>
+  <joint name="fix_podium_terrace_2_joints" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_2_joints"/></joint>
+  <joint name="fix_podium_terrace_2_parapet" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_2_parapet"/></joint>
+  <joint name="fix_podium_terrace_2_shopfront" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_2_shopfront"/></joint>
+  <joint name="fix_podium_terrace_3_joints" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_3_joints"/></joint>
+  <joint name="fix_podium_terrace_3_parapet" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_3_parapet"/></joint>
+  <joint name="fix_podium_terrace_3_shopfront" type="fixed"><parent link="podium_wall"/><child link="podium_terrace_3_shopfront"/></joint>
+  <joint name="fix_tower_glass_t1" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t1"/></joint>
+  <joint name="fix_tower_north_glass_t1" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t1"/></joint>
+  <joint name="fix_tower_spandrels_t1" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t1"/></joint>
+  <joint name="fix_sail_fins_t1" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t1"/></joint>
+  <joint name="fix_sail_screen_t1" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t1"/></joint>
+  <joint name="fix_sail_light_t1" type="fixed"><parent link="podium_wall"/><child link="sail_light_t1"/></joint>
+  <joint name="fix_tower_roof_t1" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t1"/></joint>
+  <joint name="fix_tower_glass_t2" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t2"/></joint>
+  <joint name="fix_tower_north_glass_t2" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t2"/></joint>
+  <joint name="fix_tower_spandrels_t2" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t2"/></joint>
+  <joint name="fix_sail_fins_t2" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t2"/></joint>
+  <joint name="fix_sail_screen_t2" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t2"/></joint>
+  <joint name="fix_sail_light_t2" type="fixed"><parent link="podium_wall"/><child link="sail_light_t2"/></joint>
+  <joint name="fix_tower_roof_t2" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t2"/></joint>
+  <joint name="fix_tower_glass_t3s" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t3s"/></joint>
+  <joint name="fix_tower_north_glass_t3s" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t3s"/></joint>
+  <joint name="fix_tower_spandrels_t3s" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t3s"/></joint>
+  <joint name="fix_sail_fins_t3s" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t3s"/></joint>
+  <joint name="fix_sail_screen_t3s" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t3s"/></joint>
+  <joint name="fix_sail_light_t3s" type="fixed"><parent link="podium_wall"/><child link="sail_light_t3s"/></joint>
+  <joint name="fix_tower_roof_t3s" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t3s"/></joint>
+  <joint name="fix_tower_glass_t3n" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t3n"/></joint>
+  <joint name="fix_tower_north_glass_t3n" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t3n"/></joint>
+  <joint name="fix_tower_spandrels_t3n" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t3n"/></joint>
+  <joint name="fix_sail_fins_t3n" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t3n"/></joint>
+  <joint name="fix_sail_screen_t3n" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t3n"/></joint>
+  <joint name="fix_sail_light_t3n" type="fixed"><parent link="podium_wall"/><child link="sail_light_t3n"/></joint>
+  <joint name="fix_tower_roof_t3n" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t3n"/></joint>
+  <joint name="fix_tower_glass_t4s" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t4s"/></joint>
+  <joint name="fix_tower_north_glass_t4s" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t4s"/></joint>
+  <joint name="fix_tower_spandrels_t4s" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t4s"/></joint>
+  <joint name="fix_sail_fins_t4s" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t4s"/></joint>
+  <joint name="fix_sail_screen_t4s" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t4s"/></joint>
+  <joint name="fix_sail_light_t4s" type="fixed"><parent link="podium_wall"/><child link="sail_light_t4s"/></joint>
+  <joint name="fix_tower_roof_t4s" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t4s"/></joint>
+  <joint name="fix_tower_glass_t4n" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t4n"/></joint>
+  <joint name="fix_tower_north_glass_t4n" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t4n"/></joint>
+  <joint name="fix_tower_spandrels_t4n" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t4n"/></joint>
+  <joint name="fix_sail_fins_t4n" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t4n"/></joint>
+  <joint name="fix_sail_screen_t4n" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t4n"/></joint>
+  <joint name="fix_sail_light_t4n" type="fixed"><parent link="podium_wall"/><child link="sail_light_t4n"/></joint>
+  <joint name="fix_tower_roof_t4n" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t4n"/></joint>
+  <joint name="fix_tower_glass_t5" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t5"/></joint>
+  <joint name="fix_tower_north_glass_t5" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t5"/></joint>
+  <joint name="fix_tower_spandrels_t5" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t5"/></joint>
+  <joint name="fix_sail_fins_t5" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t5"/></joint>
+  <joint name="fix_sail_screen_t5" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t5"/></joint>
+  <joint name="fix_sail_light_t5" type="fixed"><parent link="podium_wall"/><child link="sail_light_t5"/></joint>
+  <joint name="fix_tower_roof_t5" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t5"/></joint>
+  <joint name="fix_tower_glass_t6" type="fixed"><parent link="podium_wall"/><child link="tower_glass_t6"/></joint>
+  <joint name="fix_tower_north_glass_t6" type="fixed"><parent link="podium_wall"/><child link="tower_north_glass_t6"/></joint>
+  <joint name="fix_tower_spandrels_t6" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels_t6"/></joint>
+  <joint name="fix_sail_fins_t6" type="fixed"><parent link="podium_wall"/><child link="sail_fins_t6"/></joint>
+  <joint name="fix_sail_screen_t6" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t6"/></joint>
+  <joint name="fix_sail_light_t6" type="fixed"><parent link="podium_wall"/><child link="sail_light_t6"/></joint>
+  <joint name="fix_tower_roof_t6" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t6"/></joint>
+  <joint name="fix_crystal_hull" type="fixed"><parent link="podium_wall"/><child link="crystal_hull"/></joint>
+  <joint name="fix_crystal_glass" type="fixed"><parent link="podium_wall"/><child link="crystal_glass"/></joint>
+  <joint name="fix_crystal_deck" type="fixed"><parent link="podium_wall"/><child link="crystal_deck"/></joint>
+  <joint name="fix_crystal_ribs" type="fixed"><parent link="podium_wall"/><child link="crystal_ribs"/></joint>
+  <joint name="fix_crystal_rim_light" type="fixed"><parent link="podium_wall"/><child link="crystal_rim_light"/></joint>
+  <joint name="fix_crystal_pool" type="fixed"><parent link="podium_wall"/><child link="crystal_pool"/></joint>
+  <joint name="fix_crystal_trees" type="fixed"><parent link="podium_wall"/><child link="crystal_trees"/></joint>
+  <joint name="fix_crystal_rail" type="fixed"><parent link="podium_wall"/><child link="crystal_rail"/></joint>
+  <joint name="fix_crystal_viewing_deck" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_deck"/></joint>
+  <joint name="fix_crystal_viewing_rail" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_rail"/></joint>
+  <joint name="fix_sky_link_3n_glass" type="fixed"><parent link="podium_wall"/><child link="sky_link_3n_glass"/></joint>
+  <joint name="fix_sky_link_3n" type="fixed"><parent link="podium_wall"/><child link="sky_link_3n"/></joint>
+  <joint name="fix_sky_link_4n_glass" type="fixed"><parent link="podium_wall"/><child link="sky_link_4n_glass"/></joint>
+  <joint name="fix_sky_link_4n" type="fixed"><parent link="podium_wall"/><child link="sky_link_4n"/></joint>
+  <joint name="fix_skylights" type="fixed"><parent link="podium_wall"/><child link="skylights"/></joint>
+  <joint name="fix_skylights_curb" type="fixed"><parent link="podium_wall"/><child link="skylights_curb"/></joint>
+  <joint name="fix_atrium_glass" type="fixed"><parent link="podium_wall"/><child link="atrium_glass"/></joint>
+  <joint name="fix_atrium_ribs" type="fixed"><parent link="podium_wall"/><child link="atrium_ribs"/></joint>
+  <joint name="fix_roof_garden_1" type="fixed"><parent link="podium_wall"/><child link="roof_garden_1"/></joint>
+  <joint name="fix_garden_trees_1" type="fixed"><parent link="podium_wall"/><child link="garden_trees_1"/></joint>
+  <joint name="fix_roof_garden_2" type="fixed"><parent link="podium_wall"/><child link="roof_garden_2"/></joint>
+  <joint name="fix_garden_trees_2" type="fixed"><parent link="podium_wall"/><child link="garden_trees_2"/></joint>
+  <joint name="fix_roof_garden_3" type="fixed"><parent link="podium_wall"/><child link="roof_garden_3"/></joint>
+  <joint name="fix_garden_trees_3" type="fixed"><parent link="podium_wall"/><child link="garden_trees_3"/></joint>
+  <joint name="fix_atrium_east_glass" type="fixed"><parent link="podium_wall"/><child link="atrium_east_glass"/></joint>
+  <joint name="fix_atrium_east_frame" type="fixed"><parent link="podium_wall"/><child link="atrium_east_frame"/></joint>
+  <joint name="fix_entrance_stair" type="fixed"><parent link="podium_wall"/><child link="entrance_stair"/></joint>
+  <joint name="fix_entrance_canopy" type="fixed"><parent link="podium_wall"/><child link="entrance_canopy"/></joint>
+  <joint name="door_main_1_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_1"/>
+    <origin xyz="165.77290847869085 -100.27434934935133 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.45" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_2_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_2"/>
+    <origin xyz="165.44196844798455 -97.09150805640627 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_3_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_3"/>
+    <origin xyz="164.73872088273362 -90.32797030889805 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.45" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_4_hinge" type="revolute">
+    <parent link="podium_wall"/><child link="door_main_4"/>
+    <origin xyz="164.40778085202732 -87.14512901595299 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_atrium_north_glass" type="fixed"><parent link="podium_wall"/><child link="atrium_north_glass"/></joint>
+  <joint name="fix_atrium_north_frame" type="fixed"><parent link="podium_wall"/><child link="atrium_north_frame"/></joint>
+  <joint name="fix_atrium_west_glass" type="fixed"><parent link="podium_wall"/><child link="atrium_west_glass"/></joint>
+  <joint name="fix_atrium_west_frame" type="fixed"><parent link="podium_wall"/><child link="atrium_west_frame"/></joint>
+  <joint name="fix_atrium_south_glass" type="fixed"><parent link="podium_wall"/><child link="atrium_south_glass"/></joint>
+  <joint name="fix_atrium_south_frame" type="fixed"><parent link="podium_wall"/><child link="atrium_south_frame"/></joint>
+</robot>

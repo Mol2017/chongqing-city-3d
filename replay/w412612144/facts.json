@@ -1,0 +1,37 @@
+{
+ "sources": [
+  "OpenStreetMap way 412612144 (building=yes, height=195, shop=mall, name 重庆时代广场; whole block 6841 m2)",
+  "https://news.ifeng.com/c/7fac8jxx0gW via web search summary (mall of 9 levels: 6 above ground and 3 below, site of nearly 40 000 m2, Wharf group)",
+  "https://fangjia.fang.com/cq/process/3110026218.htm via web search summary (时代豪苑 offices above the mall, address 7 Qingnian Road, high-rise, managed by 重庆时代广场物业管理有限公司)",
+  "street centrelines in data/district.json (Qingnian Road on the north-west side, Jiefangbei square to the south, Minzu Road to the south-east, Zourong Road to the south-west)",
+  "model knowledge (appearance) - low confidence, NOT confirmed by any text source I could open"
+ ],
+ "facts": [
+  "地图标注高度195米，我没能找到任何来源核实；CTBUH、维基百科“重庆摩天大楼列表”里都查不到这栋楼。195米对一栋2004年前后、裙楼上加约45层塔楼的综合体来说在合理范围内，但不能排除标注偏高，按地图值建模",
+  "商场共9层：地上6层、地下3层，属九龙仓集团（凤凰网报道）",
+  "商场之上的塔楼为“时代豪苑”，门牌青年路7号（房天下）；据此把塔楼放在地块西北侧、靠青年路一边，位置和平面尺寸（44米×30米切角矩形）是我的推定，地图上没有塔楼轮廓",
+  "层数没有来源：按裙楼6层（每层5米，共30米）＋塔楼45层（约3.35米）＋塔冠3层估算为54层，并把规格由59层改为54层",
+  "裙楼正面朝南对着解放碑广场，设大屏、招牌字和主入口（朝向依据街道图，大屏和招牌的具体位置未核实）",
+  "塔楼立面按浅色横向窗间墙加蓝绿色带形窗处理，顶部两级收分加翼片塔冠（全凭印象，未核实，可信度低）"
+ ],
+ "confidence": "低（高度为地图标注未核实，塔楼位置与外形为推定）",
+ "declared": {
+  "height_m": 195,
+  "storeys": 54,
+  "has_parts": [
+   "mass_podium",
+   "mass_tower",
+   "tower_glass",
+   "tower_fins",
+   "mass_crown1",
+   "crown_fins",
+   "screen_square",
+   "sign_main",
+   "canopy_main",
+   "door_main"
+  ],
+  "has_joints": [
+   "door_main_spin"
+  ]
+ }
+}

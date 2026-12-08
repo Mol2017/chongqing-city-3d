@@ -1,0 +1,25 @@
+{
+ "sources": [
+  "https://www.skyscrapercenter.com/building/international-commerce-financial-centre-t1/13517 (CTBUH: International Commerce Financial Centre T1, also 'Junhao ICFC' / 'Chongqing Junhao Center Tower 1'; 301.2 m, 65 floors above ground, 7 below, completed 2022, hotel / office, composite structure) - read through the web search summary",
+  "https://skyscraperpage.com/b17491 (architect East China Architectural Design & Research Institute, developer Junhao Industry; gives 2021 as finish) - read through the web search summary",
+  "https://www.skyscrapercenter.com/building/international-commerce-financial-centre-t2/18383 (T2 of the same complex: about 160 m, 33 floors)",
+  "OpenStreetMap way 1133763612 (name 平伟国际商业中心, name:en 'Pingwei International Commerce Financial Centre T1', height 301.2, building:levels 65)",
+  "model knowledge (the developer Junhao belongs to the Pingwei group, which would explain the map name; glass tower) - not confirmed by a written source",
+  "no written source found for the plan shape, taper, crown or facade"
+ ],
+ "facts": [
+  "这座楼就是江北嘴的俊豪ICFC（国际商业金融中心）1号楼：CTBUH数据为高301.2米、地上65层、地下7层，2022年竣工，功能为酒店加办公",
+  "地图标注的301.2米、65层与CTBUH一致，高度无需修改",
+  "同一项目的T2约160米、33层；设计单位为华东建筑设计研究院，开发商为俊豪实业",
+  "地图名称“平伟国际商业中心”应是开发方（平伟集团）的叫法，这一点只凭模型知识，未找到书面来源",
+  "未能核实：平面形状、收分、塔冠和幕墙的具体样子。模型做成圆角方形玻璃塔，上部缓缓收分，顶部为斜切的玻璃塔冠，通高竖向线条；这是合理推测，不是查证的事实",
+  "地图轮廓东西两侧的小凸出按3层裙房和入口处理"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 301.2,
+  "storeys": 65,
+  "has_parts": ["tower_glass", "tower_spandrels", "tower_fins", "tower_refuge_bands", "crown_glass", "crown_fins", "podium_wall", "canopy_main", "door_revolving"],
+  "has_joints": ["door_revolving_spin"]
+ }
+}

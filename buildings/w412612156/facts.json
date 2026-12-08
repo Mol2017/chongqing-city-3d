@@ -1,0 +1,27 @@
+{
+ "sources": [
+  "https://cuikaistudio.cadg.com.cn/pro/177 (崔愷工作室项目页)",
+  "https://en.wikipedia.org/wiki/Chongqing_Art_Museum",
+  "https://govt.chinadaily.com.cn/s/201911/20/WS5dd4eb12498e7df3800ef866/guotai-arts-center.html",
+  "spec.json: OpenStreetMap footprint w412612156",
+  "model knowledge (overall form, proportions of the members)"
+ ],
+ "facts": [
+  "重庆国泰艺术中心，位于渝中区解放碑CBD核心区临江路1号，由国泰大戏院和重庆美术馆组成；中国建筑设计研究院崔愷设计，2005年开始设计，2013年建成",
+  "建筑面积36170平方米，用地9600平方米（崔愷工作室项目页）",
+  "造型由简单的筒状构件相互穿插、叠落、悬挑而成，取意汉代“题凑”工法和湖广会馆的多重斗拱（项目页）",
+  "红色构件南北向，黑色构件东西向，逐层交错叠放（维基百科）；红色构件是通风系统，黑色构件蓄水作冷媒（项目页）",
+  "二至四层为国泰艺术剧院（802座），上部为美术馆（China Daily 政务页）",
+  "基底多边形的主轴方向约为东偏北21度，本模型的“南北/东西”构件沿这一轴网布置",
+  "建筑高度没有查到公开数据：38米、7层是按剧院加美术馆的层数估计的，可信度低",
+  "构件截面尺寸和间距没有查到：模型取1.4米见方、3米间距，是按照片印象定的",
+  "模型知识：体量下小上大，构件端头长短错落，像一堆篝火或一组放大的斗拱；底部是内收的玻璃大厅"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 38,
+  "storeys": 7,
+  "has_parts": ["bars_red", "bars_black", "bar_ends_red", "bar_ends_black", "core_glass", "door_main"],
+  "has_joints": ["door_main_left_hinge", "door_main_right_hinge"]
+ }
+}

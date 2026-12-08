@@ -1,0 +1,31 @@
+{
+ "id": "huanghuayuan_bridge",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [
+  "plan outline matches the map footprint poorly (IoU 0.53)",
+  "model top 78.5 m is far from the spec height 40.9 m"
+ ],
+ "metrics": {
+  "triangles": 9112,
+  "parts": 13,
+  "joints": 0,
+  "height_m": 78.46,
+  "spec_height_m": 40.9,
+  "storeys": 1,
+  "footprint_iou": 0.535,
+  "bounds": [
+   [
+    -81.97,
+    -528.01,
+    -7.0
+   ],
+   [
+    70.15,
+    529.45,
+    78.46
+   ]
+  ]
+ }
+}

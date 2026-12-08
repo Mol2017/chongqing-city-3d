@@ -1,0 +1,86 @@
+{
+ "id": "w879302287",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w879302287",
+   "tags": {
+    "building": "yes"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     1.28,
+     3.09
+    ],
+    [
+     1.71,
+     -2.89
+    ],
+    [
+     -1.28,
+     -3.1
+    ],
+    [
+     -1.71,
+     2.89
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -2858.13,
+   1763.22
+  ],
+  "ground_z": 264.95,
+  "terrain_range": [
+   265.0,
+   265.7
+  ],
+  "area_m2": 18.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      1.28,
+      3.09
+     ],
+     [
+      1.71,
+      -2.89
+     ],
+     [
+      -1.28,
+      -3.1
+     ],
+     [
+      -1.71,
+      2.89
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 3.6,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.6
+    }
+   ],
+   "revision": "[U8a] 按占地推断：占地仅18 m²，为岗亭/小棚，1层"
+  }
+ ]
+}

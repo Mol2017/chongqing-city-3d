@@ -1,0 +1,116 @@
+{
+ "id": "w734108976",
+ "name": "Yunxiu Tower",
+ "name_zh": "云岫楼",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w734108976",
+   "tags": {
+    "building": "yes",
+    "description:en": "Former Office of Chiang Kai-shek",
+    "name": "云岫楼",
+    "name:en": "Yunxiu Tower",
+    "tourism": "attraction"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -0.03,
+     -10.36
+    ],
+    [
+     -11.29,
+     3.04
+    ],
+    [
+     -5.39,
+     7.92
+    ],
+    [
+     -2.85,
+     4.91
+    ],
+    [
+     2.24,
+     9.12
+    ],
+    [
+     10.96,
+     -1.26
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   3377.55,
+   964.68
+  ],
+  "ground_z": 558.7,
+  "terrain_range": [
+   558.7,
+   561.2
+  ],
+  "area_m2": 223.7
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -0.03,
+      -10.36
+     ],
+     [
+      -11.29,
+      3.04
+     ],
+     [
+      -5.39,
+      7.92
+     ],
+     [
+      -2.85,
+      4.91
+     ],
+     [
+      2.24,
+      9.12
+     ],
+     [
+      10.96,
+      -1.26
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 12.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 8.25
+    },
+    {
+     "name": "L3",
+     "z0": 8.25,
+     "z1": 12.0
+    }
+   ],
+   "revision": "按名称推断：黄山抗战遗址“云岫楼”（蒋介石旧居），中西式3层小楼，未查到可引用的来源"
+  }
+ ]
+}

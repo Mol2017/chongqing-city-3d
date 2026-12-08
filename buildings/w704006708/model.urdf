@@ -1,0 +1,231 @@
+<robot name="w704006708">
+  <link name="mass_main">
+    <visual>
+      <geometry><mesh filename="meshes/mass_main.obj"/></geometry>
+      <material name="mass_main_mat"><color rgba="0.490 0.510 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="plinth_stone">
+    <visual>
+      <geometry><mesh filename="meshes/plinth_stone.obj"/></geometry>
+      <material name="plinth_stone_mat"><color rgba="0.639 0.620 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="steps_stone">
+    <visual>
+      <geometry><mesh filename="meshes/steps_stone.obj"/></geometry>
+      <material name="steps_stone_mat"><color rgba="0.639 0.620 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="piers_brick">
+    <visual>
+      <geometry><mesh filename="meshes/piers_brick.obj"/></geometry>
+      <material name="piers_brick_mat"><color rgba="0.416 0.435 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_frames">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_frames.obj"/></geometry>
+      <material name="shopfront_frames_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_glass">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_glass.obj"/></geometry>
+      <material name="shopfront_glass_mat"><color rgba="0.200 0.275 0.302 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_transoms">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_transoms.obj"/></geometry>
+      <material name="shopfront_transoms_mat"><color rgba="0.741 0.651 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_doors">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_doors.obj"/></geometry>
+      <material name="shopfront_doors_mat"><color rgba="0.416 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_0">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_0.obj"/></geometry>
+      <material name="sign_shop_0_mat"><color rgba="0.165 0.141 0.125 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_1">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_1.obj"/></geometry>
+      <material name="sign_shop_1_mat"><color rgba="0.231 0.122 0.102 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_2">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_2.obj"/></geometry>
+      <material name="sign_shop_2_mat"><color rgba="0.122 0.184 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_text">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_text.obj"/></geometry>
+      <material name="sign_shop_text_mat"><color rgba="0.788 0.631 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_frame">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_frame.obj"/></geometry>
+      <material name="door_main_frame_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.416 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.416 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="pent_eave">
+    <visual>
+      <geometry><mesh filename="meshes/pent_eave.obj"/></geometry>
+      <material name="pent_eave_mat"><color rgba="0.255 0.271 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="pent_eave_brackets">
+    <visual>
+      <geometry><mesh filename="meshes/pent_eave_brackets.obj"/></geometry>
+      <material name="pent_eave_brackets_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_upper_frames">
+    <visual>
+      <geometry><mesh filename="meshes/windows_upper_frames.obj"/></geometry>
+      <material name="windows_upper_frames_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_upper">
+    <visual>
+      <geometry><mesh filename="meshes/windows_upper.obj"/></geometry>
+      <material name="windows_upper_mat"><color rgba="0.333 0.404 0.427 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_upper_bars">
+    <visual>
+      <geometry><mesh filename="meshes/windows_upper_bars.obj"/></geometry>
+      <material name="windows_upper_bars_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_upper_lintels">
+    <visual>
+      <geometry><mesh filename="meshes/windows_upper_lintels.obj"/></geometry>
+      <material name="windows_upper_lintels_mat"><color rgba="0.639 0.620 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_gable_frames">
+    <visual>
+      <geometry><mesh filename="meshes/windows_gable_frames.obj"/></geometry>
+      <material name="windows_gable_frames_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_gable">
+    <visual>
+      <geometry><mesh filename="meshes/windows_gable.obj"/></geometry>
+      <material name="windows_gable_mat"><color rgba="0.333 0.404 0.427 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_gable_bars">
+    <visual>
+      <geometry><mesh filename="meshes/windows_gable_bars.obj"/></geometry>
+      <material name="windows_gable_bars_mat"><color rgba="0.294 0.184 0.145 1"/></material>
+    </visual>
+  </link>
+  <link name="windows_gable_lintels">
+    <visual>
+      <geometry><mesh filename="meshes/windows_gable_lintels.obj"/></geometry>
+      <material name="windows_gable_lintels_mat"><color rgba="0.639 0.620 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="quoins">
+    <visual>
+      <geometry><mesh filename="meshes/quoins.obj"/></geometry>
+      <material name="quoins_mat"><color rgba="0.639 0.620 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice">
+    <visual>
+      <geometry><mesh filename="meshes/cornice.obj"/></geometry>
+      <material name="cornice_mat"><color rgba="0.416 0.435 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="string_course">
+    <visual>
+      <geometry><mesh filename="meshes/string_course.obj"/></geometry>
+      <material name="string_course_mat"><color rgba="0.416 0.435 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_gable">
+    <visual>
+      <geometry><mesh filename="meshes/roof_gable.obj"/></geometry>
+      <material name="roof_gable_mat"><color rgba="0.490 0.510 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tiles.obj"/></geometry>
+      <material name="roof_tiles_mat"><color rgba="0.255 0.271 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ribs.obj"/></geometry>
+      <material name="roof_ribs_mat"><color rgba="0.180 0.192 0.208 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ridge.obj"/></geometry>
+      <material name="roof_ridge_mat"><color rgba="0.180 0.192 0.208 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_plinth_stone" type="fixed"><parent link="mass_main"/><child link="plinth_stone"/></joint>
+  <joint name="fix_steps_stone" type="fixed"><parent link="mass_main"/><child link="steps_stone"/></joint>
+  <joint name="fix_piers_brick" type="fixed"><parent link="mass_main"/><child link="piers_brick"/></joint>
+  <joint name="fix_shopfront_frames" type="fixed"><parent link="mass_main"/><child link="shopfront_frames"/></joint>
+  <joint name="fix_shopfront_glass" type="fixed"><parent link="mass_main"/><child link="shopfront_glass"/></joint>
+  <joint name="fix_shopfront_transoms" type="fixed"><parent link="mass_main"/><child link="shopfront_transoms"/></joint>
+  <joint name="fix_shopfront_doors" type="fixed"><parent link="mass_main"/><child link="shopfront_doors"/></joint>
+  <joint name="fix_sign_shop_0" type="fixed"><parent link="mass_main"/><child link="sign_shop_0"/></joint>
+  <joint name="fix_sign_shop_1" type="fixed"><parent link="mass_main"/><child link="sign_shop_1"/></joint>
+  <joint name="fix_sign_shop_2" type="fixed"><parent link="mass_main"/><child link="sign_shop_2"/></joint>
+  <joint name="fix_sign_shop_text" type="fixed"><parent link="mass_main"/><child link="sign_shop_text"/></joint>
+  <joint name="fix_door_main_frame" type="fixed"><parent link="mass_main"/><child link="door_main_frame"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="mass_main"/><child link="door_main_left"/>
+    <origin xyz="1.013878678729192 -7.953082885048846 0.45"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="mass_main"/><child link="door_main_right"/>
+    <origin xyz="2.8137524101529756 -7.974403085109352 0.45"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_pent_eave" type="fixed"><parent link="mass_main"/><child link="pent_eave"/></joint>
+  <joint name="fix_pent_eave_brackets" type="fixed"><parent link="mass_main"/><child link="pent_eave_brackets"/></joint>
+  <joint name="fix_windows_upper_frames" type="fixed"><parent link="mass_main"/><child link="windows_upper_frames"/></joint>
+  <joint name="fix_windows_upper" type="fixed"><parent link="mass_main"/><child link="windows_upper"/></joint>
+  <joint name="fix_windows_upper_bars" type="fixed"><parent link="mass_main"/><child link="windows_upper_bars"/></joint>
+  <joint name="fix_windows_upper_lintels" type="fixed"><parent link="mass_main"/><child link="windows_upper_lintels"/></joint>
+  <joint name="fix_windows_gable_frames" type="fixed"><parent link="mass_main"/><child link="windows_gable_frames"/></joint>
+  <joint name="fix_windows_gable" type="fixed"><parent link="mass_main"/><child link="windows_gable"/></joint>
+  <joint name="fix_windows_gable_bars" type="fixed"><parent link="mass_main"/><child link="windows_gable_bars"/></joint>
+  <joint name="fix_windows_gable_lintels" type="fixed"><parent link="mass_main"/><child link="windows_gable_lintels"/></joint>
+  <joint name="fix_quoins" type="fixed"><parent link="mass_main"/><child link="quoins"/></joint>
+  <joint name="fix_cornice" type="fixed"><parent link="mass_main"/><child link="cornice"/></joint>
+  <joint name="fix_string_course" type="fixed"><parent link="mass_main"/><child link="string_course"/></joint>
+  <joint name="fix_roof_gable" type="fixed"><parent link="mass_main"/><child link="roof_gable"/></joint>
+  <joint name="fix_roof_tiles" type="fixed"><parent link="mass_main"/><child link="roof_tiles"/></joint>
+  <joint name="fix_roof_ribs" type="fixed"><parent link="mass_main"/><child link="roof_ribs"/></joint>
+  <joint name="fix_roof_ridge" type="fixed"><parent link="mass_main"/><child link="roof_ridge"/></joint>
+</robot>

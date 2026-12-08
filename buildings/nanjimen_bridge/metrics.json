@@ -1,0 +1,30 @@
+{
+ "id": "nanjimen_bridge",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [
+  "model top 230.0 m is far from the spec height 65.1 m"
+ ],
+ "metrics": {
+  "triangles": 8096,
+  "parts": 19,
+  "joints": 1,
+  "height_m": 230.0,
+  "spec_height_m": 65.1,
+  "storeys": 1,
+  "footprint_iou": 0.923,
+  "bounds": [
+   [
+    -118.36,
+    -599.29,
+    -7.0
+   ],
+   [
+    118.36,
+    599.29,
+    230.0
+   ]
+  ]
+ }
+}

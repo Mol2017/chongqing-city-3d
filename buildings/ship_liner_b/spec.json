@@ -1,0 +1,120 @@
+{
+ "id": "ship_liner_b",
+ "name": "Yangtze Three Gorges cruise ship",
+ "name_zh": "三峡游轮（下行，驶向朝天门大桥）",
+ "tier": "landmark",
+ "structure": true,
+ "ship": true,
+ "ship_type": "liner",
+ "tri_budget": 30000,
+ "osm": [
+  {
+   "id": "ship_liner_b",
+   "tags": {
+    "ship": "liner"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     50.1,
+     -56.89
+    ],
+    [
+     -31.65,
+     68.88
+    ],
+    [
+     -50.1,
+     56.89
+    ],
+    [
+     31.65,
+     -68.88
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   500.0,
+   1440.0
+  ],
+  "ground_z": 161.14,
+  "heading_deg": 123.02,
+  "length_m": 150.0,
+  "beam_m": 22.0,
+  "note": "z=0 is the river surface. The bow points along heading_deg. The hull rectangle is the plan envelope (bow at the +heading end); shape the real hull inside it.",
+  "cruise": {
+   "axis": [
+    -0.545,
+    0.8384
+   ],
+   "range_m": 477.1
+  }
+ },
+ "massing": [
+  {
+   "name": "hull",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      50.1,
+      -56.89
+     ],
+     [
+      -31.65,
+      68.88
+     ],
+     [
+      -50.1,
+      56.89
+     ],
+     [
+      31.65,
+      -68.88
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 20.4,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 3.4
+    },
+    {
+     "name": "L2",
+     "z0": 3.4,
+     "z1": 6.8
+    },
+    {
+     "name": "L3",
+     "z0": 6.8,
+     "z1": 10.2
+    },
+    {
+     "name": "L4",
+     "z0": 10.2,
+     "z1": 13.6
+    },
+    {
+     "name": "L5",
+     "z0": 13.6,
+     "z1": 17.0
+    },
+    {
+     "name": "L6",
+     "z0": 17.0,
+     "z1": 20.4
+    }
+   ]
+  }
+ ]
+}

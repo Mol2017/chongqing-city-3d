@@ -1,0 +1,98 @@
+<robot name="r9817953">
+  <link name="stone_strata_0">
+    <visual>
+      <geometry><mesh filename="meshes/stone_strata_0.obj"/></geometry>
+      <material name="stone_strata_0_mat"><color rgba="0.761 0.710 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_strata_1">
+    <visual>
+      <geometry><mesh filename="meshes/stone_strata_1.obj"/></geometry>
+      <material name="stone_strata_1_mat"><color rgba="0.659 0.612 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_strata_2">
+    <visual>
+      <geometry><mesh filename="meshes/stone_strata_2.obj"/></geometry>
+      <material name="stone_strata_2_mat"><color rgba="0.820 0.776 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_strata_3">
+    <visual>
+      <geometry><mesh filename="meshes/stone_strata_3.obj"/></geometry>
+      <material name="stone_strata_3_mat"><color rgba="0.561 0.525 0.463 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_slots">
+    <visual>
+      <geometry><mesh filename="meshes/stone_slots.obj"/></geometry>
+      <material name="stone_slots_mat"><color rgba="0.184 0.231 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_glass">
+    <visual>
+      <geometry><mesh filename="meshes/hall_glass.obj"/></geometry>
+      <material name="hall_glass_mat"><color rgba="0.294 0.541 0.639 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/hall_mullions.obj"/></geometry>
+      <material name="hall_mullions_mat"><color rgba="0.875 0.902 0.910 1"/></material>
+    </visual>
+  </link>
+  <link name="hall_roof_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/hall_roof_ribs.obj"/></geometry>
+      <material name="hall_roof_ribs_mat"><color rgba="0.875 0.902 0.910 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_frame.obj"/></geometry>
+      <material name="portal_frame_mat"><color rgba="0.722 0.675 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portal_glass.obj"/></geometry>
+      <material name="portal_glass_mat"><color rgba="0.184 0.231 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/portal_canopy.obj"/></geometry>
+      <material name="portal_canopy_mat"><color rgba="0.843 0.863 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_l.obj"/></geometry>
+      <material name="door_main_l_mat"><color rgba="0.208 0.376 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_r.obj"/></geometry>
+      <material name="door_main_r_mat"><color rgba="0.208 0.376 0.478 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_stone_strata_1" type="fixed"><parent link="stone_strata_0"/><child link="stone_strata_1"/></joint>
+  <joint name="fix_stone_strata_2" type="fixed"><parent link="stone_strata_0"/><child link="stone_strata_2"/></joint>
+  <joint name="fix_stone_strata_3" type="fixed"><parent link="stone_strata_0"/><child link="stone_strata_3"/></joint>
+  <joint name="fix_stone_slots" type="fixed"><parent link="stone_strata_0"/><child link="stone_slots"/></joint>
+  <joint name="fix_hall_glass" type="fixed"><parent link="stone_strata_0"/><child link="hall_glass"/></joint>
+  <joint name="fix_hall_mullions" type="fixed"><parent link="stone_strata_0"/><child link="hall_mullions"/></joint>
+  <joint name="fix_hall_roof_ribs" type="fixed"><parent link="stone_strata_0"/><child link="hall_roof_ribs"/></joint>
+  <joint name="fix_portal_frame" type="fixed"><parent link="stone_strata_0"/><child link="portal_frame"/></joint>
+  <joint name="fix_portal_glass" type="fixed"><parent link="stone_strata_0"/><child link="portal_glass"/></joint>
+  <joint name="fix_portal_canopy" type="fixed"><parent link="stone_strata_0"/><child link="portal_canopy"/></joint>
+  <joint name="door_main_l_hinge" type="revolute">
+    <parent link="stone_strata_0"/><child link="door_main_l"/>
+    <origin xyz="14.885503098922678 -21.34424455743356 0.05"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_r_hinge" type="revolute">
+    <parent link="stone_strata_0"/><child link="door_main_r"/>
+    <origin xyz="16.729563254205196 -18.97793051578579 0.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

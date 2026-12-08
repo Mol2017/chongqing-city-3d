@@ -1,0 +1,117 @@
+{
+ "id": "w584370214",
+ "name": "Xinhua Road",
+ "name_zh": "新华路",
+ "tier": "landmark",
+ "osm": [
+  {
+   "id": "w584370214",
+   "tags": {
+    "aerialway": "station",
+    "building": "transportation",
+    "name": "新华路",
+    "name:en": "Xinhua Road",
+    "name:zh": "新华路",
+    "public_transport": "station",
+    "wheelchair": "no"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -11.4,
+     25.59
+    ],
+    [
+     -27.57,
+     -5.2
+    ],
+    [
+     11.4,
+     -25.58
+    ],
+    [
+     27.57,
+     5.19
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   9.61,
+   -37.7
+  ],
+  "ground_z": 273.93,
+  "terrain_range": [
+   273.9,
+   282.7
+  ],
+  "area_m2": 1529.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -11.4,
+      25.59
+     ],
+     [
+      -27.57,
+      -5.2
+     ],
+     [
+      11.4,
+      -25.58
+     ],
+     [
+      27.57,
+      5.19
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 24.6,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 8.52
+    },
+    {
+     "name": "L3",
+     "z0": 8.52,
+     "z1": 12.54
+    },
+    {
+     "name": "L4",
+     "z0": 12.54,
+     "z1": 16.56
+    },
+    {
+     "name": "L5",
+     "z0": 16.56,
+     "z1": 20.58
+    },
+    {
+     "name": "L6",
+     "z0": 20.58,
+     "z1": 24.6
+    }
+   ],
+   "revision": "cableway station, not a 10-storey block: platform ~15 m above the street (zh.wikipedia: north station 267 m a.s.l.), rope hall above it; about 6 storeys (model knowledge, estimate)"
+  }
+ ]
+}

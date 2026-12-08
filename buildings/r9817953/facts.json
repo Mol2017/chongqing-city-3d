@@ -1,0 +1,23 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chongqing_Science_and_Technology_Museum (site 37 mu, floor area 45,300 m2, cost 567 million yuan, opened September 2009)",
+  "web search summary of english.cq.gov.cn 'Chongqing Science and Technology Museum' and an iChongqing article (Area A and Area B; Area A highest point about 57 m, lowest 24 m; from above Area A looks like a fan-shaped crystal palace; stone facade of overlapping stone in several colours = 'mountain'; glass curtain wall about 60 % of the facade, nearly 10,000 m2 = 'water'; total floor area 48,300 m2) - the official page itself returned 403, only the search summary was read",
+  "OpenStreetMap relation 9817953, outer ring 1 (fan-shaped outline, 7,196 m2, no height tag)",
+  "model knowledge (four exhibition floors; general look of a large curved glass wall beside layered stone)"
+ ],
+ "facts": [
+  "重庆科技馆2009年9月开馆，分A区和B区，建筑面积约4.83万平方米（另一来源为4.53万）；本地块是扇形的A区",
+  "A区最高点约57米、最低约24米（仅见于一个英文来源）；默认的16.9米是猜测，已把本体量改为最高57米",
+  "外墙由石材和玻璃组成：石材用不同颜色错叠，寓意“山”；玻璃幕墙约占外墙60%、近1万平方米，寓意“水”；从空中看A区像一座扇形水晶宫",
+  "模型的处理：沿扇形外弧（朝江一侧）做向外倾的玻璃大厅，屋面由24米升到34米；内弧和两端做分层错叠的石材体量，在东北端叠成57米的“山峰”",
+  "层数取4层（展厅分布在1至4层，属模型知识，未查到书面来源）",
+  "未能核实：最高点在哪一端、玻璃和石材各自的确切位置和分界、主入口位置、石材的具体颜色；这些是按“山水”描述做的合理推测"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 57,
+  "storeys": 4,
+  "has_parts": ["stone_strata", "hall_glass", "hall_mullions", "hall_roof_ribs", "portal_frame", "door_main_l", "door_main_r"],
+  "has_joints": ["door_main_l_hinge", "door_main_r_hinge"]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "id": "r9817953_1",
+ "name": "Chongqing Science and Technology Museum",
+ "name_zh": "重庆科技馆",
+ "tier": "landmark",
+ "osm": [
+  {
+   "id": "r9817953_1",
+   "tags": {
+    "building": "yes",
+    "fee": "no",
+    "name": "重庆科技馆",
+    "name:en": "Chongqing Science and Technology Museum",
+    "name:zh": "重庆科技馆",
+    "tourism": "museum",
+    "type": "multipolygon",
+    "wikidata": "Q17038935",
+    "wikipedia": "en:Chongqing Science and Technology Museum"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -25.39,
+     31.19
+    ],
+    [
+     32.82,
+     16.73
+    ],
+    [
+     25.52,
+     -31.25
+    ],
+    [
+     -33.0,
+     -16.57
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -449.77,
+   1503.3
+  ],
+  "ground_z": 226.54,
+  "terrain_range": [
+   226.5,
+   234.8
+  ],
+  "area_m2": 2902.4
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -25.39,
+      31.19
+     ],
+     [
+      32.82,
+      16.73
+     ],
+     [
+      25.52,
+      -31.25
+     ],
+     [
+      -33.0,
+      -16.57
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 26.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 9.88
+    },
+    {
+     "name": "L3",
+     "z0": 9.88,
+     "z1": 15.25
+    },
+    {
+     "name": "L4",
+     "z0": 15.25,
+     "z1": 20.62
+    },
+    {
+     "name": "L5",
+     "z0": 20.62,
+     "z1": 26.0
+    }
+   ],
+   "revision": "no published height for this block (Area B); 5 floors estimated from GFA 48,300 m2 minus Area A; default 54.1 m was a guess"
+  }
+ ]
+}

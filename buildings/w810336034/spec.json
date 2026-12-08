@@ -1,0 +1,91 @@
+{
+ "id": "w810336034",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w810336034",
+   "tags": {
+    "building": "residential"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -1.09,
+     4.4
+    ],
+    [
+     2.74,
+     3.63
+    ],
+    [
+     1.08,
+     -4.41
+    ],
+    [
+     -2.73,
+     -3.63
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1015.01,
+   -1197.69
+  ],
+  "ground_z": 249.5,
+  "terrain_range": [
+   249.5,
+   250.4
+  ],
+  "area_m2": 32.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -1.09,
+      4.4
+     ],
+     [
+      2.74,
+      3.63
+     ],
+     [
+      1.08,
+      -4.41
+     ],
+     [
+      -2.73,
+      -3.63
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 7.6,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.6
+    }
+   ],
+   "revision": "规则R2：基底32平方米（30至60）最多2层；默认值给了5层"
+  }
+ ]
+}

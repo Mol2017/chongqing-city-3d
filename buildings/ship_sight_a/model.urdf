@@ -1,0 +1,197 @@
+<robot name="ship_sight_a">
+  <link name="hull_bottom">
+    <visual>
+      <geometry><mesh filename="meshes/hull_bottom.obj"/></geometry>
+      <material name="hull_bottom_mat"><color rgba="0.353 0.165 0.149 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_stripe">
+    <visual>
+      <geometry><mesh filename="meshes/hull_stripe.obj"/></geometry>
+      <material name="hull_stripe_mat"><color rgba="0.114 0.310 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_topsides">
+    <visual>
+      <geometry><mesh filename="meshes/hull_topsides.obj"/></geometry>
+      <material name="hull_topsides_mat"><color rgba="0.914 0.925 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_deck">
+    <visual>
+      <geometry><mesh filename="meshes/hull_deck.obj"/></geometry>
+      <material name="hull_deck_mat"><color rgba="0.659 0.525 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_bulwark">
+    <visual>
+      <geometry><mesh filename="meshes/hull_bulwark.obj"/></geometry>
+      <material name="hull_bulwark_mat"><color rgba="0.914 0.925 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="hull_fenders">
+    <visual>
+      <geometry><mesh filename="meshes/hull_fenders.obj"/></geometry>
+      <material name="hull_fenders_mat"><color rgba="0.169 0.176 0.188 1"/></material>
+    </visual>
+  </link>
+  <link name="gunwale_lights">
+    <visual>
+      <geometry><mesh filename="meshes/gunwale_lights.obj"/></geometry>
+      <material name="gunwale_lights_mat"><color rgba="0.812 0.910 1.000 1"/></material>
+    </visual>
+  </link>
+  <link name="house_walls">
+    <visual>
+      <geometry><mesh filename="meshes/house_walls.obj"/></geometry>
+      <material name="house_walls_mat"><color rgba="0.914 0.925 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="house_windows">
+    <visual>
+      <geometry><mesh filename="meshes/house_windows.obj"/></geometry>
+      <material name="house_windows_mat"><color rgba="0.239 0.380 0.471 1"/></material>
+    </visual>
+  </link>
+  <link name="house_glass">
+    <visual>
+      <geometry><mesh filename="meshes/house_glass.obj"/></geometry>
+      <material name="house_glass_mat"><color rgba="0.267 0.439 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_slabs">
+    <visual>
+      <geometry><mesh filename="meshes/deck_slabs.obj"/></geometry>
+      <material name="deck_slabs_mat"><color rgba="0.875 0.890 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_floors">
+    <visual>
+      <geometry><mesh filename="meshes/deck_floors.obj"/></geometry>
+      <material name="deck_floors_mat"><color rgba="0.659 0.525 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_lights">
+    <visual>
+      <geometry><mesh filename="meshes/deck_lights.obj"/></geometry>
+      <material name="deck_lights_mat"><color rgba="0.247 0.878 1.000 1"/></material>
+    </visual>
+  </link>
+  <link name="deck_railings">
+    <visual>
+      <geometry><mesh filename="meshes/deck_railings.obj"/></geometry>
+      <material name="deck_railings_mat"><color rgba="0.788 0.804 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="lifebuoys">
+    <visual>
+      <geometry><mesh filename="meshes/lifebuoys.obj"/></geometry>
+      <material name="lifebuoys_mat"><color rgba="0.910 0.392 0.173 1"/></material>
+    </visual>
+  </link>
+  <link name="sun_balustrade">
+    <visual>
+      <geometry><mesh filename="meshes/sun_balustrade.obj"/></geometry>
+      <material name="sun_balustrade_mat"><color rgba="0.663 0.776 0.824 1"/></material>
+    </visual>
+  </link>
+  <link name="sun_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/sun_canopy.obj"/></geometry>
+      <material name="sun_canopy_mat"><color rgba="0.914 0.925 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_lights">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_lights.obj"/></geometry>
+      <material name="canopy_lights_mat"><color rgba="1.000 0.914 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="sun_benches">
+    <visual>
+      <geometry><mesh filename="meshes/sun_benches.obj"/></geometry>
+      <material name="sun_benches_mat"><color rgba="0.435 0.498 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="wheelhouse">
+    <visual>
+      <geometry><mesh filename="meshes/wheelhouse.obj"/></geometry>
+      <material name="wheelhouse_mat"><color rgba="0.914 0.925 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="wheelhouse_glass">
+    <visual>
+      <geometry><mesh filename="meshes/wheelhouse_glass.obj"/></geometry>
+      <material name="wheelhouse_glass_mat"><color rgba="0.267 0.439 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="funnel_fin">
+    <visual>
+      <geometry><mesh filename="meshes/funnel_fin.obj"/></geometry>
+      <material name="funnel_fin_mat"><color rgba="0.914 0.925 0.918 1"/></material>
+    </visual>
+  </link>
+  <link name="fin_band">
+    <visual>
+      <geometry><mesh filename="meshes/fin_band.obj"/></geometry>
+      <material name="fin_band_mat"><color rgba="0.122 0.373 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="liferafts">
+    <visual>
+      <geometry><mesh filename="meshes/liferafts.obj"/></geometry>
+      <material name="liferafts_mat"><color rgba="0.875 0.890 0.886 1"/></material>
+    </visual>
+  </link>
+  <link name="fin_logo">
+    <visual>
+      <geometry><mesh filename="meshes/fin_logo.obj"/></geometry>
+      <material name="fin_logo_mat"><color rgba="0.247 0.878 1.000 1"/></material>
+    </visual>
+  </link>
+  <link name="mast">
+    <visual>
+      <geometry><mesh filename="meshes/mast.obj"/></geometry>
+      <material name="mast_mat"><color rgba="0.706 0.725 0.729 1"/></material>
+    </visual>
+  </link>
+  <link name="mast_lights">
+    <visual>
+      <geometry><mesh filename="meshes/mast_lights.obj"/></geometry>
+      <material name="mast_lights_mat"><color rgba="1.000 0.914 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="name_glyphs">
+    <visual>
+      <geometry><mesh filename="meshes/name_glyphs.obj"/></geometry>
+      <material name="name_glyphs_mat"><color rgba="1.000 0.275 0.212 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_hull_stripe" type="fixed"><parent link="hull_bottom"/><child link="hull_stripe"/></joint>
+  <joint name="fix_hull_topsides" type="fixed"><parent link="hull_bottom"/><child link="hull_topsides"/></joint>
+  <joint name="fix_hull_deck" type="fixed"><parent link="hull_bottom"/><child link="hull_deck"/></joint>
+  <joint name="fix_hull_bulwark" type="fixed"><parent link="hull_bottom"/><child link="hull_bulwark"/></joint>
+  <joint name="fix_hull_fenders" type="fixed"><parent link="hull_bottom"/><child link="hull_fenders"/></joint>
+  <joint name="fix_gunwale_lights" type="fixed"><parent link="hull_bottom"/><child link="gunwale_lights"/></joint>
+  <joint name="fix_house_walls" type="fixed"><parent link="hull_bottom"/><child link="house_walls"/></joint>
+  <joint name="fix_house_windows" type="fixed"><parent link="hull_bottom"/><child link="house_windows"/></joint>
+  <joint name="fix_house_glass" type="fixed"><parent link="hull_bottom"/><child link="house_glass"/></joint>
+  <joint name="fix_deck_slabs" type="fixed"><parent link="hull_bottom"/><child link="deck_slabs"/></joint>
+  <joint name="fix_deck_floors" type="fixed"><parent link="hull_bottom"/><child link="deck_floors"/></joint>
+  <joint name="fix_deck_lights" type="fixed"><parent link="hull_bottom"/><child link="deck_lights"/></joint>
+  <joint name="fix_deck_railings" type="fixed"><parent link="hull_bottom"/><child link="deck_railings"/></joint>
+  <joint name="fix_lifebuoys" type="fixed"><parent link="hull_bottom"/><child link="lifebuoys"/></joint>
+  <joint name="fix_sun_balustrade" type="fixed"><parent link="hull_bottom"/><child link="sun_balustrade"/></joint>
+  <joint name="fix_sun_canopy" type="fixed"><parent link="hull_bottom"/><child link="sun_canopy"/></joint>
+  <joint name="fix_canopy_lights" type="fixed"><parent link="hull_bottom"/><child link="canopy_lights"/></joint>
+  <joint name="fix_sun_benches" type="fixed"><parent link="hull_bottom"/><child link="sun_benches"/></joint>
+  <joint name="fix_wheelhouse" type="fixed"><parent link="hull_bottom"/><child link="wheelhouse"/></joint>
+  <joint name="fix_wheelhouse_glass" type="fixed"><parent link="hull_bottom"/><child link="wheelhouse_glass"/></joint>
+  <joint name="fix_funnel_fin" type="fixed"><parent link="hull_bottom"/><child link="funnel_fin"/></joint>
+  <joint name="fix_fin_band" type="fixed"><parent link="hull_bottom"/><child link="fin_band"/></joint>
+  <joint name="fix_liferafts" type="fixed"><parent link="hull_bottom"/><child link="liferafts"/></joint>
+  <joint name="fix_fin_logo" type="fixed"><parent link="hull_bottom"/><child link="fin_logo"/></joint>
+  <joint name="fix_mast" type="fixed"><parent link="hull_bottom"/><child link="mast"/></joint>
+  <joint name="fix_mast_lights" type="fixed"><parent link="hull_bottom"/><child link="mast_lights"/></joint>
+  <joint name="fix_name_glyphs" type="fixed"><parent link="hull_bottom"/><child link="name_glyphs"/></joint>
+</robot>

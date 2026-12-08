@@ -1,0 +1,114 @@
+{
+ "id": "w1568877258",
+ "name": "Shell Select",
+ "name_zh": "Shell Select",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1568877258",
+   "tags": {
+    "brand": "Shell Select",
+    "brand:wikidata": "Q124359752",
+    "building": "yes",
+    "name": "Shell Select",
+    "shop": "convenience"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -4.22,
+     6.8
+    ],
+    [
+     -7.63,
+     2.56
+    ],
+    [
+     4.23,
+     -6.8
+    ],
+    [
+     7.62,
+     -2.56
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1850.14,
+   1217.26
+  ],
+  "ground_z": 282.05,
+  "terrain_range": [
+   282.0,
+   284.8
+  ],
+  "area_m2": 82.2
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "default",
+   "polygon": {
+    "outer": [
+     [
+      -4.22,
+      6.8
+     ],
+     [
+      -7.63,
+      2.56
+     ],
+     [
+      4.23,
+      -6.8
+     ],
+     [
+      7.62,
+      -2.56
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 20.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 7.6
+    },
+    {
+     "name": "L3",
+     "z0": 7.6,
+     "z1": 10.7
+    },
+    {
+     "name": "L4",
+     "z0": 10.7,
+     "z1": 13.8
+    },
+    {
+     "name": "L5",
+     "z0": 13.8,
+     "z1": 16.9
+    },
+    {
+     "name": "L6",
+     "z0": 16.9,
+     "z1": 20.0
+    }
+   ]
+  }
+ ]
+}

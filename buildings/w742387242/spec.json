@@ -1,0 +1,89 @@
+{
+ "id": "w742387242",
+ "name": "三清殿",
+ "name_zh": "三清殿",
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w742387242",
+   "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "三清殿",
+    "religion": "taoist"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -4.82,
+     14.39
+    ],
+    [
+     8.01,
+     12.9
+    ],
+    [
+     4.82,
+     -14.39
+    ],
+    [
+     -8.02,
+     -12.9
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   1750.07,
+   -1768.51
+  ],
+  "ground_z": 466.0,
+  "terrain_range": [
+   466.0,
+   475.0
+  ],
+  "area_m2": 355.0
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -4.82,
+      14.39
+     ],
+     [
+      8.01,
+      12.9
+     ],
+     [
+      4.82,
+      -14.39
+     ],
+     [
+      -8.02,
+      -12.9
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 9.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 9.0
+    }
+   ],
+   "revision": "按名称/标签推断：老君洞道观“三清殿”，单层大殿约9 m；默认14层不合理"
+  }
+ ]
+}

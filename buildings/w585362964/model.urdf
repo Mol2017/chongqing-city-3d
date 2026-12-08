@@ -1,0 +1,182 @@
+<robot name="w585362964">
+  <link name="nave_wall">
+    <visual>
+      <geometry><mesh filename="meshes/nave_wall.obj"/></geometry>
+      <material name="nave_wall_mat"><color rgba="0.839 0.812 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/nave_plinth.obj"/></geometry>
+      <material name="nave_plinth_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/nave_eaves.obj"/></geometry>
+      <material name="nave_eaves_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_roof">
+    <visual>
+      <geometry><mesh filename="meshes/nave_roof.obj"/></geometry>
+      <material name="nave_roof_mat"><color rgba="0.302 0.333 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_lancets">
+    <visual>
+      <geometry><mesh filename="meshes/nave_lancets.obj"/></geometry>
+      <material name="nave_lancets_mat"><color rgba="0.173 0.243 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_lancet_trim">
+    <visual>
+      <geometry><mesh filename="meshes/nave_lancet_trim.obj"/></geometry>
+      <material name="nave_lancet_trim_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_low_windows">
+    <visual>
+      <geometry><mesh filename="meshes/nave_low_windows.obj"/></geometry>
+      <material name="nave_low_windows_mat"><color rgba="0.173 0.243 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_buttresses">
+    <visual>
+      <geometry><mesh filename="meshes/nave_buttresses.obj"/></geometry>
+      <material name="nave_buttresses_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="gable_wall">
+    <visual>
+      <geometry><mesh filename="meshes/gable_wall.obj"/></geometry>
+      <material name="gable_wall_mat"><color rgba="0.839 0.812 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="gable_lancets">
+    <visual>
+      <geometry><mesh filename="meshes/gable_lancets.obj"/></geometry>
+      <material name="gable_lancets_mat"><color rgba="0.173 0.243 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="gable_lancet_trim">
+    <visual>
+      <geometry><mesh filename="meshes/gable_lancet_trim.obj"/></geometry>
+      <material name="gable_lancet_trim_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="rose_window">
+    <visual>
+      <geometry><mesh filename="meshes/rose_window.obj"/></geometry>
+      <material name="rose_window_mat"><color rgba="0.173 0.243 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="rose_tracery">
+    <visual>
+      <geometry><mesh filename="meshes/rose_tracery.obj"/></geometry>
+      <material name="rose_tracery_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_shaft">
+    <visual>
+      <geometry><mesh filename="meshes/tower_shaft.obj"/></geometry>
+      <material name="tower_shaft_mat"><color rgba="0.839 0.812 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_courses">
+    <visual>
+      <geometry><mesh filename="meshes/tower_courses.obj"/></geometry>
+      <material name="tower_courses_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_belfry_trim">
+    <visual>
+      <geometry><mesh filename="meshes/tower_belfry_trim.obj"/></geometry>
+      <material name="tower_belfry_trim_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_belfry">
+    <visual>
+      <geometry><mesh filename="meshes/tower_belfry.obj"/></geometry>
+      <material name="tower_belfry_mat"><color rgba="0.227 0.247 0.271 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_pinnacles">
+    <visual>
+      <geometry><mesh filename="meshes/tower_pinnacles.obj"/></geometry>
+      <material name="tower_pinnacles_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spire">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spire.obj"/></geometry>
+      <material name="tower_spire_mat"><color rgba="0.302 0.333 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="spire_cross">
+    <visual>
+      <geometry><mesh filename="meshes/spire_cross.obj"/></geometry>
+      <material name="spire_cross_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_trim">
+    <visual>
+      <geometry><mesh filename="meshes/portal_trim.obj"/></geometry>
+      <material name="portal_trim_mat"><color rgba="0.725 0.694 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_recess">
+    <visual>
+      <geometry><mesh filename="meshes/portal_recess.obj"/></geometry>
+      <material name="portal_recess_mat"><color rgba="0.173 0.243 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_l">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_l.obj"/></geometry>
+      <material name="door_main_l_mat"><color rgba="0.353 0.239 0.157 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_r">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_r.obj"/></geometry>
+      <material name="door_main_r_mat"><color rgba="0.353 0.239 0.157 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_window">
+    <visual>
+      <geometry><mesh filename="meshes/tower_window.obj"/></geometry>
+      <material name="tower_window_mat"><color rgba="0.173 0.243 0.314 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_nave_plinth" type="fixed"><parent link="nave_wall"/><child link="nave_plinth"/></joint>
+  <joint name="fix_nave_eaves" type="fixed"><parent link="nave_wall"/><child link="nave_eaves"/></joint>
+  <joint name="fix_nave_roof" type="fixed"><parent link="nave_wall"/><child link="nave_roof"/></joint>
+  <joint name="fix_nave_lancets" type="fixed"><parent link="nave_wall"/><child link="nave_lancets"/></joint>
+  <joint name="fix_nave_lancet_trim" type="fixed"><parent link="nave_wall"/><child link="nave_lancet_trim"/></joint>
+  <joint name="fix_nave_low_windows" type="fixed"><parent link="nave_wall"/><child link="nave_low_windows"/></joint>
+  <joint name="fix_nave_buttresses" type="fixed"><parent link="nave_wall"/><child link="nave_buttresses"/></joint>
+  <joint name="fix_gable_wall" type="fixed"><parent link="nave_wall"/><child link="gable_wall"/></joint>
+  <joint name="fix_gable_lancets" type="fixed"><parent link="nave_wall"/><child link="gable_lancets"/></joint>
+  <joint name="fix_gable_lancet_trim" type="fixed"><parent link="nave_wall"/><child link="gable_lancet_trim"/></joint>
+  <joint name="fix_rose_window" type="fixed"><parent link="nave_wall"/><child link="rose_window"/></joint>
+  <joint name="fix_rose_tracery" type="fixed"><parent link="nave_wall"/><child link="rose_tracery"/></joint>
+  <joint name="fix_tower_shaft" type="fixed"><parent link="nave_wall"/><child link="tower_shaft"/></joint>
+  <joint name="fix_tower_courses" type="fixed"><parent link="nave_wall"/><child link="tower_courses"/></joint>
+  <joint name="fix_tower_belfry_trim" type="fixed"><parent link="nave_wall"/><child link="tower_belfry_trim"/></joint>
+  <joint name="fix_tower_belfry" type="fixed"><parent link="nave_wall"/><child link="tower_belfry"/></joint>
+  <joint name="fix_tower_pinnacles" type="fixed"><parent link="nave_wall"/><child link="tower_pinnacles"/></joint>
+  <joint name="fix_tower_spire" type="fixed"><parent link="nave_wall"/><child link="tower_spire"/></joint>
+  <joint name="fix_spire_cross" type="fixed"><parent link="nave_wall"/><child link="spire_cross"/></joint>
+  <joint name="fix_portal_trim" type="fixed"><parent link="nave_wall"/><child link="portal_trim"/></joint>
+  <joint name="fix_portal_recess" type="fixed"><parent link="nave_wall"/><child link="portal_recess"/></joint>
+  <joint name="door_main_l_hinge" type="revolute">
+    <parent link="nave_wall"/><child link="door_main_l"/>
+    <origin xyz="-0.4114256104746698 -20.72132613814979 0.05"/><axis xyz="0.0 0.0 -1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_r_hinge" type="revolute">
+    <parent link="nave_wall"/><child link="door_main_r"/>
+    <origin xyz="2.0877776580163565 -20.658214944501033 0.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_tower_window" type="fixed"><parent link="nave_wall"/><child link="tower_window"/></joint>
+</robot>

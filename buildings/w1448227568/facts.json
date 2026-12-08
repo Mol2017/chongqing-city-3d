@@ -1,0 +1,22 @@
+{
+ "sources": [
+  "https://www.cnfin.com/sl-lb/detail/20260909/4467330_1.html (新华财经: Chongqing Financial Convention and Exhibition Center at Diamond Plaza, Jiangbeizui; design inspired by cut diamond facets, 'looks like three diamonds standing by the river'; floor area about 14,300 m2, site 90,000 m2, green ratio over 50 %, 5,000 m2 of flexible meeting space)",
+  "web search summary of two further cnfin.com articles and a 2024 cqnews.net report (metal curtain wall echoing the diamond cut; completion announced on 12 September 2024)",
+  "OpenStreetMap way 1448227568 (amenity=conference_centre, outline about 114 m x 41 m with a waist, 3,614 m2, no height tag)",
+  "no source found for the height or the number of storeys"
+ ],
+ "facts": [
+  "重庆金融会展中心位于江北嘴钻石广场，2024年9月12日宣布竣工，是两江四岸核心区城市更新项目",
+  "设计灵感来自钻石切面，被形容为“三颗璀璨钻石临江而立”；立面为与钻石切割造型呼应的金属幕墙",
+  "建筑面积约1.43万平方米，室内有5000平方米的灵活会议空间",
+  "没有查到高度和层数：按建筑面积1.43万平方米除以地图轮廓3614平方米估算为4层，高度取24米；默认的88米是猜测，明显过高",
+  "未能核实：三颗“钻石”各自的大小、高度和切面形状，以及入口位置。模型把地图轮廓切成三块，各做成上下收分、三角切面的宝石体，玻璃面和金属面交替；这是按文字描述做的推测"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 24,
+  "storeys": 4,
+  "has_parts": ["base_plinth", "gem_glass", "gem_metal", "gem_ribs", "gem_table", "portal_frame", "door_main_l", "door_main_r"],
+  "has_joints": ["door_main_l_hinge", "door_main_r_hinge"]
+ }
+}

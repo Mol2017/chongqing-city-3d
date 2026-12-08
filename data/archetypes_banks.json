@@ -1,0 +1,4934 @@
+{
+"w704006726": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w809889607": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809889611": {
+"archetype": "slab_block",
+"why": "19层板式高层"
+},
+"w809889612": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w810336043": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336067": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"r20433574": {
+"archetype": "heritage_western",
+"why": "民国青砖楼"
+},
+"r20433574_1": {
+"archetype": "heritage_western",
+"why": "民国青砖楼"
+},
+"r20433574_2": {
+"archetype": "heritage_western",
+"why": "民国青砖楼"
+},
+"r20433574_3": {
+"archetype": "heritage_western",
+"why": "民国青砖楼"
+},
+"r20433574_4": {
+"archetype": "heritage_western",
+"why": "民国青砖楼"
+},
+"w249650423": {
+"archetype": "civic",
+"why": "观景建筑"
+},
+"w296824571": {
+"archetype": "residential_tower",
+"why": "15层点式高层"
+},
+"w296824573": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"w296824574": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w296824576": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w302764526": {
+"archetype": "heritage_chinese",
+"why": "地标（由强建造者负责）：仿古宫殿式礼堂"
+},
+"w302764528": {
+"archetype": "mall_podium",
+"why": "综合体裙房"
+},
+"w412742034": {
+"archetype": "hotel_tower",
+"why": "地标（由强建造者负责）：酒店公寓双塔"
+},
+"w412742035": {
+"archetype": "hotel_tower",
+"why": "地标（由强建造者负责）：酒店双塔"
+},
+"w412742036": {
+"archetype": "office_tower",
+"why": "玻璃幕墙公寓塔"
+},
+"w412742037": {
+"archetype": "office_tower",
+"why": "玻璃幕墙公寓塔"
+},
+"w412742038": {
+"archetype": "civic",
+"why": "游泳馆"
+},
+"w412742039": {
+"archetype": "civic",
+"why": "体育馆"
+},
+"w412742041": {
+"archetype": "civic",
+"why": "文化活动中心"
+},
+"w412742044": {
+"archetype": "civic",
+"why": "剧场"
+},
+"w412875638": {
+"archetype": "temple",
+"why": "地标（由强建造者负责）：寺院"
+},
+"w412875640": {
+"archetype": "civic",
+"why": "地标（由强建造者负责）：美术馆"
+},
+"w413054274": {
+"archetype": "civic",
+"why": "剧院"
+},
+"w486221583": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w486221584": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w486221585": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w486221586": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w486221587": {
+"archetype": "office_tower",
+"why": "24层写字楼"
+},
+"w486221588": {
+"archetype": "slab_block",
+"why": "18层板式高层"
+},
+"w486221589": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w486221591": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w486221607": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w486221608": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w486221622": {
+"archetype": "office_tower",
+"why": "商办标签158米"
+},
+"w486221625": {
+"archetype": "office_tower",
+"why": "江北嘴CBD塔楼"
+},
+"w486221627": {
+"archetype": "office_tower",
+"why": "银行塔楼"
+},
+"w486221628": {
+"archetype": "office_tower",
+"why": "地标（由强建造者负责）：银行总部超高层"
+},
+"w486221629": {
+"archetype": "civic",
+"why": "地标（由强建造者负责）：剧院"
+},
+"w486221630": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w486221631": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w486221632": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"w568985367": {
+"archetype": "slab_block",
+"why": "6层长条板楼"
+},
+"w568985368": {
+"archetype": "slab_block",
+"why": "6层长条板楼"
+},
+"w568985369": {
+"archetype": "slab_block",
+"why": "6层长条板楼"
+},
+"w568985370": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w572053580": {
+"archetype": "heritage_western",
+"why": "新罗马式教堂"
+},
+"w585362964": {
+"archetype": "heritage_western",
+"why": "地标（由强建造者负责）：教堂"
+},
+"w585541371": {
+"archetype": "heritage_western",
+"why": "天主堂旧址"
+},
+"w635792810": {
+"archetype": "civic",
+"why": "室内网球馆"
+},
+"w703025185": {
+"archetype": "office_tower",
+"why": "银行塔楼"
+},
+"w704006700": {
+"archetype": "heritage_western",
+"why": "历史建筑标签"
+},
+"w704006728": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704006729": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006730": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006731": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006732": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006733": {
+"archetype": "residential_tower",
+"why": "17层（按占地重估），原标注1层存疑"
+},
+"w704006734": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006735": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704006736": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006737": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704006738": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006739": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006740": {
+"archetype": "residential_tower",
+"why": "16层（按占地重估），原标注1层存疑"
+},
+"w704006741": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006742": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006743": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006744": {
+"archetype": "residential_tower",
+"why": "27层（按占地重估），原标注1层存疑"
+},
+"w704006746": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006747": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704006748": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704006749": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006750": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704006751": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006752": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006753": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w704006754": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w704006755": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704006756": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006757": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006758": {
+"archetype": "residential_tower",
+"why": "22层（按占地重估），原标注1层存疑"
+},
+"w704006759": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006760": {
+"archetype": "slab_block",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006761": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704006763": {
+"archetype": "tenement",
+"why": "5层老式住宅"
+},
+"w704006764": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006765": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006766": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704006767": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006768": {
+"archetype": "residential_tower",
+"why": "17层（按占地重估），原标注1层存疑"
+},
+"w704006769": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704006770": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006771": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704006772": {
+"archetype": "residential_tower",
+"why": "17层（按占地重估），原标注1层存疑"
+},
+"w704006773": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704006774": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704006775": {
+"archetype": "residential_tower",
+"why": "17层（按占地重估），原标注1层存疑"
+},
+"w704006776": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006777": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704006778": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w704006779": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704006780": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006781": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006782": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006783": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006784": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704006785": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006786": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006787": {
+"archetype": "residential_tower",
+"why": "30层（按占地重估），原标注1层存疑"
+},
+"w704006789": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006790": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704006791": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006792": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704006793": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006794": {
+"archetype": "residential_tower",
+"why": "22层（按占地重估），原标注1层存疑"
+},
+"w704006795": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006796": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006797": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704006798": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006799": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006800": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704006801": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704006803": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w704006804": {
+"archetype": "residential_tower",
+"why": "16层（按占地重估），原标注1层存疑"
+},
+"w704006805": {
+"archetype": "slab_block",
+"why": "11层板式高层"
+},
+"w704006806": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w704006807": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704006808": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w704006809": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006810": {
+"archetype": "residential_tower",
+"why": "16层（按占地重估），原标注1层存疑"
+},
+"w704006811": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w704006812": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006813": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006814": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006815": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w704006816": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w704006817": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w704006818": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w704006819": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704006820": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704006821": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704006822": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006823": {
+"archetype": "residential_tower",
+"why": "16层（按占地重估），原标注1层存疑"
+},
+"w704006824": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704006825": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006826": {
+"archetype": "residential_tower",
+"why": "22层（按占地重估），原标注1层存疑"
+},
+"w704006828": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704006829": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704006830": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704006831": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704006832": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006833": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704006834": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006835": {
+"archetype": "residential_tower",
+"why": "17层（按占地重估），原标注1层存疑"
+},
+"w704006836": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006837": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704006838": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006839": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704006840": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006841": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006842": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704006843": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006844": {
+"archetype": "residential_tower",
+"why": "17层（按占地重估），原标注1层存疑"
+},
+"w704006845": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704006846": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006847": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006848": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704006849": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006850": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006851": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006852": {
+"archetype": "slab_block",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006853": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704006854": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006855": {
+"archetype": "residential_tower",
+"why": "27层（按占地重估），原标注1层存疑"
+},
+"w704006856": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006857": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006858": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006860": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704006864": {
+"archetype": "civic",
+"why": "少年宫"
+},
+"w704006865": {
+"archetype": "civic",
+"why": "少年宫"
+},
+"w704006866": {
+"archetype": "civic",
+"why": "少年宫"
+},
+"w704006867": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704006868": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704006869": {
+"archetype": "residential_tower",
+"why": "16层（按占地重估），原标注1层存疑"
+},
+"w704006870": {
+"archetype": "residential_tower",
+"why": "20层（按占地重估），原标注1层存疑"
+},
+"w704006871": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006874": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704006875": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704006880": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704006881": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704006886": {
+"archetype": "slab_block",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006887": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006888": {
+"archetype": "residential_tower",
+"why": "27层（按占地重估），原标注1层存疑"
+},
+"w704006889": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006890": {
+"archetype": "residential_tower",
+"why": "27层（按占地重估），原标注1层存疑"
+},
+"w704006891": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006892": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006893": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006894": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704006895": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704006896": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704006897": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704006900": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006902": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006903": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704006923": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704006924": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006925": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704006935": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006936": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006937": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704006938": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704006939": {
+"archetype": "residential_tower",
+"why": "30层（按占地重估），原标注1层存疑"
+},
+"w704006940": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006943": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006944": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704006945": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704006946": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006947": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704006948": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704006949": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704006955": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w704006956": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w704006957": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704006958": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704006959": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704006960": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704006961": {
+"archetype": "school",
+"why": "教学楼"
+},
+"w704006962": {
+"archetype": "school",
+"why": "教学楼"
+},
+"w704006963": {
+"archetype": "school",
+"why": "教学楼"
+},
+"w704006964": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704009353": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704009354": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704009355": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704009356": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704009360": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704009361": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704009362": {
+"archetype": "lowrise_shop",
+"why": "1层小楼；标注1层存疑"
+},
+"w704009364": {
+"archetype": "slab_block",
+"why": "7层长条板楼"
+},
+"w704024929": {
+"archetype": "residential_tower",
+"why": "15层（按占地重估），原标注1层存疑"
+},
+"w704024930": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704024931": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704024932": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704024933": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024934": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704024935": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024936": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w704024937": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w704024938": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704024939": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024940": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704024941": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704024942": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704024943": {
+"archetype": "residential_tower",
+"why": "20层（按占地重估），原标注1层存疑"
+},
+"w704024944": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704024946": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704024947": {
+"archetype": "residential_tower",
+"why": "20层（按占地重估），原标注1层存疑"
+},
+"w704024948": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704024950": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704024951": {
+"archetype": "slab_block",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704024953": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704024954": {
+"archetype": "residential_tower",
+"why": "30层（按占地重估），原标注1层存疑"
+},
+"w704024955": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704024956": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024957": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704024959": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704024960": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704024961": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704024962": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704024963": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024964": {
+"archetype": "residential_tower",
+"why": "27层（按占地重估），原标注1层存疑"
+},
+"w704024965": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704024966": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704024967": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704024968": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704024969": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w704024970": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024971": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704024972": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704024973": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704024974": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704024975": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704024976": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w704024991": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704024992": {
+"archetype": "residential_tower",
+"why": "18层（按占地重估），原标注1层存疑"
+},
+"w704024993": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704024994": {
+"archetype": "residential_tower",
+"why": "22层（按占地重估），原标注1层存疑"
+},
+"w704024995": {
+"archetype": "slab_block",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704024996": {
+"archetype": "slab_block",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704024997": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704024998": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704024999": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704025000": {
+"archetype": "slab_block",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025001": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025005": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704025008": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704025009": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704025010": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704025011": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704025022": {
+"archetype": "lowrise_shop",
+"why": "1层小楼；标注1层存疑"
+},
+"w704025023": {
+"archetype": "residential_tower",
+"why": "20层（按占地重估），原标注1层存疑"
+},
+"w704025024": {
+"archetype": "slab_block",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025025": {
+"archetype": "residential_tower",
+"why": "30层（按占地重估），原标注1层存疑"
+},
+"w704025026": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704025027": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025028": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704025029": {
+"archetype": "residential_tower",
+"why": "16层（按占地重估），原标注1层存疑"
+},
+"w704025030": {
+"archetype": "residential_tower",
+"why": "29层（按占地重估），原标注1层存疑"
+},
+"w704025031": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704025032": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704025033": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704025034": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704025035": {
+"archetype": "residential_tower",
+"why": "20层（按占地重估），原标注1层存疑"
+},
+"w704025036": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704025037": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704025038": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025039": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704025040": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704025041": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704025042": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704025043": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025044": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025045": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704025046": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025047": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704025048": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025049": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704025050": {
+"archetype": "residential_tower",
+"why": "30层（按占地重估），原标注1层存疑"
+},
+"w704025051": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704025052": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025053": {
+"archetype": "tenement",
+"why": "9层（按占地重估），原标注1层存疑"
+},
+"w704025054": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025055": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025056": {
+"archetype": "tenement",
+"why": "6层（按占地重估），原标注1层存疑"
+},
+"w704025057": {
+"archetype": "residential_tower",
+"why": "20层（按占地重估），原标注1层存疑"
+},
+"w704025058": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704025059": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704025060": {
+"archetype": "residential_tower",
+"why": "21层（按占地重估），原标注1层存疑"
+},
+"w704025061": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704025062": {
+"archetype": "residential_tower",
+"why": "23层（按占地重估），原标注1层存疑"
+},
+"w704025064": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025065": {
+"archetype": "residential_tower",
+"why": "13层（按占地重估），原标注1层存疑"
+},
+"w704025066": {
+"archetype": "residential_tower",
+"why": "24层（按占地重估），原标注1层存疑"
+},
+"w704025067": {
+"archetype": "tenement",
+"why": "8层（按占地重估），原标注1层存疑"
+},
+"w704025068": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025069": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w704025070": {
+"archetype": "residential_tower",
+"why": "26层（按占地重估），原标注1层存疑"
+},
+"w704025071": {
+"archetype": "tenement",
+"why": "7层（按占地重估），原标注1层存疑"
+},
+"w704025072": {
+"archetype": "lowrise_shop",
+"why": "1层小楼"
+},
+"w704025073": {
+"archetype": "residential_tower",
+"why": "28层（按占地重估），原标注1层存疑"
+},
+"w704025076": {
+"archetype": "lowrise_shop",
+"why": "1层小楼；标注1层存疑"
+},
+"w704025209": {
+"archetype": "residential_tower",
+"why": "14层（按占地重估），原标注1层存疑"
+},
+"w704025210": {
+"archetype": "residential_tower",
+"why": "19层（按占地重估），原标注1层存疑"
+},
+"w704025211": {
+"archetype": "residential_tower",
+"why": "27层（按占地重估），原标注1层存疑"
+},
+"w704025212": {
+"archetype": "residential_tower",
+"why": "30层（按占地重估），原标注1层存疑"
+},
+"w704025213": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w704025214": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w704025215": {
+"archetype": "mall_podium",
+"why": "大占地多层"
+},
+"w704025216": {
+"archetype": "tenement",
+"why": "12层（按占地重估），原标注1层存疑"
+},
+"w704025217": {
+"archetype": "tenement",
+"why": "10层（按占地重估），原标注1层存疑"
+},
+"w704025218": {
+"archetype": "residential_tower",
+"why": "25层（按占地重估），原标注1层存疑"
+},
+"w704025219": {
+"archetype": "tenement",
+"why": "11层（按占地重估），原标注1层存疑"
+},
+"w705956168": {
+"archetype": "mall_podium",
+"why": "影城裙房"
+},
+"w705956169": {
+"archetype": "hotel_tower",
+"why": "五星酒店塔楼"
+},
+"w706084038": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w706084039": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w706084040": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w706084045": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w706084050": {
+"archetype": "office_tower",
+"why": "商务楼"
+},
+"w706084051": {
+"archetype": "office_tower",
+"why": "商务楼"
+},
+"w706245650": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w706245651": {
+"archetype": "residential_tower",
+"why": "17层点式高层"
+},
+"w706245652": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w706245653": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w706245654": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w706245655": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w706245656": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w706245657": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w706245658": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w706245660": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w706245661": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w734108969": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w734108970": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w734108971": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w734108972": {
+"archetype": "heritage_western",
+"why": "黄山别墅"
+},
+"w734108973": {
+"archetype": "heritage_chinese",
+"why": "单层坡顶平房"
+},
+"w734108976": {
+"archetype": "heritage_western",
+"why": "黄山三层别墅"
+},
+"w742387242": {
+"archetype": "temple",
+"why": "道观殿堂"
+},
+"w742387243": {
+"archetype": "temple",
+"why": "道观楼阁"
+},
+"w742387244": {
+"archetype": "temple",
+"why": "道观楼阁"
+},
+"w742387245": {
+"archetype": "temple",
+"why": "道观殿堂"
+},
+"w749334280": {
+"archetype": "school",
+"why": "教学楼"
+},
+"w749334281": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w749334282": {
+"archetype": "residential_tower",
+"why": "26层点式高层"
+},
+"w809715426": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809715427": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809715428": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809715429": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809715436": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w809715437": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w809715438": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w809715439": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w809715446": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715447": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715448": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715449": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715450": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715451": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715452": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715453": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715454": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715455": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715456": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715457": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809715458": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w809715459": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w809715460": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"w809716638": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w809716639": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809716641": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809716642": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809716643": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809716646": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w809716647": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809716648": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w809716649": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809885258": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809885276": {
+"archetype": "slab_block",
+"why": "12层板式高层"
+},
+"w809885281": {
+"archetype": "slab_block",
+"why": "28层板式高层"
+},
+"w809887639": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w809889597": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w809889598": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809889599": {
+"archetype": "slab_block",
+"why": "17层板式高层"
+},
+"w809889600": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w809889601": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809889602": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w809889603": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w809889604": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w809889606": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809889615": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w809889622": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w809889623": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809889624": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w809889625": {
+"archetype": "residential_tower",
+"why": "37层点式高层"
+},
+"w809889626": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w809889627": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w809889628": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w809889629": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w809889630": {
+"archetype": "slab_block",
+"why": "10层板式高层"
+},
+"w809889631": {
+"archetype": "slab_block",
+"why": "21层板式高层"
+},
+"w809889632": {
+"archetype": "slab_block",
+"why": "26层板式高层"
+},
+"w809889635": {
+"archetype": "slab_block",
+"why": "12层板式高层"
+},
+"w810032634": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810032640": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810032641": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810032642": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810032643": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w810032644": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w810049696": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810049712": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w810049727": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w810049728": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810049729": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810049730": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810049731": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810049732": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w810049733": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810049734": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810049735": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810049736": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810049737": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w810049738": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w810049739": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336042": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810336044": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810336045": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810336046": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w810336047": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w810336048": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810336049": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810336050": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w810336051": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336052": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336053": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w810336068": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336069": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336070": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336071": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w810336072": {
+"archetype": "slab_block",
+"why": "6层长条板楼"
+},
+"w813162805": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w813162809": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w813765964": {
+"archetype": "hotel_tower",
+"why": "酒店"
+},
+"w822304044": {
+"archetype": "civic",
+"why": "剧院"
+},
+"w822304045": {
+"archetype": "hotel_tower",
+"why": "酒店标签"
+},
+"w846213840": {
+"archetype": "residential_tower",
+"why": "17层点式高层"
+},
+"w846213841": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w846213842": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846213843": {
+"archetype": "residential_tower",
+"why": "30层点式高层"
+},
+"w846213844": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w846213845": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w846213846": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846213847": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846213850": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213851": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213852": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846213853": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846213855": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846213856": {
+"archetype": "slab_block",
+"why": "9层长条板楼"
+},
+"w846213857": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846213858": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846213859": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w846213860": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846213861": {
+"archetype": "slab_block",
+"why": "21层板式高层"
+},
+"w846213862": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w846213863": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w846213865": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846213866": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w846213867": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w846213868": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846213869": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846213870": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846213871": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846213872": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846213873": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213874": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213875": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846213876": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846213877": {
+"archetype": "slab_block",
+"why": "23层板式高层"
+},
+"w846213878": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213881": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846213882": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213883": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846213884": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846213885": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846213886": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w846213887": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w846213888": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w846213889": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w846213890": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213891": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w846213892": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846213893": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846213894": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w846213895": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w846213896": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w846213897": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w846213898": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w846536503": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846536504": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w846536505": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846536506": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846536507": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846536508": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846536509": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846536510": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846536511": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846536512": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w846536513": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846536514": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846536515": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846536516": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846536517": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846536518": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846536519": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846536520": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w846536521": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w846536522": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w846536523": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536524": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536525": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536526": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536527": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536528": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536529": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536530": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536531": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536532": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846536536": {
+"archetype": "mall_podium",
+"why": "超大占地裙房"
+},
+"w846585379": {
+"archetype": "residential_tower",
+"why": "24层点式高层"
+},
+"w846585380": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585381": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585382": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w846585383": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846585384": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585385": {
+"archetype": "slab_block",
+"why": "12层板式高层"
+},
+"w846585386": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585387": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846585388": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585389": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585390": {
+"archetype": "slab_block",
+"why": "29层板式高层"
+},
+"w846585391": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585392": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585393": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846585394": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846585395": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585396": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846585397": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"w846585398": {
+"archetype": "residential_tower",
+"why": "26层点式高层"
+},
+"w846585400": {
+"archetype": "slab_block",
+"why": "13层板式高层"
+},
+"w846585407": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w846585408": {
+"archetype": "slab_block",
+"why": "6层长条板楼"
+},
+"w846585410": {
+"archetype": "slab_block",
+"why": "24层板式高层"
+},
+"w846585411": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585414": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w846585415": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585416": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585417": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585418": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846585419": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585420": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585421": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w846585422": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846585423": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585425": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w846585430": {
+"archetype": "office_tower",
+"why": "商办标签73米"
+},
+"w846585436": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585437": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w846585438": {
+"archetype": "slab_block",
+"why": "7层长条板楼"
+},
+"w846585440": {
+"archetype": "slab_block",
+"why": "9层长条板楼"
+},
+"w846585441": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585442": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585443": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w846585444": {
+"archetype": "residential_tower",
+"why": "30层点式高层"
+},
+"w846585445": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585446": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585447": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585448": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585449": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w846585450": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585451": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585452": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585453": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w846585454": {
+"archetype": "school",
+"why": "教学楼"
+},
+"w846585455": {
+"archetype": "school",
+"why": "教学楼"
+},
+"w846585456": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585457": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585458": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585459": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585460": {
+"archetype": "residential_tower",
+"why": "24层点式高层"
+},
+"w846585461": {
+"archetype": "slab_block",
+"why": "12层板式高层"
+},
+"w846585462": {
+"archetype": "slab_block",
+"why": "25层板式高层"
+},
+"w846585463": {
+"archetype": "tenement",
+"why": "1950年代砖混家属楼"
+},
+"w846585464": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585465": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w846585468": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w846585469": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846585470": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585471": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585472": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846585473": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585474": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585475": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846585476": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585477": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846585478": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585482": {
+"archetype": "residential_tower",
+"why": "15层点式高层"
+},
+"w846585483": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585484": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585485": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w846585486": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846585487": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585488": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585489": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585490": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585491": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846585492": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846585493": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w846585494": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w846585495": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w846585496": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585497": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846585498": {
+"archetype": "slab_block",
+"why": "22层板式高层"
+},
+"w846585499": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w846585500": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w846585501": {
+"archetype": "slab_block",
+"why": "19层板式高层"
+},
+"w846585502": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846585503": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w846585504": {
+"archetype": "school",
+"why": "校园图书馆"
+},
+"w846585505": {
+"archetype": "school",
+"why": "校园行政楼"
+},
+"w846585506": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585507": {
+"archetype": "residential_tower",
+"why": "26层点式高层"
+},
+"w846585508": {
+"archetype": "school",
+"why": "校园礼堂"
+},
+"w846585509": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585510": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585511": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w846585512": {
+"archetype": "residential_tower",
+"why": "15层点式高层"
+},
+"w846585513": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w846585514": {
+"archetype": "slab_block",
+"why": "18层板式高层"
+},
+"w846585515": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"w846585516": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585517": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585518": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w846585519": {
+"archetype": "school",
+"why": "学生宿舍"
+},
+"w846585520": {
+"archetype": "school",
+"why": "学生宿舍"
+},
+"w846585521": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w846585524": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846585525": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846585526": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w846585556": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w846585557": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w846585558": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w846585559": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585560": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585561": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w846585562": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w846585591": {
+"archetype": "slab_block",
+"why": "17层板式高层"
+},
+"w847103420": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w847103421": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w847103422": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w847103423": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w847103424": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103425": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w847103426": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w847103427": {
+"archetype": "residential_tower",
+"why": "26层点式高层"
+},
+"w847103428": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w847103429": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103430": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w847103431": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w847103432": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w847103444": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w847103445": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w847103446": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w847103447": {
+"archetype": "slab_block",
+"why": "7层长条板楼"
+},
+"w847103448": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w847103449": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w847103450": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w847103451": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w847103452": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w847103453": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w847103454": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w847103455": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w847103456": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w847103457": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w847103458": {
+"archetype": "slab_block",
+"why": "18层板式高层"
+},
+"w847103461": {
+"archetype": "slab_block",
+"why": "21层板式高层"
+},
+"w847103462": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103479": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w847103480": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w847103481": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103486": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103487": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103488": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w847103489": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103490": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103491": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w847103492": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w847103493": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103494": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w847103495": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w847103496": {
+"archetype": "residential_tower",
+"why": "30层点式高层"
+},
+"w847103497": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w847103498": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w847103499": {
+"archetype": "residential_tower",
+"why": "15层点式高层"
+},
+"w847103500": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w847103501": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103502": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103503": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w847103504": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103505": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w847103506": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w871948703": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w871948704": {
+"archetype": "mall_podium",
+"why": "大占地多层"
+},
+"w871948705": {
+"archetype": "slab_block",
+"why": "10层板式高层"
+},
+"w871948706": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w871948707": {
+"archetype": "slab_block",
+"why": "19层板式高层"
+},
+"w871948708": {
+"archetype": "slab_block",
+"why": "24层板式高层"
+},
+"w879302257": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302258": {
+"archetype": "slab_block",
+"why": "11层板式高层"
+},
+"w879302259": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w879302271": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302272": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302273": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302274": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w879302277": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w879302278": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w879302279": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w879302281": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"w879302282": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w879302283": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w879302284": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w879302285": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302286": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w879302287": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w879302288": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w879302289": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302290": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302291": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w879302292": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w879302293": {
+"archetype": "residential_tower",
+"why": "17层点式高层"
+},
+"w879302294": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w879302295": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w879302307": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w879302308": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w879302309": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w892932138": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w923515154": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923515155": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923515157": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923515158": {
+"archetype": "residential_tower",
+"why": "24层点式高层"
+},
+"w923515159": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923515160": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923515161": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w923515162": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"w923515163": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w923515164": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w923515184": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w923515185": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w923515186": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923515187": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923515188": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"w923515190": {
+"archetype": "residential_tower",
+"why": "17层点式高层"
+},
+"w923515191": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923515192": {
+"archetype": "slab_block",
+"why": "11层板式高层"
+},
+"w923516022": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w923519700": {
+"archetype": "slab_block",
+"why": "24层板式高层"
+},
+"w923519701": {
+"archetype": "slab_block",
+"why": "22层板式高层"
+},
+"w923519703": {
+"archetype": "slab_block",
+"why": "22层板式高层"
+},
+"w923519704": {
+"archetype": "slab_block",
+"why": "24层板式高层"
+},
+"w923519705": {
+"archetype": "slab_block",
+"why": "24层板式高层"
+},
+"w923519715": {
+"archetype": "slab_block",
+"why": "22层板式高层"
+},
+"w923519716": {
+"archetype": "slab_block",
+"why": "22层板式高层"
+},
+"w923691131": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w923691132": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w923691768": {
+"archetype": "office_tower",
+"why": "方整大平面27层"
+},
+"w923691769": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923691770": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923691771": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691772": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691773": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w923691774": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691775": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691776": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923691777": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691778": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691779": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w923691780": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w923691781": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923691782": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923693615": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w923693617": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w923693618": {
+"archetype": "lowrise_shop",
+"why": "低层住宅小楼"
+},
+"w923693619": {
+"archetype": "lowrise_shop",
+"why": "低层住宅小楼"
+},
+"w923693620": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923821401": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w923821403": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821404": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w923821405": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w923821406": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821407": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821408": {
+"archetype": "heritage_western",
+"why": "黄山别墅群"
+},
+"w923821409": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821410": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821414": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821415": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821416": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821417": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821418": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821419": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821420": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923821421": {
+"archetype": "tenement",
+"why": "5层老式住宅"
+},
+"w923821422": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w923822577": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822578": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822579": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822580": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w923822581": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923822582": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923822583": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822584": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822586": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822587": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923822588": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923822589": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822590": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822591": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923822592": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822593": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822594": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923822595": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"w923822596": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822597": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w923822598": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822599": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822600": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923822601": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923822602": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w923822603": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822604": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923822605": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923822606": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923822607": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923822608": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923822609": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w923822610": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822611": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822612": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w923822614": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822615": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w923822616": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822617": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822618": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822619": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822620": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822621": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822622": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822623": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822624": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822625": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822626": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923822627": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923822628": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822629": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822630": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822631": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822632": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822633": {
+"archetype": "pavilion_small",
+"why": "岗亭小屋"
+},
+"w923822634": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822635": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822636": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822637": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822638": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w923822639": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822640": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w923822641": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w950134127": {
+"archetype": "heritage_western",
+"why": "抗战旧址砖木楼"
+},
+"w951637956": {
+"archetype": "mall_podium",
+"why": "大占地多层"
+},
+"w951637965": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w951637966": {
+"archetype": "residential_tower",
+"why": "26层点式高层"
+},
+"w951637968": {
+"archetype": "residential_tower",
+"why": "30层点式高层"
+},
+"w951637969": {
+"archetype": "residential_tower",
+"why": "26层点式高层"
+},
+"w951637971": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w951637972": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w951637973": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w951637974": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w960057257": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w960057258": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w960057259": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w960057260": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w960057261": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w960057262": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w960057263": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w960057264": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w960057265": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w960057266": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w960057267": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w960057268": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w960057269": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w960057270": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w960057271": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w960057272": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w960057273": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w964676423": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w964676424": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w964676440": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w964676441": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w964676442": {
+"archetype": "residential_tower",
+"why": "17层点式高层"
+},
+"w964684395": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w964684396": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w964684397": {
+"archetype": "residential_tower",
+"why": "15层点式高层"
+},
+"w1010837080": {
+"archetype": "hospital",
+"why": "医院康复楼"
+},
+"w1010837081": {
+"archetype": "hospital",
+"why": "医院住院楼"
+},
+"w1010837082": {
+"archetype": "hospital",
+"why": "医院住院楼"
+},
+"w1010837083": {
+"archetype": "hospital",
+"why": "医院住院楼"
+},
+"w1010837084": {
+"archetype": "hospital",
+"why": "医院附属楼"
+},
+"w1010837085": {
+"archetype": "hospital",
+"why": "医院急诊"
+},
+"w1010837086": {
+"archetype": "hospital",
+"why": "医院急诊"
+},
+"w1010837087": {
+"archetype": "hospital",
+"why": "医院附属楼"
+},
+"w1010837088": {
+"archetype": "hospital",
+"why": "医院门诊"
+},
+"w1018381407": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1018381408": {
+"archetype": "transport",
+"why": "加油站罩棚"
+},
+"w1025797978": {
+"archetype": "civic",
+"why": "机关办公楼"
+},
+"w1026722347": {
+"archetype": "transport",
+"why": "轨道站出入口"
+},
+"w1026722354": {
+"archetype": "transport",
+"why": "轨道交通站"
+},
+"w1055574267": {
+"archetype": "civic",
+"why": "地标（由强建造者负责）：展览馆"
+},
+"w1073328977": {
+"archetype": "tenement",
+"why": "1950年代砖混家属楼"
+},
+"w1073328979": {
+"archetype": "tenement",
+"why": "1950年代砖混家属楼"
+},
+"w1076160161": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w1128648941": {
+"archetype": "residential_tower",
+"why": "40层点式高层"
+},
+"w1133763609": {
+"archetype": "office_tower",
+"why": "CBD塔楼"
+},
+"w1133763610": {
+"archetype": "office_tower",
+"why": "CBD塔楼"
+},
+"w1133763611": {
+"archetype": "office_tower",
+"why": "CBD塔楼"
+},
+"w1133763612": {
+"archetype": "office_tower",
+"why": "地标（由强建造者负责）：俊豪ICFC T1超高层"
+},
+"w1133763613": {
+"archetype": "office_tower",
+"why": "商办标签161米"
+},
+"w1133763614": {
+"archetype": "office_tower",
+"why": "商办标签262米"
+},
+"w1133763615": {
+"archetype": "office_tower",
+"why": "地标（由强建造者负责）：超高层写字楼"
+},
+"w1156518226": {
+"archetype": "office_tower",
+"why": "银行总部塔楼"
+},
+"w1184841475": {
+"archetype": "office_tower",
+"why": "方整大平面28层"
+},
+"w1184929730": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w1184929731": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w1184929732": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"w1184929733": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1184929734": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w1222855312": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w1240672908": {
+"archetype": "industrial",
+"why": "内陆大占地厂房式"
+},
+"w1240672909": {
+"archetype": "industrial",
+"why": "内陆大占地厂房式"
+},
+"w1240687249": {
+"archetype": "temple",
+"why": "寺观标签"
+},
+"w1244287813": {
+"archetype": "slab_block",
+"why": "19层板式高层"
+},
+"w1258683255": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1266769469": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1278988189": {
+"archetype": "residential_tower",
+"why": "62层点式高层"
+},
+"w1293122510": {
+"archetype": "heritage_western",
+"why": "民国公馆"
+},
+"w1293828377": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"w1301312339": {
+"archetype": "heritage_western",
+"why": "基督教堂"
+},
+"w1307905734": {
+"archetype": "temple",
+"why": "九层八角石塔"
+},
+"w1323610412": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1324003033": {
+"archetype": "lowrise_shop",
+"why": "餐饮商业"
+},
+"w1324003036": {
+"archetype": "residential_tower",
+"why": "17层点式高层"
+},
+"w1324003037": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w1335306665": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1335306666": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w1335306667": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w1335306668": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w1335306669": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w1335306670": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w1335306671": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w1335306672": {
+"archetype": "slab_block",
+"why": "14层板式高层"
+},
+"w1348500536": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w1348500537": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w1348500538": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w1348500539": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w1348500543": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w1348500545": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w1348500546": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w1348500547": {
+"archetype": "residential_tower",
+"why": "30层点式高层"
+},
+"w1348500548": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w1351825490": {
+"archetype": "heritage_western",
+"why": "历史建筑标签"
+},
+"w1361467398": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1361467399": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1361467414": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w1369885124": {
+"archetype": "mall_podium",
+"why": "大占地多层"
+},
+"w1369885125": {
+"archetype": "midrise_commercial",
+"why": "大进深多层"
+},
+"w1369885126": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w1374795040": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1374795041": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1374795042": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1374795045": {
+"archetype": "heritage_western",
+"why": "民国别墅"
+},
+"w1374795046": {
+"archetype": "pavilion_small",
+"why": "重檐亭"
+},
+"w1374795047": {
+"archetype": "heritage_western",
+"why": "民国官邸"
+},
+"w1374802390": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w1374802391": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w1374802393": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w1374802397": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w1376484952": {
+"archetype": "lowrise_shop",
+"why": "小型健身馆"
+},
+"w1378864655": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"w1378885756": {
+"archetype": "pavilion_small",
+"why": "公厕"
+},
+"w1378910556": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1378918762": {
+"archetype": "office_tower",
+"why": "俊豪ICFC T2塔楼"
+},
+"w1378918763": {
+"archetype": "mall_podium",
+"why": "商业裙房"
+},
+"w1379109699": {
+"archetype": "heritage_chinese",
+"why": "陵墓陈列馆"
+},
+"w1380818536": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818537": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818538": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818539": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818540": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818541": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818542": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1380818543": {
+"archetype": "slab_block",
+"why": "18层板式高层"
+},
+"w1380818571": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1380818574": {
+"archetype": "midrise_commercial",
+"why": "临江前排9层公寓"
+},
+"w1380818575": {
+"archetype": "midrise_commercial",
+"why": "临江前排9层公寓"
+},
+"w1380818576": {
+"archetype": "hotel_tower",
+"why": "酒店"
+},
+"w1380818577": {
+"archetype": "midrise_commercial",
+"why": "临江前排9层公寓"
+},
+"w1380818578": {
+"archetype": "slab_block",
+"why": "25层板式高层"
+},
+"w1381166532": {
+"archetype": "heritage_western",
+"why": "拱券回廊营房"
+},
+"w1381166533": {
+"archetype": "heritage_western",
+"why": "拱券回廊营房"
+},
+"w1381166534": {
+"archetype": "heritage_western",
+"why": "拱券回廊营房"
+},
+"w1381166539": {
+"archetype": "hospital",
+"why": "医院门诊"
+},
+"w1381166544": {
+"archetype": "transport",
+"why": "电梯塔"
+},
+"w1381166545": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w1383565798": {
+"archetype": "industrial",
+"why": "内陆大占地厂房式"
+},
+"w1383565799": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w1383565816": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w1383565822": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w1408393213": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1408811109": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"w1408811115": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1408811119": {
+"archetype": "slab_block",
+"why": "13层板式高层"
+},
+"w1408811122": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w1408811123": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w1408811124": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w1408811125": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w1408811126": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w1408811127": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w1408811128": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w1408811129": {
+"archetype": "tenement",
+"why": "8层老式住宅"
+},
+"w1408811130": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w1408811131": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w1412977556": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w1412977557": {
+"archetype": "residential_tower",
+"why": "14层点式高层"
+},
+"w1412977558": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977559": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977560": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977561": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977562": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977563": {
+"archetype": "residential_tower",
+"why": "18层点式高层"
+},
+"w1412977564": {
+"archetype": "tenement",
+"why": "9层老式住宅"
+},
+"w1412977565": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977566": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1412977567": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w1412977568": {
+"archetype": "slab_block",
+"why": "15层板式高层"
+},
+"w1412977569": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w1412977570": {
+"archetype": "tenement",
+"why": "4层老式住宅"
+},
+"w1412977571": {
+"archetype": "residential_tower",
+"why": "13层点式高层"
+},
+"w1412977572": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w1412977573": {
+"archetype": "residential_tower",
+"why": "22层点式高层"
+},
+"w1412977574": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w1412977575": {
+"archetype": "residential_tower",
+"why": "15层点式高层"
+},
+"w1412977576": {
+"archetype": "residential_tower",
+"why": "16层点式高层"
+},
+"w1412977577": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w1412977578": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w1412977579": {
+"archetype": "residential_tower",
+"why": "12层点式高层"
+},
+"w1413081560": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1413081561": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"w1422094280": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w1423507938": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w1423507939": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w1423507940": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w1423507942": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w1423507943": {
+"archetype": "tenement",
+"why": "5层老式住宅"
+},
+"w1423510809": {
+"archetype": "lowrise_shop",
+"why": "山地低层小楼"
+},
+"w1430301245": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430301246": {
+"archetype": "mall_podium",
+"why": "大占地零售"
+},
+"w1430301247": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430301248": {
+"archetype": "mall_podium",
+"why": "大占地零售"
+},
+"w1430301255": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430301256": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430549152": {
+"archetype": "residential_tower",
+"why": "29层点式高层"
+},
+"w1430549153": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430549154": {
+"archetype": "mall_podium",
+"why": "商场标签"
+},
+"w1430549155": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w1430549156": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w1430549157": {
+"archetype": "lowrise_shop",
+"why": "2层小楼"
+},
+"w1430549158": {
+"archetype": "slab_block",
+"why": "27层板式高层"
+},
+"w1430549159": {
+"archetype": "residential_tower",
+"why": "24层点式高层"
+},
+"w1430557540": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"w1430557542": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557543": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557544": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557545": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557546": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557547": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557552": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557553": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557554": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557555": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557556": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557561": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1430557563": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430557564": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430557565": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430557566": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430557567": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430557568": {
+"archetype": "residential_tower",
+"why": "28层点式高层"
+},
+"w1430557569": {
+"archetype": "slab_block",
+"why": "21层板式高层"
+},
+"w1430557570": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w1430557571": {
+"archetype": "residential_tower",
+"why": "19层点式高层"
+},
+"w1432254168": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1432254169": {
+"archetype": "transport",
+"why": "交通/连廊标签"
+},
+"w1446714436": {
+"archetype": "office_tower",
+"why": "方整大平面15层"
+},
+"w1448227568": {
+"archetype": "civic",
+"why": "地标（由强建造者负责）：会展中心"
+},
+"w1448227569": {
+"archetype": "civic",
+"why": "会展中心附属"
+},
+"w1450814754": {
+"archetype": "midrise_commercial",
+"why": "农行大厦附楼"
+},
+"w1453572940": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1453572943": {
+"archetype": "office_tower",
+"why": "总部塔楼"
+},
+"w1453572944": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1453572946": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1453572949": {
+"archetype": "office_tower",
+"why": "银行塔楼"
+},
+"w1466663825": {
+"archetype": "heritage_western",
+"why": "地标（由强建造者负责）：钟楼"
+},
+"w1478493365": {
+"archetype": "temple",
+"why": "道观殿堂"
+},
+"w1480666833": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1480666836": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1489364252": {
+"archetype": "mall_podium",
+"why": "大棚市场"
+},
+"w1491847459": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1495859907": {
+"archetype": "slab_block",
+"why": "21层板式高层"
+},
+"w1495859908": {
+"archetype": "slab_block",
+"why": "9层长条板楼"
+},
+"w1495859909": {
+"archetype": "residential_tower",
+"why": "10层点式高层"
+},
+"w1495859910": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"w1495859911": {
+"archetype": "slab_block",
+"why": "8层长条板楼"
+},
+"w1495859912": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w1495859913": {
+"archetype": "residential_tower",
+"why": "23层点式高层"
+},
+"w1524338108": {
+"archetype": "tenement",
+"why": "7层老式住宅"
+},
+"w1524816174": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816176": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816177": {
+"archetype": "midrise_commercial",
+"why": "商办多层"
+},
+"w1524816181": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816182": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816183": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816184": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816185": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816192": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816193": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816194": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816195": {
+"archetype": "residential_tower",
+"why": "小区高层"
+},
+"w1524816196": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1524816199": {
+"archetype": "office_tower",
+"why": "商办标签88米"
+},
+"w1524816231": {
+"archetype": "civic",
+"why": "街道办事处"
+},
+"w1524816241": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w1527185280": {
+"archetype": "school",
+"why": "学校标签"
+},
+"w1527185286": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w1535790947": {
+"archetype": "residential_tower",
+"why": "30层点式高层"
+},
+"w1539442123": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w1539442124": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"w1568877242": {
+"archetype": "residential_tower",
+"why": "裙房上高层住宅"
+},
+"w1568877243": {
+"archetype": "lowrise_shop",
+"why": "低层商业街"
+},
+"w1568877256": {
+"archetype": "pavilion_small",
+"why": "顶盖雨棚"
+},
+"w1568877258": {
+"archetype": "lowrise_shop",
+"why": "便利店"
+},
+"r7130882": {
+"archetype": "school",
+"why": "高校教学楼"
+},
+"r9817953": {
+"archetype": "civic",
+"why": "地标（由强建造者负责）：科技馆"
+},
+"r9817953_1": {
+"archetype": "civic",
+"why": "地标（由强建造者负责）：科技馆"
+},
+"r11154735": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"r11154736": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"r11154737": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"r11154738": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"r11154739": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"r11154740": {
+"archetype": "lowrise_shop",
+"why": "3层小楼"
+},
+"r11155542": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"r11155555": {
+"archetype": "slab_block",
+"why": "16层板式高层"
+},
+"r11155556": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"r11157463": {
+"archetype": "residential_tower",
+"why": "11层点式高层"
+},
+"r11157744": {
+"archetype": "residential_tower",
+"why": "20层点式高层"
+},
+"r12507565": {
+"archetype": "tenement",
+"why": "6层老式住宅"
+},
+"r12509279": {
+"archetype": "residential_tower",
+"why": "21层点式高层"
+},
+"r12814137": {
+"archetype": "residential_tower",
+"why": "27层点式高层"
+},
+"r12814138": {
+"archetype": "residential_tower",
+"why": "24层点式高层"
+},
+"r12814139": {
+"archetype": "residential_tower",
+"why": "25层点式高层"
+},
+"r19014217": {
+"archetype": "school",
+"why": "学校标签"
+},
+"r20238308": {
+"archetype": "school",
+"why": "学校标签"
+}
+}

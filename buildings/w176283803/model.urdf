@@ -1,0 +1,637 @@
+<robot name="w176283803">
+  <link name="mass_main">
+    <visual>
+      <geometry><mesh filename="meshes/mass_main.obj"/></geometry>
+      <material name="mass_main_mat"><color rgba="0.851 0.824 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="base_wall">
+    <visual>
+      <geometry><mesh filename="meshes/base_wall.obj"/></geometry>
+      <material name="base_wall_mat"><color rgba="0.357 0.325 0.298 1"/></material>
+    </visual>
+  </link>
+  <link name="facade_accent">
+    <visual>
+      <geometry><mesh filename="meshes/facade_accent.obj"/></geometry>
+      <material name="facade_accent_mat"><color rgba="0.659 0.624 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="facade_glass">
+    <visual>
+      <geometry><mesh filename="meshes/facade_glass.obj"/></geometry>
+      <material name="facade_glass_mat"><color rgba="0.243 0.361 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="facade_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/facade_mullions.obj"/></geometry>
+      <material name="facade_mullions_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="facade_joints">
+    <visual>
+      <geometry><mesh filename="meshes/facade_joints.obj"/></geometry>
+      <material name="facade_joints_mat"><color rgba="0.549 0.525 0.482 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_frames">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_frames.obj"/></geometry>
+      <material name="shopfront_frames_mat"><color rgba="0.490 0.514 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_glass">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_glass.obj"/></geometry>
+      <material name="shopfront_glass_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_doors">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_doors.obj"/></geometry>
+      <material name="shopfront_doors_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_0">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_0.obj"/></geometry>
+      <material name="sign_shop_0_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_1">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_1.obj"/></geometry>
+      <material name="sign_shop_1_mat"><color rgba="0.122 0.373 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_2">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_2.obj"/></geometry>
+      <material name="sign_shop_2_mat"><color rgba="0.886 0.702 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_3">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_3.obj"/></geometry>
+      <material name="sign_shop_3_mat"><color rgba="0.180 0.545 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_4">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_4.obj"/></geometry>
+      <material name="sign_shop_4_mat"><color rgba="0.910 0.894 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_5">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_5.obj"/></geometry>
+      <material name="sign_shop_5_mat"><color rgba="0.482 0.247 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_shop_text">
+    <visual>
+      <geometry><mesh filename="meshes/sign_shop_text.obj"/></geometry>
+      <material name="sign_shop_text_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="shop_ledge">
+    <visual>
+      <geometry><mesh filename="meshes/shop_ledge.obj"/></geometry>
+      <material name="shop_ledge_mat"><color rgba="0.549 0.525 0.482 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_frame.obj"/></geometry>
+      <material name="portal_west_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_glass.obj"/></geometry>
+      <material name="portal_west_glass_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_mullions.obj"/></geometry>
+      <material name="portal_west_mullions_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_canopy.obj"/></geometry>
+      <material name="portal_west_canopy_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_sign">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_sign.obj"/></geometry>
+      <material name="portal_west_sign_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_sign_text">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_sign_text.obj"/></geometry>
+      <material name="portal_west_sign_text_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_door_frame.obj"/></geometry>
+      <material name="portal_west_door_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_door_left">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_door_left.obj"/></geometry>
+      <material name="portal_west_door_left_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_west_door_right">
+    <visual>
+      <geometry><mesh filename="meshes/portal_west_door_right.obj"/></geometry>
+      <material name="portal_west_door_right_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_frame.obj"/></geometry>
+      <material name="portal_south_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_glass.obj"/></geometry>
+      <material name="portal_south_glass_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_mullions.obj"/></geometry>
+      <material name="portal_south_mullions_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_canopy.obj"/></geometry>
+      <material name="portal_south_canopy_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_sign">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_sign.obj"/></geometry>
+      <material name="portal_south_sign_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_sign_text">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_sign_text.obj"/></geometry>
+      <material name="portal_south_sign_text_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_door_frame.obj"/></geometry>
+      <material name="portal_south_door_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_door_left">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_door_left.obj"/></geometry>
+      <material name="portal_south_door_left_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_south_door_right">
+    <visual>
+      <geometry><mesh filename="meshes/portal_south_door_right.obj"/></geometry>
+      <material name="portal_south_door_right_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_frame.obj"/></geometry>
+      <material name="portal_east_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_glass.obj"/></geometry>
+      <material name="portal_east_glass_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_mullions.obj"/></geometry>
+      <material name="portal_east_mullions_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_canopy.obj"/></geometry>
+      <material name="portal_east_canopy_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_sign">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_sign.obj"/></geometry>
+      <material name="portal_east_sign_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_sign_text">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_sign_text.obj"/></geometry>
+      <material name="portal_east_sign_text_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_door_frame.obj"/></geometry>
+      <material name="portal_east_door_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_door_left">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_door_left.obj"/></geometry>
+      <material name="portal_east_door_left_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_east_door_right">
+    <visual>
+      <geometry><mesh filename="meshes/portal_east_door_right.obj"/></geometry>
+      <material name="portal_east_door_right_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_frame.obj"/></geometry>
+      <material name="portal_north_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_glass.obj"/></geometry>
+      <material name="portal_north_glass_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_mullions.obj"/></geometry>
+      <material name="portal_north_mullions_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_canopy.obj"/></geometry>
+      <material name="portal_north_canopy_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_sign">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_sign.obj"/></geometry>
+      <material name="portal_north_sign_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_sign_text">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_sign_text.obj"/></geometry>
+      <material name="portal_north_sign_text_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_door_frame">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_door_frame.obj"/></geometry>
+      <material name="portal_north_door_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_door_left">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_door_left.obj"/></geometry>
+      <material name="portal_north_door_left_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_north_door_right">
+    <visual>
+      <geometry><mesh filename="meshes/portal_north_door_right.obj"/></geometry>
+      <material name="portal_north_door_right_mat"><color rgba="0.173 0.239 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_west_frame">
+    <visual>
+      <geometry><mesh filename="meshes/screen_west_frame.obj"/></geometry>
+      <material name="screen_west_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_west_px0">
+    <visual>
+      <geometry><mesh filename="meshes/screen_west_px0.obj"/></geometry>
+      <material name="screen_west_px0_mat"><color rgba="0.878 0.290 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_west_px1">
+    <visual>
+      <geometry><mesh filename="meshes/screen_west_px1.obj"/></geometry>
+      <material name="screen_west_px1_mat"><color rgba="0.165 0.498 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_west_px2">
+    <visual>
+      <geometry><mesh filename="meshes/screen_west_px2.obj"/></geometry>
+      <material name="screen_west_px2_mat"><color rgba="0.949 0.757 0.306 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_west_px3">
+    <visual>
+      <geometry><mesh filename="meshes/screen_west_px3.obj"/></geometry>
+      <material name="screen_west_px3_mat"><color rgba="0.212 0.702 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_west_px4">
+    <visual>
+      <geometry><mesh filename="meshes/screen_west_px4.obj"/></geometry>
+      <material name="screen_west_px4_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_east_frame">
+    <visual>
+      <geometry><mesh filename="meshes/screen_east_frame.obj"/></geometry>
+      <material name="screen_east_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_east_px0">
+    <visual>
+      <geometry><mesh filename="meshes/screen_east_px0.obj"/></geometry>
+      <material name="screen_east_px0_mat"><color rgba="0.878 0.290 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_east_px1">
+    <visual>
+      <geometry><mesh filename="meshes/screen_east_px1.obj"/></geometry>
+      <material name="screen_east_px1_mat"><color rgba="0.165 0.498 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_east_px2">
+    <visual>
+      <geometry><mesh filename="meshes/screen_east_px2.obj"/></geometry>
+      <material name="screen_east_px2_mat"><color rgba="0.949 0.757 0.306 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_east_px3">
+    <visual>
+      <geometry><mesh filename="meshes/screen_east_px3.obj"/></geometry>
+      <material name="screen_east_px3_mat"><color rgba="0.212 0.702 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_east_px4">
+    <visual>
+      <geometry><mesh filename="meshes/screen_east_px4.obj"/></geometry>
+      <material name="screen_east_px4_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_name">
+    <visual>
+      <geometry><mesh filename="meshes/sign_name.obj"/></geometry>
+      <material name="sign_name_mat"><color rgba="0.910 0.765 0.416 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_0">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_0.obj"/></geometry>
+      <material name="sign_brand_0_mat"><color rgba="0.753 0.224 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_1">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_1.obj"/></geometry>
+      <material name="sign_brand_1_mat"><color rgba="0.122 0.373 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_2">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_2.obj"/></geometry>
+      <material name="sign_brand_2_mat"><color rgba="0.886 0.702 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_3">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_3.obj"/></geometry>
+      <material name="sign_brand_3_mat"><color rgba="0.180 0.545 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_4">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_4.obj"/></geometry>
+      <material name="sign_brand_4_mat"><color rgba="0.910 0.894 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_5">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_5.obj"/></geometry>
+      <material name="sign_brand_5_mat"><color rgba="0.482 0.247 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="sign_brand_text">
+    <visual>
+      <geometry><mesh filename="meshes/sign_brand_text.obj"/></geometry>
+      <material name="sign_brand_text_mat"><color rgba="0.961 0.945 0.902 1"/></material>
+    </visual>
+  </link>
+  <link name="carpark_entry">
+    <visual>
+      <geometry><mesh filename="meshes/carpark_entry.obj"/></geometry>
+      <material name="carpark_entry_mat"><color rgba="0.149 0.157 0.169 1"/></material>
+    </visual>
+  </link>
+  <link name="carpark_entry_frame">
+    <visual>
+      <geometry><mesh filename="meshes/carpark_entry_frame.obj"/></geometry>
+      <material name="carpark_entry_frame_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="carpark_entry_sign">
+    <visual>
+      <geometry><mesh filename="meshes/carpark_entry_sign.obj"/></geometry>
+      <material name="carpark_entry_sign_mat"><color rgba="0.122 0.373 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="carpark_post">
+    <visual>
+      <geometry><mesh filename="meshes/carpark_post.obj"/></geometry>
+      <material name="carpark_post_mat"><color rgba="0.227 0.235 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="carpark_barrier">
+    <visual>
+      <geometry><mesh filename="meshes/carpark_barrier.obj"/></geometry>
+      <material name="carpark_barrier_mat"><color rgba="0.886 0.702 0.235 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_slab">
+    <visual>
+      <geometry><mesh filename="meshes/roof_slab.obj"/></geometry>
+      <material name="roof_slab_mat"><color rgba="0.376 0.392 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_parapet">
+    <visual>
+      <geometry><mesh filename="meshes/roof_parapet.obj"/></geometry>
+      <material name="roof_parapet_mat"><color rgba="0.851 0.824 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="skylight_glass">
+    <visual>
+      <geometry><mesh filename="meshes/skylight_glass.obj"/></geometry>
+      <material name="skylight_glass_mat"><color rgba="0.435 0.592 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="skylight_frame">
+    <visual>
+      <geometry><mesh filename="meshes/skylight_frame.obj"/></geometry>
+      <material name="skylight_frame_mat"><color rgba="0.604 0.639 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_garden">
+    <visual>
+      <geometry><mesh filename="meshes/roof_garden.obj"/></geometry>
+      <material name="roof_garden_mat"><color rgba="0.365 0.498 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_shrubs">
+    <visual>
+      <geometry><mesh filename="meshes/roof_shrubs.obj"/></geometry>
+      <material name="roof_shrubs_mat"><color rgba="0.247 0.420 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="cooling_base">
+    <visual>
+      <geometry><mesh filename="meshes/cooling_base.obj"/></geometry>
+      <material name="cooling_base_mat"><color rgba="0.376 0.392 0.400 1"/></material>
+    </visual>
+  </link>
+  <link name="cooling_towers">
+    <visual>
+      <geometry><mesh filename="meshes/cooling_towers.obj"/></geometry>
+      <material name="cooling_towers_mat"><color rgba="0.725 0.741 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_units">
+    <visual>
+      <geometry><mesh filename="meshes/roof_units.obj"/></geometry>
+      <material name="roof_units_mat"><color rgba="0.725 0.741 0.741 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_base_wall" type="fixed"><parent link="mass_main"/><child link="base_wall"/></joint>
+  <joint name="fix_facade_accent" type="fixed"><parent link="mass_main"/><child link="facade_accent"/></joint>
+  <joint name="fix_facade_glass" type="fixed"><parent link="mass_main"/><child link="facade_glass"/></joint>
+  <joint name="fix_facade_mullions" type="fixed"><parent link="mass_main"/><child link="facade_mullions"/></joint>
+  <joint name="fix_facade_joints" type="fixed"><parent link="mass_main"/><child link="facade_joints"/></joint>
+  <joint name="fix_shopfront_frames" type="fixed"><parent link="mass_main"/><child link="shopfront_frames"/></joint>
+  <joint name="fix_shopfront_glass" type="fixed"><parent link="mass_main"/><child link="shopfront_glass"/></joint>
+  <joint name="fix_shopfront_doors" type="fixed"><parent link="mass_main"/><child link="shopfront_doors"/></joint>
+  <joint name="fix_sign_shop_0" type="fixed"><parent link="mass_main"/><child link="sign_shop_0"/></joint>
+  <joint name="fix_sign_shop_1" type="fixed"><parent link="mass_main"/><child link="sign_shop_1"/></joint>
+  <joint name="fix_sign_shop_2" type="fixed"><parent link="mass_main"/><child link="sign_shop_2"/></joint>
+  <joint name="fix_sign_shop_3" type="fixed"><parent link="mass_main"/><child link="sign_shop_3"/></joint>
+  <joint name="fix_sign_shop_4" type="fixed"><parent link="mass_main"/><child link="sign_shop_4"/></joint>
+  <joint name="fix_sign_shop_5" type="fixed"><parent link="mass_main"/><child link="sign_shop_5"/></joint>
+  <joint name="fix_sign_shop_text" type="fixed"><parent link="mass_main"/><child link="sign_shop_text"/></joint>
+  <joint name="fix_shop_ledge" type="fixed"><parent link="mass_main"/><child link="shop_ledge"/></joint>
+  <joint name="fix_portal_west_frame" type="fixed"><parent link="mass_main"/><child link="portal_west_frame"/></joint>
+  <joint name="fix_portal_west_glass" type="fixed"><parent link="mass_main"/><child link="portal_west_glass"/></joint>
+  <joint name="fix_portal_west_mullions" type="fixed"><parent link="mass_main"/><child link="portal_west_mullions"/></joint>
+  <joint name="fix_portal_west_canopy" type="fixed"><parent link="mass_main"/><child link="portal_west_canopy"/></joint>
+  <joint name="fix_portal_west_sign" type="fixed"><parent link="mass_main"/><child link="portal_west_sign"/></joint>
+  <joint name="fix_portal_west_sign_text" type="fixed"><parent link="mass_main"/><child link="portal_west_sign_text"/></joint>
+  <joint name="fix_portal_west_door_frame" type="fixed"><parent link="mass_main"/><child link="portal_west_door_frame"/></joint>
+  <joint name="portal_west_door_left_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_west_door_left"/>
+    <origin xyz="-92.808717210883 -4.724224399784696 14.7"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="portal_west_door_right_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_west_door_right"/>
+    <origin xyz="-92.12704588447518 -7.025381544082625 14.7"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_portal_south_frame" type="fixed"><parent link="mass_main"/><child link="portal_south_frame"/></joint>
+  <joint name="fix_portal_south_glass" type="fixed"><parent link="mass_main"/><child link="portal_south_glass"/></joint>
+  <joint name="fix_portal_south_mullions" type="fixed"><parent link="mass_main"/><child link="portal_south_mullions"/></joint>
+  <joint name="fix_portal_south_canopy" type="fixed"><parent link="mass_main"/><child link="portal_south_canopy"/></joint>
+  <joint name="fix_portal_south_sign" type="fixed"><parent link="mass_main"/><child link="portal_south_sign"/></joint>
+  <joint name="fix_portal_south_sign_text" type="fixed"><parent link="mass_main"/><child link="portal_south_sign_text"/></joint>
+  <joint name="fix_portal_south_door_frame" type="fixed"><parent link="mass_main"/><child link="portal_south_door_frame"/></joint>
+  <joint name="portal_south_door_left_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_south_door_left"/>
+    <origin xyz="-19.637724813652802 -53.335552163673235 4.5"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="portal_south_door_right_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_south_door_right"/>
+    <origin xyz="-17.241324825651667 -53.20414783532686 4.5"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_portal_east_frame" type="fixed"><parent link="mass_main"/><child link="portal_east_frame"/></joint>
+  <joint name="fix_portal_east_glass" type="fixed"><parent link="mass_main"/><child link="portal_east_glass"/></joint>
+  <joint name="fix_portal_east_mullions" type="fixed"><parent link="mass_main"/><child link="portal_east_mullions"/></joint>
+  <joint name="fix_portal_east_canopy" type="fixed"><parent link="mass_main"/><child link="portal_east_canopy"/></joint>
+  <joint name="fix_portal_east_sign" type="fixed"><parent link="mass_main"/><child link="portal_east_sign"/></joint>
+  <joint name="fix_portal_east_sign_text" type="fixed"><parent link="mass_main"/><child link="portal_east_sign_text"/></joint>
+  <joint name="fix_portal_east_door_frame" type="fixed"><parent link="mass_main"/><child link="portal_east_door_frame"/></joint>
+  <joint name="portal_east_door_left_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_east_door_left"/>
+    <origin xyz="107.83514636213604 10.759316572118793 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="portal_east_door_right_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_east_door_right"/>
+    <origin xyz="106.1705273964393 12.4882016750226 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_portal_north_frame" type="fixed"><parent link="mass_main"/><child link="portal_north_frame"/></joint>
+  <joint name="fix_portal_north_glass" type="fixed"><parent link="mass_main"/><child link="portal_north_glass"/></joint>
+  <joint name="fix_portal_north_mullions" type="fixed"><parent link="mass_main"/><child link="portal_north_mullions"/></joint>
+  <joint name="fix_portal_north_canopy" type="fixed"><parent link="mass_main"/><child link="portal_north_canopy"/></joint>
+  <joint name="fix_portal_north_sign" type="fixed"><parent link="mass_main"/><child link="portal_north_sign"/></joint>
+  <joint name="fix_portal_north_sign_text" type="fixed"><parent link="mass_main"/><child link="portal_north_sign_text"/></joint>
+  <joint name="fix_portal_north_door_frame" type="fixed"><parent link="mass_main"/><child link="portal_north_door_frame"/></joint>
+  <joint name="portal_north_door_left_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_north_door_left"/>
+    <origin xyz="20.74407641057619 17.494142047021633 4.5"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="portal_north_door_right_hinge" type="revolute">
+    <parent link="mass_main"/><child link="portal_north_door_right"/>
+    <origin xyz="18.350190787304044 17.665348421584383 4.5"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_screen_west_frame" type="fixed"><parent link="mass_main"/><child link="screen_west_frame"/></joint>
+  <joint name="fix_screen_west_px0" type="fixed"><parent link="mass_main"/><child link="screen_west_px0"/></joint>
+  <joint name="fix_screen_west_px1" type="fixed"><parent link="mass_main"/><child link="screen_west_px1"/></joint>
+  <joint name="fix_screen_west_px2" type="fixed"><parent link="mass_main"/><child link="screen_west_px2"/></joint>
+  <joint name="fix_screen_west_px3" type="fixed"><parent link="mass_main"/><child link="screen_west_px3"/></joint>
+  <joint name="fix_screen_west_px4" type="fixed"><parent link="mass_main"/><child link="screen_west_px4"/></joint>
+  <joint name="fix_screen_east_frame" type="fixed"><parent link="mass_main"/><child link="screen_east_frame"/></joint>
+  <joint name="fix_screen_east_px0" type="fixed"><parent link="mass_main"/><child link="screen_east_px0"/></joint>
+  <joint name="fix_screen_east_px1" type="fixed"><parent link="mass_main"/><child link="screen_east_px1"/></joint>
+  <joint name="fix_screen_east_px2" type="fixed"><parent link="mass_main"/><child link="screen_east_px2"/></joint>
+  <joint name="fix_screen_east_px3" type="fixed"><parent link="mass_main"/><child link="screen_east_px3"/></joint>
+  <joint name="fix_screen_east_px4" type="fixed"><parent link="mass_main"/><child link="screen_east_px4"/></joint>
+  <joint name="fix_sign_name" type="fixed"><parent link="mass_main"/><child link="sign_name"/></joint>
+  <joint name="fix_sign_brand_0" type="fixed"><parent link="mass_main"/><child link="sign_brand_0"/></joint>
+  <joint name="fix_sign_brand_1" type="fixed"><parent link="mass_main"/><child link="sign_brand_1"/></joint>
+  <joint name="fix_sign_brand_2" type="fixed"><parent link="mass_main"/><child link="sign_brand_2"/></joint>
+  <joint name="fix_sign_brand_3" type="fixed"><parent link="mass_main"/><child link="sign_brand_3"/></joint>
+  <joint name="fix_sign_brand_4" type="fixed"><parent link="mass_main"/><child link="sign_brand_4"/></joint>
+  <joint name="fix_sign_brand_5" type="fixed"><parent link="mass_main"/><child link="sign_brand_5"/></joint>
+  <joint name="fix_sign_brand_text" type="fixed"><parent link="mass_main"/><child link="sign_brand_text"/></joint>
+  <joint name="fix_carpark_entry" type="fixed"><parent link="mass_main"/><child link="carpark_entry"/></joint>
+  <joint name="fix_carpark_entry_frame" type="fixed"><parent link="mass_main"/><child link="carpark_entry_frame"/></joint>
+  <joint name="fix_carpark_entry_sign" type="fixed"><parent link="mass_main"/><child link="carpark_entry_sign"/></joint>
+  <joint name="fix_carpark_post" type="fixed"><parent link="mass_main"/><child link="carpark_post"/></joint>
+  <joint name="carpark_barrier_hinge" type="revolute">
+    <parent link="mass_main"/><child link="carpark_barrier"/>
+    <origin xyz="40.07472171283263 -36.26613102209576 1.0"/><axis xyz="0.23172456108129758 -0.9727814388605901 0.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
+  </joint>
+  <joint name="fix_roof_slab" type="fixed"><parent link="mass_main"/><child link="roof_slab"/></joint>
+  <joint name="fix_roof_parapet" type="fixed"><parent link="mass_main"/><child link="roof_parapet"/></joint>
+  <joint name="fix_skylight_glass" type="fixed"><parent link="mass_main"/><child link="skylight_glass"/></joint>
+  <joint name="fix_skylight_frame" type="fixed"><parent link="mass_main"/><child link="skylight_frame"/></joint>
+  <joint name="fix_roof_garden" type="fixed"><parent link="mass_main"/><child link="roof_garden"/></joint>
+  <joint name="fix_roof_shrubs" type="fixed"><parent link="mass_main"/><child link="roof_shrubs"/></joint>
+  <joint name="fix_cooling_base" type="fixed"><parent link="mass_main"/><child link="cooling_base"/></joint>
+  <joint name="fix_cooling_towers" type="fixed"><parent link="mass_main"/><child link="cooling_towers"/></joint>
+  <joint name="fix_roof_units" type="fixed"><parent link="mass_main"/><child link="roof_units"/></joint>
+</robot>

@@ -1,0 +1,91 @@
+{
+ "id": "w1309512032",
+ "name": "Mahavira Hall",
+ "name_zh": "大雄宝殿",
+ "tier": "landmark",
+ "osm": [
+  {
+   "id": "w1309512032",
+   "tags": {
+    "building": "temple",
+    "name": "大雄宝殿",
+    "name:en": "Mahavira Hall",
+    "name:zh": "大雄宝殿",
+    "source:geometry": "Bing Aerial Imagery",
+    "wikipedia": "en:Mahavira_Hall"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     -13.79,
+     10.05
+    ],
+    [
+     10.81,
+     13.16
+    ],
+    [
+     13.79,
+     -10.04
+    ],
+    [
+     -10.81,
+     -13.17
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -105.36,
+   167.44
+  ],
+  "ground_z": 261.26,
+  "terrain_range": [
+   261.3,
+   267.5
+  ],
+  "area_m2": 580.3
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      -13.79,
+      10.05
+     ],
+     [
+      10.81,
+      13.16
+     ],
+     [
+      13.79,
+      -10.04
+     ],
+     [
+      -10.81,
+      -13.17
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 15.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 15.0
+    }
+   ],
+   "revision": "single-storey temple hall; 3.4 m default is a missing-tag fallback. Height estimated from the 24.8 x 23.4 m roof plan (platform 1.2 + columns/brackets 6.3 + roof rise 6.7 + ridge): model knowledge, not measured"
+  }
+ ]
+}

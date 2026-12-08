@@ -1,0 +1,133 @@
+<robot name="w1374780309">
+  <link name="mass_core">
+    <visual>
+      <geometry><mesh filename="meshes/mass_core.obj"/></geometry>
+      <material name="mass_core_mat"><color rgba="0.365 0.380 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="plinth_stone">
+    <visual>
+      <geometry><mesh filename="meshes/plinth_stone.obj"/></geometry>
+      <material name="plinth_stone_mat"><color rgba="0.561 0.541 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="steps_stone">
+    <visual>
+      <geometry><mesh filename="meshes/steps_stone.obj"/></geometry>
+      <material name="steps_stone_mat"><color rgba="0.561 0.541 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_floors">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_floors.obj"/></geometry>
+      <material name="arcade_floors_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_piers">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_piers.obj"/></geometry>
+      <material name="arcade_piers_mat"><color rgba="0.518 0.533 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_arches">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_arches.obj"/></geometry>
+      <material name="arcade_arches_mat"><color rgba="0.518 0.533 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_rings">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_rings.obj"/></geometry>
+      <material name="arcade_rings_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_balustrade">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_balustrade.obj"/></geometry>
+      <material name="arcade_balustrade_mat"><color rgba="0.667 0.651 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_doors">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_doors.obj"/></geometry>
+      <material name="arcade_doors_mat"><color rgba="0.184 0.231 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="quoins">
+    <visual>
+      <geometry><mesh filename="meshes/quoins.obj"/></geometry>
+      <material name="quoins_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice">
+    <visual>
+      <geometry><mesh filename="meshes/cornice.obj"/></geometry>
+      <material name="cornice_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="string_course">
+    <visual>
+      <geometry><mesh filename="meshes/string_course.obj"/></geometry>
+      <material name="string_course_mat"><color rgba="0.722 0.702 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/roof_tiles.obj"/></geometry>
+      <material name="roof_tiles_mat"><color rgba="0.267 0.278 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ridge.obj"/></geometry>
+      <material name="roof_ridge_mat"><color rgba="0.188 0.200 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="chimneys">
+    <visual>
+      <geometry><mesh filename="meshes/chimneys.obj"/></geometry>
+      <material name="chimneys_mat"><color rgba="0.435 0.400 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_frame">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_frame.obj"/></geometry>
+      <material name="door_main_frame_mat"><color rgba="0.227 0.165 0.133 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_left">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
+      <material name="door_main_left_mat"><color rgba="0.353 0.227 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="door_main_right">
+    <visual>
+      <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
+      <material name="door_main_right_mat"><color rgba="0.353 0.227 0.165 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_plinth_stone" type="fixed"><parent link="mass_core"/><child link="plinth_stone"/></joint>
+  <joint name="fix_steps_stone" type="fixed"><parent link="mass_core"/><child link="steps_stone"/></joint>
+  <joint name="fix_arcade_floors" type="fixed"><parent link="mass_core"/><child link="arcade_floors"/></joint>
+  <joint name="fix_arcade_piers" type="fixed"><parent link="mass_core"/><child link="arcade_piers"/></joint>
+  <joint name="fix_arcade_arches" type="fixed"><parent link="mass_core"/><child link="arcade_arches"/></joint>
+  <joint name="fix_arcade_rings" type="fixed"><parent link="mass_core"/><child link="arcade_rings"/></joint>
+  <joint name="fix_arcade_balustrade" type="fixed"><parent link="mass_core"/><child link="arcade_balustrade"/></joint>
+  <joint name="fix_arcade_doors" type="fixed"><parent link="mass_core"/><child link="arcade_doors"/></joint>
+  <joint name="fix_quoins" type="fixed"><parent link="mass_core"/><child link="quoins"/></joint>
+  <joint name="fix_cornice" type="fixed"><parent link="mass_core"/><child link="cornice"/></joint>
+  <joint name="fix_string_course" type="fixed"><parent link="mass_core"/><child link="string_course"/></joint>
+  <joint name="fix_roof_tiles" type="fixed"><parent link="mass_core"/><child link="roof_tiles"/></joint>
+  <joint name="fix_roof_ridge" type="fixed"><parent link="mass_core"/><child link="roof_ridge"/></joint>
+  <joint name="fix_chimneys" type="fixed"><parent link="mass_core"/><child link="chimneys"/></joint>
+  <joint name="fix_door_main_frame" type="fixed"><parent link="mass_core"/><child link="door_main_frame"/></joint>
+  <joint name="door_main_left_hinge" type="revolute">
+    <parent link="mass_core"/><child link="door_main_left"/>
+    <origin xyz="6.166832111420604 -1.7385121498353164 0.9"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+  </joint>
+  <joint name="door_main_right_hinge" type="revolute">
+    <parent link="mass_core"/><child link="door_main_right"/>
+    <origin xyz="6.4089006680915 -0.1569297732670668 0.9"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+  </joint>
+</robot>

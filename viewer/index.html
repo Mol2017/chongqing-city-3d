@@ -1,0 +1,418 @@
+<meta charset="utf-8">
+<title>智能体建重庆</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+/* Layout: the model fills the screen; three quiet overlays sit on it — title + pipeline legend (top left),
+   viewpoints (bottom left), the selected building's record (right, a bottom sheet on phones). */
+:root {
+  --bg: #c9d2d4;            /* river haze */
+  --panel: rgba(244, 245, 241, 0.88);
+  --ink: #1b2226;
+  --muted: #55626a;
+  --line: rgba(27, 34, 38, 0.16);
+  --accent: #b3312a;        /* Guotai lacquer red */
+  --strong: #b3312a;
+  --base: #2c7072;          /* Jialing jade */
+  --draft: #8b9294;
+  --chip: rgba(27, 34, 38, 0.07);
+  --display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --ui: "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e1a; --panel: rgba(15, 19, 34, 0.86); --ink: #eef0f5; --muted: #9aa4ba; --line: rgba(238, 240, 245, 0.16);
+    --accent: #ffb14a; --strong: #ff7352; --base: #52c7b8; --draft: #5d6578; --chip: rgba(238, 240, 245, 0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e1a; --panel: rgba(15, 19, 34, 0.86); --ink: #eef0f5; --muted: #9aa4ba; --line: rgba(238, 240, 245, 0.16);
+  --accent: #ffb14a; --strong: #ff7352; --base: #52c7b8; --draft: #5d6578; --chip: rgba(238, 240, 245, 0.08);
+  color-scheme: dark;
+}
+/* the 白天 / 夜晚 switch overrides the theme for everything inside the stage */
+#stage.day { --bg: #c9d2d4; --panel: rgba(244, 245, 241, 0.88); --ink: #1b2226; --muted: #55626a; --line: rgba(27, 34, 38, 0.16);
+  --accent: #b3312a; --strong: #b3312a; --base: #2c7072; --draft: #8b9294; --chip: rgba(27, 34, 38, 0.07); color-scheme: light; }
+#stage.night { --bg: #0b0e1a; --panel: rgba(15, 19, 34, 0.86); --ink: #eef0f5; --muted: #9aa4ba; --line: rgba(238, 240, 245, 0.16);
+  --accent: #ffb14a; --strong: #ff7352; --base: #52c7b8; --draft: #5d6578; --chip: rgba(238, 240, 245, 0.08); color-scheme: dark; }
+#stage { color: var(--ink); }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; overflow: hidden; }
+#stage { position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; }
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#gl:active { cursor: grabbing; }
+.overlay { position: absolute; pointer-events: none; display: flex; flex-direction: column; gap: 10px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.overlay > * { pointer-events: auto; }
+#top { top: 14px; left: 0; max-width: min(380px, 100%); }
+#bottom { bottom: 14px; left: 0; right: 0; flex-direction: row; flex-wrap: wrap; gap: 6px; align-items: center; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#title { padding: 12px 14px 12px; }
+#title h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: 0.04em; text-wrap: balance; }
+#title h1 span { font-family: var(--ui); font-weight: 500; font-size: 13.5px; letter-spacing: 0.02em; color: var(--muted); display: block; margin-top: 6px; }
+#title p { margin: 8px 0 0; color: var(--muted); font-size: 13px; max-width: 46ch; }
+#legend { padding: 4px 6px; display: flex; flex-direction: column; }
+#legend > button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 3px; cursor: pointer; }
+#legend > button:hover { background: var(--chip); }
+#legend > button:focus-visible, .view:focus-visible, #mode:focus-visible, #close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#legend > button[aria-pressed="false"] { opacity: 0.45; }
+.sw { width: 12px; height: 12px; border-radius: 2px; }
+.lab b { font-weight: 600; } .lab small { display: block; color: var(--muted); font-size: 12px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 13px; }
+#foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: center; padding: 6px 8px 4px; border-top: 1px solid var(--line); margin-top: 2px; color: var(--muted); font-size: 12px; }
+#mode { all: unset; flex: none; white-space: nowrap; cursor: pointer; padding: 4px 8px; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font-size: 12px; font-weight: 500; }
+#mode[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.seg button { all: unset; cursor: pointer; padding: 4px 9px; font-size: 12px; font-weight: 500; color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.view { all: unset; cursor: pointer; padding: 6px 11px; font-family: var(--display); font-size: 14px; font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
+.view:hover { border-color: var(--accent); }
+#hint { margin-left: auto; color: var(--muted); font-size: 12px; background: var(--panel); padding: 5px 9px; border-radius: 3px; border: 1px solid var(--line); }
+#card { position: absolute; top: 14px; right: max(16px, env(safe-area-inset-right, 0px)); width: min(340px, calc(100% - 32px)); max-height: calc(100% - 90px); overflow: auto; padding: 14px 16px 16px; }
+#card h2 { margin: 0 28px 2px 0; font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1.2; text-wrap: balance; }
+#card .en { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+#close { all: unset; position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; text-align: center; line-height: 26px; cursor: pointer; border-radius: 3px; color: var(--muted); font-size: 18px; }
+#close:hover { background: var(--chip); color: var(--ink); }
+.stage-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; margin-bottom: 10px; }
+dl.kv { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 10px; margin: 0 0 12px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } dl.kv dd { margin: 1px 0 0; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+#card h3 { margin: 12px 0 5px; font-size: 12px; font-weight: 700; color: var(--muted); }
+#card ul { margin: 0; padding-left: 16px; font-size: 13px; } #card li { margin-bottom: 3px; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; } .chips code { font-family: var(--mono); font-size: 11.5px; background: var(--chip); padding: 2px 6px; border-radius: 2px; overflow-wrap: anywhere; }
+#card p.note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.tag { position: absolute; transform: translate(-50%, -100%); pointer-events: none; font-family: var(--display); font-weight: 600; font-size: 12.5px; white-space: nowrap; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; border-radius: 2px; }
+.tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: var(--ink); opacity: 0.5; }
+#status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 16px; font-size: 13px; text-align: center; max-width: min(320px, calc(100% - 32px)); }
+@media (max-width: 720px) {
+  #title h1 { font-size: 21px; } #title p { display: none; } #top { max-width: 100%; right: 0; }
+  .lab small { display: none; } #legend > button { padding: 5px 8px; }
+  #card { top: auto; bottom: 62px; right: 0; left: 0; width: auto; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); max-height: 46%; }
+  #hint { display: none; }
+  #bottom { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #bottom::-webkit-scrollbar { display: none; } .view { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="stage">
+  <canvas id="gl" aria-label="重庆两江四岸三维模型"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+
+  <div class="overlay" id="top">
+    <div class="panel" id="title">
+      <h1>重庆 · 两江四岸<span>由智能体一栋一栋写出来的城市</span></h1>
+      <p>这里的每栋建筑都是一段 Python 程序。地标和大桥由智能体逐个查证、规划、编写、渲染、挑错、修改；它们写出的可复用部件汇成技能库，再用来建造其余街区。</p>
+    </div>
+    <div class="panel" id="legend" role="group" aria-label="每栋建筑的建造方式">
+      <button type="button" id="f-strong" data-stage="strong" aria-pressed="true"><span class="sw" style="background:var(--strong)"></span><span class="lab"><b>地标 · 智能体逐栋建造</b><small>查证、规划、编码、渲染、挑错、修正</small></span><span class="num" id="n-strong">–</span></button>
+      <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>调用技能库的短程序</small></span><span class="num" id="n-base">–</span></button>
+      <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
+      <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="true">白天</button><button type="button" id="t-night" aria-pressed="false">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
+    </div>
+  </div>
+
+  <aside class="panel" id="card" hidden aria-live="polite">
+    <button type="button" id="close" aria-label="关闭建筑信息">×</button>
+    <div id="card-body"></div>
+  </aside>
+
+  <div class="overlay" id="bottom">
+    <button type="button" class="view" data-view="confluence">两江交汇</button>
+    <button type="button" class="view" data-view="jiefangbei">解放碑</button>
+    <button type="button" class="view" data-view="hongyadong">洪崖洞</button>
+    <button type="button" class="view" data-view="jiangbeizui">江北嘴</button>
+    <button type="button" class="view" data-view="nanbin">南滨路</button>
+    <button type="button" class="view" data-view="chaotianmen">朝天门大桥</button>
+    <button type="button" class="view" data-view="cableway">长江索道</button>
+    <button type="button" class="view" data-view="hall">人民大礼堂</button>
+    <button type="button" class="view" data-view="over">全景</button>
+    <span id="hint">拖动旋转 · 滚轮缩放 · 右键拖动平移 · 点击建筑查看</span>
+  </div>
+
+  <div class="panel" id="status">正在加载两江四岸…</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var status = $("status");
+  if (!window.THREE) { status.textContent = "三维库没有加载成功，请检查网络后刷新。"; return; }
+
+  var canvas = $("gl"), stage = $("stage");
+  var renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" }); }
+  catch (e) { status.textContent = "这个浏览器无法启动 WebGL，模型画不出来。"; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;       // keeps pale facades from burning out
+  function skyTexture(top, horizon) {
+    var c = document.createElement("canvas"); c.width = 2; c.height = 256;
+    var g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
+    gr.addColorStop(0, top); gr.addColorStop(0.58, horizon); gr.addColorStop(1, horizon);
+    g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+  }
+  var SKY = { day: skyTexture("#8fa9bd", "#d3d9d8"), night: skyTexture("#04060f", "#1a2040") };
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(42, 1, 8, 30000);
+  var controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.497;
+  controls.minDistance = 40; controls.maxDistance = 9000; controls.screenSpacePanning = false;
+
+  var hemi = new THREE.HemisphereLight(0xffffff, 0x777777, 0.9); scene.add(hemi);
+  var sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(-0.5, 0.8, 0.35); scene.add(sun);
+  var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
+
+  var night = { value: 0 };
+  function cityMaterial(opts, flood) {
+    var uFlood = { value: flood || 0 };
+    var m = new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true, flatShading: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide }, opts || {}));
+    m.onBeforeCompile = function (s) {
+      s.uniforms.uNight = night; s.uniforms.uFlood = uFlood;
+      s.vertexShader = "attribute float glow;\nvarying float vGlow;\nvarying vec3 vWp;\n" + s.vertexShader.replace("#include <begin_vertex>",
+        "#include <begin_vertex>\n vGlow = glow; vWp = transformed;");
+      s.fragmentShader = "uniform float uNight;\nuniform float uFlood;\nvarying float vGlow;\nvarying vec3 vWp;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>",
+        "#include <emissivemap_fragment>\n if (uNight > 0.0) {\n" +
+        "  totalEmissiveRadiance += uNight * uFlood * vColor.rgb;\n" +                       // floodlit landmarks
+        "  if (vGlow > 0.9) {\n" +                                                            // lit windows, some dark
+        "   vec3 c = floor(vec3(vWp.x / 3.4, vWp.y / 3.3, vWp.z / 3.4));\n" +
+        "   float h = fract(sin(dot(c, vec3(12.9898, 78.233, 37.719))) * 43758.5453);\n" +
+        "   vec3 warm = mix(vec3(1.0, 0.70, 0.36), vec3(0.62, 0.80, 1.0), step(0.88, h));\n" +
+        "   totalEmissiveRadiance += uNight * step(0.52, h) * warm * (0.16 + 0.34 * h);\n" +
+        "  } else if (vGlow > 0.5) {\n" +                                                     // signs, lanterns, LED outlines
+        "   totalEmissiveRadiance += uNight * (vColor.rgb * 1.25 + 0.05);\n  }\n }");
+    };
+    return m;
+  }
+  var matCity = cityMaterial(null, 0.03), matLandmark = cityMaterial(null, 0.15), matGround = cityMaterial({ roughness: 1 }), matWater = cityMaterial({ roughness: 0.25, metalness: 0.1 });
+  var stageMat = {}, stageHex = {};
+
+  // ---- data decoding: file coordinates are x east, y north, z up; three.js wants y up
+  function lin(c) { return Math.pow(c / 255, 2.2); }
+  function geometry(m, chunks) {
+    var pos = new Uint16Array(chunks[m.pos[0]], m.pos[1], m.pos[2]);
+    var col = new Uint8Array(chunks[m.col[0]], m.col[1], m.col[2]);
+    var idx = m.i32 ? new Uint32Array(chunks[m.idx[0]], m.idx[1], m.idx[2]) : new Uint16Array(chunks[m.idx[0]], m.idx[1], m.idx[2]);
+    var n = m.nv, P = new Float32Array(n * 3), C = new Float32Array(n * 3), G = new Float32Array(n);
+    var sx = m.span[0] / 65535, sy = m.span[1] / 65535, sz = m.span[2] / 65535;
+    for (var i = 0; i < n; i++) {
+      P[i * 3] = m.lo[0] + pos[i * 3] * sx;
+      P[i * 3 + 1] = m.lo[2] + pos[i * 3 + 2] * sz;
+      P[i * 3 + 2] = -(m.lo[1] + pos[i * 3 + 1] * sy);
+      C[i * 3] = lin(col[i * 4]); C[i * 3 + 1] = lin(col[i * 4 + 1]); C[i * 3 + 2] = lin(col[i * 4 + 2]);
+      G[i] = col[i * 4 + 3] / 255;
+    }
+    var g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(P, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(C, 3));
+    g.setAttribute("glow", new THREE.BufferAttribute(G, 1));
+    g.setIndex(new THREE.BufferAttribute(idx.slice ? idx.slice() : idx, 1));
+    g.computeBoundingSphere(); g.computeBoundingBox();
+    return g;
+  }
+  function v3(a) { return new THREE.Vector3(a[0], a[2], -a[1]); }
+
+  var buildings = [], movers = [], labels = [], visible = { strong: true, base: true, draft: true }, byMethod = false, selected = null, selMat = null;
+
+  function load() {
+    fetch("scene.json").then(function (r) { if (!r.ok) throw new Error("scene.json " + r.status); return r.json(); }).then(function (sc) {
+      var jobs = [];
+      for (var i = 0; i < sc.chunks; i++) jobs.push(fetch("scene-" + i + ".bin").then(function (r) { if (!r.ok) throw new Error("geometry " + r.status); return r.arrayBuffer(); }));
+      return Promise.all(jobs).then(function (chunks) { build(sc, chunks); });
+    }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
+  }
+
+  function build(sc, chunks) {
+    scene.add(new THREE.Mesh(geometry(sc.terrain, chunks), matGround));
+    scene.add(new THREE.Mesh(geometry(sc.water, chunks), matWater));
+    scene.add(new THREE.Mesh(geometry(sc.roads, chunks), matGround));
+    var counts = { strong: 0, base: 0, draft: 0 };
+    sc.buildings.forEach(function (b) {
+      counts[b.stage]++;
+      var group = new THREE.Group(); group.userData.b = b; b.group = group; b.meshes = [];
+      b.mat = b.stage === "strong" ? matLandmark : matCity;
+      if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
+      (b.moving || []).forEach(function (j) {
+        var o = v3(j.origin), pivot = new THREE.Group(); pivot.position.copy(o);
+        var m = new THREE.Mesh(geometry(j.mesh, chunks), b.mat); m.position.copy(o).multiplyScalar(-1); m.userData.b = b;
+        pivot.add(m); group.add(pivot); b.meshes.push(m);
+        var ax = new THREE.Vector3(j.axis[0], j.axis[2], -j.axis[1]).normalize();
+        var lo = j.lo == null ? 0 : j.lo, hi = j.hi == null ? Math.PI * 2 : j.hi;
+        movers.push({ pivot: pivot, origin: o, axis: ax, kind: j.kind, lo: lo, hi: hi, phase: movers.length * 2.4,
+          period: j.kind === "cruise" ? Math.max(40, Math.abs(hi - lo) / 5) : j.kind === "prismatic" ? Math.max(12, Math.abs(hi - lo) / 9) : 7 });
+      });
+      scene.add(group); buildings.push(b);
+    });
+    ["strong", "base", "draft"].forEach(function (k) { $("n-" + k).textContent = counts[k].toLocaleString("zh-CN"); });
+    $("tot").textContent = sc.buildings.length.toLocaleString("zh-CN") + " 段程序 · " + (sc.tris / 1e4).toFixed(0) + " 万三角面";
+    // name tags for the tallest agent-built landmarks
+    var lm = sc.buildings.filter(function (b) { return b.stage === "strong" && (b.zh || b.name); }).sort(function (a, b) { return b.h - a.h; }).slice(0, 22);
+    lm.forEach(function (b) {
+      var el = document.createElement("div"); el.className = "tag"; el.textContent = (b.zh || b.name).replace(/^.*暨/, "").replace(/（.*）/, "").replace(/ [A-Za-z].*$/, "");
+      $("tags").appendChild(el); labels.push({ el: el, p: new THREE.Vector3(b.o[0], b.o[2] + b.h + 14, -b.o[1]), b: b });
+    });
+    status.hidden = true;
+    applyTheme(); fly(Q.shot && VIEWS[Q.shot] ? Q.shot : "confluence", true);
+    if (Q.shot) { renderer.render(scene, camera); document.title = "ready"; }
+  }
+
+  // ---- theme: light = hazy day, dark = night with lit windows
+  function isDark() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark") return true; if (t === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function css(name) { return getComputedStyle(stage).getPropertyValue(name).trim(); }
+  var timeOfDay = null;                 // null = follow the theme; "day" | "night" once chosen
+  function applyTheme() {
+    var d = timeOfDay ? timeOfDay === "night" : isDark();
+    $("t-day").setAttribute("aria-pressed", String(!d)); $("t-night").setAttribute("aria-pressed", String(d));
+    stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
+    matWater.color.set(d ? 0x2b3550 : 0xffffff); matGround.color.set(d ? 0x7c86a6 : 0xffffff);
+    scene.background = d ? SKY.night : SKY.day;
+    scene.fog = new THREE.Fog(d ? 0x151a34 : 0xd3d9d8, d ? 1200 : 1800, d ? 11000 : 14000);
+    renderer.toneMappingExposure = d ? 1.15 : 0.92;
+    hemi.intensity = d ? 0.17 : 0.95; hemi.color.set(d ? 0x5a6a9a : 0xf4f6f6); hemi.groundColor.set(d ? 0x151a2a : 0x8a8478);
+    sun.intensity = d ? 0.10 : 0.95; sun.color.set(d ? 0x8fa4ff : 0xfff3df); fill.intensity = d ? 0.05 : 0.22;
+    night.value = d ? 1 : 0;
+    ["strong", "base", "draft"].forEach(function (k) {
+      stageHex[k] = css("--" + k);
+      if (!stageMat[k]) stageMat[k] = new THREE.MeshStandardMaterial({ flatShading: true, roughness: 0.85, side: THREE.DoubleSide });
+      stageMat[k].color.set(stageHex[k]); stageMat[k].emissive.set(d ? stageHex[k] : "#000000"); stageMat[k].emissiveIntensity = d ? 0.35 : 0;
+    });
+    if (selMat) selMat.emissive.set(css("--accent"));
+  }
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", applyTheme) : mq.addListener(applyTheme)); }
+
+  function paint() {
+    buildings.forEach(function (b) {
+      b.group.visible = visible[b.stage];
+      var mat = b === selected ? selMat : (byMethod ? stageMat[b.stage] : b.mat);
+      b.meshes.forEach(function (m) { m.material = mat; });
+    });
+  }
+
+  // ---- viewpoints (file coordinates: metres east, north, elevation)
+  var VIEWS = {
+    confluence: { eye: [1750, 2350, 560], at: [330, 620, 300] },
+    jiefangbei: { eye: [-300, -640, 560], at: [-520, -60, 330] },
+    hongyadong: { eye: [-560, 980, 255], at: [-350, 440, 215] },
+    jiangbeizui: { eye: [250, 620, 330], at: [-420, 1420, 215] },
+    nanbin: { eye: [-380, -820, 360], at: [330, -1650, 240] },
+    chaotianmen: { eye: [1150, 2250, 330], at: [-210, 3020, 235] },
+    cableway: { eye: [1250, -1050, 330], at: [520, -280, 250] },
+    hall: { eye: [-2380, -150, 370], at: [-2790, 370, 250] },
+    over: { eye: [900, -5200, 3600], at: [-100, 500, 200] }
+  };
+  var flight = null;
+  function fly(name, instant) {
+    var v = VIEWS[name]; if (!v) return;
+    var e = v3(v.eye), a = v3(v.at);
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (instant || reduce) { camera.position.copy(e); controls.target.copy(a); controls.update(); return; }
+    flight = { e0: camera.position.clone(), a0: controls.target.clone(), e1: e, a1: a, t: 0 };
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".view"), function (b) { b.addEventListener("click", function () { fly(b.getAttribute("data-view")); }); });
+
+  // ---- legend filters and colour mode
+  ["strong", "base", "draft"].forEach(function (k) {
+    $("f-" + k).addEventListener("click", function () { visible[k] = !visible[k]; this.setAttribute("aria-pressed", String(visible[k])); paint(); });
+  });
+  $("t-day").addEventListener("click", function () { timeOfDay = "day"; applyTheme(); });
+  $("t-night").addEventListener("click", function () { timeOfDay = "night"; applyTheme(); });
+  $("mode").addEventListener("click", function () { byMethod = !byMethod; this.setAttribute("aria-pressed", String(byMethod)); this.textContent = byMethod ? "显示真实颜色" : "按建造方式着色"; paint(); });
+
+  // ---- picking
+  var ray = new THREE.Raycaster(), down = null;
+  canvas.addEventListener("pointerdown", function (e) { down = [e.clientX, e.clientY]; });
+  canvas.addEventListener("pointerup", function (e) {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    var r = canvas.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+    var targets = []; buildings.forEach(function (b) { if (b.group.visible) b.meshes.forEach(function (m) { targets.push(m); }); });
+    var hit = ray.intersectObjects(targets, false)[0];
+    select(hit ? hit.object.userData.b : null);
+  });
+  $("close").addEventListener("click", function () { select(null); });
+
+  var STAGE = { strong: "地标 · 智能体逐栋建造", base: "街区 · 由技能库建造", draft: "仅草图体量" };
+  var ARCH = { office_tower: "写字楼", residential_tower: "住宅塔楼", slab_block: "板式住宅", hotel_tower: "酒店", mall_podium: "商场裙楼", midrise_commercial: "多层商业", tenement: "老式住宅楼", lowrise_shop: "低层商铺", heritage_western: "近代西式建筑", heritage_chinese: "传统中式建筑", temple: "寺庙", civic: "公共建筑", school: "学校", hospital: "医院", transport: "交通设施", industrial: "工业建筑", pavilion_small: "亭台小品", generic: "一般建筑" };
+  var CONF = { high: "高", medium: "中", low: "低" };
+  var SRC = { "tag:height": "地图上的高度标注", "tag:levels": "地图上的层数标注", "default": "按占地面积估计", "revised": "由智能体修订" };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function select(b) {
+    selected = b;
+    if (!selMat) { selMat = cityMaterial(); selMat.emissive.set(css("--accent")); selMat.emissiveIntensity = 0.32; }
+    paint();
+    var card = $("card");
+    if (!b) { card.hidden = true; return; }
+    var zh = b.zh && b.zh !== b.name ? b.zh : null;
+    var h = '<div class="stage-tag"><span class="sw" style="background:var(--' + b.stage + ')"></span>' + STAGE[b.stage] + "</div>";
+    h += "<h2>" + esc(zh || b.name || "未命名建筑") + "</h2>";
+    h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(ARCH[b.arch] || b.arch) : "") + "</p>";
+    h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.structure ? "跨度段" : "层数") + "</dt><dd>" + b.lv + "</dd></div><div><dt>地面高程</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
+      "<div><dt>部件</dt><dd>" + b.parts + "</dd></div><div><dt>三角面</dt><dd>" + b.tris.toLocaleString("zh-CN") + "</dd></div><div><dt>活动关节</dt><dd>" + (b.moving ? b.moving.length : 0) + "</dd></div></dl>";
+    if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
+    if (b.skills && b.skills.length) { h += "<h3>程序里的函数</h3><div class=\"chips\">" + b.skills.map(function (s) { return "<code>" + esc(s) + "</code>"; }).join("") + "</div>"; }
+    h += '<p class="note">高度来源：' + b.src.map(function (s) { return SRC[s] || s; }).join("、") + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + "地图编号 " + esc(b.id) + "。</p>";
+    $("card-body").innerHTML = h; card.hidden = false; card.scrollTop = 0;
+  }
+
+  // ---- frame loop
+  function resize() {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+  var Q = {}; (location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) { var p = kv.split("="); if (p[0]) Q[p[0]] = decodeURIComponent(p[1] || ""); });
+  var T0 = Q.t != null ? parseFloat(Q.t) : null;          // freeze moving parts at a given time (for still renders)
+  if (Q.time) timeOfDay = Q.time === "night" ? "night" : "day";
+  if (Q.shot) { document.querySelectorAll(".overlay, #card, #tags").forEach(function (e) { e.style.display = "none"; }); }
+  var clock = new THREE.Clock(), q = new THREE.Quaternion(), tmp = new THREE.Vector3();
+  function frame() {
+    requestAnimationFrame(frame);
+    var dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
+    if (flight) {
+      flight.t = Math.min(1, flight.t + dt / 1.6);
+      var k = flight.t < 0.5 ? 4 * flight.t * flight.t * flight.t : 1 - Math.pow(-2 * flight.t + 2, 3) / 2;
+      camera.position.lerpVectors(flight.e0, flight.e1, k); controls.target.lerpVectors(flight.a0, flight.a1, k);
+      if (flight.t >= 1) flight = null;
+    }
+    for (var i = 0; i < movers.length; i++) {
+      var m = movers[i], ph = ((T0 == null ? t : T0) / m.period) * Math.PI * 2 + m.phase, s = m.lo + (m.hi - m.lo) * (0.5 - 0.5 * Math.cos(ph));
+      if (m.kind === "cruise") {                       // sail out, turn round where the ship is slowest, sail back
+        m.pivot.position.copy(m.origin).addScaledVector(m.axis, s);
+        var back = Math.sin(ph) < 0, k = Math.min(1, Math.abs(Math.sin(ph)) * 6);
+        m.pivot.rotation.y = (back ? Math.PI : 0) + (back ? -1 : 1) * (1 - k) * Math.PI / 2;
+      } else if (m.kind === "prismatic") m.pivot.position.copy(m.origin).addScaledVector(m.axis, s);
+      else m.pivot.quaternion.setFromAxisAngle(m.axis, m.kind === "continuous" ? t * 0.6 : s);
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    var w = stage.clientWidth, h = stage.clientHeight;
+    var placed = [];
+    for (var j = 0; j < labels.length; j++) {          // tallest first; a label that would cover another is dropped
+      var L = labels[j]; tmp.copy(L.p).project(camera);
+      var show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && camera.position.distanceTo(L.p) < 4200;
+      if (show) {
+        var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);
+        if (lx - lw / 2 < 8 || lx + lw / 2 > w - 8 || ly < 30) show = false;
+        for (var k = 0; show && k < placed.length; k++) if (Math.abs(placed[k][0] - lx) < (placed[k][2] + lw) / 2 + 6 && Math.abs(placed[k][1] - ly) < 24) show = false;
+        if (show) { placed.push([lx, ly, lw]); L.el.style.left = lx.toFixed(1) + "px"; L.el.style.top = ly.toFixed(1) + "px"; }
+      }
+      L.el.hidden = !show;
+    }
+  }
+  resize(); applyTheme(); fly("confluence", true); frame(); load();
+})();
+</script>

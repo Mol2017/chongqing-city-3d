@@ -1,0 +1,27 @@
+{
+ "sources": [
+  "https://en.wikipedia.org/wiki/Chongqing_Grand_Theatre (64 m, gmp, opened 2009, 'mix between a space center and a sailing ship')",
+  "https://govt.chinadaily.com.cn/s/201911/20/WS5dd4eb0f498e7df3800ef865/chongqing-grand-theatre.html (7 floors above ground, 2 below, total height 64 m, grand theatre 1,830 seats, medium theatre 930 seats, pale green glass skin)",
+  "https://www.maigoo.com/citiao/181695.html (roof peak about 64.06 m, about 220 m east-west and 110 m north-south, jade-toned double-skin glass facade and glass roof, described as 11 angular blocks)",
+  "https://www.gmp.de/en/news/44/publications/5147/gmp-focus-the-chongqing-grand-theater-in-china (shell of frosted glass panels, complexly angled surfaces, on a headland)",
+  "web search summary of the gmp project text on world-architects.com / german-architects.com (stone plinth platform carries the glass sculpture; the two halls lie on the long axis like a keel, foyers at bow and stern) - the pages themselves returned 403, only the search summary was read",
+  "OpenStreetMap way 486221629 (stepped outline 242 m x 99 m, building:levels 7, height tag 25)",
+  "model knowledge (horizontal layering of the glass strips, parallel shards of different height, overhanging prows)"
+ ],
+ "facts": [
+  "建筑总高约64米（屋面最高点64.06米），地上7层、地下2层；地图上的25米标注偏低，已改为64米",
+  "德国gmp事务所设计，2009年建成；东西长约220米、南北宽约110米（地图轮廓量得242米×99米）",
+  "外形是一组棱角分明的玻璃晶体，被比作“时空飞船”或帆船；资料称立面和屋面由11个带棱角的体块组成，模型按地图轮廓的台阶把它切成11条平行的玻璃板块",
+  "外皮是浅绿色（翡翠色）磨砂玻璃的双层幕墙，屋面同样是玻璃；模型用水平条带表现玻璃条的层叠（条带间距是我的估计）",
+  "玻璃体坐落在石材基座平台上",
+  "大剧场约1830座、中剧场930座，两个厅沿长轴一前一后布置，门厅在船头和船尾两端；因此模型把两座舞台塔放在中部（最高64米），向两端降低",
+  "未能核实：哪一端是大剧场、各板块的确切高度和倾角、基座高度（模型取7米）、两端出挑的尺寸；这些是按照片印象做的合理推测"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 64,
+  "storeys": 7,
+  "has_parts": ["plinth", "shard_glass", "shard_strips", "shard_joints", "foyer_glass", "stairs_west", "stairs_east", "door_west_l", "door_east_l"],
+  "has_joints": ["door_west_l_hinge", "door_west_r_hinge", "door_east_l_hinge", "door_east_r_hinge"]
+ }
+}

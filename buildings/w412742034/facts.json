@@ -1,0 +1,18 @@
+{
+ "sources": [
+  "https://fangjia.fang.com/cq/process/3110121514.htm 检索摘要（皇冠国际：公寓兼写字楼，位于南岸区南滨路中段，喜来登酒店旁）",
+  "携程酒店页面检索摘要（重庆南滨路皇冠国际江景亚朵酒店位于皇冠国际1幢6、8–18层；全季酒店位于皇冠国际B塔5楼；地址南滨路69号）",
+  "OpenStreetMap way 412742034 及两个 building:part（building=commercial；东西两座约37×24米和37×21米的板式塔楼，中间为约37×34米的连接体），data/district.json（南滨路和长江在北侧）",
+  "模型知识：对这组建筑的外观没有可靠印象"
+ ],
+ "facts": [
+  "皇冠国际位于南岸区南滨路（69号），紧邻喜来登酒店西侧，为公寓兼写字楼，楼内有亚朵、全季等酒店（1幢6、8–18层；B塔5楼）",
+  "地图上为东西两座板式塔楼（各约37米长、21–24米宽）加中间的连接裙楼，长边大致南北向，北侧朝南滨路和长江",
+  "楼高和层数没有查到：草图默认的三个高度（91.3 / 47.9 / 29.3米）均为猜测，已改为两座塔楼各31层约102米、裙楼5层22.5米——同样是估计（仅知1幢至少18层），两塔是否等高未核实",
+  "立面按普通高层公寓/写字楼处理：浅米色墙面、竖向壁柱、蓝灰色玻璃窗和朝江一面的通高玻璃带；屋顶做了与“皇冠”名称呼应的格栅冠架，这是推测性的造型，不是查证过的事实"
+ ],
+ "confidence": "low",
+ "declared": {"height_m": 110.0, "storeys": 31,
+  "has_parts": ["tower_e_wall", "tower_w_wall", "tower_e_windows", "tower_e_piers", "tower_e_glass_strip", "tower_e_crown", "tower_w_crown", "podium_wall", "podium_glass", "sign_name", "door_main_left"],
+  "has_joints": ["door_main_left_hinge", "door_main_right_hinge"]}
+}

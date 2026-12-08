@@ -1,0 +1,28 @@
+{
+ "id": "r11821437",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 4284,
+  "parts": 45,
+  "joints": 0,
+  "height_m": 75.0,
+  "spec_height_m": 72.0,
+  "storeys": 24,
+  "footprint_iou": 0.806,
+  "bounds": [
+   [
+    -23.54,
+    -21.96,
+    0.0
+   ],
+   [
+    21.6,
+    22.57,
+    75.0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "sources": [
+  "OpenStreetMap way 1133763615 (name 成大·锦嘉国际大厦, building=commercial, height 198; no levels tag; outline about 59 m x 45 m with a central recess on each short side)",
+  "three web searches (Chinese and English names) returned nothing about this building: no height, storey count, completion year or description could be confirmed",
+  "assumption: office tower with floors of about 4.3 m, which gives 46 storeys for 198 m"
+ ],
+ "facts": [
+  "成大·锦嘉国际大厦：除地图外没有查到任何资料，高度、层数、建成年份和外观都未能核实",
+  "高度沿用地图标注的198米（未经第二来源证实）",
+  "地图没有层数标注；规格里原来的60层是按3.3米层高推算的默认值，现按办公楼约4.3米层高改为46层（假设）",
+  "地图轮廓约59米×45米，两个短边中部各有一处凹口，面积约2600平方米，比一般塔楼标准层大，所以模型把它拆成4层裙房加内收2.5米的塔身",
+  "外观是合理推测而非事实：竖向石材壁柱加深色玻璃的格网立面，两个短边的凹口做通高玻璃槽，顶部两次退台收成带竖向格栅的塔冠"
+ ],
+ "confidence": "low",
+ "declared": {
+  "height_m": 198,
+  "storeys": 46,
+  "has_parts": ["podium_wall", "tower_wall", "tower_piers", "tower_windows", "recess_glass", "upper_wall", "crown_glass", "crown_fins", "canopy_main", "door_main_l", "door_main_r"],
+  "has_joints": ["door_main_l_hinge", "door_main_r_hinge"]
+ }
+}

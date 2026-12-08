@@ -1,0 +1,88 @@
+<robot name="w1133763612">
+  <link name="podium_wall">
+    <visual>
+      <geometry><mesh filename="meshes/podium_wall.obj"/></geometry>
+      <material name="podium_wall_mat"><color rgba="0.655 0.663 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.184 0.290 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_glass.obj"/></geometry>
+      <material name="tower_glass_mat"><color rgba="0.333 0.471 0.604 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/tower_spandrels.obj"/></geometry>
+      <material name="tower_spandrels_mat"><color rgba="0.725 0.776 0.816 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_refuge_bands">
+    <visual>
+      <geometry><mesh filename="meshes/tower_refuge_bands.obj"/></geometry>
+      <material name="tower_refuge_bands_mat"><color rgba="0.184 0.239 0.290 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_fins.obj"/></geometry>
+      <material name="tower_fins_mat"><color rgba="0.859 0.886 0.906 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glass.obj"/></geometry>
+      <material name="crown_glass_mat"><color rgba="0.420 0.561 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_fins">
+    <visual>
+      <geometry><mesh filename="meshes/crown_fins.obj"/></geometry>
+      <material name="crown_fins_mat"><color rgba="0.859 0.886 0.906 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_cap">
+    <visual>
+      <geometry><mesh filename="meshes/crown_cap.obj"/></geometry>
+      <material name="crown_cap_mat"><color rgba="0.859 0.886 0.906 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_main">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_main.obj"/></geometry>
+      <material name="canopy_main_mat"><color rgba="0.851 0.863 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="canopy_posts">
+    <visual>
+      <geometry><mesh filename="meshes/canopy_posts.obj"/></geometry>
+      <material name="canopy_posts_mat"><color rgba="0.851 0.863 0.867 1"/></material>
+    </visual>
+  </link>
+  <link name="door_revolving">
+    <visual>
+      <geometry><mesh filename="meshes/door_revolving.obj"/></geometry>
+      <material name="door_revolving_mat"><color rgba="0.227 0.353 0.439 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_glass" type="fixed"><parent link="podium_wall"/><child link="podium_glass"/></joint>
+  <joint name="fix_tower_glass" type="fixed"><parent link="podium_wall"/><child link="tower_glass"/></joint>
+  <joint name="fix_tower_spandrels" type="fixed"><parent link="podium_wall"/><child link="tower_spandrels"/></joint>
+  <joint name="fix_tower_refuge_bands" type="fixed"><parent link="podium_wall"/><child link="tower_refuge_bands"/></joint>
+  <joint name="fix_tower_fins" type="fixed"><parent link="podium_wall"/><child link="tower_fins"/></joint>
+  <joint name="fix_crown_glass" type="fixed"><parent link="podium_wall"/><child link="crown_glass"/></joint>
+  <joint name="fix_crown_fins" type="fixed"><parent link="podium_wall"/><child link="crown_fins"/></joint>
+  <joint name="fix_crown_cap" type="fixed"><parent link="podium_wall"/><child link="crown_cap"/></joint>
+  <joint name="fix_canopy_main" type="fixed"><parent link="podium_wall"/><child link="canopy_main"/></joint>
+  <joint name="fix_canopy_posts" type="fixed"><parent link="podium_wall"/><child link="canopy_posts"/></joint>
+  <joint name="door_revolving_spin" type="continuous">
+    <parent link="podium_wall"/><child link="door_revolving"/>
+    <origin xyz="0.14444359601709036 -24.924999817890924 0.0"/><axis xyz="0.0 0.0 1.0"/>
+  </joint>
+</robot>

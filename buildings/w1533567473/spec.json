@@ -1,0 +1,87 @@
+{
+ "id": "w1533567473",
+ "name": null,
+ "name_zh": null,
+ "tier": "base",
+ "osm": [
+  {
+   "id": "w1533567473",
+   "tags": {
+    "building": "roof",
+    "layer": "1"
+   }
+  }
+ ],
+ "site": {
+  "footprint": {
+   "outer": [
+    [
+     4.31,
+     0.85
+    ],
+    [
+     3.02,
+     3.16
+    ],
+    [
+     -4.3,
+     -0.84
+    ],
+    [
+     -3.01,
+     -3.16
+    ]
+   ],
+   "inners": []
+  },
+  "origin": [
+   -967.91,
+   -209.08
+  ],
+  "ground_z": 282.79,
+  "terrain_range": [
+   282.8,
+   283.1
+  ],
+  "area_m2": 22.1
+ },
+ "massing": [
+  {
+   "name": "main",
+   "kind": "mass",
+   "certain": false,
+   "height_source": "revised",
+   "polygon": {
+    "outer": [
+     [
+      4.31,
+      0.85
+     ],
+     [
+      3.02,
+      3.16
+     ],
+     [
+      -4.3,
+      -0.84
+     ],
+     [
+      -3.01,
+      -3.16
+     ]
+    ],
+    "inners": []
+   },
+   "base": 0.0,
+   "top": 4.0,
+   "storeys": [
+    {
+     "name": "L1",
+     "z0": 0.0,
+     "z1": 4.0
+    }
+   ],
+   "revision": "规则R1：building=roof 是开敞雨棚，按1层、不超过4.5米"
+  }
+ ]
+}
