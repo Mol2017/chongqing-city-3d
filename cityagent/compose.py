@@ -16,7 +16,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, lighting, sdk, waterfront
+from . import bank_infill, chaotianmen, lighting, sdk, theatre, waterfront
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .stamp import freestanding, recipe_seed
@@ -121,6 +121,12 @@ def terrain_mesh(g: Ground, footprints, ground_lights):
     col = green * (1 - urban[..., None]) + paved * urban[..., None]
     wbank = np.clip(1 - (h - 1.0) / 9.0, 0, 1)[..., None] * (1 - 0.6 * urban[..., None])
     col = col * (1 - wbank) + bank * wbank
+    from shapely import contains_xy
+    park = contains_xy(theatre.site_polygons()["park"], X, Y) & (h > .5)
+    leaf = np.array([.385,.455,.322]) + noise[...,None]*.07
+    gravel = np.array([.57,.55,.44]) + noise[...,None]*.04
+    cover = np.clip((h-3)/9,0,1)[...,None]
+    col = np.where(park[...,None], leaf*cover+gravel*(1-cover), col)
     col = np.where((h < 0)[..., None], bed, col)
     col = col * (1 - 0.25 * np.clip(slope, 0, 1))[..., None]
     V = np.column_stack([X.ravel(), Y.ravel(), g.Z.ravel()])
@@ -230,7 +236,7 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights):
     bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
     parts = []
     for w in ways:
-        if w["id"] in chaotianmen.PIERS or w["id"] == chaotianmen.SERVICE_LANE:
+        if w["id"] in chaotianmen.PIERS or w["id"] in (chaotianmen.SERVICE_LANE, theatre.GANGWAY):
             continue
         if built is not None and w["kind"] in ("road", "rail") and (w["bridge"] or w["kind"] == "rail"):
             mid = LineString(w["pts"]).interpolate(0.5, normalized=True)
@@ -247,6 +253,8 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights):
         else:
             continue
         clipped = LineString(w["pts"]).intersection(bounds)
+        if w["id"] in theatre.REPLACED:
+            clipped = clipped.difference(theatre.WINDOW)
         lines = clipped.geoms if hasattr(clipped, "geoms") else [clipped]
         for line in lines:
             if line.geom_type != "LineString" or line.length < 4:
@@ -432,18 +440,24 @@ def main():
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
     quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza)
     quay = pack_mesh(store, *weld(quay_parts))
+    obstacle_index = STRtree(obstacles)
+    grounds_parts, stats["theatre"], ground_lights, site_signs, theatre_lights = theatre.build(g, district, obstacle_index)
+    for building in blds:
+        if building["id"] in theatre_lights:
+            building["lamps"] = theatre_lights[building["id"]]
+    grounds = pack_mesh(store, *weld(grounds_parts))
     V, F, C = water_mesh(g)
     water = pack_mesh(store, V, F, C)
     from shapely.ops import unary_union
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
-    ground_lights = []
     V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None,
-                             STRtree(obstacles), road_stats, ground_lights)
+                             obstacle_index, road_stats, ground_lights)
     stats["waterfront"] = road_stats
     roads = pack_mesh(store, V, F, C, G)
     terrain = pack_mesh(store, *terrain_mesh(g, cents, ground_lights))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
+             "theatreGrounds": grounds, "theatreSigns": site_signs,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))

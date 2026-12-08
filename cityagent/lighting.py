@@ -5,6 +5,9 @@ surfaces in viewer/lighting.js; the per-part daylight colour stays independent.
 """
 GREY_BRICK = 124
 OCHRE_BRICK = 126
+WEATHERED_STONE = 128
+THEATRE_STONE = 132
+THEATRE_RIB = 160
 AMBER_WASH = 130
 STONE_GRAZE = 134
 AMBER_EDGE = 138
@@ -66,8 +69,14 @@ LANDMARKS = {
         (("gallery_posts", "gallery_slabs", "gallery_rails", "stilts"), AMBER_WASH),
         (("lit_windows",), CEREMONIAL_WINDOW),
     ),
+    "w1271204042": (
+        (("arch_stones", "jamb_stones", "gate_tablet", "face_ashlar", "wall_core", "stone_cap"), WEATHERED_STONE),
+    ),
     "w486221629": (
-        (("shard_glass", "shard_strips"), JADE_GLASS), (("shard_ribs",), ICE_EDGE),
+        (("stairs_west_lights", "stairs_east_lights"), FIXTURE),
+        (("plinth_slot",), WINDOW),
+        (("plinth", "stairs_west", "stairs_east"), THEATRE_STONE),
+        (("shard_glass", "shard_strips"), JADE_GLASS), (("shard_ribs",), THEATRE_RIB),
         (("foyer_glass",), SHOP_WINDOW),
     ),
     "w412742035": (

@@ -1,5 +1,7 @@
 {
  "sources": [
+  "https://www.gmp.de/en/projects/472/chongqing-grand-theater",
+  "https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202204/t20220422_10646559.html",
   "https://en.wikipedia.org/wiki/Chongqing_Grand_Theatre (64 m, gmp, opened 2009, 'mix between a space center and a sailing ship')",
   "https://govt.chinadaily.com.cn/s/201911/20/WS5dd4eb0f498e7df3800ef865/chongqing-grand-theatre.html (7 floors above ground, 2 below, total height 64 m, grand theatre 1,830 seats, medium theatre 930 seats, pale green glass skin)",
   "https://www.maigoo.com/citiao/181695.html (roof peak about 64.06 m, about 220 m east-west and 110 m north-south, jade-toned double-skin glass facade and glass roof, described as 11 angular blocks)",
@@ -11,6 +13,7 @@
  "facts": [
   "建筑总高约64米（屋面最高点64.06米），地上7层、地下2层；地图上的25米标注偏低，已改为64米",
   "德国gmp事务所设计，2009年建成；东西长约220米、南北宽约110米（地图轮廓量得242米×99米）",
+  "两端门厅与石材广场相接，广场使用 OpenStreetMap 步行区关系 12969832 的轮廓。为让两端入口接通同一平台，场地按203.5米标高整平，此为地形估算值。",
   "外形是一组棱角分明的玻璃晶体，被比作“时空飞船”或帆船；资料称立面和屋面由11个带棱角的体块组成，模型按地图轮廓的台阶把它切成11条平行的玻璃板块",
   "外皮是浅绿色（翡翠色）磨砂玻璃的双层幕墙，屋面同样是玻璃；模型用水平条带表现玻璃条的层叠（条带间距是我的估计）",
   "玻璃体坐落在石材基座平台上",
@@ -21,7 +24,22 @@
  "declared": {
   "height_m": 64,
   "storeys": 7,
-  "has_parts": ["plinth", "shard_glass", "shard_strips", "shard_joints", "foyer_glass", "stairs_west", "stairs_east", "door_west_l", "door_east_l"],
-  "has_joints": ["door_west_l_hinge", "door_west_r_hinge", "door_east_l_hinge", "door_east_r_hinge"]
+  "has_parts": [
+   "plinth",
+   "shard_glass",
+   "shard_strips",
+   "shard_joints",
+   "foyer_glass",
+   "stairs_west",
+   "stairs_east",
+   "door_west_l",
+   "door_east_l"
+  ],
+  "has_joints": [
+   "door_west_l_hinge",
+   "door_west_r_hinge",
+   "door_east_l_hinge",
+   "door_east_r_hinge"
+  ]
  }
 }

@@ -1,0 +1,26 @@
+{
+ "sources": [
+  "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202403/t20240320_13050677.html",
+  "https://www.weather.com.cn/chongqing/qxfwcp/ztzxtqyb/03/3452054.shtml",
+  "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/202401/t20240123_12851622.html",
+  "https://www.openstreetmap.org/way/1271204042"
+ ],
+ "facts": [
+  "保定门在重庆大剧院下方，是江北城保存下来的清代石砌拱券城门。",
+  "门洞采用报道的净宽2.5米、净高3.85米，券洞进深按近4米建模。",
+  "模型重建地图记录的约59米墙段。门洞定在城墙与现有石梯的交点，墙顶起伏、逐块石材和树木布置根据照片与地形估算。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 6.25,
+  "storeys": 1,
+  "has_parts": [
+   "wall_core",
+   "arch_stones",
+   "face_ashlar",
+   "stone_cap",
+   "gate_paving"
+  ],
+  "has_joints": []
+ }
+}

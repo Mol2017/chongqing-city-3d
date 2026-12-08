@@ -36,7 +36,14 @@ def _archetype(use, height):
 
 
 def specs():
+    # Preserve the source extract while respecting the newer mapped open-air parking area.
+    parking = Polygon(json.loads((DATA / "theatre_grounds.json").read_text())["features"]["parking"]["outer"])
+    near_parking = parking.envelope.buffer(50)
     for row in json.loads(CACHE.read_text())["buildings"]:
+        if near_parking.covers(Point(row["origin"])):
+            footprint = affinity.translate(Polygon(row["footprint"]["outer"], row["footprint"]["inners"]), *row["origin"])
+            if footprint.intersection(parking).area > .7 * footprint.area:
+                continue
         h = row["height"]
         archetype = _archetype(row["use"], h)
         levels = max(1, round(h / (3.1 if row["use"] == "Residential" else 3.8)))

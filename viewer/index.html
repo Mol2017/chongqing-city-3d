@@ -132,6 +132,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="guohua">国华金融中心</option>
         <option value="teresa">德肋撒堂</option>
       </optgroup>
+      <optgroup label="嘉陵江 · 大剧院片区">
+        <option value="grandTheatre">大剧院与江滩</option>
+        <option value="theatrePlaza">剧院东广场</option>
+        <option value="baoding">保定门</option>
+        <option value="theatreLanding">剧院江边浮码头</option>
+      </optgroup>
       <optgroup label="长江 · 南岸">
         <option value="changjiang">长江国际双塔</option>
         <option value="baoen">觉林寺报恩塔</option>
@@ -190,6 +196,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var waterLevel = 0;
   function updateOrbit() {
     var radius = Math.max(1, camera.position.distanceTo(controls.target));
+    updateTheatreFocus(radius);
     var waterAngle = Math.acos(THREE.MathUtils.clamp((waterLevel + 2 - controls.target.y) / radius, -1, 1));
     controls.maxPolarAngle = Math.min(Math.PI * .65, waterAngle);
     controls.update();
@@ -208,6 +215,28 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   scene.add(sun, sun.target);
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
+  var theatreFocus = false;
+  function updateTheatreFocus(radius) {
+    var target = controls.target;
+    var close = radius < 680 && Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
+    var near = close ? Math.min(8,Math.max(.28,radius*.060)) : 8;
+    if (Math.abs(camera.near-near) > Math.max(.015,near*.06)) {
+      camera.near = near; camera.updateProjectionMatrix();
+    }
+    if (close === theatreFocus) return;
+    theatreFocus = close;
+    var extent = close ? 340 : 3900;
+    sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
+    sun.position.copy(sun.target.position).add(new THREE.Vector3(-2300,3500,1550));
+    Object.assign(sun.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent,
+                                    near:close ? 3410 : 5,far:close ? 5530 : 10200});
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = close ? .045 : .30;
+    sun.shadow.bias = close ? -.000045 : -.00022;
+    controls.minDistance = close ? 5 : 40;
+    renderer.shadowMap.needsUpdate = true;
+  }
+
   var night = { value: 0 }, waterTime = { value: 0 };
   scene.add(citySky(night));
   var drawWithBloom = nightBloom(renderer);
@@ -223,6 +252,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
   var matCity = citySurfaceMaterial(night, shadowNormal, false);
   var matGround = citySurfaceMaterial(night, shadowNormal, true);
+  var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
   var stageMat = {}, stageHex = {};
 
   // ---- data decoding: file coordinates are x east, y north, z up; three.js wants y up
@@ -261,6 +291,24 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
   }
 
+  function addSiteSign(sign) {
+    var canvas = document.createElement("canvas"); canvas.width = 512; canvas.height = 384;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#36443f"; ctx.fillRect(0,0,512,384);
+    ctx.fillStyle = "#bfaa7c"; ctx.fillRect(36,53,49,6);
+    ctx.fillStyle = "#e2dfd1"; ctx.font = "500 65px 'Noto Sans CJK SC',sans-serif";
+    ctx.fillText(sign.name,35,174,449);
+    ctx.font = "500 25px 'Arial',sans-serif"; ctx.fillText(sign.en,37,224,445);
+    ctx.fillStyle = "#8e9a8e"; ctx.fillRect(37,288,437,2);
+    var texture = new THREE.CanvasTexture(canvas); texture.encoding = THREE.sRGBEncoding;
+    var mat = new THREE.MeshStandardMaterial({map:texture, roughness:.95, emissive:0xffffff,
+                                               emissiveMap:texture, emissiveIntensity:.10});
+    var plate = new THREE.Mesh(new THREE.PlaneGeometry(1.40,1.05), mat);
+    plate.rotation.y = Math.atan2(sign.front[0],-sign.front[1]);
+    plate.position.copy(v3([sign.xy[0],sign.xy[1],sign.z]));
+    scene.add(plate);
+  }
+
   var tiles = [], selectionMesh = null;
   function build(sc, chunks) {
     waterLevel = sc.water_level;
@@ -269,10 +317,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime));
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matGround);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
-    if (sc.quay) {
-      var quay = new THREE.Mesh(geometry(sc.quay, chunks), matGround);
-      quay.castShadow = true; quay.receiveShadow = true; scene.add(quay);
-    }
+    [[sc.quay,matGround],[sc.theatreGrounds,matTheatre]].forEach(function (layer) {
+      if (!layer[0]) return;
+      var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
+      mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
+    });
+    (sc.theatreSigns || []).forEach(addSiteSign);
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
@@ -327,6 +377,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     $("t-day").setAttribute("aria-pressed", String(!d)); $("t-night").setAttribute("aria-pressed", String(d));
     stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
     matGround.color.set(d ? 0x8897ab : 0xffffff);
+    matTheatre.color.copy(matGround.color);
     scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc8ced0, d ? 180 : 550, d ? 7300 : 10400);
     renderer.toneMappingExposure = d ? 1.02 : 0.91;
     hemi.intensity = d ? 0.108 : 0.88; hemi.color.set(d ? 0x8ca4c3 : 0xf1f4f5); hemi.groundColor.set(d ? 0x46516b : 0x888173);
@@ -355,6 +406,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    grandTheatre: { eye: [105, 919, 204.5], at: [-145, 1256, 209], landmark: "w486221629" },
+    theatrePlaza: { eye: [26, 1332, 208], at: [-80, 1292, 223], landmark: "w486221629" },
+    theatreLanding: { eye: [204, 1034, 178], at: [17, 1216, 193], landmark: "w486221629" },
+    baoding: { eye: [-209.5, 1148.4, 190.1], at: [-214.8, 1173, 193.2], landmark: "w1271204042" },
     guohua: { eye: [-899, 930, 227], at: [-855, 1168, 259], landmark: "guohua_center" },
     teresa: { eye: [-499, 1551, 256], at: [-525, 1618, 254], landmark: "w572053580" },
     changjiang: { eye: [-1495, -1628, 258], at: [-1606, -2044, 287], landmark: "w302764528" },

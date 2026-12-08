@@ -28,7 +28,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures) {
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
   var lights = (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground ? "riverbank-surface" : "building-surface-" + lights.length; };
+  mat.customProgramCacheKey = function () { return ground === "theatre" ? "theatre-stone" : ground ? "riverbank-surface" : "building-surface-" + lights.length; };
   mat.onBeforeCompile = function (shader) {
     shadowNormal(shader);
     shader.uniforms.uNight = night;
@@ -38,11 +38,35 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures) {
       "#include <begin_vertex>\n vModel = transformed; vGlow = glow;" + (ground ? "" : " vParcel = parcel;"));
     var common = "uniform float uNight; varying float vGlow; varying vec3 vModel;\n";
     if (ground) {
+      if (ground === "theatre") {
+        shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
+          #include <color_fragment>
+          // Honed granite slabs and narrow running-bond joints, resolved only at walking distance.
+          vec2 tile = vec2(vModel.x/1.48, vModel.z/.76);
+          vec2 footprint = max(fwidth(tile), vec2(.001));
+          float row = floor(tile.y); tile.x += .5*mod(row,2.);
+          vec2 seam = min(fract(tile),1.-fract(tile));
+          vec2 face = smoothstep(vec2(.006)-footprint*.5,vec2(.006)+footprint*.5,seam);
+          vec3 normalGeo = cross(dFdx(vModel),dFdy(vModel));
+          float horizontal = abs(normalGeo.y)/max(length(normalGeo),.00001);
+          float stone = smoothstep(.31,.45,vColor.r)*smoothstep(.75,.95,horizontal);
+          float resolvable = 1.-smoothstep(.28,1.05,max(footprint.x,footprint.y));
+          vec2 grid = floor(tile);
+          float tone = fract(sin(mod(dot(grid,vec2(13.81,34.19)),6.28318))*2834.1);
+          diffuseColor.rgb *= 1.+stone*resolvable*((tone-.5)*.085-.19*(1.-face.x*face.y));
+          float leaves = smoothstep(.014,.045,vColor.g-vColor.r)*(1.-smoothstep(.18,.32,vColor.r));
+          vec3 leafGrid = floor(vModel*vec3(4.,6.,4.));
+          float leafTone = fract(sin(mod(dot(leafGrid,vec3(17.4,27.7,11.2)),6.28318))*3183.1);
+          float leafSize = max(fwidth(vModel.x),max(fwidth(vModel.y),fwidth(vModel.z)));
+          diffuseColor.rgb *= 1.+leaves*(1.-smoothstep(.12,.8,leafSize))*(leafTone-.53)*.38;`);
+      }
       shader.fragmentShader = common + shader.fragmentShader.replace("#include <emissivemap_fragment>", `
         #include <emissivemap_fragment>
         if (uNight > .5) {
           if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * vec3(2.4,1.45,.62);
-          else totalEmissiveRadiance += vGlow * vec3(.57,.29,.115);
+          else totalEmissiveRadiance += ${ground === "theatre" ?
+            "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
+            "vGlow * vec3(.57,.29,.115)"};
         }`);
       return;
     }
@@ -75,6 +99,12 @@ float pulseIntegral(float x, float a, float b) {
 float aperture(float x, float a, float b, float footprint) {
   float w = max(.006,footprint);
   return (pulseIntegral(x+w*.5,a,b)-pulseIntegral(x-w*.5,a,b))/w;
+}
+
+float fieldNoise(vec2 p) {
+  vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(roomHash(i),roomHash(i+vec2(1.,0.)),f.x),
+             mix(roomHash(i+vec2(0.,1.)),roomHash(i+vec2(1.)),f.x),f.y);
 }
 
 void shadeFacade(inout vec3 diffuse, inout vec3 light) {
@@ -115,6 +145,28 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     float grain = roomHash(vec2(floor(column),floor(course)));
     float resolved = 1.-smoothstep(.38,1.25,texel);
     diffuse *= 1.+resolved*mix(.08,(grain-.56)*.32,brick);
+  }
+  if (code==128.) {
+    vec2 q=vec2(facadeAxis,vModel.y);
+    float patina=.58*fieldNoise(q*vec2(.67,.31))+.27*fieldNoise(q*4.3)+.15*fieldNoise(q*14.);
+    diffuse *= .71+.39*patina;
+    float moss=(1.-smoothstep(.15,.95,story))*(1.-smoothstep(.32,.67,patina));
+    diffuse=mix(diffuse,diffuse*vec3(.65,.84,.57),.65*moss);
+  }
+  if (code==132.) {
+    vec2 q=face>.55 ? vec2(facadeAxis/1.45,vModel.y/.55) : vModel.xz/vec2(1.45,.80);
+    q.x+=.5*mod(floor(q.y),2.);
+    float stone=aperture(q.x,.008,.992,fwidth(q.x))*aperture(q.y,.016,.984,fwidth(q.y));
+    diffuse *= .70+stone*.28+.055*(roomHash(floor(q))-.5);
+  }
+  if (code==162.) {
+    vec2 panel=vec2(facadeAxis/2.45,vModel.y/1.02);
+    float joints=aperture(panel.x,.018,.982,fwidth(panel.x))*aperture(panel.y,.018,.982,fwidth(panel.y));
+    vec2 cell=floor(panel);
+    float glassTone=.7*fieldNoise(cell*.43)+.3*roomHash(cell);
+    float skyAmount=.5+.5*n.y;
+    diffuse *= (.77+.15*glassTone+.11*skyAmount)*(.78+.22*joints);
+    diffuse *= mix(vec3(.82,.97,.99),vec3(.99,1.02,.95),glassTone);
   }
   if (uNight < .5) {
     if (glass || shopfront || code==162. || code==174.) {
@@ -197,9 +249,14 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     light += vec3(.41,.59,.73)*side*(.05+.23*ht*ht);
   } else if (code == 154.) {
     light += vec3(.75,.145,.037) * (.56+.44*pow(.5+.5*cos(facadeAxis*.066),2.));
+  } else if (code == 160.) {
+    light += vec3(.20,.50,.47)*(.24+.54*side)*(.55+.45*face);
   } else if (code == 162.) {
-    float panes = .74+.26*aperture(col,.10,.90,fw);
-    light += panes*vec3(.038,.19,.17)*(.20+.66*side)*(.35+.65*face);
+    float layer=fieldNoise(vec2(facadeAxis*.026,vModel.y*.057));
+    float panes=aperture(facadeAxis/2.45,.035,.965,fwidth(facadeAxis)/2.45);
+    float inner=.23+.65*layer+.22*ht;
+    vec3 jade=mix(vec3(.035,.14,.12),vec3(.10,.27,.24),layer);
+    light += jade*inner*(.27+.66*side)*(.31+.69*face)*(.72+.28*panes);
   } else if (code == 166. || code == 170.) {
     // Narrow upward sweeps across the curved sail leave its shadow side visible.
     float u = vModel.x*.91+vModel.z*.41;

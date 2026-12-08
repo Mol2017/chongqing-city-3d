@@ -23,10 +23,34 @@
       <material name="stairs_west_mat"><color rgba="0.761 0.745 0.698 1"/></material>
     </visual>
   </link>
+  <link name="stairs_west_rails">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_west_rails.obj"/></geometry>
+      <material name="stairs_west_rails_mat"><color rgba="0.482 0.522 0.502 1"/></material>
+    </visual>
+  </link>
+  <link name="stairs_west_lights">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_west_lights.obj"/></geometry>
+      <material name="stairs_west_lights_mat"><color rgba="0.898 0.804 0.616 1"/></material>
+    </visual>
+  </link>
   <link name="stairs_east">
     <visual>
       <geometry><mesh filename="meshes/stairs_east.obj"/></geometry>
       <material name="stairs_east_mat"><color rgba="0.761 0.745 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="stairs_east_rails">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_east_rails.obj"/></geometry>
+      <material name="stairs_east_rails_mat"><color rgba="0.482 0.522 0.502 1"/></material>
+    </visual>
+  </link>
+  <link name="stairs_east_lights">
+    <visual>
+      <geometry><mesh filename="meshes/stairs_east_lights.obj"/></geometry>
+      <material name="stairs_east_lights_mat"><color rgba="0.898 0.804 0.616 1"/></material>
     </visual>
   </link>
   <link name="shard_glass">
@@ -104,7 +128,11 @@
   <joint name="fix_plinth_coping" type="fixed"><parent link="plinth"/><child link="plinth_coping"/></joint>
   <joint name="fix_plinth_slot" type="fixed"><parent link="plinth"/><child link="plinth_slot"/></joint>
   <joint name="fix_stairs_west" type="fixed"><parent link="plinth"/><child link="stairs_west"/></joint>
+  <joint name="fix_stairs_west_rails" type="fixed"><parent link="plinth"/><child link="stairs_west_rails"/></joint>
+  <joint name="fix_stairs_west_lights" type="fixed"><parent link="plinth"/><child link="stairs_west_lights"/></joint>
   <joint name="fix_stairs_east" type="fixed"><parent link="plinth"/><child link="stairs_east"/></joint>
+  <joint name="fix_stairs_east_rails" type="fixed"><parent link="plinth"/><child link="stairs_east_rails"/></joint>
+  <joint name="fix_stairs_east_lights" type="fixed"><parent link="plinth"/><child link="stairs_east_lights"/></joint>
   <joint name="fix_shard_glass" type="fixed"><parent link="plinth"/><child link="shard_glass"/></joint>
   <joint name="fix_shard_strips" type="fixed"><parent link="plinth"/><child link="shard_strips"/></joint>
   <joint name="fix_shard_joints" type="fixed"><parent link="plinth"/><child link="shard_joints"/></joint>

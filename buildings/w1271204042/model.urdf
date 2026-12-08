@@ -1,0 +1,85 @@
+<robot name="w1271204042">
+  <link name="wall_core">
+    <visual>
+      <geometry><mesh filename="meshes/wall_core.obj"/></geometry>
+      <material name="wall_core_mat"><color rgba="0.380 0.365 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="face_ashlar_0">
+    <visual>
+      <geometry><mesh filename="meshes/face_ashlar_0.obj"/></geometry>
+      <material name="face_ashlar_0_mat"><color rgba="0.553 0.502 0.443 1"/></material>
+    </visual>
+  </link>
+  <link name="face_ashlar_1">
+    <visual>
+      <geometry><mesh filename="meshes/face_ashlar_1.obj"/></geometry>
+      <material name="face_ashlar_1_mat"><color rgba="0.608 0.561 0.490 1"/></material>
+    </visual>
+  </link>
+  <link name="face_ashlar_2">
+    <visual>
+      <geometry><mesh filename="meshes/face_ashlar_2.obj"/></geometry>
+      <material name="face_ashlar_2_mat"><color rgba="0.667 0.600 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="face_ashlar_3">
+    <visual>
+      <geometry><mesh filename="meshes/face_ashlar_3.obj"/></geometry>
+      <material name="face_ashlar_3_mat"><color rgba="0.631 0.573 0.506 1"/></material>
+    </visual>
+  </link>
+  <link name="face_ashlar_4">
+    <visual>
+      <geometry><mesh filename="meshes/face_ashlar_4.obj"/></geometry>
+      <material name="face_ashlar_4_mat"><color rgba="0.514 0.494 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="face_ashlar_5">
+    <visual>
+      <geometry><mesh filename="meshes/face_ashlar_5.obj"/></geometry>
+      <material name="face_ashlar_5_mat"><color rgba="0.659 0.620 0.537 1"/></material>
+    </visual>
+  </link>
+  <link name="arch_stones">
+    <visual>
+      <geometry><mesh filename="meshes/arch_stones.obj"/></geometry>
+      <material name="arch_stones_mat"><color rgba="0.694 0.620 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="jamb_stones">
+    <visual>
+      <geometry><mesh filename="meshes/jamb_stones.obj"/></geometry>
+      <material name="jamb_stones_mat"><color rgba="0.663 0.576 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_cap">
+    <visual>
+      <geometry><mesh filename="meshes/stone_cap.obj"/></geometry>
+      <material name="stone_cap_mat"><color rgba="0.580 0.541 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_tablet">
+    <visual>
+      <geometry><mesh filename="meshes/gate_tablet.obj"/></geometry>
+      <material name="gate_tablet_mat"><color rgba="0.745 0.690 0.604 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_paving">
+    <visual>
+      <geometry><mesh filename="meshes/gate_paving.obj"/></geometry>
+      <material name="gate_paving_mat"><color rgba="0.639 0.596 0.518 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_face_ashlar_0" type="fixed"><parent link="wall_core"/><child link="face_ashlar_0"/></joint>
+  <joint name="fix_face_ashlar_1" type="fixed"><parent link="wall_core"/><child link="face_ashlar_1"/></joint>
+  <joint name="fix_face_ashlar_2" type="fixed"><parent link="wall_core"/><child link="face_ashlar_2"/></joint>
+  <joint name="fix_face_ashlar_3" type="fixed"><parent link="wall_core"/><child link="face_ashlar_3"/></joint>
+  <joint name="fix_face_ashlar_4" type="fixed"><parent link="wall_core"/><child link="face_ashlar_4"/></joint>
+  <joint name="fix_face_ashlar_5" type="fixed"><parent link="wall_core"/><child link="face_ashlar_5"/></joint>
+  <joint name="fix_arch_stones" type="fixed"><parent link="wall_core"/><child link="arch_stones"/></joint>
+  <joint name="fix_jamb_stones" type="fixed"><parent link="wall_core"/><child link="jamb_stones"/></joint>
+  <joint name="fix_stone_cap" type="fixed"><parent link="wall_core"/><child link="stone_cap"/></joint>
+  <joint name="fix_gate_tablet" type="fixed"><parent link="wall_core"/><child link="gate_tablet"/></joint>
+  <joint name="fix_gate_paving" type="fixed"><parent link="wall_core"/><child link="gate_paving"/></joint>
+</robot>

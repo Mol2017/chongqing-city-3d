@@ -190,6 +190,21 @@ def add_stair_flight(b, name, foot, heading_deg, width, run, rise, steps, color)
     """Entrance stair starting at `foot` (x, y, z) and climbing towards `heading_deg` (0 = +x)."""
     m = translate(rotate_z(shape_stair(width, run, rise, steps), heading_deg), *foot)
     b.add(name, m, color, "ground")
+    def on_stair(mesh):
+        return translate(rotate_z(mesh, heading_deg), *foot)
+    rails, nosings = [], []
+    for y in (-width * .37, 0, width * .37):
+        for f in np.linspace(.035, .97, 7):
+            z = rise * f
+            rails.append(cylinder(.047, .93, 8, (run*f, y, z)))
+        rails.append(beam((run*.035,y,rise*.035+.91), (run*.97,y,rise*.97+.91), .09))
+    for i in range(3, steps, 5):
+        x = i*run/steps+.035
+        for y in (-width*.27,width*.27):
+            nosings.append(box(.065,1.3,.055,(x,y,(i+1)*rise/steps+.001)))
+    b.add(name + "_rails", on_stair(merge(rails)), hex_color("#7b8580"), "structure")
+    b.add(name + "_lights", on_stair(merge(nosings)), hex_color("#e5cd9d"), "ornament")
+
 
 
 def add_foyer_wall(b, tag, centre, facing_deg, width, z0, height, bay, glass, frame, door_color,
@@ -241,8 +256,8 @@ def build_building(spec):
     b.add_zone("plinth", outline, 0.0, PLINTH_H, levels=2)
     add_plinth(b, "plinth", STONE, COPING, SLOT)
     ym = (ys + yn) / 2
-    add_stair_flight(b, "stairs_west", (xw + 0.3, ym, 0.0), 0.0, yn - ys - 1.0, stair_run - 0.3, PLINTH_H, 20, COPING)
-    add_stair_flight(b, "stairs_east", (xe - 0.3, ym, 0.0), 180.0, yn - ys - 1.0, stair_run - 0.3, PLINTH_H, 20, COPING)
+    add_stair_flight(b, "stairs_west", (xw + 0.3, ym, 0.0), 0.0, yn - ys - 1.0, stair_run - 0.3, PLINTH_H, 37, COPING)
+    add_stair_flight(b, "stairs_east", (xe - 0.3, ym, 0.0), 180.0, yn - ys - 1.0, stair_run - 0.3, PLINTH_H, 37, COPING)
 
     # L3/L4: the glass shards
     add_glass_shards(b, strips, SHARDS, PLINTH_H, GAP, GLASS, STRIP, JOINT, lean=LEAN, axis_y=-1.75, rib_color=RIB)
