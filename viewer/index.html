@@ -128,6 +128,15 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="overlay" id="bottom">
     <select id="bank-view" class="view" aria-label="两江沿岸视角">
       <option value="" disabled selected>两江沿岸视角</option>
+      <optgroup label="江中小岛与石梁">
+        <option value="islandSanhu">珊瑚坝·江心湿地</option>
+        <option value="islandReeds">珊瑚坝·浅滩与白鹭</option>
+        <option value="islandMeadow">珊瑚坝·洲脊芦丛</option>
+        <option value="islandLongmen">龙门浩·双石梁</option>
+        <option value="islandBedding">龙门浩·龟背石题字</option>
+        <option value="islandBeacon">江北嘴·岛尖航标</option>
+        <option value="islandBridge">朝天门大桥·桥下石脊</option>
+      </optgroup>
       <optgroup label="人民大礼堂与广场">
         <option value="hall">人民广场·礼堂中轴</option>
         <option value="hallGate">广场牌楼·彩枋与匾额</option>
@@ -194,6 +203,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="chaotianmen">朝天门大桥</button>
     <button type="button" class="view" data-view="cableway">长江索道</button>
     <button type="button" class="view" data-view="hall">人民大礼堂</button>
+    <button type="button" class="view" data-view="islandSanhu">江中小岛</button>
     <button type="button" class="view" data-view="over">全景</button>
     <span id="hint">拖动旋转 · 滚轮缩放<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </div>
@@ -255,12 +265,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   scene.add(sun, sun.target);
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
-  var shadowSite = "", cableClose = false;
+  var shadowSite = "", cableClose = false, islandBounds = [];
   function updateLocalShadows(radius) {
     var target = controls.target;
     const theatre = Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
     const auditorium = Math.abs(target.x+2965) < 248 && Math.abs(target.z+410) < 165;
-    const site = radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : "" : "";
+    const island = radius < 680 && islandBounds.find(b => Math.abs(target.x-b.x) < b.w && Math.abs(target.z-b.z) < b.h);
+    const site = radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : island ? island.id : "" : "";
     const close = Boolean(site);
     controls.minDistance = close || cableClose ? 5 : 40;
     var near = close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
@@ -269,8 +280,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     }
     if (site === shadowSite) return;
     shadowSite = site;
-    var extent = close ? 340 : 3900;
-    if (site === "auditorium") sun.target.position.set(-2965,230,-410);
+    var extent = island ? island.extent : close ? 340 : 3900;
+    if (island) sun.target.position.set(island.x,waterLevel+4,island.z);
+    else if (site === "auditorium") sun.target.position.set(-2965,230,-410);
     else sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
     sun.position.copy(sun.target.position).add(new THREE.Vector3(-2300,3500,1550));
     Object.assign(sun.shadow.camera,{left:-extent,right:extent,top:extent,bottom:-extent,
@@ -301,6 +313,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var matGround = citySurfaceMaterial(night, shadowNormal, true);
   var riverDatum = {value:0};
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
+  var islandMaterials = {reef:citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum),
+                         alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
   var matSquare = citySurfaceMaterial(night, shadowNormal, "square");
   var stageMat = {}, stageHex = {};
@@ -341,9 +355,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var lightMap = light ? Promise.all([loader.loadAsync(light.file), light.heads ? loader.loadAsync(light.heads) : null])
                            : Promise.resolve([]);
       var paneMaps = sc.buildings.some(b=>b.cableway) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
-      return Promise.all([Promise.all(jobs),lightMap,paneMaps]).then(function (data) {
+      var shallows = sc.islandWater && loader.loadAsync(sc.islandWater.file);
+      return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows]).then(function (data) {
         data[2].forEach(map=>{map.minFilter=THREE.LinearFilter; map.generateMipmaps=false;});
-        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1]);
+        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3]);
       });
     }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
   }
@@ -374,11 +389,19 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   var tiles = [], selectionMesh = null;
-  function build(sc, chunks, lightMap) {
+  function build(sc, chunks, lightMap, shallowMap) {
     riverDatum.value = waterLevel = sc.water_level;
     var land = new THREE.Mesh(geometry(sc.terrain, chunks), matBank);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
-    scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic));
+    scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic, sc.islandWater, shallowMap));
+    (sc.riverIslands || []).forEach(island => {
+      const info=island.mesh, mat=island.carving ? citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum,null,island.carving)
+                                                : islandMaterials[island.kind==="reef" ? "reef" : "alluvium"];
+      const mesh=new THREE.Mesh(geometry(info,chunks),mat);
+      mesh.castShadow=mesh.receiveShadow=true; scene.add(mesh);
+      islandBounds.push({id:"island-"+island.osm_way,x:info.lo[0]+info.span[0]/2,z:-(info.lo[1]+info.span[1]/2),
+                         w:info.span[0]/2+22,h:info.span[1]/2+22,extent:Math.max(115,Math.max(...info.span)*.63)});
+    });
     roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matRoad);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
@@ -548,6 +571,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     cableXinhua: { eye:[58,-72,295], at:[24,-46,290], station:true, landmark:'w584370214' },
     cableBoarding: { eye:[27.25,-47.12,288.27], at:[22.8,-40.72,287.9], station:true },
     cableShangxin: { eye:[1010,-570.5,250.5], at:[1036,-595,245.3], station:true, landmark:'w584370215' },
+    islandSanhu: { eye: [-2670,-1700,325], at: [-2020,-1330,172] },
+    islandReeds: { eye: [-2250,-1465,164.8], at: [-2226,-1447,163] },
+    islandMeadow: { eye: [-2240,-1370,178], at: [-2170,-1340,180] },
+    islandLongmen: { eye: [865,110,222], at: [985,-55,164] },
+    islandBedding: { eye: [1031,18,175], at: [1010,3,167] },
+    islandBeacon: { eye: [-209,2540,170.4], at: [-243,2501,165.7] },
+    islandBridge: { eye: [-409,2730,203], at: [-530,2860,168] },
     hall: { eye: [-3068.0, 423.82, 233], at: [-2881.85, 390.97, 232.8], landmark: "w302764526" },
     hallGate: { eye: [-3010.6, 404.74, 218.7], at: [-2970.08, 408.74, 221.5], landmark: "renmin_pailou" },
     hallTerrace: { eye: [-2913.73, 394.66, 217.8], at: [-2801.28, 375.72, 246], landmark: "w302764526" },
@@ -705,7 +735,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       }
       tmp.copy(L.p).project(camera);
       // At plaza scale, distant skyline tags otherwise project onto the auditorium itself.
-      var localLabel = shadowSite !== "auditorium" || L.p.distanceToSquared(controls.target) < 370 * 370;
+      var localLabel = (shadowSite !== "auditorium" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
       var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);

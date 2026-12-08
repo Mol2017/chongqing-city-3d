@@ -1,0 +1,24 @@
+{
+  "relation": 9087399,
+  "outline_source": "https://www.openstreetmap.org/relation/9087399",
+  "notes": "由已收录的长江水面关系读取完整 OSM 内环。按场景固定水位表现出水期，岩层、洲脊标高、植被、鸟群和航标塔身为地貌与实景近似。",
+  "sources": [
+    "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202309/t20230920_12355696.html",
+    "https://slj.cq.gov.cn/ztzl_250/hzzjsst/sstdt/202103/t20210312_8990678.html",
+    "https://mzj.cq.gov.cn/zt/cqdmxxk/dmgs/202107/t20210720_9491772.html",
+    "https://cq.cqnews.net/html/2020-05/12/content_50924694.html"
+  ],
+  "islands": [
+    {"way": 55794831, "name": "珊瑚坝", "kind": "meadow", "downstream": [0.985,-0.17]},
+    {"way": 881893949, "name": "龙门浩北段石梁", "kind": "reef", "downstream": [0.34,0.94],
+     "carving": {"text": "龙门浩月", "station": [20,-7.2], "size": [6.5,1.5], "note": "现存题字依实景表现，龟背石在石梁上的位置、文字大小与字形为估算。"}},
+    {"way": 881893948, "name": "龙门浩南段石梁", "kind": "reef", "downstream": [0.36,0.93]},
+    {"way": 881893950, "name": "江北嘴航标洲", "kind": "bar", "downstream": [-0.16,0.987]},
+    {"way": 881893951, "name": "朝天门大桥下石脊", "kind": "reef", "downstream": [-0.34,0.94]}
+  ],
+  "beacon": {
+    "island": 881893950, "node": 11975440697, "name": "朝天门桥左3号", "lat": 29.5836507, "lon": 106.5764884,
+    "light": "绿色定光", "position_source": "https://www.openstreetmap.org/node/11975440697",
+    "light_source": "https://www.mot.gov.cn/fuwu/yujingtishi/cjhangdaotonggao/202608/t20260822_4222999.html"
+  }
+}

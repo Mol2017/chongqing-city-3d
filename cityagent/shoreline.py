@@ -27,6 +27,7 @@ class Banks:
     def __init__(self, g, district):
         self.g = g
         self.water = max((Polygon(p["outer"], p["inners"]) for p in district["water"]), key=lambda p: p.area)
+        self.channel = Polygon(self.water.exterior)
         domain = box(g.gx[0], g.gy[0], g.gx[-1], g.gy[-1])
         quay = LineString(chaotianmen.shore_samples(g, district)[0]).buffer(67)
         self.protected = unary_union([quay, theatre.WINDOW])
@@ -145,6 +146,8 @@ class Banks:
         self.stats.update({"rock_ledges": 0, "shrub_groups": 0})
         instances = defaultdict(list)
         for bank, xy, n, crossing in self.rows:
+            if bank == "江心洲":
+                continue  # Individual island meshes supply terrain, cobbles and vegetation here.
             clear = ~shapely.intersects_xy(self.protected, *xy.T) & crossing
             grade = (ground_height(self.g, xy + n * 11) - self.g.level) / 11
             seam = np.sin(xy[:, 0] * 0.016 + xy[:, 1] * 0.022 + np.sin(xy[:, 0] * 0.028))

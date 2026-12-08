@@ -23,12 +23,20 @@ function facadeCoordinates(building, positions) {
   return new THREE.BufferAttribute(data, 3);
 }
 
-function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, downlights) {
+function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, downlights, carving) {
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
   var lights = (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground : "building-surface-" + lights.length + (downlights ? "-downlit" : ""); };
+  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : ""); };
+  let inscription;
+  if (carving) {
+    const canvas=document.createElement("canvas"); canvas.width=640; canvas.height=144;
+    const ctx=canvas.getContext("2d"); ctx.fillStyle="#000"; ctx.fillRect(0,0,640,144); ctx.fillStyle="#fff";
+    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.font='600 111px "Noto Serif CJK SC","SimSun",serif';
+    Array.from(carving.text).forEach((glyph,i) => ctx.fillText(glyph,80+i*160,69));
+    inscription=new THREE.CanvasTexture(canvas); inscription.anisotropy=4;
+  }
   mat.onBeforeCompile = function (shader) {
     shadowNormal(shader);
     shader.uniforms.uNight = night;
@@ -58,7 +66,8 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
           float tone=(asphaltNoise(p*.22)-.5)*.18+(asphaltNoise(grain)-.5)*.25*resolve;
           diffuseColor.rgb *= 1.+asphalt*tone;`);
       }
-      if (ground === "bank") {
+      const island = ground === "reef" || ground === "alluvium";
+      if (ground === "bank" || island) {
         shader.uniforms.uRiverDatum = riverDatum;
         common += `uniform float uRiverDatum;
           float stoneRand(vec2 p) {
@@ -88,6 +97,61 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
             float damp=1.-smoothstep(.2,2.5,height);
             diffuseColor.rgb*=1.+mineral*(.36*mottle+.36*grit-.15*seam-.14*damp);
           }`);
+        if (island) {
+          shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", `
+            #include <roughnessmap_fragment>
+            float rise = vModel.y-uRiverDatum;
+            float wetStone = (1.-smoothstep(.15,1.7,rise))*smoothstep(-.017,.025,vColor.r-vColor.g);
+            roughnessFactor=mix(roughnessFactor,.34,wetStone);`);
+          shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
+            #include <color_fragment>
+            vec2 soil=vModel.xz;
+            float canopy=smoothstep(.002,.043,vColor.g-vColor.r);
+            vec2 turf=vec2(.91*soil.x+.41*soil.y,-.41*soil.x+.91*soil.y)*vec2(1.6,4.7);
+            float grassDetail=(bedding(turf)-.5)*(1.-smoothstep(.31,1.12,max(fwidth(turf.x),fwidth(turf.y))));
+            diffuseColor.rgb*=1.+canopy*(grassDetail*.47+(bedding(soil*.20)-.5)*.29);
+            ${ground === "reef" ? `
+            // Dipping sandstone beds and intersecting joints, in metres, continue down the broken faces.
+            vec2 course=vec2((soil.x*.942+soil.y*.335)*.17 + vModel.y*.57,
+                             (soil.y*.94-soil.x*.335)*.095);
+            course+=vec2(.45*bedding(soil*.13),.47*bedding(soil*.076));
+            vec2 a=max(fwidth(course),vec2(.001));
+            vec2 gap=1.-smoothstep(vec2(.012)-a*.32,vec2(.075)+a*.35,abs(fract(course)-.5));
+            gap*=1.-smoothstep(vec2(.27),vec2(.88),a);
+            diffuseColor.rgb*=1.-.19*gap.x-.21*gap.y;
+            ` : `
+            // Embedded pebbles on the gravel apron, filtered out once their cell is smaller than a pixel.
+            vec2 grain=soil*vec2(4.75,6.4);
+            float detail=(1.-canopy)*(1.-smoothstep(.18,.90,max(fwidth(grain.x),fwidth(grain.y))));
+            if(detail>.01) {
+              vec2 cell=floor(grain), local=fract(grain);
+              float nearest=1., pebble=0.;
+              for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) {
+                vec2 o=vec2(float(x),float(y)), id=cell+o;
+                vec2 jitter=vec2(stoneRand(id),stoneRand(id+17.3));
+                vec2 delta=o+.12+.76*jitter-local;
+                float d=dot(delta,delta);
+                if(d<nearest) { nearest=d; pebble=jitter.x; }
+              }
+              diffuseColor.rgb*=1.+detail*((1.-smoothstep(.017,.20,nearest))*(pebble*.23+.055)-.075);
+            }
+            `}`);
+          if (carving) {
+            shader.uniforms.uCarvedText={value:inscription};
+            shader.uniforms.uCarvedFrame={value:new THREE.Vector4(...carving.at,...carving.axis)};
+            shader.uniforms.uCarvedSize={value:new THREE.Vector2(...carving.size)};
+            common+="uniform sampler2D uCarvedText; uniform vec4 uCarvedFrame; uniform vec2 uCarvedSize;\n";
+            shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>",`
+              #include <color_fragment>
+              vec2 deltaText=vec2(vModel.x,-vModel.z)-uCarvedFrame.xy;
+              vec2 glyphUV=.5+vec2(dot(deltaText,uCarvedFrame.zw),dot(deltaText,vec2(-uCarvedFrame.w,uCarvedFrame.z)))/uCarvedSize;
+              if(min(glyphUV.x,glyphUV.y)>0. && max(glyphUV.x,glyphUV.y)<1.) {
+                float cut=texture2D(uCarvedText,glyphUV).r;
+                float lip=texture2D(uCarvedText,glyphUV+vec2(.0025,.009)).r-cut;
+                diffuseColor.rgb*=1.-cut*(.48+.14*bedding(deltaText*3.))+lip*.38;
+              }`);
+          }
+        }
       }
       if (ground === "theatre" || ground === "square") {
         shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
@@ -116,8 +180,8 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
       shader.fragmentShader = common + shader.fragmentShader.replace("#include <emissivemap_fragment>", `
         #include <emissivemap_fragment>
         if (uNight > .5) {
-          if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * vec3(2.4,1.45,.62);
-          else totalEmissiveRadiance += ${ground === "theatre" || ground === "square" ?
+          if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * ${island ? "vec3(.30,.85,.22)" : "vec3(2.4,1.45,.62)"};
+          else totalEmissiveRadiance += ${island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : ground === "theatre" || ground === "square" ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
             (ground === true || ground === "road") ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :
             "vGlow * vec3(.57,.29,.115)"};

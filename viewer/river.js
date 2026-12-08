@@ -1,12 +1,13 @@
 // Planar reflection of the actual skyline, mixed with the two terrain-derived river colours.
-function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) {
+function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, islandWater, shallowMap) {
   geometry.translate(0, -level, 0).rotateX(Math.PI / 2);
   var river = new THREE.Reflector(geometry, {
     textureWidth: 896, textureHeight: 504, clipBias: 0.0002,
     shader: {
       uniforms: { color: {value: null}, tDiffuse: {value: null}, textureMatrix: {value: null},
                   uNight: {value: 0}, uTime: {value: 0}, uShore: {value:null}, uLampHead: {value:null}, uRegion: {value:null},
-                  uWakeBounds: {value:null}, uWakeTrail: {value:null} },
+                  uWakeBounds: {value:null}, uWakeTrail: {value:null}, uIslets:{value:null},
+                  uIsletRects:{value:null}, uBeacon:{value:null} },
       vertexShader: `
         uniform mat4 textureMatrix;
         varying vec3 vTint, vWorld;
@@ -18,8 +19,10 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) 
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
         }`,
       fragmentShader: `
-        uniform sampler2D tDiffuse, uShore, uLampHead;
+        uniform sampler2D tDiffuse, uShore, uLampHead, uIslets;
         uniform vec4 uRegion, uWakeBounds[5];
+        uniform vec4 uIsletRects[5];
+        uniform vec3 uBeacon;
         uniform vec2 uWakeTrail[30];
         uniform float uTime, uNight;
         varying vec3 vTint, vWorld;
@@ -61,6 +64,33 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) 
           }
           return largest;
         }
+        vec2 islandEdge(vec2 en) {
+          for (int i=0;i<5;i++) {
+            vec4 r=uIsletRects[i];
+            if (r.z<=0.) continue;
+            vec2 uv=(en-r.xy)/r.zw;
+            if (min(uv.x,uv.y)<=0. || max(uv.x,uv.y)>=1.) continue;
+            vec2 tile=vec2(mod(float(i),3.),floor(float(i)/3.));
+            return texture2D(uIslets,(tile+clamp(uv,.003,.997))/vec2(3.,2.)).rg;
+          }
+          return vec2(1.,.5);
+        }
+        float navGlint(vec2 en, vec2 eye, float eyeHeight, float facet) {
+          if (uBeacon.z<=0. || distance(en,uBeacon.xy)>85.) return 0.;
+          vec2 delta=eye-uBeacon.xy;
+          float range=length(delta);
+          vec2 axis=delta/max(.01,range);
+          float reach=range*uBeacon.z/(max(.1,eyeHeight)+uBeacon.z);
+          vec2 arm=en-uBeacon.xy;
+          float side=dot(arm,vec2(-axis.y,axis.x)), along=dot(arm,axis);
+          float spread=.24+.012*reach;
+          float phase=along*17.+side*3.7+2.8*sin(side*2.3+along*1.2)+2.1*facet-3.6*uTime;
+          // Only short crests catch the lantern. At a distance integrate their average coverage.
+          float crest=mix(smoothstep(.35,.95,cos(phase)),.26,smoothstep(.75,3.1,fwidth(phase)));
+          vec2 offset=vec2(side/spread,(along-reach)/(2.1+.18*reach));
+          return exp(-dot(offset,offset))
+                 *smoothstep(0.,4.,along)*(1.-smoothstep(58.,85.,length(arm)))*facet*(.04+.96*crest);
+        }
         void main() {
           vec2 xy=vWorld.xz;
           vec2 en=vec2(xy.x,-xy.y);
@@ -87,7 +117,18 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) 
           vec2 crossWave=mat2(.58,.81,-.81,.58)*chop;
           float grain=(1.-smoothstep(.28,1.28,max(fwidth(crossWave.x)*1.12,fwidth(crossWave.y)*1.85)))*
                       (noise(crossWave*vec2(1.12,1.85)-drift*2.1)-.5);
+          vec2 shelf=islandEdge(en);
+          float edgeMetres=shelf.x*32., bank=1.-smoothstep(2.0,26.0,edgeMetres);
+          float contact=0.;
+          if (bank>.001) {
+            // Small wavelets curl around the actual coastline; the downstream side is sheltered.
+            float phase=edgeMetres*1.55-uTime*1.7+2.9*noise(en*.16+drift*.28)+1.6*swell;
+            float filtered=1.-smoothstep(.72,3.,fwidth(edgeMetres)*1.55);
+            contact=(.5+.5*cos(phase))*filtered*(1.-smoothstep(.4,8.5,edgeMetres))
+                    *(.24+.76*noise(en*.21+uTime*.05))*(1.-.48*shelf.y);
+          }
           vec2 slope=vec2(.48*ripples+.36*swell+.23*skin,.39*ripples+.33*swell+.33*capillary+.20*grain);
+          slope*=1.-bank*(.10+.34*shelf.y);
 
           vec2 uv=vMirror.xy/vMirror.w;
           uv+=slope*vec2(.005+.018*grazing,.014+.065*grazing);
@@ -95,6 +136,8 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) 
           vec3 tint=max(vTint,vec3(0.));
           vec3 day=mix(tint*(.94+.12*ripples),centre,.11+.23*pow(grazing,3.));
           day*=1.+.11*skin+.06*grain;
+          day=mix(day,vec3(.27,.29,.22),bank*.17);
+          day+=contact*vec3(.12,.13,.105);
           day=mix(day,vec3(.43,.48,.45),min(.65,washAmount*.59));
           if (uNight < .5) {
             gl_FragColor=vec4(pow(day,vec3(1./2.2)),1.);
@@ -132,6 +175,9 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) 
             float spec=(.40*exp(-rough*3.)+.96*exp(-rough*23.))*sparkle;
             dark+=energy.b*spec*mix(vec3(.74,.41,.16),vec3(.69,.51,.34),energy.g/max(.001,energy.r+energy.g));
           }
+          dark+=contact*(vec3(.008,.011,.012)+.16*lobe);
+          dark+=vec3(.007,.145,.032)*navGlint(en,vec2(cameraPosition.x,-cameraPosition.z),
+                       cameraPosition.y-vWorld.y,clamp(.30+2.1*skin+1.4*grain+.75*ripples,.02,1.24));
           dark+=washAmount*(vec3(.020,.027,.029)+.27*lobe+energy.r*vec3(.10,.061,.025));
           gl_FragColor=vec4(pow(dark,vec3(1./2.2)),1.);
         }`
@@ -154,6 +200,11 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) 
   }
   river.material.uniforms.uShore.value = atlas(maps[0],THREE.LinearFilter);
   river.material.uniforms.uLampHead.value = atlas(maps[1],THREE.NearestFilter);
+  river.material.uniforms.uIslets.value = atlas(shallowMap,THREE.LinearFilter);
+  river.material.uniforms.uIsletRects.value = Array.from({length:5}, (_,i) =>
+    new THREE.Vector4(...(islandWater && islandWater.rects[i] || [0,0,0,0])));
+  const beacon=islandWater && islandWater.beacon;
+  river.material.uniforms.uBeacon.value = beacon ? new THREE.Vector3(beacon[0],beacon[1],beacon[2]-level) : new THREE.Vector3();
   river.material.uniforms.uRegion.value = lightArea ?
     new THREE.Vector4(...lightArea.origin,...lightArea.size) : new THREE.Vector4(0,0,1,1);
   river.material.uniforms.uWakeBounds.value = traffic.bounds;

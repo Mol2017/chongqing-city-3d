@@ -17,7 +17,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
-from . import peoples_square, road_bridges, road_details, road_graph, streets
+from . import peoples_square, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -486,7 +486,10 @@ def main():
     water = pack_mesh(store, V, F, C)
     from shapely.ops import unary_union
     banks = shoreline.Banks(g, district)
-    stats["navigation"] = navigation.check_fleet(fleet, banks.water)
+    islets, mark = river_islands.load(g, district)
+    # Include the full mapped shorelines and the cobble toes in the swept-hull check.
+    emerged = unary_union([isle.land.buffer(1.8) for isle in islets])
+    stats["navigation"] = navigation.check_fleet(fleet, banks.water.difference(emerged))
     banks.wet_margin(district, obstacle_index)
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
     civic_layout = peoples_square.Layout()
@@ -512,12 +515,17 @@ def main():
     stats["shoreline"] = banks.stats
     terrain_data = banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights))
     terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
+    terrain_data = river_islands.cover_old_dem(terrain_data, islets, banks.channel)
     terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts))
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
+    island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
+    shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
+    shallows["beacon"] = beacon
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "shoreline": margins, "riverLight": spill,
+             "riverIslands": island_meshes, "islandWater": shallows,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))

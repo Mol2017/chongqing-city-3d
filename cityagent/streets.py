@@ -5,7 +5,7 @@ import shapely
 import trimesh
 from shapely.geometry import LineString, Polygon
 
-from . import chaotianmen, peoples_square, theatre, waterfront
+from . import chaotianmen, peoples_square, river_islands, theatre, waterfront
 from . import road_details as detail
 
 WALK_COLORS = {
@@ -30,6 +30,9 @@ def mapped_walks(p, banks, obstacles, lights):
         return ~keep
     if way["id"] in theatre.REPLACED:
         keep &= ~shapely.intersects_xy(theatre.WINDOW, *mids.T)
+    if way["id"] in river_islands.TRAILS:
+        # The island surface includes the dry sections. Seasonal crossings disappear under water.
+        keep &= ~shapely.intersects_xy(banks.channel, *mids.T)
     if way["tunnel"]:
         return keep
     for cut in p.sections(keep):
@@ -107,6 +110,8 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
             )
     for p in network.profiles:
         w, kind = p.way, p.way["class"]
+        if w["id"] in river_islands.SERVICE:
+            continue  # The floodable access track is part of the island surface.
         if p.motor:
             traffic.add(p, network)
             cuts.extend(detail.cuttings(ground, p))
