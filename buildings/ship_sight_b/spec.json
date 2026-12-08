@@ -47,11 +47,74 @@
   "beam_m": 13.0,
   "note": "z=0 is the river surface. The bow points along heading_deg. The hull rectangle is the plan envelope (bow at the +heading end); shape the real hull inside it.",
   "cruise": {
-   "axis": [
-    0.4722,
-    0.8815
+   "waypoints": [
+    [
+     300,
+     -820
+    ],
+    [
+     522,
+     -473
+    ],
+    [
+     743,
+     -125
+    ],
+    [
+     780,
+     -92
+    ],
+    [
+     828,
+     -81
+    ],
+    [
+     876,
+     -96
+    ],
+    [
+     909,
+     -133
+    ],
+    [
+     920,
+     -181
+    ],
+    [
+     905,
+     -229
+    ],
+    [
+     683,
+     -576
+    ],
+    [
+     462,
+     -924
+    ],
+    [
+     425,
+     -957
+    ],
+    [
+     377,
+     -968
+    ],
+    [
+     329,
+     -953
+    ],
+    [
+     296,
+     -916
+    ],
+    [
+     285,
+     -868
+    ]
    ],
-   "range_m": 635.3
+   "speed_m_s": 3.6,
+   "departure": 0.22
   }
  },
  "massing": [

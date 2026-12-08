@@ -77,7 +77,7 @@ def grade_bank(g, shore, inland, stations, upper):
     g.Z[mask] = original + blend * (np.minimum(original, target) - original)
 
 
-def make_pier(groups, way, shore, normal, idx, water):
+def make_pier(groups, way, shore, normal, idx, water, river_lamps=None):
     """A sloping gangway follows the OSM line from the lower walk to a moored pontoon."""
     length = PIERS[way["id"]]
     pts = np.asarray(way["pts"], float)
@@ -125,6 +125,8 @@ def make_pier(groups, way, shore, normal, idx, water):
         for v in (-2.55, 2.55):
             part(STEEL, (0.18, 0.18, 2.8), u, v, 2.95)
         part(LAMP, (1.25, 0.22, 0.12), u, 0, 4.19, 0.8)
+        if river_lamps is not None:
+            river_lamps.append((*(centre+axis*u), water+4.19, "dock"))
     # A shallow two-pitch canopy and narrow fascia over the waiting deck.
     for v in (-1.6, 1.6):
         a, b = centre + inward * (v - np.sign(v) * 1.6), centre + inward * (2 * v)
@@ -161,7 +163,7 @@ def access_lane(groups, way, occupied, height_at):
             groups[(STONE, 0)].append(strip(curb, xyz(edge, height_at(edge) - 0.2)))
 
 
-def build(g, district, plaza):
+def build(g, district, plaza, river_lamps=None):
     shore, normal, stations = shore_samples(g, district)
     land = shore + 34 * normal
     upper = np.clip(gaussian_filter1d(g.z(*land.T), 8) + 0.7, 179.0, 182.5)
@@ -245,7 +247,7 @@ def build(g, district, plaza):
             distances, indices = tree.query(ends)
             idx = indices[np.argmin(distances)]
             gates.append(stations[idx])
-            make_pier(groups, way, shore, normal, idx, water)
+            make_pier(groups, way, shore, normal, idx, water, river_lamps)
     prow = stations[tree.query([526, 1120])[1]]
     # Meet the actual outer stair of the mapped plaza with a level belvedere.
     # Its tread-to-riser ratio is 2:1. Extend slightly beneath a tread to seal the joint.
@@ -297,6 +299,10 @@ def build(g, district, plaza):
                 # Narrow hand-set stone courses break up the tall faces.
                 for i in fixtures:
                     light_sel = slice(i, i + 3)
+                    if river_lamps is not None:
+                        mid = i+1
+                        p = shore[mid]+normal[mid]*(x-.09)
+                        river_lamps.append((*p, hh[mid]-.40, "low"))
                     surface(x - 0.09, hh - 0.49, x - 0.09, hh - 0.32, "#dfb27c", light_sel, 0.8)
                 for fraction in (0.25, 0.5, 0.75):
                     base = h + (hh - h) * fraction
@@ -334,6 +340,8 @@ def build(g, district, plaza):
             groups[(LAMP, 0.22)].append(sdk.beam(edge[i] + (0, 0, 0.99), edge[j] + (0, 0, 0.99), 0.085))
         if i % 12 == 0:
             x, y = shore[i] + 34.3 * normal[i]
+            if river_lamps is not None:
+                river_lamps.append((x,y,upper[i]+3.41,"quay"))
             groups[(STEEL, 0)].append(sdk.cylinder(0.13, 3.15, 8, (x, y, upper[i])))
             groups[(LAMP, 0.8)].append(sdk.cylinder(0.32, 0.52, 8, (x, y, upper[i] + 3.15)))
         if i % 16 == 8 and not stair[i]:

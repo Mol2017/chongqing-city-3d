@@ -1,0 +1,434 @@
+"""Public waterfront paths and tidal margins in the city's terrain coordinate system."""
+
+from collections import defaultdict
+
+import numpy as np
+import shapely
+from scipy.ndimage import gaussian_filter1d
+from scipy.spatial import cKDTree
+from shapely.geometry import LineString, Point, Polygon, box
+from shapely.geometry.polygon import orient
+from shapely.ops import linemerge, unary_union
+from shapely.strtree import STRtree
+
+from . import chaotianmen, sdk, theatre
+from .theatre import ground_height, linear_parts, oriented_box, xyz
+
+WALKS = {"footway", "pedestrian", "cycleway", "steps", "path"}
+STONE, COPING, STEEL, SEAT, LENS = "#8e8573", "#c1b6a0", "#565c56", "#967757", "#ffe2ae"
+
+
+def runs(mask):
+    bounds = np.flatnonzero(np.diff(np.r_[False, mask, False]))
+    return zip(bounds[::2], bounds[1::2])
+
+
+class Banks:
+    def __init__(self, g, district):
+        self.g = g
+        self.water = max((Polygon(p["outer"], p["inners"]) for p in district["water"]), key=lambda p: p.area)
+        domain = box(g.gx[0], g.gy[0], g.gx[-1], g.gy[-1])
+        quay = LineString(chaotianmen.shore_samples(g, district)[0]).buffer(67)
+        self.protected = unary_union([quay, theatre.WINDOW])
+        self.lights = []
+        self.groups = defaultdict(list)
+        self.stats = {
+            "bank_m": defaultdict(int),
+            "walk_m": defaultdict(int),
+            "lookouts": 0,
+            "lamps": 0,
+            "stone_groups": 0,
+            "sedge_groups": 0,
+        }
+        self.rows = []
+        lines = []
+        for land in domain.difference(self.water).geoms:
+            if land.contains(Point(-600, 0)):
+                bank = "渝中"
+            elif land.contains(Point(-900, 2600)):
+                bank = "江北"
+            elif land.contains(Point(1800, -1200)):
+                bank = "南岸"
+            else:
+                bank = "江心洲"
+            # For an oriented land polygon, the normal to the left points inland.
+            ring = orient(land, sign=1).exterior
+            clipped = ring.intersection(domain.buffer(-3))
+            if clipped.geom_type == "MultiLineString":
+                clipped = linemerge(clipped, directed=True)
+            for line in linear_parts(clipped):
+                if line.length < 12:
+                    continue
+                lines.append(line)
+                xy, _, _ = theatre.sample(line, 4.0)
+                xy = gaussian_filter1d(xy, 1.15, axis=0, mode="wrap" if line.is_ring else "nearest")
+                tangent = np.gradient(xy, axis=0)
+                tangent /= np.maximum(0.001, np.linalg.norm(tangent, axis=1, keepdims=True))
+                inland = np.column_stack([-tangent[:, 1], tangent[:, 0]])
+                # The wet edge of the rendered 20 m DEM can lie either side of the OSM line.
+                distances = np.arange(-33.0, 34.0, 3.0)
+                cross = xy[:, None] + inland[:, None] * distances[None, :, None]
+                height = ground_height(g, cross.reshape(-1, 2)).reshape(cross.shape[:2]) - g.level
+                crosses = (height[:, :-1] <= 0) & (height[:, 1:] > 0)
+                idx = np.argmin(np.where(crosses, np.abs(distances[:-1] + 1.5), 1000.0), axis=1)
+                ix = np.arange(len(xy))
+                offset = distances[idx] - 3 * height[ix, idx] / np.maximum(
+                    0.001, height[ix, idx + 1] - height[ix, idx]
+                )
+                xy += inland * np.where(crosses.any(axis=1), offset, 0.0)[:, None]
+                self.rows.append((bank, xy, inland, crosses.any(axis=1)))
+                self.stats["bank_m"][bank] += round(line.length)
+        self.xy = np.vstack([row[1] for row in self.rows])
+        self.inland = np.vstack([row[2] for row in self.rows])
+        self.names = np.concatenate([np.repeat(row[0], len(row[1])) for row in self.rows])
+        self.tree = cKDTree(self.xy)
+        self.walk_zone = (
+            unary_union(lines).buffer(82).difference(self.water.buffer(0.3)).difference(self.protected)
+        )
+        shapely.prepare(self.walk_zone)
+        ends = [
+            q
+            for w in district["ways"]
+            if w["kind"] == "road" and not w["tunnel"]
+            for q in (w["pts"][0], w["pts"][-1])
+        ]
+        self.junctions = cKDTree(ends)
+
+    def add(self, color, mesh, glow=0):
+        self.groups[color, glow].append(mesh)
+
+    def wet_margin(self, district, obstacles):
+        """Irregular sandstone bedding and moisture-loving vegetation at the actual waterline."""
+        rng = np.random.default_rng(914157)
+        # A low asymmetrical, fractured slab with angled sides, shared by all instances.
+        outline = np.array(
+            [[-0.96, -0.33], [-0.22, -0.87], [0.68, -0.69], [1.0, 0.03], [0.53, 0.68], [-0.42, 0.79]]
+        )
+        vertices = np.vstack(
+            [
+                xyz(outline * 0.85, -0.34),
+                xyz(outline, 0.08),
+                xyz(outline * 0.68 + [0.08, 0.04], [0.47, 0.39, 0.32, 0.41, 0.55, 0.49]),
+            ]
+        )
+        faces = [(12, 12 + i, 13 + i) for i in range(1, 5)]
+        for base in (0, 6):
+            for i in range(6):
+                j = (i + 1) % 6
+                faces.extend([(base + i, base + j, base + 6 + j), (base + i, base + 6 + j, base + 6 + i)])
+        rock = sdk.mesh_from(vertices, faces)
+        blades, blade_faces = [], []
+        for angle in np.linspace(0, 2 * np.pi, 11, endpoint=False):
+            d = np.array([np.cos(angle), np.sin(angle)])
+            n = np.array([-d[1], d[0]])
+            q = d * rng.uniform(0.06, 0.32)
+            mid = q + d * rng.uniform(0.15, 0.44)
+            tip = mid + d * rng.uniform(0.17, 0.66)
+            h = rng.uniform(0.68, 1.25)
+            i = len(blades)
+            blades.extend(
+                [(*q, 0.0), (*(mid + n * 0.055), h * 0.57), (*tip, h), (*(mid - n * 0.055), h * 0.57)]
+            )
+            blade_faces.extend([(i, i + 1, i + 3), (i + 1, i + 2, i + 3)])
+        sedge = sdk.mesh_from(blades, blade_faces)
+        crown = sdk.sphere(1.0, subdivisions=1)
+        trunk = sdk.cylinder(1.0, 1.0, 7)
+        planted_clearance = STRtree(
+            [
+                LineString(w["pts"]).buffer(
+                    8 if w["class"] in ("primary", "secondary", "trunk", "motorway") else 3
+                )
+                for w in district["ways"]
+                if not w["tunnel"] and w["kind"] in ("road", "rail")
+            ]
+        )
+        self.stats.update({"rock_ledges": 0, "shrub_groups": 0})
+        instances = defaultdict(list)
+        for bank, xy, n, crossing in self.rows:
+            clear = ~shapely.intersects_xy(self.protected, *xy.T) & crossing
+            grade = (ground_height(self.g, xy + n * 11) - self.g.level) / 11
+            seam = np.sin(xy[:, 0] * 0.016 + xy[:, 1] * 0.022 + np.sin(xy[:, 0] * 0.028))
+            for a, b in runs(clear & (grade > 0.30) & (grade < 1.65) & (seam > 0.12)):
+                if b - a < 4:
+                    continue
+                sub = xy[a:b]
+                inland = n[a:b]
+                envelope = np.sin(np.linspace(0, np.pi, b - a)) ** 0.65
+                for k, color in enumerate(("#706e62", "#948873", "#a79a82")):
+                    high = sub + inland * (2.5 + 2.9 * k + 0.65 * seam[a:b])[:, None]
+                    low = high - inland * (envelope * (1.18 + 0.72 * k))[:, None]
+                    z = ground_height(self.g, high)
+                    exposed = z - ground_height(self.g, low)
+                    top = z + 0.08 + envelope * 0.17
+                    lip = top - np.clip(exposed * 0.29, 0, 0.6)
+                    inside = (top > self.g.level + 0.10) & (exposed > 0.18)
+                    for i, j in runs(inside):
+                        if j - i < 3:
+                            continue
+                        s = slice(i, j)
+                        outer = xyz(low[s], lip[s])
+                        self.add(color, chaotianmen.strip(xyz(high[s], top[s]), outer))
+                        self.add(
+                            "#726d5f",
+                            chaotianmen.strip(outer, xyz(low[s], ground_height(self.g, low[s]) - 0.10)),
+                        )
+                        self.stats["rock_ledges"] += 1
+            for i in range(2, len(xy) - 2, 7):
+                if not clear[i] or not (0.04 < grade[i] < 1.08) or seam[i] < -0.62:
+                    continue
+                tangent = np.array([n[i, 1], -n[i, 0]])
+                group = 0
+                for _ in range(rng.integers(2, 6)):
+                    q = xy[i] + n[i] * rng.uniform(9, 25) + tangent * rng.normal(0, 4.9)
+                    z = ground_height(self.g, q)[0]
+                    h = rng.uniform(1.6, 4.7)
+                    if not self.g.level + 2.8 < z < self.g.level + 17:
+                        continue
+                    disk = Point(q).buffer(h * 0.55)
+                    if (
+                        planted_clearance.query(disk, predicate="intersects").size
+                        or obstacles.query(disk, predicate="intersects").size
+                    ):
+                        continue
+                    base = z - 0.12
+                    instances["trunk", "#685f4c"].append((*q, base, 0, h * 0.036, h * 0.036, h * 0.76))
+                    for k in range(4):
+                        angle = k * 2.39 + rng.uniform(-0.4, 0.4)
+                        arm = np.array([np.cos(angle), np.sin(angle)]) * h * (0.24 if k < 3 else 0.09)
+                        pos = q + arm
+                        shade = rng.choice(["#65794e", "#596d4c", "#718357", "#78895b"])
+                        size = h * rng.uniform(0.26, 0.4)
+                        instances["crown", shade].append(
+                            (*pos, base + h * (0.68 if k < 3 else 0.87), angle, size * 1.4, size, size * 0.85)
+                        )
+                    group += 1
+                self.stats["shrub_groups"] += int(group > 0)
+            for i in range(2, len(xy) - 2, 3):
+                if not clear[i]:
+                    continue
+                tangent = np.array([n[i, 1], -n[i, 0]])
+                angle = np.arctan2(tangent[1], tangent[0])
+                wave = 0.5 + 0.5 * np.sin(
+                    xy[i, 0] * 0.016 + xy[i, 1] * 0.024 + 0.8 * np.sin(xy[i, 1] * 0.019)
+                )
+                if rng.random() < 0.37 + 0.48 * wave:
+                    self.stats["stone_groups"] += 1
+                    for j in range(rng.integers(4, 12)):
+                        q = xy[i] + tangent * rng.normal(0, 3.7) + n[i] * rng.uniform(-2, 8)
+                        z = ground_height(self.g, q)[0]
+                        if z < self.g.level - 1.2:
+                            continue
+                        size = rng.uniform(0.34, 1.34) * (1 + 0.82 * wave)
+                        color = rng.choice(["#847b67", "#948874", "#716d60", "#a2967b"])
+                        if z < self.g.level + 1.0:
+                            color = rng.choice(["#5f6056", "#716e60", "#817761"])
+                        instances[("rock", color)].append(
+                            (
+                                q[0],
+                                q[1],
+                                z - 0.07,
+                                angle + rng.normal(0, 0.4),
+                                size * 1.75,
+                                size * rng.uniform(0.5, 1.0),
+                                size * rng.uniform(0.53, 1.0),
+                            )
+                        )
+                if grade[i] < 0.64 and wave > 0.43 and rng.random() < 0.56:
+                    self.stats["sedge_groups"] += 1
+                    for j in range(rng.integers(6, 15)):
+                        q = xy[i] + tangent * rng.normal(0, 3.5) + n[i] * rng.uniform(0.8, 10.0)
+                        z = ground_height(self.g, q)[0]
+                        if self.g.level - 0.22 < z < self.g.level + 4.2:
+                            size = rng.uniform(0.65, 1.45)
+                            color = rng.choice(["#788052", "#878653", "#6a764f", "#9e9162"])
+                            instances[("sedge", color)].append(
+                                (*q, z - 0.08, rng.uniform(0, 6.28), size, size, size)
+                            )
+        for (kind, color), items in instances.items():
+            base = {"rock": rock, "sedge": sedge, "trunk": trunk, "crown": crown}[kind]
+            values = np.asarray(items)
+            verts = base.vertices[None, :, :] * values[:, None, 4:]
+            x, y = verts[:, :, 0].copy(), verts[:, :, 1].copy()
+            c, s = np.cos(values[:, 3, None]), np.sin(values[:, 3, None])
+            verts[:, :, 0], verts[:, :, 1] = x * c - y * s, x * s + y * c
+            verts += values[:, None, :3]
+            faces = base.faces[None, :, :] + len(base.vertices) * np.arange(len(items))[:, None, None]
+            self.add(color, sdk.mesh_from(verts.reshape(-1, 3), faces.reshape(-1, 3)))
+
+    def split_walk(self, way, line):
+        if (
+            way["kind"] != "road"
+            or way["class"] not in WALKS
+            or way["bridge"]
+            or not self.walk_zone.intersects(line)
+        ):
+            return [], [line]
+        detailed = [p for p in linear_parts(line.intersection(self.walk_zone)) if p.length >= 16]
+        if not detailed:
+            return [], [line]
+        return detailed, linear_parts(line.difference(unary_union(detailed)))
+
+    def walk(self, way, line, width, obstacles, ground_lights):
+        """Replace the mapped ribbon with a supported cross-section and a river-facing edge."""
+        g = self.g
+        xy, n, along = theatre.sample(line, 2.9)
+        nearest, idx = self.tree.query(xy)
+        shoreward = np.sum((self.xy[idx] - xy) * n, axis=1)
+        out = 1 if np.median(shoreward) > 0 else -1
+        n *= out
+        tangent = np.column_stack([n[:, 1], -n[:, 0]])
+        kind = way["class"]
+        side = width / 2
+        left, right = xy - n * side, xy + n * side
+        height = (
+            np.maximum.reduce([ground_height(g, left), ground_height(g, right), ground_height(g, xy)]) + 0.17
+        )
+        if kind == "steps":
+            # Small flights track each change in mapped grade; both ends meet the approach.
+            for i in range(len(xy) - 1):
+                count = max(1, int(np.ceil(abs(height[i + 1] - height[i]) / 0.16)))
+                edges = np.stack([left[i : i + 2], right[i : i + 2]], axis=1)
+                row = np.linspace(edges[0], edges[1], count + 1)
+                levels = np.linspace(height[i], height[i + 1], count + 1)
+                a = xyz(row[:-1, 0], levels[:-1])
+                b = xyz(row[:-1, 1], levels[:-1])
+                c = xyz(row[1:, 1], levels[:-1])
+                d = xyz(row[1:, 0], levels[:-1])
+                stair = np.stack(
+                    [a, b, c, d, xyz(row[1:, 0], levels[1:]), xyz(row[1:, 1], levels[1:])], axis=1
+                )
+                faces = np.arange(count)[:, None] * 6 + [0, 1, 2, 0, 2, 3, 3, 2, 5, 3, 5, 4]
+                self.add("#b2a58b", sdk.mesh_from(stair.reshape(-1, 3), faces.reshape(-1, 3)))
+        else:
+            paving = {"cycleway": "#a08470", "path": "#aaa081"}.get(kind, "#b4aa98")
+            for a, b, col in [
+                (-side, -side + 0.17, COPING),
+                (-side + 0.17, side - 0.24, paving),
+                (side - 0.24, side, COPING),
+            ]:
+                self.add(col, chaotianmen.strip(xyz(xy + n * a, height), xyz(xy + n * b, height)))
+        for edge in (right, left):
+            self.add(
+                STONE, chaotianmen.strip(xyz(edge, height + 0.01), xyz(edge, ground_height(g, edge) - 0.1))
+            )
+        slope = np.abs(np.gradient(height, along))
+        drop = height - ground_height(g, right + n * 2.8)
+        railing = (slope < 0.50) & ((drop > 0.95) | ((nearest < 27) & (kind != "path")))
+        dist_to_node = self.junctions.query(right)[0]
+        railing &= dist_to_node > 3.3
+        for a, b in runs(railing):
+            if b - a < 3:
+                continue
+            base = xyz(right[a:b] - n[a:b] * 0.13, height[a:b])
+            for h in (0.55, 1.08):
+                self.add(STEEL, chaotianmen.strip(base + (0, 0, h - 0.05), base + (0, 0, h + 0.05)))
+            for q in base[::2]:
+                self.add(STEEL, sdk.box(0.12, 0.12, 1.10, q + [0, 0, 0.55]))
+        name = self.names[idx[len(idx) // 2]]
+        self.stats["walk_m"][name] += round(line.length)
+        if kind in ("path", "steps"):
+            return
+        for station in np.arange(17 + (way["id"] % 17), line.length - 5, 39.0):
+            i = min(len(xy) - 1, np.searchsorted(along, station))
+            if nearest[i] > 74 or slope[i] > 0.23 or dist_to_node[i] < 4:
+                continue
+            q = right[i] - n[i] * 0.33
+            if len(obstacles.query(Point(q).buffer(0.8), predicate="intersects")):
+                continue
+            z = height[i]
+            self.add(STEEL, sdk.cylinder(0.10, 4.4, 7, (*q, z)))
+            tip = q - n[i] * 0.82
+            self.add(STEEL, sdk.beam((*q, z + 4.25), (*tip, z + 4.51), 0.11, 0.13))
+            self.add(STEEL, oriented_box((0.78, 0.38, 0.13), tip, z + 4.5, tangent[i]))
+            self.add(LENS, oriented_box((0.68, 0.33, 0.08), tip, z + 4.41, tangent[i]), 0.8)
+            self.lights.append((*tip, z + 4.4, "walk"))
+            ground_lights.append(q.tolist())
+            self.stats["lamps"] += 1
+            # A widened pocket on the landward side keeps the through path clear.
+            if (i + way["id"]) % 3 or nearest[i] > 58 or slope[i] > 0.085:
+                continue
+            centre = left[i] - n[i] * 1.03
+            if len(obstacles.query(Point(centre).buffer(3.0), predicate="intersects")):
+                continue
+            edge = np.array(
+                [
+                    centre + tangent[i] * u + n[i] * v
+                    for u, v in ((-2.6, -1.04), (2.6, -1.04), (-2.6, 1.04), (2.6, 1.04))
+                ]
+            )
+            top = max(height[i], float(ground_height(g, edge).max()) + 0.06)
+            if top - height[i] > 0.27:
+                continue
+            thickness = max(0.24, top - ground_height(g, edge).min() + 0.12)
+            self.add(STONE, oriented_box((5.2, 2.08, thickness), centre, top - thickness / 2, tangent[i]))
+            for d in (-0.84, 0.84):
+                self.add(
+                    STEEL, oriented_box((0.25, 0.57, 0.43), centre + tangent[i] * d, top + 0.215, tangent[i])
+                )
+            self.add(SEAT, oriented_box((2.28, 0.56, 0.12), centre, top + 0.48, tangent[i]))
+            self.add(SEAT, oriented_box((2.28, 0.09, 0.32), centre - n[i] * 0.25, top + 0.78, tangent[i]))
+            self.stats["lookouts"] += 1
+
+    def finish(self, bank_light):
+        parts = []
+        for (color, glow), group in self.groups.items():
+            mesh = sdk.merge(group)
+            if not glow:
+                mesh.merge_vertices(digits_vertex=3)
+                glow = bank_light.sample(mesh.vertices)
+            parts.append((mesh, sdk.hex_color(color), glow))
+        return parts
+
+    def terrain(self, bank_light, vertices, faces, colors, glow):
+        """Subdivide only near-shore DEM triangles; the original terrain planes and datum stay fixed."""
+        g = self.g
+        rows, cols = g.Z.shape
+        sw = np.arange(rows * cols).reshape(rows, cols)[:-1, :-1].ravel()
+        d = self.tree.query(vertices[sw, :2] + 10)[0]
+        heights = vertices[sw[:, None] + [0, 1, cols, cols + 1], 2]
+        use = (d < 64) & (heights.max(axis=1) > g.level - 0.5) & (heights.min(axis=1) < g.level + 19)
+        # Distinct quays and theatre terraces already have a graded bank and materials.
+        use &= ~shapely.intersects_xy(self.protected, *(vertices[sw, :2] + 10).T)
+        u, v = np.meshgrid(np.linspace(0, 1, 5), np.linspace(0, 1, 5))
+        u, v = u.ravel(), v.ravel()
+        weights = np.stack(
+            [1 - np.maximum(u, v), np.maximum(0, u - v), np.minimum(u, v), np.maximum(0, v - u)], axis=1
+        )
+        corners = sw[use, None] + [0, 1, cols + 1, cols]
+        indices, keep = np.unique(
+            (vertices[corners[:, 0], :2][:, None, :] + 20 * np.column_stack([u, v])).reshape(-1, 2),
+            axis=0,
+            return_inverse=True,
+        )
+        _, first = np.unique(keep, return_index=True)
+        interpolated = lambda a: (weights @ a[corners]).reshape(-1, a.shape[-1])[first]
+        z = ground_height(g, indices)
+        new = xyz(indices, z)
+        original = interpolated(colors)
+        h = z - g.level
+        distance, near = self.tree.query(indices)
+        x, y = indices.T
+        # Damp mineral tones below the drawdown mark, laminated sandstone and olive silt higher up.
+        seams = np.sin(x * 0.044 + y * 0.021 + 0.85 * np.sin(y * 0.053)) * 0.5 + 0.5
+        grain = (
+            np.sin(0.14 * x + 0.09 * y) * np.cos(y * 0.13 - x * 0.052) + np.sin(y * 0.04 + x * 0.023)
+        ) * 0.021
+        damp = np.clip((h + 0.12) / 3.6, 0, 1)[:, None]
+        rock = (0.43, 0.42, 0.36) + seams[:, None] * np.array([0.16, 0.115, 0.075])
+        mottled = np.array([0.34, 0.35, 0.30]) * (1 - damp) + rock * damp + grain[:, None]
+        slope = np.maximum(0, ground_height(g, indices + self.inland[near] * 5) - z) / 5
+        cover = np.clip((h - 3.5) / 8.0, 0, 1) * np.clip(1.2 - slope, 0, 1) * (0.38 + 0.55 * seams)
+        mottled = mottled * (1 - cover[:, None]) + np.array([0.39, 0.43, 0.29]) * cover[:, None]
+        fade = (
+            np.clip((15.0 - h) / 6.0, 0, 1) * np.clip((53.0 - distance) / 21.0, 0, 1) * np.clip(h + 1.5, 0, 1)
+        )
+        new_colors = original + (mottled - original) * fade[:, None]
+        tile = np.arange(25).reshape(5, 5)[:-1, :-1].ravel()
+        fine = np.stack([tile, tile + 1, tile + 6, tile, tile + 6, tile + 5], axis=1).reshape(-1, 3)
+        detail = keep.reshape(-1, 25)[:, fine].reshape(-1, 3) + len(vertices)
+        return (
+            np.vstack([vertices, new]),
+            np.vstack([faces[~np.tile(use, 2)], detail]),
+            np.vstack([colors, new_colors]),
+            np.r_[glow, np.maximum(interpolated(glow[:, None]).ravel(), bank_light.sample(new) * 0.82)],
+        )

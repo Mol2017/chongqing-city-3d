@@ -16,7 +16,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, lighting, sdk, theatre, waterfront
+from . import bank_infill, chaotianmen, lighting, navigation, river_light, sdk, shoreline, theatre, waterfront
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .stamp import freestanding, recipe_seed
@@ -231,7 +231,7 @@ def ribbon(pts, zs, width):
     return V, np.asarray(F)
 
 
-def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights):
+def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights, banks, river_lamps):
     """built: union of the footprints of agent-built crossings; mapped bridge ways inside it are skipped."""
     bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
     parts = []
@@ -255,14 +255,22 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights):
         clipped = LineString(w["pts"]).intersection(bounds)
         if w["id"] in theatre.REPLACED:
             clipped = clipped.difference(theatre.WINDOW)
-        lines = clipped.geoms if hasattr(clipped, "geoms") else [clipped]
+        lines = list(clipped.geoms) if hasattr(clipped, "geoms") else [clipped]
+        original = []
         for line in lines:
+            if line.geom_type != "LineString" or line.length < 4:
+                continue
+            walks, rest = banks.split_walk(w, line)
+            for walk in walks:
+                banks.walk(w, walk, width, obstacles, ground_lights)
+            original.extend(rest)
+        for line in original:
             if line.geom_type != "LineString" or line.length < 4:
                 continue
             name = waterfront.corridor(w)
             if name:
                 stats["carriageway_m"][name] = round(stats["carriageway_m"].get(name, 0.) + line.length, 2)
-                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats, ground_lights))
+                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats, ground_lights, river_lamps))
                 continue
             lit = w["kind"] == "road" and w["class"] in waterfront.STREET_LAMPS
             if lit:
@@ -287,7 +295,7 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights):
             deck = trimesh.Trimesh(V, F, process=False)
             light = 0.
             if lit:
-                fixtures, light = waterfront.street_lamps(w, pts, zs, width, obstacles, ground_lights)
+                fixtures, light = waterfront.street_lamps(w, pts, zs, width, obstacles, ground_lights, river_lamps)
                 parts.extend(fixtures)
             parts.append((deck, col, light))
             if w["bridge"] or w["kind"] == "rail":
@@ -356,6 +364,7 @@ def main():
     skip = absorbed_ids()
     stats["absorbed"] = len(skip)
     obstacles = []
+    fleet = []
     mapped = (json.loads((f / "spec.json").read_text()) for f in folders)
     stats["bank_infill"] = {}
     for spec in chain(mapped, bank_infill.specs()):
@@ -413,15 +422,19 @@ def main():
             import re
             entry["skills"] = sorted(set(re.findall(r"\b(?:skills\.)?((?:add|shape)_[a-z0-9_]+)\(", src)))[:14]
         entry["moving"] = []
-        if static and cruise:            # the whole ship sails: one moving mesh, turned round at each end
-            V, F, C, G = weld(static)
+        if spec.get("ship"):
             entry["ship"] = True
-            entry["moving"].append({"name": "ship", "kind": "cruise", "origin": [float(off[0]), float(off[1]), float(off[2])],
-                                    "axis": [cruise["axis"][0], cruise["axis"][1], 0.0], "lo": 0.0, "hi": cruise["range_m"],
+        if static and cruise:
+            V, F, C, G = weld(static)
+            route = navigation.route(spec)
+            entry["moving"].append({"name": "ship", "kind": "river_route", "origin": off.tolist(), "route": route,
                                     "mesh": pack_mesh(store, V + off, F, C, G)})
+            fleet.append((b.id, np.linalg.norm(V[:,:2], axis=1).max(), route["points"]))
         elif static:
             V, F, C, G = weld(static)
             entry["mesh"] = pack_mesh(store, V + off, F, C, G)
+            if spec.get("ship"):
+                fleet.append((b.id, np.linalg.norm(V[:,:2], axis=1).max(), [[ox,oy]]))
         for name, j in movable.items():
             p = b.parts[name]
             V, F, C, G = weld([(p.mesh, p.color, lighting.surface_code(b, p))])
@@ -438,10 +451,11 @@ def main():
             for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
                 cents.append((x + ox, y + oy))
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
-    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza)
+    river_lamps = []
+    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza, river_lamps)
     quay = pack_mesh(store, *weld(quay_parts))
     obstacle_index = STRtree(obstacles)
-    grounds_parts, stats["theatre"], ground_lights, site_signs, theatre_lights = theatre.build(g, district, obstacle_index)
+    grounds_parts, stats["theatre"], ground_lights, site_signs, theatre_lights = theatre.build(g, district, obstacle_index, river_lamps)
     for building in blds:
         if building["id"] in theatre_lights:
             building["lamps"] = theatre_lights[building["id"]]
@@ -449,15 +463,23 @@ def main():
     V, F, C = water_mesh(g)
     water = pack_mesh(store, V, F, C)
     from shapely.ops import unary_union
+    banks = shoreline.Banks(g, district)
+    stats["navigation"] = navigation.check_fleet(fleet, banks.water)
+    banks.wet_margin(district, obstacle_index)
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
     V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None,
-                             obstacle_index, road_stats, ground_lights)
+                             obstacle_index, road_stats, ground_lights, banks, river_lamps)
     stats["waterfront"] = road_stats
     roads = pack_mesh(store, V, F, C, G)
-    terrain = pack_mesh(store, *terrain_mesh(g, cents, ground_lights))
+    near_lamps = river_lamps + banks.lights
+    bank_light = river_light.BankLight(g, banks, near_lamps)
+    margins = pack_mesh(store, *weld(banks.finish(bank_light)))
+    stats["shoreline"] = banks.stats
+    terrain = pack_mesh(store, *banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights)))
+    spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
-             "theatreGrounds": grounds, "theatreSigns": site_signs,
+             "theatreGrounds": grounds, "theatreSigns": site_signs, "shoreline": margins, "riverLight": spill,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))

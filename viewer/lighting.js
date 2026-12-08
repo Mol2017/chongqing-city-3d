@@ -23,12 +23,12 @@ function facadeCoordinates(building, positions) {
   return new THREE.BufferAttribute(data, 3);
 }
 
-function citySurfaceMaterial(night, shadowNormal, ground, fixtures) {
+function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum) {
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
   var lights = (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground === "theatre" ? "theatre-stone" : ground ? "riverbank-surface" : "building-surface-" + lights.length; };
+  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground : "building-surface-" + lights.length; };
   mat.onBeforeCompile = function (shader) {
     shadowNormal(shader);
     shader.uniforms.uNight = night;
@@ -38,6 +38,37 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures) {
       "#include <begin_vertex>\n vModel = transformed; vGlow = glow;" + (ground ? "" : " vParcel = parcel;"));
     var common = "uniform float uNight; varying float vGlow; varying vec3 vModel;\n";
     if (ground) {
+      if (ground === "bank") {
+        shader.uniforms.uRiverDatum = riverDatum;
+        common += `uniform float uRiverDatum;
+          float stoneRand(vec2 p) {
+            vec3 q=fract(p.xyx*vec3(.1031,.1137,.0973));
+            q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z);
+          }
+          float bedding(vec2 p) {
+            vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+            return mix(mix(stoneRand(i),stoneRand(i+vec2(1.,0.)),f.x),
+                       mix(stoneRand(i+vec2(0.,1.)),stoneRand(i+1.),f.x),f.y);
+          }
+        `;
+        shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
+          #include <color_fragment>
+          float height=vModel.y-uRiverDatum;
+          float margin=(1.-smoothstep(13.,22.,height))*smoothstep(-2.,-.2,height);
+          float mineral=smoothstep(-.018,.023,vColor.r-vColor.g)*margin;
+          if (mineral>.001) {
+            vec2 p=vModel.xz+vec2(.42,-.76)*height;
+            float mottle=bedding(p*.33+.46*bedding(p*.09))-.5;
+            vec2 pebble=p*2.65;
+            float resolve=1.-smoothstep(.25,1.2,max(fwidth(pebble.x),fwidth(pebble.y)));
+            float grit=resolve*(bedding(pebble)-.5);
+            float course=height*1.47+p.x*.029-p.y*.017+1.8*bedding(p*.047);
+            float visible=1.-smoothstep(.28,.92,fwidth(course));
+            float seam=(1.-smoothstep(.018,.13,abs(fract(course)-.5)))*visible;
+            float damp=1.-smoothstep(.2,2.5,height);
+            diffuseColor.rgb*=1.+mineral*(.36*mottle+.36*grit-.15*seam-.14*damp);
+          }`);
+      }
       if (ground === "theatre") {
         shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
           #include <color_fragment>

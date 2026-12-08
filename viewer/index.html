@@ -126,8 +126,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   </aside>
 
   <div class="overlay" id="bottom">
-    <select id="bank-view" class="view" aria-label="两江对岸地标">
-      <option value="" disabled selected>两江对岸地标</option>
+    <select id="bank-view" class="view" aria-label="两江沿岸视角">
+      <option value="" disabled selected>两江沿岸视角</option>
+      <optgroup label="岸线与游轮">
+        <option value="bankLamps">南滨路水岸灯影</option>
+        <option value="riverCruises">朝天门游轮航线</option>
+        <option value="jialingShore">嘉陵江滩与步道</option>
+      </optgroup>
       <optgroup label="嘉陵江 · 江北嘴">
         <option value="guohua">国华金融中心</option>
         <option value="teresa">德肋撒堂</option>
@@ -167,6 +172,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/Reflector.js"></script>
+<script src="navigation.js"></script>
 <script src="river.js"></script>
 <script src="district.js"></script>
 <script src="lighting.js"></script>
@@ -238,6 +244,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   var night = { value: 0 }, waterTime = { value: 0 };
+  var traffic = riverTraffic();
   scene.add(citySky(night));
   var drawWithBloom = nightBloom(renderer);
   function drawCity() {
@@ -252,6 +259,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
   var matCity = citySurfaceMaterial(night, shadowNormal, false);
   var matGround = citySurfaceMaterial(night, shadowNormal, true);
+  var riverDatum = {value:0};
+  var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
   var stageMat = {}, stageHex = {};
 
@@ -287,7 +296,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     fetch("scene.json").then(function (r) { if (!r.ok) throw new Error("scene.json " + r.status); return r.json(); }).then(function (sc) {
       var jobs = [];
       for (var i = 0; i < sc.chunks; i++) jobs.push(fetch("scene-" + i + ".bin").then(function (r) { if (!r.ok) throw new Error("geometry " + r.status); return r.arrayBuffer(); }));
-      return Promise.all(jobs).then(function (chunks) { build(sc, chunks); });
+      var loader = new THREE.TextureLoader(), light = sc.riverLight;
+      var lightMap = light ? Promise.all([loader.loadAsync(light.file), light.heads ? loader.loadAsync(light.heads) : null])
+                           : Promise.resolve([]);
+      return Promise.all([Promise.all(jobs),lightMap]).then(function (data) { build(sc,data[0],data[1]); });
     }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
   }
 
@@ -310,14 +322,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   var tiles = [], selectionMesh = null;
-  function build(sc, chunks) {
-    waterLevel = sc.water_level;
-    var land = new THREE.Mesh(geometry(sc.terrain, chunks), matGround);
+  function build(sc, chunks, lightMap) {
+    riverDatum.value = waterLevel = sc.water_level;
+    var land = new THREE.Mesh(geometry(sc.terrain, chunks), matBank);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
-    scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime));
+    scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic));
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matGround);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
-    [[sc.quay,matGround],[sc.theatreGrounds,matTheatre]].forEach(function (layer) {
+    [[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.shoreline,matBank]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
@@ -335,6 +347,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         var o = v3(j.origin), pivot = new THREE.Group(); pivot.position.copy(o);
         var m = new THREE.Mesh(geometry(j.mesh, chunks, b), b.mat); m.position.copy(o).multiplyScalar(-1); m.userData.b = b;
         pivot.add(m); group.add(pivot); b.meshes.push(m);
+        if (j.kind === "river_route") {
+          traffic.add(j.route,pivot,group);
+          b.shipPivot = pivot;
+          return;
+        }
         var ax = new THREE.Vector3(j.axis[0], j.axis[2], -j.axis[1]).normalize();
         var lo = j.lo == null ? 0 : j.lo, hi = j.hi == null ? Math.PI * 2 : j.hi;
         var hand = /(?:^|_)hand_(hour|minute)(?:_|$)/.exec(j.name);
@@ -342,7 +359,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         movers.push({ angularSpeed: angularSpeed, pivot: pivot, origin: o, axis: ax, kind: j.kind, lo: lo, hi: hi, phase: movers.length * 2.4,
           period: j.kind === "cruise" ? Math.max(40, Math.abs(hi - lo) / 5) : j.kind === "prismatic" ? Math.max(12, Math.abs(hi - lo) / 9) : 7 });
       });
-      b.meshes.forEach(function(m) { m.castShadow = !b.ship; m.receiveShadow = true; });
+      b.meshes.forEach(function(m) { m.castShadow = !b.ship || !b.moving.length; m.receiveShadow = true; });
       scene.add(group); buildings.push(b);
     });
     tiles = districtTiles(staticDistrict, chunks, geometry, matCity);
@@ -378,6 +395,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
     matGround.color.set(d ? 0x8897ab : 0xffffff);
     matTheatre.color.copy(matGround.color);
+    matBank.color.copy(matGround.color);
     scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc8ced0, d ? 180 : 550, d ? 7300 : 10400);
     renderer.toneMappingExposure = d ? 1.02 : 0.91;
     hemi.intensity = d ? 0.108 : 0.88; hemi.color.set(d ? 0x8ca4c3 : 0xf1f4f5); hemi.groundColor.set(d ? 0x46516b : 0x888173);
@@ -406,6 +424,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    bankLamps: { eye: [984, 1235, 177], at: [891, 1480, 188] },
+    riverCruises: { eye: [704, 1766, 284], at: [416, 1167, 250] },
+    jialingShore: { eye: [-1008, 956, 174], at: [-764, 990, 184] },
     grandTheatre: { eye: [105, 919, 204.5], at: [-145, 1256, 209], landmark: "w486221629" },
     theatrePlaza: { eye: [26, 1332, 208], at: [-80, 1292, 223], landmark: "w486221629" },
     theatreLanding: { eye: [204, 1034, 178], at: [17, 1216, 193], landmark: "w486221629" },
@@ -433,7 +454,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var flight = null;
   function fly(name, instant) {
     var v = VIEWS[name]; if (!v) return;
-    $("bank-view").value = v.landmark ? name : "";
+    $("bank-view").value = Array.from($("bank-view").options).some(o => o.value === name) ? name : "";
     var e = v3(v.eye), a = v3(v.at);
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (instant || reduce) { camera.position.copy(e); controls.target.copy(a); updateOrbit(); return; }
@@ -491,6 +512,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(ARCH[b.arch] || b.arch) : "") + "</p>";
     h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.structure ? "跨度段" : "层数") + "</dt><dd>" + b.lv + "</dd></div><div><dt>地面高程</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
       "<div><dt>部件</dt><dd>" + b.parts + "</dd></div><div><dt>三角面</dt><dd>" + b.tris.toLocaleString("zh-CN") + "</dd></div><div><dt>活动关节</dt><dd>" + (b.moving ? b.moving.length : 0) + "</dd></div></dl>";
+    if (b.ship) {
+      var passage = b.moving.find(j => j.kind === "river_route");
+      h += '<p class="note">' + (passage ? '模拟航行中，直线巡航约 ' + (passage.route.speed*3.6).toFixed(1) + ' 公里/小时，转弯自动减速。' : '停靠码头。') + '</p>';
+    }
     if (b.stage === "base") h += '<p class="note">立面、屋顶和夜间窗灯按建筑类型生成。</p>';
     if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。数据集估高 ' + b.source_height.toFixed(1) + ' 米，层数由高度推算。轮廓、楼高和用途来自 Zheng 等人的 CBMF 数据集（CC BY 4.0）。</p>';
     if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
@@ -539,13 +564,19 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       } else if (m.kind === "prismatic") m.pivot.position.copy(m.origin).addScaledVector(m.axis, s);
       else m.pivot.quaternion.setFromAxisAngle(m.axis, m.kind === "continuous" ? (T0 == null ? t : T0) * m.angularSpeed : s);
     }
+    traffic.update(waterTime.value);
     updateOrbit();
     drawCity();
     if (Q.shot) { document.title = "ready"; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
     var placed = [];
     for (var j = 0; j < labels.length; j++) {          // tallest first; a label that would cover another is dropped
-      var L = labels[j]; tmp.copy(L.p).project(camera);
+      var L = labels[j];
+      if (L.b.shipPivot) {
+        L.p.x = L.b.shipPivot.position.x;
+        L.p.z = L.b.shipPivot.position.z;
+      }
+      tmp.copy(L.p).project(camera);
       var show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && camera.position.distanceTo(L.p) < L.range;
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);

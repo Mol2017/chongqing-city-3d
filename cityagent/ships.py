@@ -4,8 +4,8 @@
 
 Each ship is a folder ships get like any other program. `site.heading_deg` is the direction the bow
 points (degrees counter-clockwise from east) and the hull rectangle in `site.footprint` is already
-turned to that heading. Sailing ships carry `site.cruise`: the scene moves the whole ship back and
-forth along that axis and turns it round at each end.
+turned to that heading. Sailing ships carry `site.cruise`: the scene steers the whole ship around a
+closed circuit at its own cruising speed.
 """
 import json
 import math
@@ -13,6 +13,7 @@ import math
 import numpy as np
 
 from .ground import DATA, ROOT
+from .navigation import cruise_spec
 from .sdk import storeys_for
 
 TYPES = {
@@ -20,7 +21,7 @@ TYPES = {
     "sight": {"zh": "现代两江观光游船", "en": "Two-river sightseeing cruise boat", "length": 56.0, "beam": 13.0, "decks": 4, "deck_h": 3.2},
     "liner": {"zh": "长江三峡豪华游轮", "en": "Yangtze Three Gorges cruise ship", "length": 150.0, "beam": 22.0, "decks": 6, "deck_h": 3.4},
 }
-# id: (type, name, start xy, end xy or None for moored, heading vector if moored)
+# Model frame: type, name, mesh origin, heading reference or None, fixed berth heading.
 SHIPS = {
     "ship_palace_a": ("palace", "两江游船（嘉陵江，洪崖洞前）", (-1150, 760), (-450, 770), None),
     "ship_palace_b": ("palace", "两江游船（朝天门嘉陵江侧码头）", (376.97, 1038.73), None, (0.38, 0.92)),
@@ -54,12 +55,18 @@ def main():
                 "massing": [{"name": "hull", "kind": "mass", "certain": False, "height_source": "default", "polygon": poly,
                              "base": 0.0, "top": round(top, 2), "storeys": storeys_for(0.0, top, t["decks"], ground=t["deck_h"])}]}
         if rng:
-            spec["site"]["cruise"] = {"axis": [round(float(u[0]), 4), round(float(u[1]), 4)], "range_m": round(rng, 1)}
+            spec["site"]["cruise"] = cruise_spec(sid)
         f = ROOT / "buildings" / sid
         f.mkdir(exist_ok=True)
-        if not (f / "spec.json").exists():
-            (f / "spec.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False))
-        print(sid, kind, "heading", spec["site"]["heading_deg"], "range", round(rng))
+        path = f / "spec.json"
+        if not path.exists():
+            path.write_text(json.dumps(spec, indent=1, ensure_ascii=False))
+        elif rng:
+            existing = json.loads(path.read_text())
+            if "axis" in existing["site"].get("cruise", {}):
+                existing["site"]["cruise"] = spec["site"]["cruise"]
+                path.write_text(json.dumps(existing, indent=1, ensure_ascii=False))
+        print(sid, kind, "heading", spec["site"]["heading_deg"], "sailing" if rng else "moored")
 
 
 if __name__ == "__main__":

@@ -139,8 +139,9 @@ def support_bank(g, shape, surface, reveal, slope, reach):
 
 
 class Site:
-    def __init__(self, g):
+    def __init__(self, g, river_lamps=None):
         self.g = g
+        self.river_lamps = river_lamps
         self.groups = defaultdict(list)
         self.lights = []
         self.signs = []
@@ -164,6 +165,8 @@ class Site:
             self.add(METAL, sdk.beam((*xy, z + h - 0.20), (*tip, z + h), 0.12, 0.14))
             self.add(METAL, oriented_box((0.52, 0.22, 0.10), tip, z + h, side))
             self.add(LENS, oriented_box((0.44, 0.18, 0.05), tip, z + h - 0.07, side), 0.8)
+        if self.river_lamps is not None:
+            self.river_lamps.append((*xy, z + .76, "low") if low else (*tip, z + h - .07, "walk"))
         self.lights.append((float(xy[0]), float(xy[1]), z, 4.8 if low else 10.0))
 
     def bench(self, xy, z, axis):
@@ -717,9 +720,9 @@ def visitors(site, points, height):
         site.stats["visitors"] += 1
 
 
-def build(g, district, obstacles):
+def build(g, district, obstacles, river_lamps=None):
     polys = site_polygons()
-    site = Site(g)
+    site = Site(g, river_lamps)
     theatre, gate = spec("w486221629"), spec("w1271204042")
     gate_xy = np.array(gate["site"]["origin"])
     floor = gate["site"]["ground_z"]

@@ -32,7 +32,7 @@ def _strip(left, right):
     return sdk.mesh_from(np.vstack((left, right)), faces)
 
 
-def road_parts(g, way, line, obstacles, stats, ground_lights=None):
+def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=None):
     """A cross-section in driving direction. Offset right is the outside of a mapped one-way road."""
     parts = []
     # Preserve every mapped bend. Short segments drape markings and curbs over the same surface.
@@ -112,6 +112,8 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None):
             arm = sdk.beam(pos+[0, 0, 7.55], head, .19, .19)
             parts.append((sdk.merge([pole, arm]), METAL, 0))
             parts.append((sdk.box(1.15, .78, .35, head), LIGHT, .8))
+            if river_lamps is not None:
+                river_lamps.append((*head, "road"))
             lamps[side].append(dist)
             stats["lamps"] += 1
             if ground_lights is not None and not way["bridge"]:
@@ -164,7 +166,7 @@ STREET_LAMPS = {"motorway": 44., "trunk": 42., "primary": 36., "secondary": 34.,
                 "secondary_link": 34.}
 
 
-def street_lamps(way, pts, zs, width, obstacles, ground_lights):
+def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None):
     """Small fixtures and soft pavement pools on the other mapped urban streets."""
     spacing = STREET_LAMPS[way["class"]]
     along = np.r_[0., np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
@@ -187,6 +189,8 @@ def street_lamps(way, pts, zs, width, obstacles, ground_lights):
             continue
         z = (1-t)*zs[i]+t*zs[i+1]
         fixtures.append([*pos,z])
+        if river_lamps is not None:
+            river_lamps.append((*pos,z+height+.10,"street"))
         pools.append((dist, side))
         if not way["bridge"]:
             ground_lights.append(pos)

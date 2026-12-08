@@ -1,11 +1,12 @@
 // Planar reflection of the actual skyline, mixed with the two terrain-derived river colours.
-function makeRiver(geometry, level, night, waterTime) {
+function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic) {
   geometry.translate(0, -level, 0).rotateX(Math.PI / 2);
   var river = new THREE.Reflector(geometry, {
     textureWidth: 896, textureHeight: 504, clipBias: 0.0002,
     shader: {
       uniforms: { color: {value: null}, tDiffuse: {value: null}, textureMatrix: {value: null},
-                  uNight: {value: 0}, uTime: {value: 0} },
+                  uNight: {value: 0}, uTime: {value: 0}, uShore: {value:null}, uLampHead: {value:null}, uRegion: {value:null},
+                  uWakeBounds: {value:null}, uWakeTrail: {value:null} },
       vertexShader: `
         uniform mat4 textureMatrix;
         varying vec3 vTint, vWorld;
@@ -17,7 +18,9 @@ function makeRiver(geometry, level, night, waterTime) {
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
         }`,
       fragmentShader: `
-        uniform sampler2D tDiffuse;
+        uniform sampler2D tDiffuse, uShore, uLampHead;
+        uniform vec4 uRegion, uWakeBounds[5];
+        uniform vec2 uWakeTrail[30];
         uniform float uTime, uNight;
         varying vec3 vTint, vWorld;
         varying vec4 vMirror;
@@ -30,8 +33,38 @@ function makeRiver(geometry, level, night, waterTime) {
           // The Reflector target uses the renderer's sRGB output encoding. Mix in linear light.
           return pow(texture2D(tDiffuse,clamp(uv,.002,.998)).rgb,vec3(2.2));
         }
+        float wash(vec2 p, float pixel) {
+          float largest=0.;
+          for (int i=0; i<5; i++) {
+            vec4 boat=uWakeBounds[i];
+            if (boat.z < 1. || distance(p,boat.xy) > boat.z*1.38) continue;
+            float best=1.e8, along=0., side=0.;
+            for (int j=0; j<5; j++) {
+              vec2 a=uWakeTrail[6*i+j], v=uWakeTrail[6*i+j+1]-a;
+              float u=dot(p-a,v)/max(.01,dot(v,v));
+              vec2 delta=p-a-clamp(u,0.,1.)*v;
+              float d2=dot(delta,delta);
+              if (d2<best) {
+                best=d2;
+                along=(float(j)+u)*boat.z/5.;
+                side=sqrt(d2);
+              }
+            }
+            if (along<=0. || along>=boat.z) continue;
+            float age=along/boat.z;
+            float spread=boat.w*.39+along*.215, soft=1.0+.9*age+min(pixel,3.)*.5;
+            float ridge=exp(-pow((side-spread)/soft,2.));
+            float echo=.45*exp(-pow((side-spread*.72)/(soft*1.22),2.));
+            float churn=.65*exp(-side*side/(12.+.10*along*along)-4.8*age);
+            float broken=.28+.72*noise(p*.28+vec2(uTime*.32,0.));
+            largest=max(largest,(ridge+echo+churn)*broken*smoothstep(0.,4.,along)*(1.-smoothstep(.48,1.,age)));
+          }
+          return largest;
+        }
         void main() {
           vec2 xy=vWorld.xz;
+          vec2 en=vec2(xy.x,-xy.y);
+          float washAmount=wash(en,max(fwidth(en.x),fwidth(en.y)));
           vec2 p=mat2(.89,.456,-.456,.89)*xy;
           float grazing=1.-abs(normalize(cameraPosition-vWorld).y);
           // From a low camera a distant pixel spans many metres of river. Suppress
@@ -44,12 +77,25 @@ function makeRiver(geometry, level, night, waterTime) {
           float swell=wide*(noise(p*vec2(.018,.042)+drift*.34)-.5);
           float ripples=medium*(noise(p*vec2(.044,.25)+drift)-.5);
           float capillary=fine*(noise(p*vec2(.13,.68)-drift*1.3)-.5);
-          vec2 slope=vec2(.63*ripples+.37*swell,.46*ripples+.38*swell+.36*capillary);
+          // Short, crossing wave trains break the metre-scale swell into small glints.
+          // Filter their mean out once a pixel covers more than one capillary wave.
+          vec2 chop=mat2(.76,-.65,.65,.76)*xy;
+          chop+=vec2(noise(p*.043+drift*.2),noise(xy*.058-drift*.17))*3.8;
+          vec2 microFoot=fwidth(chop);
+          float resolve=1.-smoothstep(.22,1.2,max(microFoot.x*.54,microFoot.y*.94));
+          float skin=resolve*(noise(chop*vec2(.54,.94)+drift*1.34)-.5);
+          vec2 crossWave=mat2(.58,.81,-.81,.58)*chop;
+          float grain=(1.-smoothstep(.28,1.28,max(fwidth(crossWave.x)*1.12,fwidth(crossWave.y)*1.85)))*
+                      (noise(crossWave*vec2(1.12,1.85)-drift*2.1)-.5);
+          vec2 slope=vec2(.48*ripples+.36*swell+.23*skin,.39*ripples+.33*swell+.33*capillary+.20*grain);
+
           vec2 uv=vMirror.xy/vMirror.w;
           uv+=slope*vec2(.005+.018*grazing,.014+.065*grazing);
           vec3 centre=reflected(uv);
           vec3 tint=max(vTint,vec3(0.));
           vec3 day=mix(tint*(.94+.12*ripples),centre,.11+.23*pow(grazing,3.));
+          day*=1.+.11*skin+.06*grain;
+          day=mix(day,vec3(.43,.48,.45),min(.65,washAmount*.59));
           if (uNight < .5) {
             gl_FragColor=vec4(pow(day,vec3(1./2.2)),1.);
             return;
@@ -65,6 +111,28 @@ function makeRiver(geometry, level, night, waterTime) {
           float glitter=mix(1.,clamp(.93+1.1*ripples+.58*capillary,.49,1.42),bright);
           vec3 deep=vec3(.0017,.0033,.0054)+.012*tint;
           vec3 dark=deep+lobe*(.28+.44*grazing)*glitter;
+          // The atlas is anchored to the real lamp heads. Break their near-bank pools
+          // with metre-scale ripples, leaving long reflected skyline streaks independent.
+          vec2 shoreUV=(en + vec2(ripples*2.8,swell*1.6)-uRegion.xy)/uRegion.zw;
+          vec3 energy=texture2D(uShore,clamp(shoreUV,0.,1.)).rgb;
+          energy*=energy;
+          float facet=clamp(.73+.46*ripples+.67*capillary+1.68*skin+1.07*grain,.10,1.77);
+          dark+=(energy.r*vec3(.084,.045,.021)+energy.g*vec3(.075,.053,.033))*(.40+.55*facet);
+          // A point light glints on facets whose normal bisects the light and view rays.
+          // This makes the bright part of the reflection move as the observer walks the bank.
+          if (energy.b > .0001) {
+            vec3 head=texture2D(uLampHead,clamp((en-uRegion.xy)/uRegion.zw,0.,1.)).rgb*255.;
+            vec3 lightDir=normalize(vec3(head.r-127.5,max(.4,head.b/3.),127.5-head.g));
+            vec3 halfRay=lightDir+normalize(cameraPosition-vWorld);
+            vec2 tilt=halfRay.xz/max(.035,halfRay.y);
+            vec2 microNormal=vec2(.20*ripples+.35*skin+.14*grain,.28*capillary+.20*skin-.25*grain);
+            vec2 mismatch=tilt-microNormal;
+            float rough=dot(mismatch,mismatch);
+            float sparkle=.21+1.64*facet*facet;
+            float spec=(.40*exp(-rough*3.)+.96*exp(-rough*23.))*sparkle;
+            dark+=energy.b*spec*mix(vec3(.74,.41,.16),vec3(.69,.51,.34),energy.g/max(.001,energy.r+energy.g));
+          }
+          dark+=washAmount*(vec3(.020,.027,.029)+.27*lobe+energy.r*vec3(.10,.061,.025));
           gl_FragColor=vec4(pow(dark,vec3(1./2.2)),1.);
         }`
     }
@@ -73,6 +141,23 @@ function makeRiver(geometry, level, night, waterTime) {
   river.material.extensions.derivatives = true;
   river.material.uniforms.uNight = night;
   river.material.uniforms.uTime = waterTime;
+  function atlas(texture, filter) {
+    if (!texture) {
+      texture = new THREE.DataTexture(new Uint8Array([0,0,0,255]),1,1);
+      texture.needsUpdate = true;
+    }
+    // PNG row zero is the south side of the projected grid.
+    texture.flipY = false;
+    texture.minFilter = texture.magFilter = filter;
+    texture.generateMipmaps = false;
+    return texture;
+  }
+  river.material.uniforms.uShore.value = atlas(maps[0],THREE.LinearFilter);
+  river.material.uniforms.uLampHead.value = atlas(maps[1],THREE.NearestFilter);
+  river.material.uniforms.uRegion.value = lightArea ?
+    new THREE.Vector4(...lightArea.origin,...lightArea.size) : new THREE.Vector4(0,0,1,1);
+  river.material.uniforms.uWakeBounds.value = traffic.bounds;
+  river.material.uniforms.uWakeTrail.value = traffic.trail;
   river.rotation.x = -Math.PI / 2;
   river.position.y = level;
   // Camera and reflection matrices are updated as a pair. Reuse the texture between updates.
