@@ -1,0 +1,3 @@
+/viewer/scene-*.bin binary
+# Trimesh terminates exported OBJ sections with an empty line.
+buildings/*/meshes/*.obj whitespace=-blank-at-eof

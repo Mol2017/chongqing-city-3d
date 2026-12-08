@@ -1,0 +1,20 @@
+{
+ "sources": [
+  "https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/czyjs/js/202108/t20210831_9643341.html",
+  "https://www.openstreetmap.org/way/1278748727"
+ ],
+ "facts": [
+  "博物馆设在嘉陵江索道北站房旧址，原站房建筑面积1635.6平方米。",
+  "模型沿用旧站房轮廓。在临江一侧表现出站开口、站台梁柱与侧窗，细部尺寸为近似。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 15.0,
+  "has_parts": [
+   "station_base",
+   "platform_piers",
+   "departure_trusses"
+  ],
+  "has_joints": []
+ }
+}

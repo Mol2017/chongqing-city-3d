@@ -128,6 +128,15 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="overlay" id="bottom">
     <select id="bank-view" class="view" aria-label="两江沿岸视角">
       <option value="" disabled selected>两江沿岸视角</option>
+      <optgroup label="街区与车流">
+        <option value="streetTraffic">南滨路车流</option>
+        <option value="rafflesOpposite">来福士对岸·南岸楼群</option>
+        <option value="ciyunBank">慈云寺与安达森洋行</option>
+        <option value="changjiaStreet">长嘉汇与弹子石老街</option>
+        <option value="theatreDistrict">大剧院与江北嘴街区</option>
+        <option value="theatreStreet">剧院旁的金沙门路</option>
+        <option value="cableMuseum">嘉陵江索道旧北站</option>
+      </optgroup>
       <optgroup label="岸线与游轮">
         <option value="bankLamps">南滨路水岸灯影</option>
         <option value="riverCruises">朝天门游轮航线</option>
@@ -173,6 +182,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/Reflector.js"></script>
 <script src="navigation.js"></script>
+<script src="traffic.js"></script>
 <script src="river.js"></script>
 <script src="district.js"></script>
 <script src="lighting.js"></script>
@@ -244,7 +254,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   var night = { value: 0 }, waterTime = { value: 0 };
-  var traffic = riverTraffic();
+  var traffic = riverTraffic(), roadFleet = null;
   scene.add(citySky(night));
   var drawWithBloom = nightBloom(renderer);
   function drawCity() {
@@ -306,7 +316,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   function addSiteSign(sign) {
     var canvas = document.createElement("canvas"); canvas.width = 512; canvas.height = 384;
     var ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#36443f"; ctx.fillRect(0,0,512,384);
+    ctx.fillStyle = sign.bus ? "#29505e" : "#36443f"; ctx.fillRect(0,0,512,384);
     ctx.fillStyle = "#bfaa7c"; ctx.fillRect(36,53,49,6);
     ctx.fillStyle = "#e2dfd1"; ctx.font = "500 65px 'Noto Sans CJK SC',sans-serif";
     ctx.fillText(sign.name,35,174,449);
@@ -315,7 +325,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var texture = new THREE.CanvasTexture(canvas); texture.encoding = THREE.sRGBEncoding;
     var mat = new THREE.MeshStandardMaterial({map:texture, roughness:.95, emissive:0xffffff,
                                                emissiveMap:texture, emissiveIntensity:.10});
-    var plate = new THREE.Mesh(new THREE.PlaneGeometry(1.40,1.05), mat);
+    var plate = new THREE.Mesh(new THREE.PlaneGeometry(sign.bus ? .87 : 1.40,sign.bus ? .655 : 1.05), mat);
     plate.rotation.y = Math.atan2(sign.front[0],-sign.front[1]);
     plate.position.copy(v3([sign.xy[0],sign.xy[1],sign.z]));
     scene.add(plate);
@@ -327,14 +337,15 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var land = new THREE.Mesh(geometry(sc.terrain, chunks), matBank);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
     scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic));
+    roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matGround);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
-    [[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.shoreline,matBank]].forEach(function (layer) {
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.shoreline,matBank]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
-    (sc.theatreSigns || []).forEach(addSiteSign);
+    (sc.theatreSigns || []).concat(sc.streetSigns || []).forEach(addSiteSign);
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
@@ -424,6 +435,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    rafflesOpposite: { eye:[850,925,251], at:[1250,1050,232] },
+    ciyunBank: { eye:[1033,862,224], at:[1173,867,209] },
+    changjiaStreet: { eye:[86,2035,245], at:[389,2332,228] },
+    theatreDistrict: { eye:[263,1057,301], at:[-600,1480,278] },
+    theatreStreet: { eye:[-437.79, 1317.58, 231.07], at:[-375.53, 1315.49, 228.77] },
+    cableMuseum: { eye:[-344,1100,216], at:[-368,1157,204], landmark:"w1278748727" },
+    streetTraffic: { eye:[1064,1174,181], at:[1042,1242,174] },
     bankLamps: { eye: [984, 1235, 177], at: [891, 1480, 188] },
     riverCruises: { eye: [704, 1766, 284], at: [416, 1167, 250] },
     jialingShore: { eye: [-1008, 956, 174], at: [-764, 990, 184] },
@@ -508,10 +526,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (!b) { card.hidden = true; return; }
     var zh = b.zh && b.zh !== b.name ? b.zh : null;
     var h = '<div class="stage-tag"><span class="sw" style="background:var(--' + b.stage + ')"></span>' + STAGE[b.stage] + "</div>";
-    h += "<h2>" + esc(zh || b.name || "未命名建筑") + "</h2>";
-    h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(ARCH[b.arch] || b.arch) : "") + "</p>";
+    h += "<h2>" + esc(zh || b.name || b.quarter || "未命名建筑") + "</h2>";
+    h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(b.quarter === "慈云寺" ? "寺院建筑" : (ARCH[b.arch] || b.arch)) : "") + "</p>";
     h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.structure ? "跨度段" : "层数") + "</dt><dd>" + b.lv + "</dd></div><div><dt>地面高程</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
       "<div><dt>部件</dt><dd>" + b.parts + "</dd></div><div><dt>三角面</dt><dd>" + b.tris.toLocaleString("zh-CN") + "</dd></div><div><dt>活动关节</dt><dd>" + (b.moving ? b.moving.length : 0) + "</dd></div></dl>";
+    if (b.quarter && (zh || b.name)) h += '<p class="note">' + esc(b.quarter) + '</p>';
     if (b.ship) {
       var passage = b.moving.find(j => j.kind === "river_route");
       h += '<p class="note">' + (passage ? '模拟航行中，直线巡航约 ' + (passage.route.speed*3.6).toFixed(1) + ' 公里/小时，转弯自动减速。' : '停靠码头。') + '</p>';
@@ -566,6 +585,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     }
     traffic.update(waterTime.value);
     updateOrbit();
+    if (roadFleet) roadFleet.update(waterTime.value);
     drawCity();
     if (Q.shot) { document.title = "ready"; return; }
     var w = stage.clientWidth, h = stage.clientHeight;

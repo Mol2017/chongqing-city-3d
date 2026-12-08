@@ -32,7 +32,7 @@ def _strip(left, right):
     return sdk.mesh_from(np.vstack((left, right)), faces)
 
 
-def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=None):
+def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=None, traffic=None):
     """A cross-section in driving direction. Offset right is the outside of a mapped one-way road."""
     parts = []
     # Preserve every mapped bend. Short segments drape markings and curbs over the same surface.
@@ -61,6 +61,9 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=N
         ends = np.maximum(z[[0, -1]], g.level + 8)
         z = np.maximum(z, np.interp(lengths, lengths[[0, -1]], ends))
 
+    if traffic is not None:
+        traffic.add(way, xy, z, right, 2*half, corridor(way))
+
     def edge(offset, above=0.):
         return np.column_stack((xy + right * offset, z + above))
 
@@ -83,6 +86,8 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=N
     starts = np.arange(2., lengths[-1] - 2., 10.)
     ends = np.minimum(starts + 4, lengths[-1])
     for k in range(1, lanes):
+        if not way.get("oneway") and k == lanes//2:
+            continue
         offset = (k - lanes/2) * 3.25
         sides_of_line = [edge(offset + delta, .055) for delta in (-.10, .10)]
         def sample(points, distances):
@@ -131,6 +136,26 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=N
                 continue
             height = rng.uniform(4.8, 6.5)
             trunk = sdk.cylinder(.17, height*.63, 6, base=p)
+            if 480 < p[0] < 1350 and 470 < p[1] < 2040:
+                # The close views along Nanbin Road show the forks and irregular
+                # outer crowns of the street trees on each side of the pavement.
+                radius = rng.uniform(1.8,2.65)
+                turn = rng.uniform(0,2*np.pi)
+                branches=[trunk];leaf_tone=int(rng.integers(len(LEAVES)))
+                for j in range(4):
+                    a=turn+2.4*j
+                    off=np.array([np.cos(a)*radius*.48,np.sin(a)*radius*.48,0.])
+                    if not j:off[:]=0.
+                    end=p+off+[0,0,height*(.77 if not j else .63)]
+                    if j:branches.append(sdk.beam(p+[0,0,height*.42],end,.16,.17))
+                    cluster=foliage.copy()
+                    cluster.vertices *= rng.uniform(.88,1.10,(len(cluster.vertices),1))
+                    cluster.apply_scale([radius*.74,radius*.70,height*(.27 if not j else .23)])
+                    cluster.apply_translation(end)
+                    parts.append((cluster,LEAVES[(leaf_tone+j%2)%len(LEAVES)],0))
+                parts.append((sdk.merge(branches),(.37,.31,.24),0))
+                stats["trees"]+=1
+                continue
             crown = foliage.copy()
             radius = rng.uniform(1.8, 2.6)
             crown.apply_scale([radius*1.05, radius, height*.37])

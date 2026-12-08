@@ -16,9 +16,10 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, lighting, navigation, river_light, sdk, shoreline, theatre, waterfront
+from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
+from .skills.river_quarters import build_frontage
 from .stamp import freestanding, recipe_seed
 from .ground import CELL, DATA, ROOT
 
@@ -128,6 +129,7 @@ def terrain_mesh(g: Ground, footprints, ground_lights):
     cover = np.clip((h-3)/9,0,1)[...,None]
     col = np.where(park[...,None], leaf*cover+gravel*(1-cover), col)
     col = np.where((h < 0)[..., None], bed, col)
+    col = quarter_grounds.tint(X,Y,col)
     col = col * (1 - 0.25 * np.clip(slope, 0, 1))[..., None]
     V = np.column_stack([X.ravel(), Y.ravel(), g.Z.ravel()])
     nr, nc = g.Z.shape
@@ -231,7 +233,7 @@ def ribbon(pts, zs, width):
     return V, np.asarray(F)
 
 
-def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights, banks, river_lamps):
+def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights, banks, river_lamps, traffic):
     """built: union of the footprints of agent-built crossings; mapped bridge ways inside it are skipped."""
     bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
     parts = []
@@ -270,10 +272,10 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights, banks, r
             name = waterfront.corridor(w)
             if name:
                 stats["carriageway_m"][name] = round(stats["carriageway_m"].get(name, 0.) + line.length, 2)
-                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats, ground_lights, river_lamps))
+                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats, ground_lights, river_lamps, traffic))
                 continue
             lit = w["kind"] == "road" and w["class"] in waterfront.STREET_LAMPS
-            if lit:
+            if lit or w["id"] in traffic.mapped_ways:
                 coords = np.asarray(line.segmentize(6.).coords)
                 pts = coords[np.r_[True, np.linalg.norm(np.diff(coords, axis=0), axis=1) > .01]]
             else:
@@ -291,6 +293,18 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights, banks, r
                         parts.append((p, (0.55, 0.55, 0.55), 0))
             else:
                 zs = tz + lift
+            tangent = road_traffic.unit(np.gradient(pts, axis=0))
+            right = np.column_stack([tangent[:,1],-tangent[:,0]])
+            if w["kind"] == "road" and (w["class"] in road_traffic.MAIN | {"residential", "unclassified"} or w["id"] in traffic.mapped_ways):
+                # Cover both edges of a hillside carriageway. Vehicles, paint and the deck all
+                # use this same surface, including where a street cuts across a steep contour.
+                left_edge, right_edge = pts-right*width/2, pts+right*width/2
+                zs = np.maximum.reduce([zs,g.z(*left_edge.T)+lift,g.z(*right_edge.T)+lift])
+                traffic.add(w, pts, zs, right, width)
+                if not w["bridge"]:
+                    for xy in (left_edge, right_edge):
+                        side = waterfront._strip(np.column_stack((xy,zs)), np.column_stack((xy,g.z(*xy.T)-.32)))
+                        parts.append((side,(.48,.46,.42),0))
             V, F = ribbon(pts, zs, width)
             deck = trimesh.Trimesh(V, F, process=False)
             light = 0.
@@ -365,13 +379,17 @@ def main():
     stats["absorbed"] = len(skip)
     obstacles = []
     fleet = []
+    traffic = road_traffic.Traffic()
+    terraced = []
     mapped = (json.loads((f / "spec.json").read_text()) for f in folders)
     stats["bank_infill"] = {}
+    stats["quarters"] = {}
     for spec in chain(mapped, bank_infill.specs()):
         f = ROOT / "buildings" / spec["id"]
         if spec["id"] in skip:
             continue
         b, stage, rep = None, "draft", None
+        style, quarter = None, None
         if (f / "building.py").exists():
             rep, b = compile_building(f, write=False)
             if rep["status"] == "ok":
@@ -382,7 +400,12 @@ def main():
         elif spec.get("tier") == "base" and freestanding(spec):
             b = sdk.Building(spec)
             archetype = spec.get("archetype") or (arche.get(b.id) or {}).get("archetype", "generic")
-            recipe_district(b, recipe_seed(b.id), archetype)
+            style, quarter = quarters.frontage(spec, archetype)
+            if style:
+                build_frontage(b, recipe_seed(b.id), style)
+                stats["quarters"][quarter] = stats["quarters"].get(quarter, 0) + 1
+            else:
+                recipe_district(b, recipe_seed(b.id), archetype)
             validate(b)
             connectivity(b)
             if b.triangle_count() > 6000:
@@ -401,6 +424,8 @@ def main():
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
                  "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if quarter:
+            entry["quarter"] = quarter
         if b.id == "w230583762":
             entry["lamps"] = lighting.plaza_fixtures(b, off)
         if "bank" in spec:
@@ -442,12 +467,15 @@ def main():
                                     "axis": list(j.axis), "lo": j.lower, "hi": j.upper, "mesh": pack_mesh(store, V + off, F, C, G)})
         blds.append(entry)
         if spec.get("structure"):
+            traffic.bridge(b, spec)
             from shapely import affinity
             structures.append(affinity.translate(Polygon(spec["site"]["footprint"]["outer"]).buffer(14), ox, oy))
         else:
             fp = Polygon(spec["site"]["footprint"]["outer"])
             from shapely import affinity
             obstacles.append(affinity.translate(fp, ox, oy))
+            if quarter and style in ("oldstreet","retail","warehouse","temple"):
+                terraced.append((obstacles[-1],gz,style))
             for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
                 cents.append((x + ox, y + oy))
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
@@ -468,9 +496,14 @@ def main():
     banks.wet_margin(district, obstacle_index)
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
     V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None,
-                             obstacle_index, road_stats, ground_lights, banks, river_lamps)
+                             obstacle_index, road_stats, ground_lights, banks, river_lamps, traffic)
     stats["waterfront"] = road_stats
-    roads = pack_mesh(store, V, F, C, G)
+    roads = pack_mesh(store, V, F, C, road_traffic.street_light(V,G,river_lamps))
+    yards, stats["quarter_grounds"] = quarter_grounds.build(g, district["ways"], obstacle_index, terraced, ROAD_W)
+    V, F, C, G = weld(traffic.marks()+traffic.street_objects(obstacle_index, g)+yards)
+    street_furniture = pack_mesh(store, V,F,C,road_traffic.street_light(V,G,river_lamps))
+    lanes = traffic.lanes()
+    stats["road_traffic"] = dict(traffic.stats)
     near_lamps = river_lamps + banks.lights
     bank_light = river_light.BankLight(g, banks, near_lamps)
     margins = pack_mesh(store, *weld(banks.finish(bank_light)))
@@ -479,6 +512,7 @@ def main():
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
+             "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "shoreline": margins, "riverLight": spill,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}

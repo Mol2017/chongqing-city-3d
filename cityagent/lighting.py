@@ -30,6 +30,14 @@ WINDOW = 255
 
 # Only modeled surfaces corresponding to the architectural feature are tagged.
 LANDMARKS = {
+    "w1278988189": (
+        (("office_glass",), CURTAIN_WALL), (("hotel_glass",), GUEST_GLASS),
+        (("shop_glass",), SHOP_WINDOW), (("crown_rim",), CHAMPAGNE_EDGE),
+        (("crown_glazing",), SECONDARY_OFFICE),
+    ),
+    "w1278748727": (
+        (("station_windows",), CEREMONIAL_WINDOW), (("platform_piers",), STONE_GRAZE),
+    ),
     "guohua_center": (
         (("tower_b_glass",), SECONDARY_OFFICE), (("cornice_light_",), CHAMPAGNE_EDGE), (("stone_blades_",), STONE_GRAZE),
         (("podium_shopfront_", "lobby_glass_"), SHOP_WINDOW), (("link_glazing",), CRYSTAL_GLASS),

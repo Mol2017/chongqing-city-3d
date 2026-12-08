@@ -1,0 +1,78 @@
+<robot name="w1278748727">
+  <link name="station_base">
+    <visual>
+      <geometry><mesh filename="meshes/station_base.obj"/></geometry>
+      <material name="station_base_mat"><color rgba="0.600 0.557 0.486 1"/></material>
+    </visual>
+  </link>
+  <link name="departure_gallery">
+    <visual>
+      <geometry><mesh filename="meshes/departure_gallery.obj"/></geometry>
+      <material name="departure_gallery_mat"><color rgba="0.843 0.792 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="machine_storey">
+    <visual>
+      <geometry><mesh filename="meshes/machine_storey.obj"/></geometry>
+      <material name="machine_storey_mat"><color rgba="0.796 0.745 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="platform">
+    <visual>
+      <geometry><mesh filename="meshes/platform.obj"/></geometry>
+      <material name="platform_mat"><color rgba="0.725 0.690 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_coping">
+    <visual>
+      <geometry><mesh filename="meshes/roof_coping.obj"/></geometry>
+      <material name="roof_coping_mat"><color rgba="0.584 0.584 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="inner_hall">
+    <visual>
+      <geometry><mesh filename="meshes/inner_hall.obj"/></geometry>
+      <material name="inner_hall_mat"><color rgba="0.286 0.345 0.329 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_guides">
+    <visual>
+      <geometry><mesh filename="meshes/platform_guides.obj"/></geometry>
+      <material name="platform_guides_mat"><color rgba="0.467 0.475 0.443 1"/></material>
+    </visual>
+  </link>
+  <link name="station_windows">
+    <visual>
+      <geometry><mesh filename="meshes/station_windows.obj"/></geometry>
+      <material name="station_windows_mat"><color rgba="0.345 0.420 0.431 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_piers">
+    <visual>
+      <geometry><mesh filename="meshes/platform_piers.obj"/></geometry>
+      <material name="platform_piers_mat"><color rgba="0.780 0.757 0.710 1"/></material>
+    </visual>
+  </link>
+  <link name="departure_trusses">
+    <visual>
+      <geometry><mesh filename="meshes/departure_trusses.obj"/></geometry>
+      <material name="departure_trusses_mat"><color rgba="0.447 0.420 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="sills_and_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/sills_and_mullions.obj"/></geometry>
+      <material name="sills_and_mullions_mat"><color rgba="0.651 0.624 0.573 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_departure_gallery" type="fixed"><parent link="station_base"/><child link="departure_gallery"/></joint>
+  <joint name="fix_machine_storey" type="fixed"><parent link="station_base"/><child link="machine_storey"/></joint>
+  <joint name="fix_platform" type="fixed"><parent link="station_base"/><child link="platform"/></joint>
+  <joint name="fix_roof_coping" type="fixed"><parent link="station_base"/><child link="roof_coping"/></joint>
+  <joint name="fix_inner_hall" type="fixed"><parent link="station_base"/><child link="inner_hall"/></joint>
+  <joint name="fix_platform_guides" type="fixed"><parent link="station_base"/><child link="platform_guides"/></joint>
+  <joint name="fix_station_windows" type="fixed"><parent link="station_base"/><child link="station_windows"/></joint>
+  <joint name="fix_platform_piers" type="fixed"><parent link="station_base"/><child link="platform_piers"/></joint>
+  <joint name="fix_departure_trusses" type="fixed"><parent link="station_base"/><child link="departure_trusses"/></joint>
+  <joint name="fix_sills_and_mullions" type="fixed"><parent link="station_base"/><child link="sills_and_mullions"/></joint>
+</robot>

@@ -97,6 +97,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum) 
           if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * vec3(2.4,1.45,.62);
           else totalEmissiveRadiance += ${ground === "theatre" ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
+            ground === true ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :
             "vGlow * vec3(.57,.29,.115)"};
         }`);
       return;

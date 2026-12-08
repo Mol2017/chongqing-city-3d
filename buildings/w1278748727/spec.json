@@ -1,8 +1,8 @@
 {
  "id": "w1278748727",
- "name": "Chongqing Jialing River Cableway Museum",
+ "name": "Jialing River Cableway Museum",
  "name_zh": "重庆嘉陵江索道博物馆",
- "tier": "base",
+ "tier": "landmark",
  "osm": [
   {
    "id": "w1278748727",
@@ -109,5 +109,6 @@
    ],
    "revision": "名称/标签推断：原嘉陵江索道北站改建的博物馆（was:aerialway=station），是低矮的站房，不是17层楼"
   }
- ]
+ ],
+ "archetype": "transport"
 }

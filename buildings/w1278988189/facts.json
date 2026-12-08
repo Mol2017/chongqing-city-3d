@@ -1,0 +1,21 @@
+{
+ "sources": [
+  "https://www.wongtung.com/en/projects/chongqing-ifs/",
+  "https://www.openstreetmap.org/way/1278988189"
+ ],
+ "facts": [
+  "五座塔楼围合商业裙房。T1为300米，T2、T6为150米，T3、T5为100米。",
+  "各塔楼和平面退台依地图定位，外墙分格、设备层和夜间灯位为模型近似。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 300.0,
+  "has_parts": [
+   "hotel_glass",
+   "office_glass",
+   "crown_rim",
+   "shop_glass"
+  ],
+  "has_joints": []
+ }
+}

@@ -1,8 +1,8 @@
 {
  "id": "w1278988189",
- "name": null,
- "name_zh": null,
- "tier": "base",
+ "name": "Chongqing IFS",
+ "name_zh": "重庆IFS国金中心",
+ "tier": "landmark",
  "osm": [
   {
    "id": "w1278988189",
@@ -1939,5 +1939,6 @@
     }
    ]
   }
- ]
+ ],
+ "archetype": "office_tower"
 }

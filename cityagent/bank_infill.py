@@ -14,6 +14,7 @@ from shapely import STRtree, affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
+from . import quarters
 from .ground import BBOX, DATA, KX, KY, LAT0, LON0, ROOT, TERRAIN_BOUNDS, poly_json
 from .sdk import storeys_for
 from .waterfront import corridor
@@ -39,7 +40,10 @@ def specs():
     # Preserve the source extract while respecting the newer mapped open-air parking area.
     parking = Polygon(json.loads((DATA / "theatre_grounds.json").read_text())["features"]["parking"]["outer"])
     near_parking = parking.envelope.buffer(50)
-    for row in json.loads(CACHE.read_text())["buildings"]:
+    rows = {r["id"]: r for r in json.loads(CACHE.read_text())["buildings"]}
+    for extra in quarters.extract()["extra_buildings"]:
+        rows.setdefault(extra["id"],extra)
+    for row in rows.values():
         if near_parking.covers(Point(row["origin"])):
             footprint = affinity.translate(Polygon(row["footprint"]["outer"], row["footprint"]["inners"]), *row["origin"])
             if footprint.intersection(parking).area > .7 * footprint.area:

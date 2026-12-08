@@ -1,0 +1,323 @@
+<robot name="w1278988189">
+  <link name="podium_part1">
+    <visual>
+      <geometry><mesh filename="meshes/podium_part1.obj"/></geometry>
+      <material name="podium_part1_mat"><color rgba="0.678 0.620 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="shop_glass_part1">
+    <visual>
+      <geometry><mesh filename="meshes/shop_glass_part1.obj"/></geometry>
+      <material name="shop_glass_part1_mat"><color rgba="0.412 0.478 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_trim_part1">
+    <visual>
+      <geometry><mesh filename="meshes/podium_trim_part1.obj"/></geometry>
+      <material name="podium_trim_part1_mat"><color rgba="0.765 0.718 0.647 1"/></material>
+    </visual>
+  </link>
+  <link name="entrance_canopy_part1">
+    <visual>
+      <geometry><mesh filename="meshes/entrance_canopy_part1.obj"/></geometry>
+      <material name="entrance_canopy_part1_mat"><color rgba="0.541 0.545 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_part2">
+    <visual>
+      <geometry><mesh filename="meshes/podium_part2.obj"/></geometry>
+      <material name="podium_part2_mat"><color rgba="0.678 0.620 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="shop_glass_part2">
+    <visual>
+      <geometry><mesh filename="meshes/shop_glass_part2.obj"/></geometry>
+      <material name="shop_glass_part2_mat"><color rgba="0.412 0.478 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_trim_part2">
+    <visual>
+      <geometry><mesh filename="meshes/podium_trim_part2.obj"/></geometry>
+      <material name="podium_trim_part2_mat"><color rgba="0.765 0.718 0.647 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_part3">
+    <visual>
+      <geometry><mesh filename="meshes/podium_part3.obj"/></geometry>
+      <material name="podium_part3_mat"><color rgba="0.678 0.620 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="shop_glass_part3">
+    <visual>
+      <geometry><mesh filename="meshes/shop_glass_part3.obj"/></geometry>
+      <material name="shop_glass_part3_mat"><color rgba="0.412 0.478 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_trim_part3">
+    <visual>
+      <geometry><mesh filename="meshes/podium_trim_part3.obj"/></geometry>
+      <material name="podium_trim_part3_mat"><color rgba="0.765 0.718 0.647 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_part4">
+    <visual>
+      <geometry><mesh filename="meshes/podium_part4.obj"/></geometry>
+      <material name="podium_part4_mat"><color rgba="0.678 0.620 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="shop_glass_part4">
+    <visual>
+      <geometry><mesh filename="meshes/shop_glass_part4.obj"/></geometry>
+      <material name="shop_glass_part4_mat"><color rgba="0.412 0.478 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_trim_part4">
+    <visual>
+      <geometry><mesh filename="meshes/podium_trim_part4.obj"/></geometry>
+      <material name="podium_trim_part4_mat"><color rgba="0.765 0.718 0.647 1"/></material>
+    </visual>
+  </link>
+  <link name="core_part5">
+    <visual>
+      <geometry><mesh filename="meshes/core_part5.obj"/></geometry>
+      <material name="core_part5_mat"><color rgba="0.337 0.427 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="hotel_glass_part5">
+    <visual>
+      <geometry><mesh filename="meshes/hotel_glass_part5.obj"/></geometry>
+      <material name="hotel_glass_part5_mat"><color rgba="0.286 0.416 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="silver_fins_part5">
+    <visual>
+      <geometry><mesh filename="meshes/silver_fins_part5.obj"/></geometry>
+      <material name="silver_fins_part5_mat"><color rgba="0.651 0.678 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="plant_louvres_part5">
+    <visual>
+      <geometry><mesh filename="meshes/plant_louvres_part5.obj"/></geometry>
+      <material name="plant_louvres_part5_mat"><color rgba="0.380 0.431 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glazing_part5">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glazing_part5.obj"/></geometry>
+      <material name="crown_glazing_part5_mat"><color rgba="0.518 0.592 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_rim_part5">
+    <visual>
+      <geometry><mesh filename="meshes/crown_rim_part5.obj"/></geometry>
+      <material name="crown_rim_part5_mat"><color rgba="0.678 0.702 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_part6">
+    <visual>
+      <geometry><mesh filename="meshes/podium_part6.obj"/></geometry>
+      <material name="podium_part6_mat"><color rgba="0.678 0.620 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="shop_glass_part6">
+    <visual>
+      <geometry><mesh filename="meshes/shop_glass_part6.obj"/></geometry>
+      <material name="shop_glass_part6_mat"><color rgba="0.412 0.478 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_trim_part6">
+    <visual>
+      <geometry><mesh filename="meshes/podium_trim_part6.obj"/></geometry>
+      <material name="podium_trim_part6_mat"><color rgba="0.765 0.718 0.647 1"/></material>
+    </visual>
+  </link>
+  <link name="core_part7">
+    <visual>
+      <geometry><mesh filename="meshes/core_part7.obj"/></geometry>
+      <material name="core_part7_mat"><color rgba="0.408 0.498 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="office_glass_part7">
+    <visual>
+      <geometry><mesh filename="meshes/office_glass_part7.obj"/></geometry>
+      <material name="office_glass_part7_mat"><color rgba="0.318 0.447 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="silver_fins_part7">
+    <visual>
+      <geometry><mesh filename="meshes/silver_fins_part7.obj"/></geometry>
+      <material name="silver_fins_part7_mat"><color rgba="0.651 0.678 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="plant_louvres_part7">
+    <visual>
+      <geometry><mesh filename="meshes/plant_louvres_part7.obj"/></geometry>
+      <material name="plant_louvres_part7_mat"><color rgba="0.380 0.431 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glazing_part7">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glazing_part7.obj"/></geometry>
+      <material name="crown_glazing_part7_mat"><color rgba="0.518 0.592 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_rim_part7">
+    <visual>
+      <geometry><mesh filename="meshes/crown_rim_part7.obj"/></geometry>
+      <material name="crown_rim_part7_mat"><color rgba="0.678 0.702 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="core_part8">
+    <visual>
+      <geometry><mesh filename="meshes/core_part8.obj"/></geometry>
+      <material name="core_part8_mat"><color rgba="0.408 0.498 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="office_glass_part8">
+    <visual>
+      <geometry><mesh filename="meshes/office_glass_part8.obj"/></geometry>
+      <material name="office_glass_part8_mat"><color rgba="0.318 0.447 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="silver_fins_part8">
+    <visual>
+      <geometry><mesh filename="meshes/silver_fins_part8.obj"/></geometry>
+      <material name="silver_fins_part8_mat"><color rgba="0.651 0.678 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="plant_louvres_part8">
+    <visual>
+      <geometry><mesh filename="meshes/plant_louvres_part8.obj"/></geometry>
+      <material name="plant_louvres_part8_mat"><color rgba="0.380 0.431 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glazing_part8">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glazing_part8.obj"/></geometry>
+      <material name="crown_glazing_part8_mat"><color rgba="0.518 0.592 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_rim_part8">
+    <visual>
+      <geometry><mesh filename="meshes/crown_rim_part8.obj"/></geometry>
+      <material name="crown_rim_part8_mat"><color rgba="0.678 0.702 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="core_part9">
+    <visual>
+      <geometry><mesh filename="meshes/core_part9.obj"/></geometry>
+      <material name="core_part9_mat"><color rgba="0.408 0.498 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="office_glass_part9">
+    <visual>
+      <geometry><mesh filename="meshes/office_glass_part9.obj"/></geometry>
+      <material name="office_glass_part9_mat"><color rgba="0.318 0.447 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="silver_fins_part9">
+    <visual>
+      <geometry><mesh filename="meshes/silver_fins_part9.obj"/></geometry>
+      <material name="silver_fins_part9_mat"><color rgba="0.651 0.678 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="plant_louvres_part9">
+    <visual>
+      <geometry><mesh filename="meshes/plant_louvres_part9.obj"/></geometry>
+      <material name="plant_louvres_part9_mat"><color rgba="0.380 0.431 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glazing_part9">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glazing_part9.obj"/></geometry>
+      <material name="crown_glazing_part9_mat"><color rgba="0.518 0.592 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_rim_part9">
+    <visual>
+      <geometry><mesh filename="meshes/crown_rim_part9.obj"/></geometry>
+      <material name="crown_rim_part9_mat"><color rgba="0.678 0.702 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="core_part10">
+    <visual>
+      <geometry><mesh filename="meshes/core_part10.obj"/></geometry>
+      <material name="core_part10_mat"><color rgba="0.408 0.498 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="office_glass_part10">
+    <visual>
+      <geometry><mesh filename="meshes/office_glass_part10.obj"/></geometry>
+      <material name="office_glass_part10_mat"><color rgba="0.318 0.447 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="silver_fins_part10">
+    <visual>
+      <geometry><mesh filename="meshes/silver_fins_part10.obj"/></geometry>
+      <material name="silver_fins_part10_mat"><color rgba="0.651 0.678 0.682 1"/></material>
+    </visual>
+  </link>
+  <link name="plant_louvres_part10">
+    <visual>
+      <geometry><mesh filename="meshes/plant_louvres_part10.obj"/></geometry>
+      <material name="plant_louvres_part10_mat"><color rgba="0.380 0.431 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_glazing_part10">
+    <visual>
+      <geometry><mesh filename="meshes/crown_glazing_part10.obj"/></geometry>
+      <material name="crown_glazing_part10_mat"><color rgba="0.518 0.592 0.631 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_rim_part10">
+    <visual>
+      <geometry><mesh filename="meshes/crown_rim_part10.obj"/></geometry>
+      <material name="crown_rim_part10_mat"><color rgba="0.678 0.702 0.698 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_shop_glass_part1" type="fixed"><parent link="podium_part1"/><child link="shop_glass_part1"/></joint>
+  <joint name="fix_podium_trim_part1" type="fixed"><parent link="podium_part1"/><child link="podium_trim_part1"/></joint>
+  <joint name="fix_entrance_canopy_part1" type="fixed"><parent link="podium_part1"/><child link="entrance_canopy_part1"/></joint>
+  <joint name="fix_podium_part2" type="fixed"><parent link="podium_part1"/><child link="podium_part2"/></joint>
+  <joint name="fix_shop_glass_part2" type="fixed"><parent link="podium_part1"/><child link="shop_glass_part2"/></joint>
+  <joint name="fix_podium_trim_part2" type="fixed"><parent link="podium_part1"/><child link="podium_trim_part2"/></joint>
+  <joint name="fix_podium_part3" type="fixed"><parent link="podium_part1"/><child link="podium_part3"/></joint>
+  <joint name="fix_shop_glass_part3" type="fixed"><parent link="podium_part1"/><child link="shop_glass_part3"/></joint>
+  <joint name="fix_podium_trim_part3" type="fixed"><parent link="podium_part1"/><child link="podium_trim_part3"/></joint>
+  <joint name="fix_podium_part4" type="fixed"><parent link="podium_part1"/><child link="podium_part4"/></joint>
+  <joint name="fix_shop_glass_part4" type="fixed"><parent link="podium_part1"/><child link="shop_glass_part4"/></joint>
+  <joint name="fix_podium_trim_part4" type="fixed"><parent link="podium_part1"/><child link="podium_trim_part4"/></joint>
+  <joint name="fix_core_part5" type="fixed"><parent link="podium_part1"/><child link="core_part5"/></joint>
+  <joint name="fix_hotel_glass_part5" type="fixed"><parent link="podium_part1"/><child link="hotel_glass_part5"/></joint>
+  <joint name="fix_silver_fins_part5" type="fixed"><parent link="podium_part1"/><child link="silver_fins_part5"/></joint>
+  <joint name="fix_plant_louvres_part5" type="fixed"><parent link="podium_part1"/><child link="plant_louvres_part5"/></joint>
+  <joint name="fix_crown_glazing_part5" type="fixed"><parent link="podium_part1"/><child link="crown_glazing_part5"/></joint>
+  <joint name="fix_crown_rim_part5" type="fixed"><parent link="podium_part1"/><child link="crown_rim_part5"/></joint>
+  <joint name="fix_podium_part6" type="fixed"><parent link="podium_part1"/><child link="podium_part6"/></joint>
+  <joint name="fix_shop_glass_part6" type="fixed"><parent link="podium_part1"/><child link="shop_glass_part6"/></joint>
+  <joint name="fix_podium_trim_part6" type="fixed"><parent link="podium_part1"/><child link="podium_trim_part6"/></joint>
+  <joint name="fix_core_part7" type="fixed"><parent link="podium_part1"/><child link="core_part7"/></joint>
+  <joint name="fix_office_glass_part7" type="fixed"><parent link="podium_part1"/><child link="office_glass_part7"/></joint>
+  <joint name="fix_silver_fins_part7" type="fixed"><parent link="podium_part1"/><child link="silver_fins_part7"/></joint>
+  <joint name="fix_plant_louvres_part7" type="fixed"><parent link="podium_part1"/><child link="plant_louvres_part7"/></joint>
+  <joint name="fix_crown_glazing_part7" type="fixed"><parent link="podium_part1"/><child link="crown_glazing_part7"/></joint>
+  <joint name="fix_crown_rim_part7" type="fixed"><parent link="podium_part1"/><child link="crown_rim_part7"/></joint>
+  <joint name="fix_core_part8" type="fixed"><parent link="podium_part1"/><child link="core_part8"/></joint>
+  <joint name="fix_office_glass_part8" type="fixed"><parent link="podium_part1"/><child link="office_glass_part8"/></joint>
+  <joint name="fix_silver_fins_part8" type="fixed"><parent link="podium_part1"/><child link="silver_fins_part8"/></joint>
+  <joint name="fix_plant_louvres_part8" type="fixed"><parent link="podium_part1"/><child link="plant_louvres_part8"/></joint>
+  <joint name="fix_crown_glazing_part8" type="fixed"><parent link="podium_part1"/><child link="crown_glazing_part8"/></joint>
+  <joint name="fix_crown_rim_part8" type="fixed"><parent link="podium_part1"/><child link="crown_rim_part8"/></joint>
+  <joint name="fix_core_part9" type="fixed"><parent link="podium_part1"/><child link="core_part9"/></joint>
+  <joint name="fix_office_glass_part9" type="fixed"><parent link="podium_part1"/><child link="office_glass_part9"/></joint>
+  <joint name="fix_silver_fins_part9" type="fixed"><parent link="podium_part1"/><child link="silver_fins_part9"/></joint>
+  <joint name="fix_plant_louvres_part9" type="fixed"><parent link="podium_part1"/><child link="plant_louvres_part9"/></joint>
+  <joint name="fix_crown_glazing_part9" type="fixed"><parent link="podium_part1"/><child link="crown_glazing_part9"/></joint>
+  <joint name="fix_crown_rim_part9" type="fixed"><parent link="podium_part1"/><child link="crown_rim_part9"/></joint>
+  <joint name="fix_core_part10" type="fixed"><parent link="podium_part1"/><child link="core_part10"/></joint>
+  <joint name="fix_office_glass_part10" type="fixed"><parent link="podium_part1"/><child link="office_glass_part10"/></joint>
+  <joint name="fix_silver_fins_part10" type="fixed"><parent link="podium_part1"/><child link="silver_fins_part10"/></joint>
+  <joint name="fix_plant_louvres_part10" type="fixed"><parent link="podium_part1"/><child link="plant_louvres_part10"/></joint>
+  <joint name="fix_crown_glazing_part10" type="fixed"><parent link="podium_part1"/><child link="crown_glazing_part10"/></joint>
+  <joint name="fix_crown_rim_part10" type="fixed"><parent link="podium_part1"/><child link="crown_rim_part10"/></joint>
+</robot>
