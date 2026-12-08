@@ -124,6 +124,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   <div class="overlay" id="bottom">
     <button type="button" class="view" data-view="confluence">两江交汇</button>
+    <button type="button" class="view" data-view="riverApproach">江上望朝天门</button>
     <button type="button" class="view" data-view="jiefangbei">解放碑</button>
     <button type="button" class="view" data-view="hongyadong">洪崖洞</button>
     <button type="button" class="view" data-view="jiangbeizui">江北嘴</button>
@@ -147,6 +148,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="vendor/Reflector.js"></script>
 <script src="river.js"></script>
 <script src="district.js"></script>
+<script src="lighting.js"></script>
+<script src="atmosphere.js"></script>
 <script>
 (function () {
   "use strict";
@@ -164,20 +167,18 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;       // keeps pale facades from burning out
-  function skyTexture(top, horizon) {
-    var c = document.createElement("canvas"); c.width = 2; c.height = 256;
-    var g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, top); gr.addColorStop(0.58, horizon); gr.addColorStop(1, horizon);
-    g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
-    var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
-  }
-  var SKY = { day: skyTexture("#8fa9bd", "#d3d9d8"), night: skyTexture("#070e1f", "#293655") };
-
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(42, 1, 8, 30000);
   var controls = new THREE.OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.maxPolarAngle = Math.PI * 0.497;
+  controls.enableDamping = true; controls.dampingFactor = 0.08;
   controls.minDistance = 40; controls.maxDistance = 9000; controls.screenSpacePanning = false;
+  var waterLevel = 0;
+  function updateOrbit() {
+    var radius = Math.max(1, camera.position.distanceTo(controls.target));
+    var waterAngle = Math.acos(THREE.MathUtils.clamp((waterLevel + 2 - controls.target.y) / radius, -1, 1));
+    controls.maxPolarAngle = Math.min(Math.PI * .65, waterAngle);
+    controls.update();
+  }
 
   var hemi = new THREE.HemisphereLight(0xffffff, 0x777777, 0.9); scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.target.position.set(0, 180, -450);
@@ -193,41 +194,25 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
   var night = { value: 0 }, waterTime = { value: 0 };
+  scene.add(citySky(night));
+  var drawWithBloom = nightBloom(renderer);
+  function drawCity() {
+    if (night.value && !byMethod) drawWithBloom(scene, camera);
+    else renderer.render(scene, camera);
+  }
   function shadowNormal(shader) {
     // Packed meshes use fragment derivatives for flat shading. Shadow projection still needs
     // a finite vertex normal; bias towards the sky without adding per-vertex normal buffers.
     shader.vertexShader = shader.vertexShader.replace("#include <beginnormal_vertex>",
       "#include <beginnormal_vertex>\n objectNormal = vec3(0.0, 1.0, 0.0);");
   }
-  function cityMaterial(opts, flood) {
-    var uFlood = { value: flood || 0 };
-    var m = new THREE.MeshStandardMaterial(Object.assign({ vertexColors: true, flatShading: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide }, opts || {}));
-    m.onBeforeCompile = function (s) {
-      shadowNormal(s);
-      s.uniforms.uNight = night; s.uniforms.uFlood = uFlood;
-      s.vertexShader = "attribute float glow;\nvarying float vGlow;\nvarying vec3 vWp;\n" + s.vertexShader.replace("#include <begin_vertex>",
-        "#include <begin_vertex>\n vGlow = glow; vWp = transformed;");
-      s.fragmentShader = "uniform float uNight;\nuniform float uFlood;\nvarying float vGlow;\nvarying vec3 vWp;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>",
-        "#include <emissivemap_fragment>\n if (uNight > 0.0) {\n" +
-        "  totalEmissiveRadiance += uNight * uFlood * vColor.rgb;\n" +                       // floodlit landmarks
-        "  if (vGlow > 0.9) {\n" +                                                            // lit windows, some dark
-        "   vec3 c = floor(vec3(vWp.x / 3.4, vWp.y / 3.3, vWp.z / 3.4));\n" +
-        "   float h = fract(sin(dot(c, vec3(12.9898, 78.233, 37.719))) * 43758.5453);\n" +
-        "   vec3 warm = mix(vec3(1.0, 0.70, 0.36), vec3(0.62, 0.80, 1.0), step(0.88, h));\n" +
-        "   totalEmissiveRadiance += uNight * step(0.58, h) * warm * (0.11 + 0.28 * h);\n" +
-        "  } else if (vGlow > 0.01 && vGlow < 0.48) {\n" +
-        "   totalEmissiveRadiance += uNight * vGlow * vec3(0.38, 0.23, 0.115);\n" +
-        "  } else if (vGlow > 0.5) {\n" +                                                     // signs, lanterns, LED outlines
-        "   totalEmissiveRadiance += uNight * (vColor.rgb * 1.25 + 0.05);\n  }\n }");
-    };
-    return m;
-  }
-  var matCity = cityMaterial(null, 0.03), matLandmark = cityMaterial(null, 0.15), matGround = cityMaterial({ roughness: 1 });
+  var matCity = citySurfaceMaterial(night, shadowNormal, false);
+  var matGround = citySurfaceMaterial(night, shadowNormal, true);
   var stageMat = {}, stageHex = {};
 
   // ---- data decoding: file coordinates are x east, y north, z up; three.js wants y up
   function lin(c) { return Math.pow(c / 255, 2.2); }
-  function geometry(m, chunks) {
+  function geometry(m, chunks, building) {
     var pos = new Uint16Array(chunks[m.pos[0]], m.pos[1], m.pos[2]);
     var col = new Uint8Array(chunks[m.col[0]], m.col[1], m.col[2]);
     var idx = m.i32 ? new Uint32Array(chunks[m.idx[0]], m.idx[1], m.idx[2]) : new Uint16Array(chunks[m.idx[0]], m.idx[1], m.idx[2]);
@@ -244,6 +229,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     g.setAttribute("position", new THREE.BufferAttribute(P, 3));
     g.setAttribute("color", new THREE.BufferAttribute(C, 3));
     g.setAttribute("glow", new THREE.BufferAttribute(G, 1));
+    if (building) g.setAttribute("parcel", facadeCoordinates(building, P));
     g.setIndex(new THREE.BufferAttribute(idx.slice ? idx.slice() : idx, 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
     return g;
@@ -262,6 +248,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   var tiles = [], selectionMesh = null;
   function build(sc, chunks) {
+    waterLevel = sc.water_level;
     var land = new THREE.Mesh(geometry(sc.terrain, chunks), matGround);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
     scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime));
@@ -277,11 +264,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       counts[b.stage]++;
       if (b.stage === "base" && b.mesh && !(b.moving || []).length) { staticDistrict.push(b); return; }
       var group = new THREE.Group(); group.userData.b = b; b.group = group; b.meshes = [];
-      b.mat = b.stage === "strong" ? matLandmark : matCity;
-      if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
+      b.mat = b.lamps && b.lamps.length ? citySurfaceMaterial(night, shadowNormal, false, b.lamps) : matCity;
+      if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks, b), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
       (b.moving || []).forEach(function (j) {
         var o = v3(j.origin), pivot = new THREE.Group(); pivot.position.copy(o);
-        var m = new THREE.Mesh(geometry(j.mesh, chunks), b.mat); m.position.copy(o).multiplyScalar(-1); m.userData.b = b;
+        var m = new THREE.Mesh(geometry(j.mesh, chunks, b), b.mat); m.position.copy(o).multiplyScalar(-1); m.userData.b = b;
         pivot.add(m); group.add(pivot); b.meshes.push(m);
         var ax = new THREE.Vector3(j.axis[0], j.axis[2], -j.axis[1]).normalize();
         var lo = j.lo == null ? 0 : j.lo, hi = j.hi == null ? Math.PI * 2 : j.hi;
@@ -304,7 +291,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     });
     status.hidden = true;
     applyTheme(); fly(VIEWS[Q.shot] ? Q.shot : VIEWS[Q.view] ? Q.view : "confluence", true);
-    if (Q.shot) { renderer.render(scene, camera); document.title = "ready"; }
+    loaded = true;
+    scheduleFrame();
   }
 
   // ---- theme: light = hazy day, dark = night with lit windows
@@ -319,12 +307,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var d = timeOfDay ? timeOfDay === "night" : isDark();
     $("t-day").setAttribute("aria-pressed", String(!d)); $("t-night").setAttribute("aria-pressed", String(d));
     stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
-    matGround.color.set(d ? 0x7c86a6 : 0xffffff);
-    scene.background = d ? SKY.night : SKY.day;
-    scene.fog = new THREE.Fog(d ? 0x151a34 : 0xd3d9d8, d ? 1200 : 1800, d ? 11000 : 14000);
-    renderer.toneMappingExposure = d ? 1.15 : 0.92;
-    hemi.intensity = d ? 0.28 : 0.95; hemi.color.set(d ? 0x889cc6 : 0xf4f6f6); hemi.groundColor.set(d ? 0x364257 : 0x8a8478);
-    sun.intensity = d ? 0.10 : 0.95; sun.color.set(d ? 0x8fa4ff : 0xfff3df); fill.intensity = d ? 0.05 : 0.22;
+    matGround.color.set(d ? 0x8897ab : 0xffffff);
+    scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc8ced0, d ? 180 : 550, d ? 7300 : 10400);
+    renderer.toneMappingExposure = d ? 1.02 : 0.91;
+    hemi.intensity = d ? 0.108 : 0.88; hemi.color.set(d ? 0x8ca4c3 : 0xf1f4f5); hemi.groundColor.set(d ? 0x46516b : 0x888173);
+    sun.intensity = d ? 0.044 : 0.96; sun.color.set(d ? 0x91a9ce : 0xffead5); fill.intensity = d ? 0.018 : 0.18;
     night.value = d ? 1 : 0;
     ["strong", "base", "draft"].forEach(function (k) {
       stageHex[k] = css("--" + k);
@@ -349,6 +336,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    riverApproach: { eye: [660, 1700, 186], at: [355, 736, 297] },
     confluence: { eye: [1750, 2350, 560], at: [330, 620, 300] },
     jiefangbei: { eye: [-300, -640, 560], at: [-520, -60, 330] },
     hongyadong: { eye: [-560, 980, 255], at: [-350, 440, 215] },
@@ -368,7 +356,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var v = VIEWS[name]; if (!v) return;
     var e = v3(v.eye), a = v3(v.at);
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (instant || reduce) { camera.position.copy(e); controls.target.copy(a); controls.update(); return; }
+    if (instant || reduce) { camera.position.copy(e); controls.target.copy(a); updateOrbit(); return; }
     flight = { e0: camera.position.clone(), a0: controls.target.clone(), e1: e, a1: a, t: 0 };
   }
   Array.prototype.forEach.call(document.querySelectorAll(".view"), function (b) { b.addEventListener("click", function () { fly(b.getAttribute("data-view")); }); });
@@ -403,7 +391,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function select(b) {
     selected = b;
-    if (!selMat) { selMat = cityMaterial(); selMat.emissive.set(css("--accent")); selMat.emissiveIntensity = 0.32; }
+    if (!selMat) { selMat = citySurfaceMaterial(night, shadowNormal, false); selMat.emissive.set(css("--accent")); selMat.emissiveIntensity = 0.32; }
     if (selectionMesh) {
       scene.remove(selectionMesh); selectionMesh.geometry.dispose(); selectionMesh = null;
     }
@@ -434,6 +422,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    scheduleFrame();
   }
   window.addEventListener("resize", resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
@@ -442,8 +431,15 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   if (Q.time) timeOfDay = Q.time === "night" ? "night" : "day";
   if (Q.shot) { document.querySelectorAll(".overlay, #card, #tags").forEach(function (e) { e.style.display = "none"; }); }
   var clock = new THREE.Clock(), q = new THREE.Quaternion(), tmp = new THREE.Vector3();
+  var loaded = false, pendingFrame = false, fixedShot = !!Q.shot && Number.isFinite(T0);
+  function scheduleFrame() {
+    if (!pendingFrame) { pendingFrame = true; requestAnimationFrame(frame); }
+  }
+  controls.addEventListener("change", scheduleFrame);
   function frame() {
-    requestAnimationFrame(frame);
+    pendingFrame = false;
+    if (!loaded) return;
+    if (!fixedShot) scheduleFrame();
     var dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
     waterTime.value = T0 == null ? t : T0;
     if (flight) {
@@ -461,8 +457,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       } else if (m.kind === "prismatic") m.pivot.position.copy(m.origin).addScaledVector(m.axis, s);
       else m.pivot.quaternion.setFromAxisAngle(m.axis, m.kind === "continuous" ? (T0 == null ? t : T0) * 0.6 : s);
     }
-    controls.update();
-    renderer.render(scene, camera);
+    updateOrbit();
+    drawCity();
+    if (Q.shot) { document.title = "ready"; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
     var placed = [];
     for (var j = 0; j < labels.length; j++) {          // tallest first; a label that would cover another is dropped
@@ -477,6 +474,6 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       L.el.hidden = !show;
     }
   }
-  resize(); applyTheme(); fly("confluence", true); frame(); load();
+  resize(); applyTheme(); fly("confluence", true); load();
 })();
 </script>

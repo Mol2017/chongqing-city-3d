@@ -10,10 +10,12 @@ function districtTiles(records, chunks, decode, material) {
     var nv = members.reduce((n, b) => n + b.mesh.nv, 0);
     var ni = members.reduce((n, b) => n + b.mesh.nt * 3, 0);
     var pos = new Float32Array(nv*3), col = new Float32Array(nv*3), glow = new Float32Array(nv);
+    var parcel = new Uint16Array(nv*3);
     var idx = nv < 65536 ? new Uint16Array(ni) : new Uint32Array(ni);
     var v = 0, k = 0, g = new THREE.BufferGeometry();
     members.forEach(function (b) {
-      var part = decode(b.mesh, chunks);
+      var part = decode(b.mesh, chunks, b);
+      parcel.set(part.attributes.parcel.array, v*3);
       pos.set(part.attributes.position.array, v*3);
       col.set(part.attributes.color.array, v*3);
       glow.set(part.attributes.glow.array, v);
@@ -25,6 +27,7 @@ function districtTiles(records, chunks, decode, material) {
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     g.setAttribute("color", new THREE.BufferAttribute(col, 3));
     g.setAttribute("glow", new THREE.BufferAttribute(glow, 1));
+    g.setAttribute("parcel", new THREE.BufferAttribute(parcel, 3));
     g.setIndex(new THREE.BufferAttribute(idx, 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
     var mesh = new THREE.Mesh(g, material);

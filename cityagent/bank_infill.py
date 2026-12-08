@@ -20,6 +20,10 @@ from .waterfront import corridor
 
 CACHE = DATA / "bank_infill.json"
 SOURCE = "https://doi.org/10.5281/zenodo.18595960"
+# Distances are measured from the mapped rivers, independently of the road network.
+FRONTAGE_M = 400
+NEIGHBOURHOOD_M = 760
+SKYLINE_M = 1000
 
 
 def _archetype(use, height):
@@ -49,13 +53,15 @@ def prepare(path):
     from .compose import Ground
 
     district = json.loads((DATA / "district.json").read_text())
-    wet = unary_union([Polygon(p["outer"], p["inners"]) for p in district["water"]])
+    waters = [Polygon(p["outer"], p["inners"]) for p in district["water"]]
+    wet = unary_union(waters)
+    river = max(waters, key=lambda p: p.area)
     land = box(*TERRAIN_BOUNDS).difference(wet)
-    seeds = {"江北": Point(-900, 2600), "南岸": Point(1800, -1200)}
+    seeds = {"江北": Point(-900, 2600), "南岸": Point(1800, -1200), "渝中": Point(-600, 0)}
     banks = {k: next(poly for poly in land.geoms if poly.contains(seed)) for k, seed in seeds.items()}
     ways = district["ways"]
     routes = [LineString(w["pts"]) for w in ways if corridor(w) in ("北滨一路", "北滨二路", "南滨路")]
-    swath = unary_union(routes).buffer(550)
+    original_corridors = unary_union(routes).buffer(550)
     occupied = []
     for f in (ROOT / "buildings").glob("*/spec.json"):
         s = json.loads(f.read_text())["site"]
@@ -81,11 +87,20 @@ def prepare(path):
         geom = affinity.affine_transform(row.geometry, [KX, 0, 0, KY, -LON0*KX, -LAT0*KY])
         parts = geom.geoms if geom.geom_type == "MultiPolygon" else [geom]
         for n, poly in enumerate(parts):
-            if not poly.is_valid or poly.area < 110 or not swath.covers(poly.centroid):
+            if not poly.is_valid or poly.area < 65:
+                continue
+            area, centre = poly.area, poly.centroid
+            river_distance = river.distance(centre)
+            in_corridor = area >= 110 and original_corridors.covers(centre)
+            extended = (river_distance <= FRONTAGE_M or
+                        (river_distance <= NEIGHBOURHOOD_M and area >= 160) or
+                        (river_distance <= SKYLINE_M and area >= 320 and row.Height >= 48))
+            if not in_corridor and not extended:
                 continue
             poly = poly.simplify(.7, preserve_topology=True)
             bank = next((name for name, b in banks.items() if b.covers(poly)), None)
-            if not bank or len(occupied.query(poly, predicate="intersects")):
+            original = in_corridor and bank in ("江北", "南岸")
+            if not bank or not (original or extended) or len(occupied.query(poly, predicate="intersects")):
                 continue
             ring = np.array(poly.exterior.coords)
             z = ground.z(ring[:, 0], ring[:, 1])
@@ -93,20 +108,23 @@ def prepare(path):
                 continue
             ox, oy = poly.centroid.coords[0]
             bid = f"cbmf-{int(row.ID)}" + (f"-{n}" if n else "")
-            candidates.append((poly, {"id": bid, "bank": bank, "use": row.class_pred, "height": round(row.Height, 2),
+            candidates.append((poly, original, {"id": bid, "bank": bank, "use": row.class_pred, "height": round(row.Height, 2),
                                        "origin": [round(ox, 2), round(oy, 2)], "ground_z": round(float(z.min()), 2),
                                        "footprint": poly_json(poly, ox, oy)}))
-    # Keep larger footprints first if the supplemental source has intersecting records.
-    candidates.sort(key=lambda item: (-item[0].area, item[1]["id"]))
-    tree = STRtree([p for p, _ in candidates])
+    # Resolve the original corridor set first, so opening up smaller plots and a third
+    # bank cannot displace an established building. Within each pass prefer larger outlines.
+    candidates.sort(key=lambda item: (not item[1], -item[0].area, item[2]["id"]))
+    tree = STRtree([p for p, _, _ in candidates])
     accepted = set()
-    for i, (poly, _) in enumerate(candidates):
+    for i, (poly, _, _) in enumerate(candidates):
         if not any(j in accepted and poly.intersection(candidates[j][0]).area > 2
                    for j in tree.query(poly)):
             accepted.add(i)
-    buildings = sorted((candidates[i][1] for i in accepted), key=lambda b: b["id"])
+    buildings = sorted((candidates[i][2] for i in accepted), key=lambda b: b["id"])
     result = {"source": SOURCE, "license": "CC BY 4.0", "credit": "Zheng et al. (2026), CBMF",
-              "corridor_radius_m": 550, "minimum_footprint_m2": 110, "buildings": buildings}
+              "corridor_radius_m": 550, "frontage_radius_m": FRONTAGE_M,
+              "neighbourhood_radius_m": NEIGHBOURHOOD_M, "skyline_radius_m": SKYLINE_M,
+              "minimum_footprint_m2": 65, "buildings": buildings}
     CACHE.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     print({name: sum(b["bank"] == name for b in buildings) for name in banks})
 

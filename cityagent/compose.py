@@ -16,7 +16,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, sdk, waterfront
+from . import bank_infill, chaotianmen, lighting, sdk, waterfront
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .stamp import freestanding, recipe_seed
@@ -24,7 +24,6 @@ from .ground import CELL, DATA, ROOT
 
 OUT = ROOT / "viewer"
 CHUNK = 12 * 1024 * 1024
-SEM_GLOW = {"glass": 1.0, "window": 1.0, "sign": 0.8}     # 1.0 = lit windows at night, 0.8 = always-on signs and lanterns
 
 ROAD_W = {"motorway": 15, "trunk": 14, "primary": 13, "secondary": 10, "tertiary": 8, "unclassified": 6, "residential": 6,
           "motorway_link": 7, "trunk_link": 7, "primary_link": 7, "secondary_link": 6, "tertiary_link": 6, "living_street": 5,
@@ -102,7 +101,7 @@ class Ground:
         return map_coordinates(self.Z, [np.atleast_1d(r), np.atleast_1d(c)], order=1, mode="nearest")
 
 
-def terrain_mesh(g: Ground, footprints):
+def terrain_mesh(g: Ground, footprints, ground_lights):
     X, Y = np.meshgrid(g.gx, g.gy)
     built = np.zeros(g.Z.shape, bool)
     for (x, y) in footprints:
@@ -129,7 +128,18 @@ def terrain_mesh(g: Ground, footprints):
     i = np.arange(nr * nc).reshape(nr, nc)
     a, b, c_, d_ = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, 1:].ravel(), i[1:, :-1].ravel()
     F = np.vstack([np.column_stack([a, b, c_]), np.column_stack([a, c_, d_])])
-    return V, F, np.clip(col.reshape(-1, 3), 0, 1)
+    # Soft ground spill is tied to non-elevated fixtures. Keep open river, parks
+    # and unlit slopes distinct from the streets at the foot of the buildings.
+    light = np.zeros_like(g.Z)
+    if len(ground_lights):
+        xy = np.asarray(ground_lights)
+        c = np.clip(np.rint((xy[:, 0]-g.gx[0])/CELL).astype(int),0,len(g.gx)-1)
+        r = np.clip(np.rint((xy[:, 1]-g.gy[0])/CELL).astype(int),0,len(g.gy)-1)
+        sources = np.zeros_like(built)
+        sources[r,c] = True
+        lamp_distance = distance_transform_edt(~sources)*CELL
+        light = .078*np.exp(-(lamp_distance/23.)**2) * np.clip((h-1)/6,0,1)
+    return V, F, np.clip(col.reshape(-1, 3), 0, 1), light.ravel()
 
 
 def water_mesh(g: Ground):
@@ -215,7 +225,7 @@ def ribbon(pts, zs, width):
     return V, np.asarray(F)
 
 
-def roads_mesh(g: Ground, ways, built, obstacles, stats):
+def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights):
     """built: union of the footprints of agent-built crossings; mapped bridge ways inside it are skipped."""
     bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
     parts = []
@@ -244,27 +254,38 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats):
             name = waterfront.corridor(w)
             if name:
                 stats["carriageway_m"][name] = round(stats["carriageway_m"].get(name, 0.) + line.length, 2)
-                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats))
+                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats, ground_lights))
                 continue
-            n = max(int(line.length // 12), 1)
-            pts = np.array([line.interpolate(k / n, normalized=True).coords[0] for k in range(n + 1)])
+            lit = w["kind"] == "road" and w["class"] in waterfront.STREET_LAMPS
+            if lit:
+                coords = np.asarray(line.segmentize(6.).coords)
+                pts = coords[np.r_[True, np.linalg.norm(np.diff(coords, axis=0), axis=1) > .01]]
+            else:
+                n = max(int(line.length // 12), 1)
+                pts = np.array([line.interpolate(k / n, normalized=True).coords[0] for k in range(n + 1)])
             tz = g.z(pts[:, 0], pts[:, 1])
             if w["bridge"] or w["kind"] == "rail":
                 z0, z1 = max(tz[0], g.level + 8), max(tz[-1], g.level + 8)
                 zs = np.maximum(np.linspace(z0, z1, len(pts)), tz) + lift
-                s = max(int(60 // 12), 1)
+                s = 10 if lit else 5
                 for k in range(s, len(pts) - 1, s):          # piers
                     hgt = zs[k] - tz[k]
                     if hgt > 3:
                         p = sdk.box(1.6, 1.6, hgt + 2, (pts[k, 0], pts[k, 1], tz[k] + hgt / 2 - 1))
                         parts.append((p, (0.55, 0.55, 0.55), 0))
-                V, F = ribbon(pts, zs, width)
-                deck = trimesh.Trimesh(V, F, process=False)
-                under = deck.copy(); under.vertices[:, 2] -= 1.2
-                parts += [(deck, col, 0), (under, (0.5, 0.5, 0.5), 0)]
             else:
-                V, F = ribbon(pts, tz + lift, width)
-                parts.append((trimesh.Trimesh(V, F, process=False), col, 0))
+                zs = tz + lift
+            V, F = ribbon(pts, zs, width)
+            deck = trimesh.Trimesh(V, F, process=False)
+            light = 0.
+            if lit:
+                fixtures, light = waterfront.street_lamps(w, pts, zs, width, obstacles, ground_lights)
+                parts.extend(fixtures)
+            parts.append((deck, col, light))
+            if w["bridge"] or w["kind"] == "rail":
+                under = deck.copy()
+                under.vertices[:, 2] -= 1.2
+                parts.append((under, (0.5, 0.5, 0.5), 0))
     return weld(parts)
 
 
@@ -357,12 +378,14 @@ def main():
         off = np.array([ox, oy, gz])
         cruise = spec["site"].get("cruise")
         movable = {} if cruise else {j.child: j for j in b.joints.values()}
-        static = [(p.mesh, p.color, SEM_GLOW.get(p.semantic, 0.0)) for p in b.parts.values() if p.name not in movable]
+        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in movable]
         entry = {"id": spec["id"], "name": spec.get("name"), "zh": spec.get("name_zh"), "stage": stage,
                  "o": [round(ox, 2), round(oy, 2), round(gz, 2)], "h": round(float(b.bounds()[1][2]), 1),
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
                  "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if b.id == "w230583762":
+            entry["lamps"] = lighting.plaza_fixtures(b, off)
         if "bank" in spec:
             bank = spec["bank"]
             stats["bank_infill"][bank] = stats["bank_infill"].get(bank, 0) + 1
@@ -393,7 +416,7 @@ def main():
             entry["mesh"] = pack_mesh(store, V + off, F, C, G)
         for name, j in movable.items():
             p = b.parts[name]
-            V, F, C, G = weld([(p.mesh, p.color, SEM_GLOW.get(p.semantic, 0.0))])
+            V, F, C, G = weld([(p.mesh, p.color, lighting.surface_code(b, p))])
             entry["moving"].append({"name": name, "kind": j.kind, "origin": [round(float(a + o), 3) for a, o in zip(j.origin, off)],
                                     "axis": list(j.axis), "lo": j.lower, "hi": j.upper, "mesh": pack_mesh(store, V + off, F, C, G)})
         blds.append(entry)
@@ -409,15 +432,16 @@ def main():
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
     quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza)
     quay = pack_mesh(store, *weld(quay_parts))
-    V, F, C = terrain_mesh(g, cents)
-    terrain = pack_mesh(store, V, F, C)
     V, F, C = water_mesh(g)
     water = pack_mesh(store, V, F, C)
     from shapely.ops import unary_union
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
-    V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None, STRtree(obstacles), road_stats)
+    ground_lights = []
+    V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None,
+                             STRtree(obstacles), road_stats, ground_lights)
     stats["waterfront"] = road_stats
     roads = pack_mesh(store, V, F, C, G)
+    terrain = pack_mesh(store, *terrain_mesh(g, cents, ground_lights))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,

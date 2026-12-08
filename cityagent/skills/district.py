@@ -10,20 +10,33 @@ from cityagent import sdk
 @dataclass(frozen=True)
 class Facade:
     walls: tuple
-    glass: str
-    roof: str
+    glass: tuple
+    roof: tuple
     bay: float         # typical spacing of vertical window groups
     glazed: float      # fraction of a bay that is glass
     sill: float        # fraction of the storey below a window
 
 
-HOUSING = Facade(("#c5b39f", "#b6aca1", "#c8bda7", "#aea69f"), "#526c76", "#938e83", 6.2, .62, .24)
-WALKUP = Facade(("#b49c87", "#ae9182", "#bba995", "#adaba2"), "#4e6568", "#817a73", 4.2, .55, .31)
-OFFICE = Facade(("#8299a4", "#79959b", "#80909e", "#aca9a1"), "#395c70", "#69797c", 10, .91, .10)
-SHOPS = Facade(("#c1a993", "#c4b8a5", "#af9c8d"), "#536f73", "#898780", 6.5, .78, .20)
-PUBLIC = Facade(("#c7b8a3", "#b6b1a5", "#b39585"), "#617b83", "#898f8c", 5.0, .64, .24)
-TILED = Facade(("#b7a18a", "#ae9780", "#bcb09a"), "#66584a", "#555951", 4.0, .45, .27)
-UTILITY = Facade(("#a5a8a2", "#a4a3a0", "#a3b1b1"), "#677f83", "#718387", 10, .50, .39)
+# Each swatch is a masonry / glazing / roof combination. Adjacent residential
+# blocks often share one finish, with small differences between buildings.
+HOUSING = Facade(("#baab93", "#b5aea0", "#b69b87", "#a8a6a0", "#b48c79"),
+                 ("#586d70", "#586d7c", "#546361", "#567078", "#645f5b"),
+                 ("#827f75", "#7d8080", "#8e7c69", "#7a7e80", "#857164"), 6.2, .62, .24)
+WALKUP = Facade(("#af947d", "#aa8371", "#b4a48b", "#a3a297", "#a28d7c"),
+                ("#536660", "#576365", "#61685c", "#566c71", "#52615e"),
+                ("#796b5d", "#7a6256", "#7c7465", "#68716e", "#706763"), 4.2, .55, .31)
+OFFICE = Facade(("#79909b", "#638185", "#84929d", "#a29e92"),
+                ("#385c70", "#355e62", "#4a637b", "#526a73"),
+                ("#65777d", "#5d7373", "#6a7782", "#797c77"), 10, .91, .10)
+SHOPS = Facade(("#b39072", "#b4a188", "#aa9081", "#9e9b8c"),
+               ("#536d72", "#5e7470", "#566771", "#526567"),
+               ("#887664", "#847d72", "#7c7067", "#747870"), 6.5, .78, .20)
+PUBLIC = Facade(("#bbae98", "#aaa89e", "#ad9081"), ("#60767a", "#5d7483", "#63706b"),
+                ("#85877d", "#7b8280", "#82766b"), 5., .64, .24)
+TILED = Facade(("#b7a18a", "#ad9580", "#bca88b"), ("#605248", "#5f5044", "#645b4f"),
+               ("#575951", "#635950", "#575a58"), 4., .45, .27)
+UTILITY = Facade(("#9ca19a", "#a29e97", "#99a6a5"), ("#657576", "#667274", "#667d81"),
+                 ("#707c75", "#787770", "#697d80"), 10., .50, .39)
 STYLES = {
     "residential_tower": HOUSING, "slab_block": HOUSING, "tenement": WALKUP,
     "office_tower": OFFICE, "hotel_tower": OFFICE, "mall_podium": SHOPS,
@@ -49,8 +62,12 @@ def _panels(edge, starts, ends, lows, highs, depth):
 def recipe_district(b, seed, archetype="generic"):
     """Build walls, glazing, residential balconies and roof details from one mapped building."""
     style = STYLES.get(archetype, PUBLIC)
-    wall = sdk.hex_color(style.walls[seed % len(style.walls)])
-    glass, roof = sdk.hex_color(style.glass), sdk.hex_color(style.roof)
+    ox, oy = b.spec["site"]["origin"]
+    block = (math.floor(ox / 120) * 73 + math.floor(oy / 120) * 137) % 211
+    swatch = (block if seed % 4 else seed) % len(style.walls)
+    value = .96 + ((seed >> 4) % 9) * .008
+    wall = tuple(np.clip(np.array(sdk.hex_color(style.walls[swatch])) * value, 0, 1))
+    glass, roof = sdk.hex_color(style.glass[swatch]), sdk.hex_color(style.roof[swatch])
     accent = np.clip(np.array(wall) * (0.79 if seed % 3 else 1.07), 0, 1)
     for zone in b.zones.values():
         if zone.height <= 0:
@@ -72,7 +89,7 @@ def recipe_district(b, seed, archetype="generic"):
         levels = [s for s in zone.storeys if min(s.z1, eaves) - s.z0 > .8]
         if not edges or not levels:
             continue
-        windows, accents = [], []
+        windows, storefronts, accents = [], [], []
         perimeter = sum(edge.length for edge in edges)
         target = max(36, (160 if "bank" in b.spec else 460) // len(b.zones))
         pitch = max(style.bay, perimeter * len(levels) / target)
@@ -83,7 +100,12 @@ def recipe_district(b, seed, archetype="generic"):
             bay = edge.length / count
             centres = (np.arange(count) + .5) * bay
             half = bay * style.glazed / 2
-            windows.append(_panels(edge, centres-half, centres+half, lows, highs, .10))
+            street_front = style is SHOPS and i < 3
+            if street_front:
+                storefronts.append(_panels(edge, centres - half, centres + half, lows[:1], highs[:1], .10))
+            start = 1 if street_front else 0
+            if start < len(levels):
+                windows.append(_panels(edge, centres-half, centres+half, lows[start:], highs[start:], .10))
             if style is HOUSING and i < 4 and count >= 2:
                 # A vertical stack of projecting balcony parapets recessed between window bays.
                 j = seed % 2
@@ -93,9 +115,17 @@ def recipe_district(b, seed, archetype="generic"):
                                                  s.z0, s.z0 + min(.95, s.height*.3), .78))
             if style is OFFICE and i < 6:
                 accents.append(_panels(edge, [.3], [.60], [zone.base], [eaves], .12))
-        b.add(zone.name + "_glazing", windows, glass, "window")
+        if windows:
+            b.add(zone.name + "_glazing", windows, glass, "window")
+        if storefronts:
+            b.add(zone.name + "_storefront", storefronts, glass, "glass")
         if accents:
             b.add(zone.name + "_trim", accents, accent, "balcony" if style is HOUSING else "structure")
+
+        if style is OFFICE and zone.height > 55 and seed % 3 == 0 and zone.top == b.height:
+            # A narrow roof fascia on selected commercial blocks catches the skyline light.
+            trim = [sdk.wall_panel(e, 0, e.length, eaves-.38, eaves, .14) for e in edges]
+            b.add(zone.name + "_cornice_lamp", trim, accent, "ornament")
 
         if not pitched and zone.top == b.height and zone.height > 11 and poly.area > 90:
             # Anchor the stair head inside even a concave plan or a roof with a courtyard.

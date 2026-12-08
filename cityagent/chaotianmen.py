@@ -281,15 +281,23 @@ def build(g, district, plaza):
             t, u = k / count, (k + 1) / count
             x, xx = 8 + 21.5 * t, 8 + 21.5 * u
             h, hh = low + t * (upper - low), low + u * (upper - low)
-            surface(x, h, x, hh, STONE if stair[a] else "#938674", sel)
+            fixtures = np.arange(a + 1, b - 2, 8) if not stair[a] and k in (1, 3) else []
+            if len(fixtures):
+                # The recessed lights sit two and a half metres apart along a short
+                # slot. Their light spreads over the vertical stone beneath the slot.
+                distance = np.min(abs(stations[sel, None] - stations[fixtures + 1]), axis=1)
+                reach = np.maximum(0, distance - 2.5)
+                spill = np.r_[.10 * np.exp(-(reach / 5.6)**2), .31 * np.exp(-(reach / 3.4)**2)]
+                lit_surfaces.append((strip(at(x, h, sel), at(x, hh, sel)), sdk.hex_color("#938674"), spill))
+            else:
+                surface(x, h, x, hh, STONE if stair[a] else "#938674", sel)
             surface(x, hh, xx, hh, TREAD if stair[a] else "#b4a78e", sel)
             if not stair[a]:
                 surface(x, hh - 0.30, x, hh - 0.06, COPING, sel)
                 # Narrow hand-set stone courses break up the tall faces.
-                if k in (1, 3):
-                    for i in range(a + 1, b - 2, 8):
-                        light_sel = slice(i, i + 3)
-                        surface(x - 0.09, hh - 0.49, x - 0.09, hh - 0.32, "#dfb27c", light_sel, 0.8)
+                for i in fixtures:
+                    light_sel = slice(i, i + 3)
+                    surface(x - 0.09, hh - 0.49, x - 0.09, hh - 0.32, "#dfb27c", light_sel, 0.8)
                 for fraction in (0.25, 0.5, 0.75):
                     base = h + (hh - h) * fraction
                     surface(x - 0.04, base, x - 0.04, base + 0.065, "#756e61", sel)
