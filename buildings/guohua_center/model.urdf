@@ -1,0 +1,225 @@
+<robot name="guohua_center">
+  <link name="plinth">
+    <visual>
+      <geometry><mesh filename="meshes/plinth.obj"/></geometry>
+      <material name="plinth_mat"><color rgba="0.427 0.435 0.408 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_steps_0">
+    <visual>
+      <geometry><mesh filename="meshes/podium_steps_0.obj"/></geometry>
+      <material name="podium_steps_0_mat"><color rgba="0.667 0.639 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_shopfront_0">
+    <visual>
+      <geometry><mesh filename="meshes/podium_shopfront_0.obj"/></geometry>
+      <material name="podium_shopfront_0_mat"><color rgba="0.329 0.431 0.443 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_lip_0">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_lip_0.obj"/></geometry>
+      <material name="terrace_lip_0_mat"><color rgba="0.678 0.675 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_steps_1">
+    <visual>
+      <geometry><mesh filename="meshes/podium_steps_1.obj"/></geometry>
+      <material name="podium_steps_1_mat"><color rgba="0.667 0.639 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_shopfront_1">
+    <visual>
+      <geometry><mesh filename="meshes/podium_shopfront_1.obj"/></geometry>
+      <material name="podium_shopfront_1_mat"><color rgba="0.329 0.431 0.443 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_lip_1">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_lip_1.obj"/></geometry>
+      <material name="terrace_lip_1_mat"><color rgba="0.678 0.675 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_steps_2">
+    <visual>
+      <geometry><mesh filename="meshes/podium_steps_2.obj"/></geometry>
+      <material name="podium_steps_2_mat"><color rgba="0.667 0.639 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_shopfront_2">
+    <visual>
+      <geometry><mesh filename="meshes/podium_shopfront_2.obj"/></geometry>
+      <material name="podium_shopfront_2_mat"><color rgba="0.329 0.431 0.443 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_lip_2">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_lip_2.obj"/></geometry>
+      <material name="terrace_lip_2_mat"><color rgba="0.678 0.675 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_a_body">
+    <visual>
+      <geometry><mesh filename="meshes/tower_a_body.obj"/></geometry>
+      <material name="tower_a_body_mat"><color rgba="0.302 0.388 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_a_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_a_glass.obj"/></geometry>
+      <material name="tower_a_glass_mat"><color rgba="0.420 0.553 0.624 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_a_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_a_fins.obj"/></geometry>
+      <material name="tower_a_fins_mat"><color rgba="0.443 0.494 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_blades_tower_a">
+    <visual>
+      <geometry><mesh filename="meshes/stone_blades_tower_a.obj"/></geometry>
+      <material name="stone_blades_tower_a_mat"><color rgba="0.667 0.639 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_light_tower_a">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_light_tower_a.obj"/></geometry>
+      <material name="cornice_light_tower_a_mat"><color rgba="0.690 0.710 0.678 1"/></material>
+    </visual>
+  </link>
+  <link name="lobby_glass_tower_a">
+    <visual>
+      <geometry><mesh filename="meshes/lobby_glass_tower_a.obj"/></geometry>
+      <material name="lobby_glass_tower_a_mat"><color rgba="0.294 0.408 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_screen_tower_a">
+    <visual>
+      <geometry><mesh filename="meshes/roof_screen_tower_a.obj"/></geometry>
+      <material name="roof_screen_tower_a_mat"><color rgba="0.431 0.490 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_plant_tower_a">
+    <visual>
+      <geometry><mesh filename="meshes/roof_plant_tower_a.obj"/></geometry>
+      <material name="roof_plant_tower_a_mat"><color rgba="0.333 0.384 0.404 1"/></material>
+    </visual>
+  </link>
+  <link name="coping_tower_a">
+    <visual>
+      <geometry><mesh filename="meshes/coping_tower_a.obj"/></geometry>
+      <material name="coping_tower_a_mat"><color rgba="0.467 0.514 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_b_body">
+    <visual>
+      <geometry><mesh filename="meshes/tower_b_body.obj"/></geometry>
+      <material name="tower_b_body_mat"><color rgba="0.302 0.388 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_b_glass">
+    <visual>
+      <geometry><mesh filename="meshes/tower_b_glass.obj"/></geometry>
+      <material name="tower_b_glass_mat"><color rgba="0.420 0.553 0.624 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_b_fins">
+    <visual>
+      <geometry><mesh filename="meshes/tower_b_fins.obj"/></geometry>
+      <material name="tower_b_fins_mat"><color rgba="0.443 0.494 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_blades_tower_b">
+    <visual>
+      <geometry><mesh filename="meshes/stone_blades_tower_b.obj"/></geometry>
+      <material name="stone_blades_tower_b_mat"><color rgba="0.667 0.639 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="cornice_light_tower_b">
+    <visual>
+      <geometry><mesh filename="meshes/cornice_light_tower_b.obj"/></geometry>
+      <material name="cornice_light_tower_b_mat"><color rgba="0.690 0.710 0.678 1"/></material>
+    </visual>
+  </link>
+  <link name="lobby_glass_tower_b">
+    <visual>
+      <geometry><mesh filename="meshes/lobby_glass_tower_b.obj"/></geometry>
+      <material name="lobby_glass_tower_b_mat"><color rgba="0.294 0.408 0.439 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_screen_tower_b">
+    <visual>
+      <geometry><mesh filename="meshes/roof_screen_tower_b.obj"/></geometry>
+      <material name="roof_screen_tower_b_mat"><color rgba="0.431 0.490 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_plant_tower_b">
+    <visual>
+      <geometry><mesh filename="meshes/roof_plant_tower_b.obj"/></geometry>
+      <material name="roof_plant_tower_b_mat"><color rgba="0.333 0.384 0.404 1"/></material>
+    </visual>
+  </link>
+  <link name="coping_tower_b">
+    <visual>
+      <geometry><mesh filename="meshes/coping_tower_b.obj"/></geometry>
+      <material name="coping_tower_b_mat"><color rgba="0.467 0.514 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="link_soffit">
+    <visual>
+      <geometry><mesh filename="meshes/link_soffit.obj"/></geometry>
+      <material name="link_soffit_mat"><color rgba="0.655 0.631 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="link_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/link_glazing.obj"/></geometry>
+      <material name="link_glazing_mat"><color rgba="0.322 0.443 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="link_roof">
+    <visual>
+      <geometry><mesh filename="meshes/link_roof.obj"/></geometry>
+      <material name="link_roof_mat"><color rgba="0.439 0.498 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="link_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/link_mullions.obj"/></geometry>
+      <material name="link_mullions_mat"><color rgba="0.502 0.569 0.592 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_steps_0" type="fixed"><parent link="plinth"/><child link="podium_steps_0"/></joint>
+  <joint name="fix_podium_shopfront_0" type="fixed"><parent link="plinth"/><child link="podium_shopfront_0"/></joint>
+  <joint name="fix_terrace_lip_0" type="fixed"><parent link="plinth"/><child link="terrace_lip_0"/></joint>
+  <joint name="fix_podium_steps_1" type="fixed"><parent link="plinth"/><child link="podium_steps_1"/></joint>
+  <joint name="fix_podium_shopfront_1" type="fixed"><parent link="plinth"/><child link="podium_shopfront_1"/></joint>
+  <joint name="fix_terrace_lip_1" type="fixed"><parent link="plinth"/><child link="terrace_lip_1"/></joint>
+  <joint name="fix_podium_steps_2" type="fixed"><parent link="plinth"/><child link="podium_steps_2"/></joint>
+  <joint name="fix_podium_shopfront_2" type="fixed"><parent link="plinth"/><child link="podium_shopfront_2"/></joint>
+  <joint name="fix_terrace_lip_2" type="fixed"><parent link="plinth"/><child link="terrace_lip_2"/></joint>
+  <joint name="fix_tower_a_body" type="fixed"><parent link="plinth"/><child link="tower_a_body"/></joint>
+  <joint name="fix_tower_a_glass" type="fixed"><parent link="plinth"/><child link="tower_a_glass"/></joint>
+  <joint name="fix_tower_a_fins" type="fixed"><parent link="plinth"/><child link="tower_a_fins"/></joint>
+  <joint name="fix_stone_blades_tower_a" type="fixed"><parent link="plinth"/><child link="stone_blades_tower_a"/></joint>
+  <joint name="fix_cornice_light_tower_a" type="fixed"><parent link="plinth"/><child link="cornice_light_tower_a"/></joint>
+  <joint name="fix_lobby_glass_tower_a" type="fixed"><parent link="plinth"/><child link="lobby_glass_tower_a"/></joint>
+  <joint name="fix_roof_screen_tower_a" type="fixed"><parent link="plinth"/><child link="roof_screen_tower_a"/></joint>
+  <joint name="fix_roof_plant_tower_a" type="fixed"><parent link="plinth"/><child link="roof_plant_tower_a"/></joint>
+  <joint name="fix_coping_tower_a" type="fixed"><parent link="plinth"/><child link="coping_tower_a"/></joint>
+  <joint name="fix_tower_b_body" type="fixed"><parent link="plinth"/><child link="tower_b_body"/></joint>
+  <joint name="fix_tower_b_glass" type="fixed"><parent link="plinth"/><child link="tower_b_glass"/></joint>
+  <joint name="fix_tower_b_fins" type="fixed"><parent link="plinth"/><child link="tower_b_fins"/></joint>
+  <joint name="fix_stone_blades_tower_b" type="fixed"><parent link="plinth"/><child link="stone_blades_tower_b"/></joint>
+  <joint name="fix_cornice_light_tower_b" type="fixed"><parent link="plinth"/><child link="cornice_light_tower_b"/></joint>
+  <joint name="fix_lobby_glass_tower_b" type="fixed"><parent link="plinth"/><child link="lobby_glass_tower_b"/></joint>
+  <joint name="fix_roof_screen_tower_b" type="fixed"><parent link="plinth"/><child link="roof_screen_tower_b"/></joint>
+  <joint name="fix_roof_plant_tower_b" type="fixed"><parent link="plinth"/><child link="roof_plant_tower_b"/></joint>
+  <joint name="fix_coping_tower_b" type="fixed"><parent link="plinth"/><child link="coping_tower_b"/></joint>
+  <joint name="fix_link_soffit" type="fixed"><parent link="plinth"/><child link="link_soffit"/></joint>
+  <joint name="fix_link_glazing" type="fixed"><parent link="plinth"/><child link="link_glazing"/></joint>
+  <joint name="fix_link_roof" type="fixed"><parent link="plinth"/><child link="link_roof"/></joint>
+  <joint name="fix_link_mullions" type="fixed"><parent link="plinth"/><child link="link_mullions"/></joint>
+</robot>

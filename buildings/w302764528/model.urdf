@@ -1,0 +1,316 @@
+<robot name="w302764528">
+  <link name="mass_podium">
+    <visual>
+      <geometry><mesh filename="meshes/mass_podium.obj"/></geometry>
+      <material name="mass_podium_mat"><color rgba="0.529 0.561 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_lobby">
+    <visual>
+      <geometry><mesh filename="meshes/podium_lobby.obj"/></geometry>
+      <material name="podium_lobby_mat"><color rgba="0.341 0.467 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_piers">
+    <visual>
+      <geometry><mesh filename="meshes/podium_piers.obj"/></geometry>
+      <material name="podium_piers_mat"><color rgba="0.667 0.663 0.600 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_glass">
+    <visual>
+      <geometry><mesh filename="meshes/podium_glass.obj"/></geometry>
+      <material name="podium_glass_mat"><color rgba="0.380 0.502 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_paving">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_paving.obj"/></geometry>
+      <material name="terrace_paving_mat"><color rgba="0.573 0.573 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="hotel_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/hotel_canopy.obj"/></geometry>
+      <material name="hotel_canopy_mat"><color rgba="0.569 0.588 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="hotel_canopy_columns">
+    <visual>
+      <geometry><mesh filename="meshes/hotel_canopy_columns.obj"/></geometry>
+      <material name="hotel_canopy_columns_mat"><color rgba="0.604 0.639 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shaft">
+    <visual>
+      <geometry><mesh filename="meshes/west_shaft.obj"/></geometry>
+      <material name="west_shaft_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shaft_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/west_shaft_glazing.obj"/></geometry>
+      <material name="west_shaft_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shaft_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/west_shaft_ribs.obj"/></geometry>
+      <material name="west_shaft_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="west_silver_corners">
+    <visual>
+      <geometry><mesh filename="meshes/west_silver_corners.obj"/></geometry>
+      <material name="west_silver_corners_mat"><color rgba="0.647 0.694 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shaft_coping">
+    <visual>
+      <geometry><mesh filename="meshes/west_shaft_coping.obj"/></geometry>
+      <material name="west_shaft_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shoulder">
+    <visual>
+      <geometry><mesh filename="meshes/west_shoulder.obj"/></geometry>
+      <material name="west_shoulder_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shoulder_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/west_shoulder_glazing.obj"/></geometry>
+      <material name="west_shoulder_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shoulder_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/west_shoulder_ribs.obj"/></geometry>
+      <material name="west_shoulder_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="west_shoulder_coping">
+    <visual>
+      <geometry><mesh filename="meshes/west_shoulder_coping.obj"/></geometry>
+      <material name="west_shoulder_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="west_lantern">
+    <visual>
+      <geometry><mesh filename="meshes/west_lantern.obj"/></geometry>
+      <material name="west_lantern_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="west_lantern_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/west_lantern_glazing.obj"/></geometry>
+      <material name="west_lantern_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="west_lantern_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/west_lantern_ribs.obj"/></geometry>
+      <material name="west_lantern_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="west_lantern_coping">
+    <visual>
+      <geometry><mesh filename="meshes/west_lantern_coping.obj"/></geometry>
+      <material name="west_lantern_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="west_crown">
+    <visual>
+      <geometry><mesh filename="meshes/west_crown.obj"/></geometry>
+      <material name="west_crown_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="west_crown_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/west_crown_glazing.obj"/></geometry>
+      <material name="west_crown_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="west_crown_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/west_crown_ribs.obj"/></geometry>
+      <material name="west_crown_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="west_crown_coping">
+    <visual>
+      <geometry><mesh filename="meshes/west_crown_coping.obj"/></geometry>
+      <material name="west_crown_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="west_service_belts">
+    <visual>
+      <geometry><mesh filename="meshes/west_service_belts.obj"/></geometry>
+      <material name="west_service_belts_mat"><color rgba="0.294 0.376 0.427 1"/></material>
+    </visual>
+  </link>
+  <link name="west_louvres">
+    <visual>
+      <geometry><mesh filename="meshes/west_louvres.obj"/></geometry>
+      <material name="west_louvres_mat"><color rgba="0.541 0.600 0.616 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shaft">
+    <visual>
+      <geometry><mesh filename="meshes/east_shaft.obj"/></geometry>
+      <material name="east_shaft_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shaft_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/east_shaft_glazing.obj"/></geometry>
+      <material name="east_shaft_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shaft_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/east_shaft_ribs.obj"/></geometry>
+      <material name="east_shaft_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="east_silver_corners">
+    <visual>
+      <geometry><mesh filename="meshes/east_silver_corners.obj"/></geometry>
+      <material name="east_silver_corners_mat"><color rgba="0.647 0.694 0.702 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shaft_coping">
+    <visual>
+      <geometry><mesh filename="meshes/east_shaft_coping.obj"/></geometry>
+      <material name="east_shaft_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shoulder">
+    <visual>
+      <geometry><mesh filename="meshes/east_shoulder.obj"/></geometry>
+      <material name="east_shoulder_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shoulder_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/east_shoulder_glazing.obj"/></geometry>
+      <material name="east_shoulder_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shoulder_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/east_shoulder_ribs.obj"/></geometry>
+      <material name="east_shoulder_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="east_shoulder_coping">
+    <visual>
+      <geometry><mesh filename="meshes/east_shoulder_coping.obj"/></geometry>
+      <material name="east_shoulder_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="east_lantern">
+    <visual>
+      <geometry><mesh filename="meshes/east_lantern.obj"/></geometry>
+      <material name="east_lantern_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="east_lantern_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/east_lantern_glazing.obj"/></geometry>
+      <material name="east_lantern_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="east_lantern_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/east_lantern_ribs.obj"/></geometry>
+      <material name="east_lantern_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="east_lantern_coping">
+    <visual>
+      <geometry><mesh filename="meshes/east_lantern_coping.obj"/></geometry>
+      <material name="east_lantern_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="east_crown">
+    <visual>
+      <geometry><mesh filename="meshes/east_crown.obj"/></geometry>
+      <material name="east_crown_mat"><color rgba="0.408 0.494 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="east_crown_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/east_crown_glazing.obj"/></geometry>
+      <material name="east_crown_glazing_mat"><color rgba="0.447 0.588 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="east_crown_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/east_crown_ribs.obj"/></geometry>
+      <material name="east_crown_ribs_mat"><color rgba="0.580 0.635 0.655 1"/></material>
+    </visual>
+  </link>
+  <link name="east_crown_coping">
+    <visual>
+      <geometry><mesh filename="meshes/east_crown_coping.obj"/></geometry>
+      <material name="east_crown_coping_mat"><color rgba="0.651 0.690 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="east_service_belts">
+    <visual>
+      <geometry><mesh filename="meshes/east_service_belts.obj"/></geometry>
+      <material name="east_service_belts_mat"><color rgba="0.294 0.376 0.427 1"/></material>
+    </visual>
+  </link>
+  <link name="east_louvres">
+    <visual>
+      <geometry><mesh filename="meshes/east_louvres.obj"/></geometry>
+      <material name="east_louvres_mat"><color rgba="0.541 0.600 0.616 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_lobby" type="fixed"><parent link="mass_podium"/><child link="podium_lobby"/></joint>
+  <joint name="fix_podium_piers" type="fixed"><parent link="mass_podium"/><child link="podium_piers"/></joint>
+  <joint name="fix_podium_glass" type="fixed"><parent link="mass_podium"/><child link="podium_glass"/></joint>
+  <joint name="fix_terrace_paving" type="fixed"><parent link="mass_podium"/><child link="terrace_paving"/></joint>
+  <joint name="fix_hotel_canopy" type="fixed"><parent link="mass_podium"/><child link="hotel_canopy"/></joint>
+  <joint name="fix_hotel_canopy_columns" type="fixed"><parent link="mass_podium"/><child link="hotel_canopy_columns"/></joint>
+  <joint name="fix_west_shaft" type="fixed"><parent link="mass_podium"/><child link="west_shaft"/></joint>
+  <joint name="fix_west_shaft_glazing" type="fixed"><parent link="mass_podium"/><child link="west_shaft_glazing"/></joint>
+  <joint name="fix_west_shaft_ribs" type="fixed"><parent link="mass_podium"/><child link="west_shaft_ribs"/></joint>
+  <joint name="fix_west_silver_corners" type="fixed"><parent link="mass_podium"/><child link="west_silver_corners"/></joint>
+  <joint name="fix_west_shaft_coping" type="fixed"><parent link="mass_podium"/><child link="west_shaft_coping"/></joint>
+  <joint name="fix_west_shoulder" type="fixed"><parent link="mass_podium"/><child link="west_shoulder"/></joint>
+  <joint name="fix_west_shoulder_glazing" type="fixed"><parent link="mass_podium"/><child link="west_shoulder_glazing"/></joint>
+  <joint name="fix_west_shoulder_ribs" type="fixed"><parent link="mass_podium"/><child link="west_shoulder_ribs"/></joint>
+  <joint name="fix_west_shoulder_coping" type="fixed"><parent link="mass_podium"/><child link="west_shoulder_coping"/></joint>
+  <joint name="fix_west_lantern" type="fixed"><parent link="mass_podium"/><child link="west_lantern"/></joint>
+  <joint name="fix_west_lantern_glazing" type="fixed"><parent link="mass_podium"/><child link="west_lantern_glazing"/></joint>
+  <joint name="fix_west_lantern_ribs" type="fixed"><parent link="mass_podium"/><child link="west_lantern_ribs"/></joint>
+  <joint name="fix_west_lantern_coping" type="fixed"><parent link="mass_podium"/><child link="west_lantern_coping"/></joint>
+  <joint name="fix_west_crown" type="fixed"><parent link="mass_podium"/><child link="west_crown"/></joint>
+  <joint name="fix_west_crown_glazing" type="fixed"><parent link="mass_podium"/><child link="west_crown_glazing"/></joint>
+  <joint name="fix_west_crown_ribs" type="fixed"><parent link="mass_podium"/><child link="west_crown_ribs"/></joint>
+  <joint name="fix_west_crown_coping" type="fixed"><parent link="mass_podium"/><child link="west_crown_coping"/></joint>
+  <joint name="fix_west_service_belts" type="fixed"><parent link="mass_podium"/><child link="west_service_belts"/></joint>
+  <joint name="fix_west_louvres" type="fixed"><parent link="mass_podium"/><child link="west_louvres"/></joint>
+  <joint name="fix_east_shaft" type="fixed"><parent link="mass_podium"/><child link="east_shaft"/></joint>
+  <joint name="fix_east_shaft_glazing" type="fixed"><parent link="mass_podium"/><child link="east_shaft_glazing"/></joint>
+  <joint name="fix_east_shaft_ribs" type="fixed"><parent link="mass_podium"/><child link="east_shaft_ribs"/></joint>
+  <joint name="fix_east_silver_corners" type="fixed"><parent link="mass_podium"/><child link="east_silver_corners"/></joint>
+  <joint name="fix_east_shaft_coping" type="fixed"><parent link="mass_podium"/><child link="east_shaft_coping"/></joint>
+  <joint name="fix_east_shoulder" type="fixed"><parent link="mass_podium"/><child link="east_shoulder"/></joint>
+  <joint name="fix_east_shoulder_glazing" type="fixed"><parent link="mass_podium"/><child link="east_shoulder_glazing"/></joint>
+  <joint name="fix_east_shoulder_ribs" type="fixed"><parent link="mass_podium"/><child link="east_shoulder_ribs"/></joint>
+  <joint name="fix_east_shoulder_coping" type="fixed"><parent link="mass_podium"/><child link="east_shoulder_coping"/></joint>
+  <joint name="fix_east_lantern" type="fixed"><parent link="mass_podium"/><child link="east_lantern"/></joint>
+  <joint name="fix_east_lantern_glazing" type="fixed"><parent link="mass_podium"/><child link="east_lantern_glazing"/></joint>
+  <joint name="fix_east_lantern_ribs" type="fixed"><parent link="mass_podium"/><child link="east_lantern_ribs"/></joint>
+  <joint name="fix_east_lantern_coping" type="fixed"><parent link="mass_podium"/><child link="east_lantern_coping"/></joint>
+  <joint name="fix_east_crown" type="fixed"><parent link="mass_podium"/><child link="east_crown"/></joint>
+  <joint name="fix_east_crown_glazing" type="fixed"><parent link="mass_podium"/><child link="east_crown_glazing"/></joint>
+  <joint name="fix_east_crown_ribs" type="fixed"><parent link="mass_podium"/><child link="east_crown_ribs"/></joint>
+  <joint name="fix_east_crown_coping" type="fixed"><parent link="mass_podium"/><child link="east_crown_coping"/></joint>
+  <joint name="fix_east_service_belts" type="fixed"><parent link="mass_podium"/><child link="east_service_belts"/></joint>
+  <joint name="fix_east_louvres" type="fixed"><parent link="mass_podium"/><child link="east_louvres"/></joint>
+</robot>

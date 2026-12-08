@@ -3,11 +3,14 @@
 Values below 120 belong to light pools on pavement. These codes select individual
 surfaces in viewer/lighting.js; the per-part daylight colour stays independent.
 """
+GREY_BRICK = 124
+OCHRE_BRICK = 126
 AMBER_WASH = 130
 STONE_GRAZE = 134
 AMBER_EDGE = 138
 CHAMPAGNE_EDGE = 142
 ICE_EDGE = 146
+SILVER_GRAZE = 150
 BRIDGE_TRUSS = 154
 JADE_GLASS = 162
 SAIL_FINS = 166
@@ -17,11 +20,37 @@ SHOP_WINDOW = 178
 CEREMONIAL_WINDOW = 186
 CROWN = 194
 FIXTURE = 204
+GUEST_GLASS = 231
+SECONDARY_OFFICE = 235
 CURTAIN_WALL = 239
 WINDOW = 255
 
 # Only modeled surfaces corresponding to the architectural feature are tagged.
 LANDMARKS = {
+    "guohua_center": (
+        (("tower_b_glass",), SECONDARY_OFFICE), (("cornice_light_",), CHAMPAGNE_EDGE), (("stone_blades_",), STONE_GRAZE),
+        (("podium_shopfront_", "lobby_glass_"), SHOP_WINDOW), (("link_glazing",), CRYSTAL_GLASS),
+    ),
+    "w302764528": (
+        (("west_crown_ribs", "east_crown_ribs"), CROWN),
+        (("west_crown_coping", "east_crown_coping"), CHAMPAGNE_EDGE),
+        (("west_shaft_glazing", "west_shoulder_glazing", "west_lantern_glazing"), GUEST_GLASS),
+        (("west_silver_corners", "east_silver_corners"), SILVER_GRAZE), (("podium_lobby",), SHOP_WINDOW),
+    ),
+    "w572053580": (
+        (("portal_surrounds", "saint_figures", "clock_dial", "cross"), AMBER_WASH),
+        (("nave", "aisles", "gables", "portal_arcade", "porch_upper_wall", "belfry"), GREY_BRICK),
+        (("pilasters", "stone_verges", "tablet_letters"), STONE_GRAZE),
+        (("aisle_windows",), CEREMONIAL_WINDOW),
+    ),
+    "w1307905734": (
+        (("masonry_faces",), STONE_GRAZE), (("drip_courses", "octagonal_cap"), AMBER_WASH),
+    ),
+    "french_naval_barracks": (
+        (("west_arcades", "rear_arcades", "gate_cheeks", "south_wing"), OCHRE_BRICK),
+        (("west_arch_trim", "rear_arch_trim"), STONE_GRAZE),
+        (("gate_drum",), AMBER_WASH), (("west_inner_windows", "rear_inner_windows"), SHOP_WINDOW),
+    ),
     "raffles_city": (
         (("sail_screen_",), SAIL_SCREEN), (("sail_fins_",), SAIL_FINS),
         (("sail_light_", "crystal_rim_light", "crystal_ribs"), CHAMPAGNE_EDGE),
@@ -58,6 +87,8 @@ def surface_code(building, part):
     bid = building.id
     for prefixes, code in LANDMARKS.get(bid, BRIDGES.get(bid, ())):
         if part.name.startswith(prefixes):
+            if code in (GREY_BRICK, OCHRE_BRICK) and part.semantic != "wall":
+                continue
             return code / 255
     if part.name.endswith("_cornice_lamp") or (
         building.height > 85 and part.name.startswith(("crown_", "spire_beacon"))

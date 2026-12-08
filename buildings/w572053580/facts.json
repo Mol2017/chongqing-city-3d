@@ -1,0 +1,27 @@
+{
+ "sources": [
+  "https://www.wanyouzhenyuan.cn/index.php?id=551&m=church",
+  "https://en.wikipedia.org/wiki/St._Th%C3%A9r%C3%A8se_of_Lisieux_Church,_Chongqing"
+ ],
+ "facts": [
+  "德肋撒堂位于江北嘴桂花街41号，2008年迁入现址。",
+  "主立面由中央钟面、三座圆拱门廊和三处圣像龛组成。中央中殿高于两侧廊，外墙为灰砖和浅色石线脚。",
+  "按前一轮场地资料取中殿屋脊约15米、钟楼连十字架约27米。门廊进深、台基地坪和窗位按照片与坡地估算。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 27,
+  "storeys": 2,
+  "has_parts": [
+   "portal_arcade",
+   "saint_niches",
+   "belfry",
+   "clock_dial",
+   "cross"
+  ],
+  "has_joints": [
+   "clock_hour_S",
+   "clock_minute_S"
+  ]
+ }
+}

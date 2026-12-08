@@ -1,0 +1,259 @@
+<robot name="w572053580">
+  <link name="terrace">
+    <visual>
+      <geometry><mesh filename="meshes/terrace.obj"/></geometry>
+      <material name="terrace_mat"><color rgba="0.561 0.545 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="nave">
+    <visual>
+      <geometry><mesh filename="meshes/nave.obj"/></geometry>
+      <material name="nave_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="aisles">
+    <visual>
+      <geometry><mesh filename="meshes/aisles.obj"/></geometry>
+      <material name="aisles_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="annex">
+    <visual>
+      <geometry><mesh filename="meshes/annex.obj"/></geometry>
+      <material name="annex_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="annex_roof">
+    <visual>
+      <geometry><mesh filename="meshes/annex_roof.obj"/></geometry>
+      <material name="annex_roof_mat"><color rgba="0.329 0.345 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="nave_roof">
+    <visual>
+      <geometry><mesh filename="meshes/nave_roof.obj"/></geometry>
+      <material name="nave_roof_mat"><color rgba="0.329 0.345 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="aisle_roofs">
+    <visual>
+      <geometry><mesh filename="meshes/aisle_roofs.obj"/></geometry>
+      <material name="aisle_roofs_mat"><color rgba="0.329 0.345 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="gables">
+    <visual>
+      <geometry><mesh filename="meshes/gables.obj"/></geometry>
+      <material name="gables_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_verges">
+    <visual>
+      <geometry><mesh filename="meshes/stone_verges.obj"/></geometry>
+      <material name="stone_verges_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_arcade">
+    <visual>
+      <geometry><mesh filename="meshes/portal_arcade.obj"/></geometry>
+      <material name="portal_arcade_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_surrounds">
+    <visual>
+      <geometry><mesh filename="meshes/portal_surrounds.obj"/></geometry>
+      <material name="portal_surrounds_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="recessed_doors">
+    <visual>
+      <geometry><mesh filename="meshes/recessed_doors.obj"/></geometry>
+      <material name="recessed_doors_mat"><color rgba="0.271 0.255 0.216 1"/></material>
+    </visual>
+  </link>
+  <link name="porch_upper_wall">
+    <visual>
+      <geometry><mesh filename="meshes/porch_upper_wall.obj"/></geometry>
+      <material name="porch_upper_wall_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="steps">
+    <visual>
+      <geometry><mesh filename="meshes/steps.obj"/></geometry>
+      <material name="steps_mat"><color rgba="0.675 0.643 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="stair_nosings">
+    <visual>
+      <geometry><mesh filename="meshes/stair_nosings.obj"/></geometry>
+      <material name="stair_nosings_mat"><color rgba="0.776 0.741 0.659 1"/></material>
+    </visual>
+  </link>
+  <link name="entry_landing">
+    <visual>
+      <geometry><mesh filename="meshes/entry_landing.obj"/></geometry>
+      <material name="entry_landing_mat"><color rgba="0.600 0.576 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="pilasters">
+    <visual>
+      <geometry><mesh filename="meshes/pilasters.obj"/></geometry>
+      <material name="pilasters_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="string_courses">
+    <visual>
+      <geometry><mesh filename="meshes/string_courses.obj"/></geometry>
+      <material name="string_courses_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="saint_niches">
+    <visual>
+      <geometry><mesh filename="meshes/saint_niches.obj"/></geometry>
+      <material name="saint_niches_mat"><color rgba="0.337 0.333 0.302 1"/></material>
+    </visual>
+  </link>
+  <link name="niche_archivolts">
+    <visual>
+      <geometry><mesh filename="meshes/niche_archivolts.obj"/></geometry>
+      <material name="niche_archivolts_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="saint_figures">
+    <visual>
+      <geometry><mesh filename="meshes/saint_figures.obj"/></geometry>
+      <material name="saint_figures_mat"><color rgba="0.835 0.816 0.741 1"/></material>
+    </visual>
+  </link>
+  <link name="name_tablet">
+    <visual>
+      <geometry><mesh filename="meshes/name_tablet.obj"/></geometry>
+      <material name="name_tablet_mat"><color rgba="0.306 0.310 0.271 1"/></material>
+    </visual>
+  </link>
+  <link name="tablet_letters">
+    <visual>
+      <geometry><mesh filename="meshes/tablet_letters.obj"/></geometry>
+      <material name="tablet_letters_mat"><color rgba="0.808 0.682 0.380 1"/></material>
+    </visual>
+  </link>
+  <link name="dentils">
+    <visual>
+      <geometry><mesh filename="meshes/dentils.obj"/></geometry>
+      <material name="dentils_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="aisle_windows">
+    <visual>
+      <geometry><mesh filename="meshes/aisle_windows.obj"/></geometry>
+      <material name="aisle_windows_mat"><color rgba="0.271 0.294 0.282 1"/></material>
+    </visual>
+  </link>
+  <link name="window_surrounds">
+    <visual>
+      <geometry><mesh filename="meshes/window_surrounds.obj"/></geometry>
+      <material name="window_surrounds_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="belfry">
+    <visual>
+      <geometry><mesh filename="meshes/belfry.obj"/></geometry>
+      <material name="belfry_mat"><color rgba="0.537 0.529 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="bell_trim">
+    <visual>
+      <geometry><mesh filename="meshes/bell_trim.obj"/></geometry>
+      <material name="bell_trim_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="bell_pilasters">
+    <visual>
+      <geometry><mesh filename="meshes/bell_pilasters.obj"/></geometry>
+      <material name="bell_pilasters_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_dial_S">
+    <visual>
+      <geometry><mesh filename="meshes/clock_dial_S.obj"/></geometry>
+      <material name="clock_dial_S_mat"><color rgba="0.373 0.376 0.333 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_rim_S">
+    <visual>
+      <geometry><mesh filename="meshes/clock_rim_S.obj"/></geometry>
+      <material name="clock_rim_S_mat"><color rgba="0.796 0.773 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_marks_S">
+    <visual>
+      <geometry><mesh filename="meshes/clock_marks_S.obj"/></geometry>
+      <material name="clock_marks_S_mat"><color rgba="0.890 0.851 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_hour_S">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_hour_S.obj"/></geometry>
+      <material name="clock_hand_hour_S_mat"><color rgba="0.890 0.851 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="clock_hand_minute_S">
+    <visual>
+      <geometry><mesh filename="meshes/clock_hand_minute_S.obj"/></geometry>
+      <material name="clock_hand_minute_S_mat"><color rgba="0.890 0.851 0.737 1"/></material>
+    </visual>
+  </link>
+  <link name="bell_roof">
+    <visual>
+      <geometry><mesh filename="meshes/bell_roof.obj"/></geometry>
+      <material name="bell_roof_mat"><color rgba="0.329 0.345 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="cross">
+    <visual>
+      <geometry><mesh filename="meshes/cross.obj"/></geometry>
+      <material name="cross_mat"><color rgba="0.435 0.435 0.369 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_nave" type="fixed"><parent link="terrace"/><child link="nave"/></joint>
+  <joint name="fix_aisles" type="fixed"><parent link="terrace"/><child link="aisles"/></joint>
+  <joint name="fix_annex" type="fixed"><parent link="terrace"/><child link="annex"/></joint>
+  <joint name="fix_annex_roof" type="fixed"><parent link="terrace"/><child link="annex_roof"/></joint>
+  <joint name="fix_nave_roof" type="fixed"><parent link="terrace"/><child link="nave_roof"/></joint>
+  <joint name="fix_aisle_roofs" type="fixed"><parent link="terrace"/><child link="aisle_roofs"/></joint>
+  <joint name="fix_gables" type="fixed"><parent link="terrace"/><child link="gables"/></joint>
+  <joint name="fix_stone_verges" type="fixed"><parent link="terrace"/><child link="stone_verges"/></joint>
+  <joint name="fix_portal_arcade" type="fixed"><parent link="terrace"/><child link="portal_arcade"/></joint>
+  <joint name="fix_portal_surrounds" type="fixed"><parent link="terrace"/><child link="portal_surrounds"/></joint>
+  <joint name="fix_recessed_doors" type="fixed"><parent link="terrace"/><child link="recessed_doors"/></joint>
+  <joint name="fix_porch_upper_wall" type="fixed"><parent link="terrace"/><child link="porch_upper_wall"/></joint>
+  <joint name="fix_steps" type="fixed"><parent link="terrace"/><child link="steps"/></joint>
+  <joint name="fix_stair_nosings" type="fixed"><parent link="terrace"/><child link="stair_nosings"/></joint>
+  <joint name="fix_entry_landing" type="fixed"><parent link="terrace"/><child link="entry_landing"/></joint>
+  <joint name="fix_pilasters" type="fixed"><parent link="terrace"/><child link="pilasters"/></joint>
+  <joint name="fix_string_courses" type="fixed"><parent link="terrace"/><child link="string_courses"/></joint>
+  <joint name="fix_saint_niches" type="fixed"><parent link="terrace"/><child link="saint_niches"/></joint>
+  <joint name="fix_niche_archivolts" type="fixed"><parent link="terrace"/><child link="niche_archivolts"/></joint>
+  <joint name="fix_saint_figures" type="fixed"><parent link="terrace"/><child link="saint_figures"/></joint>
+  <joint name="fix_name_tablet" type="fixed"><parent link="terrace"/><child link="name_tablet"/></joint>
+  <joint name="fix_tablet_letters" type="fixed"><parent link="terrace"/><child link="tablet_letters"/></joint>
+  <joint name="fix_dentils" type="fixed"><parent link="terrace"/><child link="dentils"/></joint>
+  <joint name="fix_aisle_windows" type="fixed"><parent link="terrace"/><child link="aisle_windows"/></joint>
+  <joint name="fix_window_surrounds" type="fixed"><parent link="terrace"/><child link="window_surrounds"/></joint>
+  <joint name="fix_belfry" type="fixed"><parent link="terrace"/><child link="belfry"/></joint>
+  <joint name="fix_bell_trim" type="fixed"><parent link="terrace"/><child link="bell_trim"/></joint>
+  <joint name="fix_bell_pilasters" type="fixed"><parent link="terrace"/><child link="bell_pilasters"/></joint>
+  <joint name="fix_clock_dial_S" type="fixed"><parent link="terrace"/><child link="clock_dial_S"/></joint>
+  <joint name="fix_clock_rim_S" type="fixed"><parent link="terrace"/><child link="clock_rim_S"/></joint>
+  <joint name="fix_clock_marks_S" type="fixed"><parent link="terrace"/><child link="clock_marks_S"/></joint>
+  <joint name="clock_hour_S" type="continuous">
+    <parent link="terrace"/><child link="clock_hand_hour_S"/>
+    <origin xyz="4.1733314830232615 -19.359944490697913 19.616"/><axis xyz="-0.033314830232638024 0.9994449069791543 0.0"/>
+  </joint>
+  <joint name="clock_minute_S" type="continuous">
+    <parent link="terrace"/><child link="clock_hand_minute_S"/>
+    <origin xyz="4.1733314830232615 -19.359944490697913 19.616"/><axis xyz="-0.033314830232638024 0.9994449069791543 0.0"/>
+  </joint>
+  <joint name="fix_bell_roof" type="fixed"><parent link="terrace"/><child link="bell_roof"/></joint>
+  <joint name="fix_cross" type="fixed"><parent link="terrace"/><child link="cross"/></joint>
+</robot>

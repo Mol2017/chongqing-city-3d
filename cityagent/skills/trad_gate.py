@@ -54,6 +54,20 @@ def shape_arch_panel(width=2.0, height=3.5, thickness=0.0, pointed=0.0, segments
     return rotate(extrude(Polygon(pts), thickness), _QUARTER, (1, 0, 0))
 
 
+def shape_arcade_bay(span, height, opening, head, thickness, pointed=0.0):
+    """A solid masonry bay with an actual passage. Local +x follows the street, -y faces out."""
+    outer = Polygon([(-span/2, 0), (span/2, 0), (span/2, height), (-span/2, height)])
+    opening_profile = Polygon(_arch_outline(opening, head, pointed, segments=12))
+    return rotate(extrude(outer.difference(opening_profile), thickness), _QUARTER, (1, 0, 0))
+
+
+def shape_arch_trim(width, height, reveal, depth, pointed=0.0):
+    """Raised masonry jambs and archivolt around a window or portal in the same local frame."""
+    outer = Polygon(_arch_outline(width + 2*reveal, height + reveal, pointed, segments=12))
+    inner = Polygon(_arch_outline(width, height, pointed, segments=12))
+    return rotate(extrude(outer.difference(inner), depth), _QUARTER, (1, 0, 0))
+
+
 def add_arch_passage(b, zone_name, width=3.0, height=4.5, facing="front", ring=0.45, paving=True, color=_STONE_DARK,
                      ring_color=_STONE, floor_color=_JOINT, name="gate"):
     """City-gate block with a real arched passage: builds the zone as a solid stone mass and cuts

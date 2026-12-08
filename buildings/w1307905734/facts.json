@@ -1,0 +1,24 @@
+{
+ "sources": [
+  "https://cqrb.cn/shishi/2025-08-07/2376109_pc.html",
+  "https://article.xuexi.cn/articles/index.html?art_id=3091673458365339355",
+  "https://hpcbristol.net/visual/fd-s339"
+ ],
+ "facts": [
+  "觉林寺报恩塔位于南岸觉林寺原址，是八角九级砖塔。",
+  "修缮调查辨出白色外饰面，历史照片可见收分的砖身、窄券洞与浅出檐。",
+  "按地方报道取模型含塔刹高45米。檐口挑出尺寸、窗洞方位及夜间照明按照片估算。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 45,
+  "storeys": 9,
+  "has_parts": [
+   "limewashed_tiers",
+   "masonry_eaves",
+   "recessed_openings",
+   "finial"
+  ],
+  "has_joints": []
+ }
+}

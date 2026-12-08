@@ -1,0 +1,24 @@
+{
+ "sources": [
+  "https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240510_13192329.html",
+  "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510168.html"
+ ],
+ "facts": [
+  "兵营临弹子石江岸，坐东向西。重庆市文化旅游委记录其院落占地约1140平方米。",
+  "门楼为中式重檐。入口右侧为单层房屋，其余三面为两楼一底；主楼有围廊，后楼伸出外廊。",
+  "合并三块独立地图轮廓，保留中庭、赭黄砖拱和绕屋的木栏。逐跨尺寸、坡地标高和照明为估算。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 15.4,
+  "storeys": 3,
+  "has_parts": [
+   "west_arcades",
+   "rear_arcades",
+   "south_roof",
+   "gate_upper_eaves",
+   "courtyard"
+  ],
+  "has_joints": []
+ }
+}

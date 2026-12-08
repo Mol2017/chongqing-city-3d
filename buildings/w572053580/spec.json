@@ -2,7 +2,7 @@
  "id": "w572053580",
  "name": "德肋撒堂",
  "name_zh": "德肋撒堂",
- "tier": "base",
+ "tier": "landmark",
  "osm": [
   {
    "id": "w572053580",
@@ -48,7 +48,7 @@
    -525.9,
    1625.74
   ],
-  "ground_z": 239.01,
+  "ground_z": 242.8,
   "terrain_range": [
    239.0,
    246.6
@@ -60,7 +60,7 @@
    "name": "main",
    "kind": "mass",
    "certain": false,
-   "height_source": "revised",
+   "height_source": "estimated",
    "polygon": {
     "outer": [
      [
@@ -95,16 +95,17 @@
    "storeys": [
     {
      "name": "L1",
-     "z0": 0.0,
-     "z1": 4.5
+     "z0": 0,
+     "z1": 7
     },
     {
      "name": "L2",
-     "z0": 4.5,
-     "z1": 15.0
+     "z0": 7,
+     "z1": 15
     }
    ],
-   "revision": "来源 https://en.wikipedia.org/wiki/St._Th%C3%A9r%C3%A8se_of_Lisieux_Church,_Chongqing ：江北德肋撒堂，新罗马式，中殿高15 m、侧廊7 m、钟楼27 m（钟楼需在建模时另加）；2005–2008年迁建"
+   "revision": "按教堂照片划分中殿、侧廊及前部钟楼；坡地台基和屋顶尺寸为估算。"
   }
- ]
+ ],
+ "archetype": "heritage_western"
 }

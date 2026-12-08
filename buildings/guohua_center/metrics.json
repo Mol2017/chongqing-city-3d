@@ -1,0 +1,28 @@
+{
+ "id": "guohua_center",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 4526,
+  "parts": 32,
+  "joints": 0,
+  "height_m": 149.6,
+  "spec_height_m": 149.6,
+  "storeys": 31,
+  "footprint_iou": 0.982,
+  "bounds": [
+   [
+    -54.77,
+    -35.55,
+    -1.8
+   ],
+   [
+    44.7,
+    32.01,
+    149.6
+   ]
+  ]
+ }
+}

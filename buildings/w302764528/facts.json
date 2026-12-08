@@ -1,0 +1,29 @@
+{
+ "sources": [
+  "https://m.fang.com/news/cq/0_2113044.html",
+  "https://www.radissonhotels.com/zh-cn/hotels/radisson-blu-chongqing",
+  "https://doi.org/10.5281/zenodo.18595960",
+  "https://m.fx361.com/news/2012/0925/20011973.html"
+ ],
+ "facts": [
+  "长江国际双塔位于南滨路西段、石板坡长江大桥南端附近，面向长江。",
+  "项目负责人介绍为总高192米的43层双塔，丽笙世嘉酒店位于该综合体。",
+  "保留地图已有的裙房，按中国建筑形态与功能数据集的六块高层轮廓定位双塔。",
+  "两塔各有分段退台的银蓝色塔冠，立面有纵向装饰条与深色设备层。裙房细部和灯光按照片估算。",
+  "夜景将酒店与办公塔分别处理，西侧按酒店客房点灯；逐层用途及亮灯分布为模拟。",
+  "高度资料有不同口径。结构设计论文以负一层楼盖为嵌固端，记录两塔各166.40米；本场景采用项目方公布的总高192米。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 192,
+  "storeys": 43,
+  "has_parts": [
+   "podium_lobby",
+   "west_shaft",
+   "east_shaft",
+   "west_crown",
+   "east_crown"
+  ],
+  "has_joints": []
+ }
+}

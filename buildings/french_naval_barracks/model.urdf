@@ -1,0 +1,274 @@
+<robot name="french_naval_barracks">
+  <link name="courtyard">
+    <visual>
+      <geometry><mesh filename="meshes/courtyard.obj"/></geometry>
+      <material name="courtyard_mat"><color rgba="0.573 0.561 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_0">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_0.obj"/></geometry>
+      <material name="court_step_0_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_1">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_1.obj"/></geometry>
+      <material name="court_step_1_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_2">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_2.obj"/></geometry>
+      <material name="court_step_2_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_3">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_3.obj"/></geometry>
+      <material name="court_step_3_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_4">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_4.obj"/></geometry>
+      <material name="court_step_4_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_5">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_5.obj"/></geometry>
+      <material name="court_step_5_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="court_step_6">
+    <visual>
+      <geometry><mesh filename="meshes/court_step_6.obj"/></geometry>
+      <material name="court_step_6_mat"><color rgba="0.627 0.592 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="retaining_walls">
+    <visual>
+      <geometry><mesh filename="meshes/retaining_walls.obj"/></geometry>
+      <material name="retaining_walls_mat"><color rgba="0.557 0.514 0.424 1"/></material>
+    </visual>
+  </link>
+  <link name="west_core">
+    <visual>
+      <geometry><mesh filename="meshes/west_core.obj"/></geometry>
+      <material name="west_core_mat"><color rgba="0.616 0.549 0.416 1"/></material>
+    </visual>
+  </link>
+  <link name="west_arcades">
+    <visual>
+      <geometry><mesh filename="meshes/west_arcades.obj"/></geometry>
+      <material name="west_arcades_mat"><color rgba="0.718 0.635 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="west_arch_trim">
+    <visual>
+      <geometry><mesh filename="meshes/west_arch_trim.obj"/></geometry>
+      <material name="west_arch_trim_mat"><color rgba="0.784 0.698 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="west_gallery_floors">
+    <visual>
+      <geometry><mesh filename="meshes/west_gallery_floors.obj"/></geometry>
+      <material name="west_gallery_floors_mat"><color rgba="0.569 0.522 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="west_inner_windows">
+    <visual>
+      <geometry><mesh filename="meshes/west_inner_windows.obj"/></geometry>
+      <material name="west_inner_windows_mat"><color rgba="0.310 0.325 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="west_handrails">
+    <visual>
+      <geometry><mesh filename="meshes/west_handrails.obj"/></geometry>
+      <material name="west_handrails_mat"><color rgba="0.392 0.298 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="west_balusters">
+    <visual>
+      <geometry><mesh filename="meshes/west_balusters.obj"/></geometry>
+      <material name="west_balusters_mat"><color rgba="0.392 0.298 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="west_cornice">
+    <visual>
+      <geometry><mesh filename="meshes/west_cornice.obj"/></geometry>
+      <material name="west_cornice_mat"><color rgba="0.784 0.698 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_core">
+    <visual>
+      <geometry><mesh filename="meshes/rear_core.obj"/></geometry>
+      <material name="rear_core_mat"><color rgba="0.616 0.549 0.416 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_arcades">
+    <visual>
+      <geometry><mesh filename="meshes/rear_arcades.obj"/></geometry>
+      <material name="rear_arcades_mat"><color rgba="0.718 0.635 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_arch_trim">
+    <visual>
+      <geometry><mesh filename="meshes/rear_arch_trim.obj"/></geometry>
+      <material name="rear_arch_trim_mat"><color rgba="0.784 0.698 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_gallery_floors">
+    <visual>
+      <geometry><mesh filename="meshes/rear_gallery_floors.obj"/></geometry>
+      <material name="rear_gallery_floors_mat"><color rgba="0.569 0.522 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_inner_windows">
+    <visual>
+      <geometry><mesh filename="meshes/rear_inner_windows.obj"/></geometry>
+      <material name="rear_inner_windows_mat"><color rgba="0.310 0.325 0.275 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_handrails">
+    <visual>
+      <geometry><mesh filename="meshes/rear_handrails.obj"/></geometry>
+      <material name="rear_handrails_mat"><color rgba="0.392 0.298 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_balusters">
+    <visual>
+      <geometry><mesh filename="meshes/rear_balusters.obj"/></geometry>
+      <material name="rear_balusters_mat"><color rgba="0.392 0.298 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_cornice">
+    <visual>
+      <geometry><mesh filename="meshes/rear_cornice.obj"/></geometry>
+      <material name="rear_cornice_mat"><color rgba="0.784 0.698 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="west_roof">
+    <visual>
+      <geometry><mesh filename="meshes/west_roof.obj"/></geometry>
+      <material name="west_roof_mat"><color rgba="0.353 0.376 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="rear_roofs">
+    <visual>
+      <geometry><mesh filename="meshes/rear_roofs.obj"/></geometry>
+      <material name="rear_roofs_mat"><color rgba="0.353 0.376 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="south_wing">
+    <visual>
+      <geometry><mesh filename="meshes/south_wing.obj"/></geometry>
+      <material name="south_wing_mat"><color rgba="0.675 0.592 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="south_roof">
+    <visual>
+      <geometry><mesh filename="meshes/south_roof.obj"/></geometry>
+      <material name="south_roof_mat"><color rgba="0.353 0.376 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="south_windows">
+    <visual>
+      <geometry><mesh filename="meshes/south_windows.obj"/></geometry>
+      <material name="south_windows_mat"><color rgba="0.302 0.310 0.263 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_sill">
+    <visual>
+      <geometry><mesh filename="meshes/gate_sill.obj"/></geometry>
+      <material name="gate_sill_mat"><color rgba="0.784 0.698 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_cheeks">
+    <visual>
+      <geometry><mesh filename="meshes/gate_cheeks.obj"/></geometry>
+      <material name="gate_cheeks_mat"><color rgba="0.718 0.635 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_lintel">
+    <visual>
+      <geometry><mesh filename="meshes/gate_lintel.obj"/></geometry>
+      <material name="gate_lintel_mat"><color rgba="0.392 0.298 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_lower_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/gate_lower_eaves.obj"/></geometry>
+      <material name="gate_lower_eaves_mat"><color rgba="0.353 0.376 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_drum">
+    <visual>
+      <geometry><mesh filename="meshes/gate_drum.obj"/></geometry>
+      <material name="gate_drum_mat"><color rgba="0.784 0.698 0.529 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_upper_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/gate_upper_eaves.obj"/></geometry>
+      <material name="gate_upper_eaves_mat"><color rgba="0.353 0.376 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_ridge">
+    <visual>
+      <geometry><mesh filename="meshes/gate_ridge.obj"/></geometry>
+      <material name="gate_ridge_mat"><color rgba="0.471 0.486 0.435 1"/></material>
+    </visual>
+  </link>
+  <link name="creeper_stems">
+    <visual>
+      <geometry><mesh filename="meshes/creeper_stems.obj"/></geometry>
+      <material name="creeper_stems_mat"><color rgba="0.373 0.357 0.263 1"/></material>
+    </visual>
+  </link>
+  <link name="creeper_leaves">
+    <visual>
+      <geometry><mesh filename="meshes/creeper_leaves.obj"/></geometry>
+      <material name="creeper_leaves_mat"><color rgba="0.420 0.467 0.282 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_court_step_0" type="fixed"><parent link="courtyard"/><child link="court_step_0"/></joint>
+  <joint name="fix_court_step_1" type="fixed"><parent link="courtyard"/><child link="court_step_1"/></joint>
+  <joint name="fix_court_step_2" type="fixed"><parent link="courtyard"/><child link="court_step_2"/></joint>
+  <joint name="fix_court_step_3" type="fixed"><parent link="courtyard"/><child link="court_step_3"/></joint>
+  <joint name="fix_court_step_4" type="fixed"><parent link="courtyard"/><child link="court_step_4"/></joint>
+  <joint name="fix_court_step_5" type="fixed"><parent link="courtyard"/><child link="court_step_5"/></joint>
+  <joint name="fix_court_step_6" type="fixed"><parent link="courtyard"/><child link="court_step_6"/></joint>
+  <joint name="fix_retaining_walls" type="fixed"><parent link="courtyard"/><child link="retaining_walls"/></joint>
+  <joint name="fix_west_core" type="fixed"><parent link="courtyard"/><child link="west_core"/></joint>
+  <joint name="fix_west_arcades" type="fixed"><parent link="courtyard"/><child link="west_arcades"/></joint>
+  <joint name="fix_west_arch_trim" type="fixed"><parent link="courtyard"/><child link="west_arch_trim"/></joint>
+  <joint name="fix_west_gallery_floors" type="fixed"><parent link="courtyard"/><child link="west_gallery_floors"/></joint>
+  <joint name="fix_west_inner_windows" type="fixed"><parent link="courtyard"/><child link="west_inner_windows"/></joint>
+  <joint name="fix_west_handrails" type="fixed"><parent link="courtyard"/><child link="west_handrails"/></joint>
+  <joint name="fix_west_balusters" type="fixed"><parent link="courtyard"/><child link="west_balusters"/></joint>
+  <joint name="fix_west_cornice" type="fixed"><parent link="courtyard"/><child link="west_cornice"/></joint>
+  <joint name="fix_rear_core" type="fixed"><parent link="courtyard"/><child link="rear_core"/></joint>
+  <joint name="fix_rear_arcades" type="fixed"><parent link="courtyard"/><child link="rear_arcades"/></joint>
+  <joint name="fix_rear_arch_trim" type="fixed"><parent link="courtyard"/><child link="rear_arch_trim"/></joint>
+  <joint name="fix_rear_gallery_floors" type="fixed"><parent link="courtyard"/><child link="rear_gallery_floors"/></joint>
+  <joint name="fix_rear_inner_windows" type="fixed"><parent link="courtyard"/><child link="rear_inner_windows"/></joint>
+  <joint name="fix_rear_handrails" type="fixed"><parent link="courtyard"/><child link="rear_handrails"/></joint>
+  <joint name="fix_rear_balusters" type="fixed"><parent link="courtyard"/><child link="rear_balusters"/></joint>
+  <joint name="fix_rear_cornice" type="fixed"><parent link="courtyard"/><child link="rear_cornice"/></joint>
+  <joint name="fix_west_roof" type="fixed"><parent link="courtyard"/><child link="west_roof"/></joint>
+  <joint name="fix_rear_roofs" type="fixed"><parent link="courtyard"/><child link="rear_roofs"/></joint>
+  <joint name="fix_south_wing" type="fixed"><parent link="courtyard"/><child link="south_wing"/></joint>
+  <joint name="fix_south_roof" type="fixed"><parent link="courtyard"/><child link="south_roof"/></joint>
+  <joint name="fix_south_windows" type="fixed"><parent link="courtyard"/><child link="south_windows"/></joint>
+  <joint name="fix_gate_sill" type="fixed"><parent link="courtyard"/><child link="gate_sill"/></joint>
+  <joint name="fix_gate_cheeks" type="fixed"><parent link="courtyard"/><child link="gate_cheeks"/></joint>
+  <joint name="fix_gate_lintel" type="fixed"><parent link="courtyard"/><child link="gate_lintel"/></joint>
+  <joint name="fix_gate_lower_eaves" type="fixed"><parent link="courtyard"/><child link="gate_lower_eaves"/></joint>
+  <joint name="fix_gate_drum" type="fixed"><parent link="courtyard"/><child link="gate_drum"/></joint>
+  <joint name="fix_gate_upper_eaves" type="fixed"><parent link="courtyard"/><child link="gate_upper_eaves"/></joint>
+  <joint name="fix_gate_ridge" type="fixed"><parent link="courtyard"/><child link="gate_ridge"/></joint>
+  <joint name="fix_creeper_stems" type="fixed"><parent link="courtyard"/><child link="creeper_stems"/></joint>
+  <joint name="fix_creeper_leaves" type="fixed"><parent link="courtyard"/><child link="creeper_leaves"/></joint>
+</robot>

@@ -1,0 +1,26 @@
+{
+ "sources": [
+  "https://www.woodsbagot.com/zh/projects/guohua-financial-center/",
+  "https://pdf.savills.asia/asia-pacific-research/china-research/chongqing-research/chongqing-office/16q3-cq-office-cn.pdf",
+  "https://www.cqghjrzx.cn/"
+ ],
+ "facts": [
+  "江北嘴临嘉陵江的两座塔楼由伍兹贝格设计，塔身一高一低，立面结合玻璃幕墙和石材。",
+  "按租赁资料采用 A 座149.6米、B座123.45米。第一太平戴维斯记录两楼分别31层和26层。",
+  "两栋塔楼面向江岸设退台商业基座，中间留出架空空间，玻璃连廊跨越两楼之间的空隙。",
+  "塔位来自两个独立的地图轮廓。连廊楼层、窗格尺寸和夜间点灯为参照照片的表现。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 149.6,
+  "storeys": 31,
+  "has_parts": [
+   "tower_a_glass",
+   "tower_b_glass",
+   "link_glazing",
+   "podium_steps",
+   "roof_screen_"
+  ],
+  "has_joints": []
+ }
+}

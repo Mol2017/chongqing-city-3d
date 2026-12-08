@@ -79,9 +79,15 @@ float aperture(float x, float a, float b, float footprint) {
 
 void shadeFacade(inout vec3 diffuse, inout vec3 light) {
   float code = floor(vGlow*255.+.5);
-  float seed = vParcel.x;
-  float type = floor(vParcel.y/256.);
-  float numberOfFloors = max(1.,mod(vParcel.y,256.));
+  // Parcel identity is discrete. Perspective interpolation can perturb even equal vertex
+  // values; snap them before hashing or a single lit room breaks up into bright speckles.
+  float seed = floor(vParcel.x + .5);
+  float parcelType = floor(vParcel.y + .5);
+  float type = floor(parcelType/256.);
+  // Towers sharing one selectable site have different tenants and independently lit floors.
+  if (code == 231.) { type = 3.; seed += 613.; }
+  if (code == 235.) seed += 817.;
+  float numberOfFloors = max(1.,mod(parcelType,256.));
   float story = vParcel.z/256.;
   float ht = clamp(story/numberOfFloors,0.,1.);
   vec3 crossN = cross(dFdx(vModel), dFdy(vModel));
@@ -97,6 +103,19 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
   bool glass = code >= 230.;
   bool shopfront = code == 178.;
   float face = 1. - smoothstep(.65,.95,abs(n.y));
+  bool masonry = code == 124. || code == 126.;
+  if (masonry && face > .04) {
+    // Project running-bond brickwork in metres and fade the joints before they alias.
+    vec2 tangent = vec2(n.z,-n.x) / max(length(n.xz),.01);
+    float u = dot(vModel.xz,tangent) / (code==124. ? .255 : .33);
+    float course = vModel.y / (code==124. ? .085 : .13);
+    float texel = max(fwidth(u),fwidth(course));
+    float column = u + .5*mod(floor(course),2.);
+    float brick = aperture(column,.035,.965,min(texel,.45))*aperture(course,.06,.94,min(texel,.45));
+    float grain = roomHash(vec2(floor(column),floor(course)));
+    float resolved = 1.-smoothstep(.38,1.25,texel);
+    diffuse *= 1.+resolved*mix(.08,(grain-.56)*.32,brick);
+  }
   if (uNight < .5) {
     if (glass || shopfront || code==162. || code==174.) {
       vec3 ray = normalize(cameraPosition-vModel);
@@ -106,7 +125,7 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
       vec3 reflected = mix(vec3(.105,.128,.128),vec3(.34,.49,.57),sky);
       float pane = roomHash(vec2(floor(col*.5)+seed,floor(story)));
       diffuse = mix(diffuse*(.91+.09*pane),reflected,.10+.26*fresnel);
-      if (code == 239.) {
+      if (glass && code < 250.) {
         float paneArea = aperture(col,.045,.955,fw)*aperture(story,.11,.88,fh);
         diffuse *= mix(1.,.81+.19*paneArea,face);
       }
@@ -143,28 +162,28 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     if (office) {
       // A working office floor tends to light several adjacent bays together.
       float working = step(.46+.20*lot,floorRnd);
-      occupancy = working*step(.19,suite)*(.52+.40*suite) + (1.-working)*.48*step(.94,room);
+      occupancy = working*step(.24+.12*lot,suite)*(.33+.44*suite+.16*room) + (1.-working)*.48*step(.94,room);
     }
     if (shopfront) occupancy = (.42+.52*suite)*step(.16,roomHash(vec2(seed,2.)));
     float tint = roomHash(vec2(office ? floor(col/5.) : unit,row+seed*.25));
     vec3 warm = mix(vec3(1.,.41,.14),vec3(1.,.74,.44),tint);
-    vec3 neutral = mix(vec3(.70,.84,.94),vec3(1.,.87,.66),floorRnd);
+    vec3 neutral = mix(vec3(.66,.81,.94),vec3(1.,.80,.57),.42*floorRnd+.58*tint);
     vec3 lamp = office ? neutral : mix(warm, vec3(.70,.82,.88), smoothstep(.83,1.,tint));
     if (shopfront) lamp = mix(vec3(1.,.49,.19),vec3(1.,.79,.52),tint);
     float shade = housing ? .11*step(.68,tint) : 0.;
-    float pane = aperture(col,.07,.92,fw)*aperture(story,code==239.?.19:.08,.91-shade,fh);
+    float pane = aperture(col,.07,.92,fw)*aperture(story,glass && code<250.?.19:.08,.91-shade,fh);
     // At subpixel scale, converge toward the block's mean rather than a white speckle.
     float far = smoothstep(.44,1.65,max(fw,fh));
     float mean = office ? .23+.10*lot : rate*.62;
     occupancy = mix(occupancy, mean, .90*far);
-    float intensity = shopfront ? .88 : office ? .64 : guest ? .81 : .83;
+    float intensity = shopfront ? .88 : office ? .54 : guest ? .81 : .83;
     light += face*(lamp * pane * occupancy * intensity + diffuse*vec3(.012,.024,.036));
     return;
   }
   float side = .55+.45*abs(n.x*.72+n.z*.68);
   if (code == 130.) {
     light += side*vec3(.22,.083,.026)*(.66+.34*cos(facadeAxis*.062));
-  } else if (code == 134.) {
+  } else if (code == 134. || masonry) {
     float along = (vModel.x*.91+vModel.z*.41)/22.;
     float cones = pow(.5+.5*cos(6.28318*along),mix(1.15,3.6,ht));
     light += face*side*(.018+.20*cones)*vec3(1.,.56,.26)*(.55+.45*ht);
@@ -174,6 +193,8 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     light += mix(vec3(.88,.57,.32),vec3(.80,.82,.79),ht)*(.73+.27*side);
   } else if (code == 146.) {
     light += vec3(.66,.96,1.32)*(.74+.26*ht);
+  } else if (code == 150.) {
+    light += vec3(.41,.59,.73)*side*(.05+.23*ht*ht);
   } else if (code == 154.) {
     light += vec3(.75,.145,.037) * (.56+.44*pow(.5+.5*cos(facadeAxis*.066),2.));
   } else if (code == 162.) {
