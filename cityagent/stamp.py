@@ -4,7 +4,7 @@
 
 Writes a short building.py per base-tier building: one call to the recipe of its archetype
 (data/archetypes.json), seeded by the building id so that neighbours differ. Files written
-here start with the marker line below; files written by an agent are never overwritten.
+here start with the marker line below; agent-written files are preserved unless --force is supplied.
 """
 import hashlib
 import json
@@ -19,7 +19,7 @@ from cityagent.skills import {fn}
 
 def build_building(spec):
     b = Building(spec)
-    {fn}(b, seed={seed})
+    {fn}(b, seed={seed}{extra})
     return b
 
 
@@ -27,6 +27,15 @@ def run_tests(b):
     assert b.parts, "recipe produced nothing"
     assert b.triangle_count() <= 6000, "over the district triangle budget"
 '''
+
+
+def recipe_seed(building_id):
+    return int(hashlib.md5(building_id.encode()).hexdigest()[:8], 16)
+
+
+def freestanding(spec):
+    """An all-elevated OSM part needs its host podium before it can stand on its own."""
+    return any(z["base"] <= 0.25 for z in spec["massing"])
 
 
 def main():
@@ -43,7 +52,7 @@ def main():
         if not sp.exists():
             continue
         spec = json.loads(sp.read_text())
-        if spec.get("tier") != "base" or spec["id"] in skip:
+        if spec.get("tier") != "base" or spec["id"] in skip or not freestanding(spec):
             continue
         prog = f / "building.py"
         if prog.exists() and not prog.read_text().startswith(MARK) and "--force" not in sys.argv:
@@ -51,13 +60,15 @@ def main():
             continue
         a = (arche.get(spec["id"]) or {}).get("archetype", "generic")
         fn = f"recipe_{a}"
+        extra = ""
         if not hasattr(skills, fn):
             missing[a] = missing.get(a, 0) + 1
-            fn = "recipe_generic"
-        seed = int(hashlib.md5(spec["id"].encode()).hexdigest()[:8], 16)
-        prog.write_text(TEMPLATE.format(fn=fn, seed=seed))
+            fn = "recipe_district"
+            extra = f", archetype={a!r}"
+        seed = recipe_seed(spec["id"])
+        prog.write_text(TEMPLATE.format(fn=fn, seed=seed, extra=extra))
         n += 1
-    print(f"stamped {n} programs, kept {kept} agent-written ones; archetypes without a recipe: {missing or 'none'}")
+    print(f"stamped {n} programs, kept {kept} agent-written ones; archetypes using the shared district recipe: {missing or 'none'}")
 
 
 if __name__ == "__main__":

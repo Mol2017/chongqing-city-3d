@@ -336,6 +336,7 @@ def main():
             ways.append({"id": e["id"], "kind": kind, "class": t.get("highway") or t.get("railway") or t.get("aerialway") or "",
                          "name": t.get("name:en") or t.get("name"), "bridge": t.get("bridge") in ("yes", "viaduct", "cable_stayed", "suspension") or "bridge" in t and t["bridge"] != "no",
                          "tunnel": t.get("tunnel") not in (None, "no"), "layer": int(num(t.get("layer")) or 0),
+                         "oneway": t.get("oneway") in ("yes", "1", "true"),
                          "lanes": num(t.get("lanes")), "pts": [[round(a, 1), round(b_, 1)] for a, b_ in ring(e["geometry"])]})
     wj = []
     if water is not None:

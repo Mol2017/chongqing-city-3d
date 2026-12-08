@@ -2,23 +2,24 @@
 
     python -m cityagent.compose            # writes viewer/scene.json + viewer/scene-*.bin
 
-Buildings without a compiled program fall back to the draft massing of their spec and are
-marked stage "draft" so the viewer can show what is still unbuilt.
+Base buildings use shared recipes. Elevated parts without a host remain visible as drafts.
 """
 from __future__ import annotations
 
 import json
-import math
-import sys
+from itertools import chain
 from pathlib import Path
 
 import numpy as np
 import trimesh
 from scipy.ndimage import distance_transform_edt, gaussian_filter
-from shapely.geometry import LineString, Polygon
+from shapely.geometry import LineString, Polygon, box
+from shapely.strtree import STRtree
 
-from . import sdk
-from .compile import compile_building
+from . import bank_infill, sdk, waterfront
+from .compile import compile_building, validate, connectivity
+from .skills.district import recipe_district
+from .stamp import freestanding, recipe_seed
 from .ground import CELL, DATA, ROOT
 
 OUT = ROOT / "viewer"
@@ -78,9 +79,11 @@ def weld(parts):
     Vs, Fs, Cs, Gs, n = [], [], [], [], 0
     for m, col, glow in parts:
         m = trimesh.Trimesh(vertices=m.vertices, faces=m.faces, process=False)
-        m.merge_vertices(digits_vertex=3)
+        if np.isscalar(glow):
+            m.merge_vertices(digits_vertex=3)
+            glow = np.full(len(m.vertices), glow)
         Vs.append(m.vertices); Fs.append(m.faces + n)
-        Cs.append(np.tile(col, (len(m.vertices), 1))); Gs.append(np.full(len(m.vertices), glow))
+        Cs.append(np.tile(col, (len(m.vertices), 1))); Gs.append(glow)
         n += len(m.vertices)
     return np.vstack(Vs), np.vstack(Fs), np.vstack(Cs), np.concatenate(Gs)
 
@@ -212,9 +215,9 @@ def ribbon(pts, zs, width):
     return V, np.asarray(F)
 
 
-def roads_mesh(g: Ground, ways, built=None):
+def roads_mesh(g: Ground, ways, built, obstacles, stats):
     """built: union of the footprints of agent-built crossings; mapped bridge ways inside it are skipped."""
-    from shapely.geometry import Point
+    bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
     parts = []
     for w in ways:
         if built is not None and w["kind"] in ("road", "rail") and (w["bridge"] or w["kind"] == "rail"):
@@ -231,28 +234,35 @@ def roads_mesh(g: Ground, ways, built=None):
             width, col, lift = 3.0, (0.50, 0.50, 0.52), 9.0
         else:
             continue
-        line = LineString(w["pts"])
-        if line.length < 4:
-            continue
-        n = max(int(line.length // 12), 1)
-        pts = np.array([line.interpolate(k / n, normalized=True).coords[0] for k in range(n + 1)])
-        tz = g.z(pts[:, 0], pts[:, 1])
-        if w["bridge"] or w["kind"] == "rail":
-            z0, z1 = max(tz[0], g.level + 8), max(tz[-1], g.level + 8)
-            zs = np.maximum(np.linspace(z0, z1, len(pts)), tz) + lift
-            s = max(int(60 // 12), 1)
-            for k in range(s, len(pts) - 1, s):          # piers
-                hgt = zs[k] - tz[k]
-                if hgt > 3:
-                    p = sdk.box(1.6, 1.6, hgt + 2, (pts[k, 0], pts[k, 1], tz[k] + hgt / 2 - 1))
-                    parts.append((p, (0.55, 0.55, 0.55), 0))
-            V, F = ribbon(pts, zs, width)
-            deck = trimesh.Trimesh(V, F, process=False)
-            under = deck.copy(); under.vertices[:, 2] -= 1.2
-            parts += [(deck, col, 0), (under, (0.5, 0.5, 0.5), 0)]
-        else:
-            V, F = ribbon(pts, tz + lift, width)
-            parts.append((trimesh.Trimesh(V, F, process=False), col, 0))
+        clipped = LineString(w["pts"]).intersection(bounds)
+        lines = clipped.geoms if hasattr(clipped, "geoms") else [clipped]
+        for line in lines:
+            if line.geom_type != "LineString" or line.length < 4:
+                continue
+            name = waterfront.corridor(w)
+            if name:
+                stats["carriageway_m"][name] = round(stats["carriageway_m"].get(name, 0.) + line.length, 2)
+                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats))
+                continue
+            n = max(int(line.length // 12), 1)
+            pts = np.array([line.interpolate(k / n, normalized=True).coords[0] for k in range(n + 1)])
+            tz = g.z(pts[:, 0], pts[:, 1])
+            if w["bridge"] or w["kind"] == "rail":
+                z0, z1 = max(tz[0], g.level + 8), max(tz[-1], g.level + 8)
+                zs = np.maximum(np.linspace(z0, z1, len(pts)), tz) + lift
+                s = max(int(60 // 12), 1)
+                for k in range(s, len(pts) - 1, s):          # piers
+                    hgt = zs[k] - tz[k]
+                    if hgt > 3:
+                        p = sdk.box(1.6, 1.6, hgt + 2, (pts[k, 0], pts[k, 1], tz[k] + hgt / 2 - 1))
+                        parts.append((p, (0.55, 0.55, 0.55), 0))
+                V, F = ribbon(pts, zs, width)
+                deck = trimesh.Trimesh(V, F, process=False)
+                under = deck.copy(); under.vertices[:, 2] -= 1.2
+                parts += [(deck, col, 0), (under, (0.5, 0.5, 0.5), 0)]
+            else:
+                V, F = ribbon(pts, tz + lift, width)
+                parts.append((trimesh.Trimesh(V, F, process=False), col, 0))
     return weld(parts)
 
 
@@ -311,12 +321,14 @@ def main():
         if (DATA / name).exists():
             arche.update(json.loads((DATA / name).read_text()))
     folders = sorted(p for p in (ROOT / "buildings").iterdir() if (p / "spec.json").exists())
-    only = set(sys.argv[1:])
     blds, cents, structures, stats = [], [], [], {"strong": 0, "base": 0, "draft": 0, "failed": []}
     skip = absorbed_ids()
     stats["absorbed"] = len(skip)
-    for f in folders:
-        spec = json.loads((f / "spec.json").read_text())
+    obstacles = []
+    mapped = (json.loads((f / "spec.json").read_text()) for f in folders)
+    stats["bank_infill"] = {}
+    for spec in chain(mapped, bank_infill.specs()):
+        f = ROOT / "buildings" / spec["id"]
         if spec["id"] in skip:
             continue
         b, stage, rep = None, "draft", None
@@ -327,6 +339,15 @@ def main():
             else:
                 stats["failed"].append([spec["id"], rep["stage"], rep["errors"][0][:200] if rep["errors"] else ""])
                 b = None
+        elif spec.get("tier") == "base" and freestanding(spec):
+            b = sdk.Building(spec)
+            archetype = spec.get("archetype") or (arche.get(b.id) or {}).get("archetype", "generic")
+            recipe_district(b, recipe_seed(b.id), archetype)
+            validate(b)
+            connectivity(b)
+            if b.triangle_count() > 6000:
+                raise ValueError(f"{b.id}: district recipe exceeds 6000 triangles")
+            stage = "base"
         if b is None:
             b = draft_parts(spec)
         stats[stage] += 1
@@ -338,8 +359,13 @@ def main():
         entry = {"id": spec["id"], "name": spec.get("name"), "zh": spec.get("name_zh"), "stage": stage,
                  "o": [round(ox, 2), round(oy, 2), round(gz, 2)], "h": round(float(b.bounds()[1][2]), 1),
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
-                 "arch": (arche.get(spec["id"]) or {}).get("archetype"),
+                 "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if "bank" in spec:
+            bank = spec["bank"]
+            stats["bank_infill"][bank] = stats["bank_infill"].get(bank, 0) + 1
+            entry["bank"] = bank
+            entry["source_height"] = spec["massing"][0]["top"]
         rev = [z.get("revision") for z in spec["massing"] if z.get("revision")]
         if rev:
             entry["rev"] = rev[0][:160]
@@ -374,6 +400,8 @@ def main():
             structures.append(affinity.translate(Polygon(spec["site"]["footprint"]["outer"]).buffer(14), ox, oy))
         else:
             fp = Polygon(spec["site"]["footprint"]["outer"])
+            from shapely import affinity
+            obstacles.append(affinity.translate(fp, ox, oy))
             for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
                 cents.append((x + ox, y + oy))
     V, F, C = terrain_mesh(g, cents)
@@ -381,8 +409,10 @@ def main():
     V, F, C = water_mesh(g)
     water = pack_mesh(store, V, F, C)
     from shapely.ops import unary_union
-    V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None)
-    roads = pack_mesh(store, V, F, C)
+    road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
+    V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None, STRtree(obstacles), road_stats)
+    stats["waterfront"] = road_stats
+    roads = pack_mesh(store, V, F, C, G)
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,

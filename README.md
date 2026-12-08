@@ -3,7 +3,7 @@
 用智能体把重庆渝中半岛和两江对岸一栋一栋写成 Python 程序，复现论文
 [Building New York City with Agents](https://arxiv.org/html/2612.07444)（arXiv 2612.07444）的做法。
 
-每栋建筑是一个文件夹 `buildings/<id>/`，里面有：
+逐栋编写的模型保存在 `buildings/<id>/` 中。
 
 | 文件 | 内容 |
 |---|---|
@@ -25,8 +25,10 @@
 ## 现状
 
 - **完成**：60 个由智能体逐栋建造的程序，全部编译通过。包括来福士、洪崖洞、解放碑片区、江北嘴、南岸、人民大礼堂，六座跨江大桥（千厮门、东水门、朝天门、黄花园、石板坡、南纪门），长江索道，以及三种船型共七艘游轮。
-- **未完成**：技能库（`cityagent/skills/` 里的 `modern_*`、`trad_*`）和普通建筑配方在中途停下，没有通过全部关卡。其余约 1 900 栋建筑在场景里仍是灰色的草稿体量。`replay/` 是技能回放检查的中间结果。
-- **可信度**：只有部分地标的高度和层数有出处，大多数外观细节来自模型的记忆或按类型推测，没有照片对照。每栋的 `facts.json` 写明了哪些查证过、哪些没有。
+- **普通街区**使用 `cityagent/skills/district.py` 按轮廓、楼层和用途生成。原有 1,933 个草图中，1,926 个已有窗墙、屋顶和部分阳台。另有 7 个轮廓的底部高于地面，尚待核实其承托建筑。现代和传统地标技能库的历史回放检查仍未全部完成。
+- **对岸补录**覆盖南滨路、北滨一路和北滨二路地面路段中心线周边 550 米内的江北和南岸陆地。使用 CBMF 独立轮廓新增江北 414 栋、南岸 1,920 栋，保留来源编号、估算楼高和预测用途。导入时排除小于 110 平方米的轮廓、与原有建筑或主次道路重叠的轮廓、跨水面及坡差过大的轮廓。抽取结果在 `data/bank_infill.json`。
+- **滨江道路**沿 OpenStreetMap 中心线绘制南滨路、北滨一路、北滨二路、嘉陵江滨江路和长江滨江路，区分路面、高架和隧道。车道线、人行道、树木、路灯和高架护栏按路宽与地形生成。水面反射当前视角中的建筑、桥梁和灯光。
+- **可信度**按来源区分。地标查证情况见各自的 `facts.json`。普通建筑的窗墙、阳台、材质和灯光按类型推测。CBMF 补录建筑的层数由估高推算，道路附属设施的位置为程序布置，均未经逐栋或逐点实测。
 
 ## 运行
 
@@ -46,16 +48,20 @@ uv venv .venv && uv pip install --python .venv/bin/python numpy shapely trimesh 
 python3 -m http.server 8765 --directory viewer
 ```
 
-然后打开 <http://localhost:8765>。页面可以切换白天和夜晚。出静态图用 `?shot=<视角>&time=day|night&t=<秒>`，例如：
+仓库已附合成好的场景，直接启动上述静态服务器即可预览。打开 <http://localhost:8765>。页面可以切换白天和夜晚。出静态图用 `?shot=<视角>&time=day|night&t=<秒>`，例如：
 
 ```bash
 google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1920,1080 --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=20000 --screenshot=renders/夜晚.png "http://localhost:8765/?shot=confluence&time=night&t=30"
 ```
 
-视角有 `confluence`、`jiefangbei`、`hongyadong`、`jiangbeizui`、`nanbin`、`chaotianmen`、`cableway`、`hall`、`over`。
+视角有 `confluence`、`jiefangbei`、`hongyadong`、`jiangbeizui`、`nanbin`、`nanbinStreet`（南滨路沿线）、`beibin`（北滨一路）、`chaotianmen`、`cableway`、`hall`、`over`。
+
+完整分辨率为 1920 × 1080，昼夜总览使用相同的机位和游轮时刻。 [两江交汇 · 白天](renders/白天.png) · [两江交汇 · 夜晚](renders/夜晚.png) · [南滨路沿线 · 白天](renders/南滨路沿线_白天.png) · [北滨一路 · 夜晚](renders/北滨一路_夜晚.png)
 
 ## 数据来源
 
 - 建筑、道路、江面：© OpenStreetMap 贡献者，按 [ODbL](https://opendatacommons.org/licenses/odbl/) 协议提供（`data/osm_*.json` 及由此生成的规格和模型）。
 - 高程：AWS Open Data 上的 Terrarium 地形瓦片（Mapzen / Tilezen joerd），包含 SRTM 等公开数据源。
 - 各建筑的事实来源见各自的 `facts.json`。
+- 两岸补录数据取自 Yue Zheng 等（2026）的 *CBMF: the building main function dataset of China*。本项目裁剪、投影、去重并简化了重庆数据包中的轮廓，楼高字段源自 3D-GloBFP。[CBMF 数据与作者](https://doi.org/10.5281/zenodo.18595960) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 重新合成使用仓库中的补录数据。若要重做数据抽取，在建模环境中另装 `pyogrio` 与 `geopandas`，解压上述记录的 `Chongqing.gdb.rar` 后运行 `python -m cityagent.bank_infill /path/to/Chongqing.gdb`。

@@ -7,7 +7,7 @@ largest, tallest, most zones, plus a random spread), through the compiler's vali
 connectivity checks, and prints failures and triangle statistics. --sheet N also writes a contact
 sheet data/recipe_<archetype>.png of N samples so the results can be looked at.
 """
-import hashlib
+from functools import partial
 import json
 import sys
 import traceback
@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import sdk
+from .stamp import freestanding, recipe_seed
 from .compile import CompileError, connectivity, validate
 from .ground import DATA, ROOT
 from .render import building_parts, render_view
@@ -35,7 +36,7 @@ def specs_for(archetype):
         f = ROOT / "buildings" / bid / "spec.json"
         if f.exists():
             s = json.loads(f.read_text())
-            if s.get("tier") == "base":
+            if s.get("tier") == "base" and freestanding(s):
                 out.append(s)
     return out
 
@@ -71,12 +72,12 @@ def main():
     archetype = args[0]
     n = int(args[args.index("--n") + 1]) if "--n" in args else 60
     sheet = int(args[args.index("--sheet") + 1]) if "--sheet" in args else 0
-    fn = getattr(skills, f"recipe_{archetype}")
+    fn = getattr(skills, f"recipe_{archetype}", partial(skills.recipe_district, archetype=archetype))
     specs = specs_for(archetype)
     sample = specs if "--all" in args else pick(specs, n)
     tris, fails, built = [], [], []
     for s in sample:
-        seed = int(hashlib.md5(s["id"].encode()).hexdigest()[:8], 16)
+        seed = recipe_seed(s["id"])
         try:
             b = sdk.Building(s)
             fn(b, seed=seed)
