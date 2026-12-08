@@ -23,11 +23,11 @@ TYPES = {
 # id: (type, name, start xy, end xy or None for moored, heading vector if moored)
 SHIPS = {
     "ship_palace_a": ("palace", "两江游船（嘉陵江，洪崖洞前）", (-1150, 760), (-450, 770), None),
-    "ship_palace_b": ("palace", "两江游船（朝天门嘉陵江侧码头）", (380, 1080), None, (0.38, 0.92)),
+    "ship_palace_b": ("palace", "两江游船（朝天门嘉陵江侧码头）", (376.97, 1038.73), None, (0.38, 0.92)),
     "ship_sight_a": ("sight", "观光游船（两江交汇处）", (500, 1440), (780, 1220), None),
     "ship_sight_b": ("sight", "观光游船（长江，东水门大桥下）", (420, -820), (720, -260), None),
     "ship_sight_c": ("sight", "观光游船（长江，南滨路前）", (-520, -1440), (260, -1060), None),
-    "ship_liner_a": ("liner", "三峡游轮（朝天门长江侧码头）", (700, 820), None, (-0.31, 0.95)),
+    "ship_liner_a": ("liner", "三峡游轮（朝天门长江侧码头）", (848.21, 769.71), None, (-0.31, 0.95)),
     "ship_liner_b": ("liner", "三峡游轮（下行，驶向朝天门大桥）", (500, 1440), (240, 1840), None),
 }
 

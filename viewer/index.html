@@ -130,6 +130,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="nanbin">南滨路</button>
     <button type="button" class="view" data-view="beibin">北滨一路</button>
     <button type="button" class="view" data-view="nanbinStreet">南滨路沿线</button>
+    <button type="button" class="view" data-view="chaotianmenPlaza">朝天门广场</button>
+    <button type="button" class="view" data-view="chaotianmenQuay">朝天门码头</button>
     <button type="button" class="view" data-view="chaotianmen">朝天门大桥</button>
     <button type="button" class="view" data-view="cableway">长江索道</button>
     <button type="button" class="view" data-view="hall">人民大礼堂</button>
@@ -265,6 +267,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime));
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matGround);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
+    if (sc.quay) {
+      var quay = new THREE.Mesh(geometry(sc.quay, chunks), matGround);
+      quay.castShadow = true; quay.receiveShadow = true; scene.add(quay);
+    }
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
@@ -297,7 +303,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       $("tags").appendChild(el); labels.push({ el: el, p: new THREE.Vector3(b.o[0], b.o[2] + b.h + 14, -b.o[1]), b: b });
     });
     status.hidden = true;
-    applyTheme(); fly(Q.shot && VIEWS[Q.shot] ? Q.shot : "confluence", true);
+    applyTheme(); fly(VIEWS[Q.shot] ? Q.shot : VIEWS[Q.view] ? Q.view : "confluence", true);
     if (Q.shot) { renderer.render(scene, camera); document.title = "ready"; }
   }
 
@@ -350,6 +356,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     nanbin: { eye: [-380, -820, 360], at: [330, -1650, 240] },
     beibin: { eye: [-1540, 850, 323], at: [-740, 1290, 257] },
     nanbinStreet: { eye: [670, -1100, 274], at: [280, -1590, 225] },
+    chaotianmenPlaza: { eye: [652, 1264, 339], at: [510, 1004, 193] },
+    chaotianmenQuay: { eye: [841, 815, 203], at: [543, 1001, 195] },
     chaotianmen: { eye: [1150, 2250, 330], at: [-210, 3020, 235] },
     cableway: { eye: [1250, -1050, 330], at: [520, -280, 250] },
     hall: { eye: [-2380, -150, 370], at: [-2790, 370, 250] },

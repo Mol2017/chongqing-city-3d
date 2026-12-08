@@ -171,7 +171,7 @@
    "name": "part1",
    "kind": "mass",
    "certain": true,
-   "height_source": "tag:levels",
+   "height_source": "revised",
    "polygon": {
     "outer": [
      [
@@ -258,7 +258,7 @@
     "inners": []
    },
    "base": 0.0,
-   "top": 11.1,
+   "top": 23.61,
    "storeys": [
     {
      "name": "L1",
@@ -268,20 +268,21 @@
     {
      "name": "L2",
      "z0": 4.5,
-     "z1": 7.8
+     "z1": 14.05
     },
     {
      "name": "L3",
-     "z0": 7.8,
-     "z1": 11.1
+     "z0": 14.05,
+     "z1": 23.61
     }
-   ]
+   ],
+   "revision": "市文旅委项目资料：主广场201米，减场地基准177.29米及铺面0.10米。"
   },
   {
    "name": "part2",
    "kind": "mass",
    "certain": true,
-   "height_source": "tag:levels",
+   "height_source": "revised",
    "polygon": {
     "outer": [
      [
@@ -388,7 +389,7 @@
     "inners": []
    },
    "base": 0.0,
-   "top": 7.8,
+   "top": 18.61,
    "storeys": [
     {
      "name": "L1",
@@ -398,15 +399,16 @@
     {
      "name": "L2",
      "z0": 4.5,
-     "z1": 7.8
+     "z1": 18.61
     }
-   ]
+   ],
+   "revision": "次级弧形平台取196米以衔接上层，标高为估算。"
   },
   {
    "name": "fill1",
    "kind": "fill",
    "certain": true,
-   "height_source": "tag:levels",
+   "height_source": "revised",
    "polygon": {
     "outer": [
      [
@@ -589,20 +591,21 @@
     "inners": []
    },
    "base": 0.0,
-   "top": 4.5,
+   "top": 23.61,
    "storeys": [
     {
      "name": "L1",
      "z0": 0.0,
-     "z1": 4.5
+     "z1": 23.61
     }
-   ]
+   ],
+   "revision": "后场与主广场衔接，铺地标高随主广场。"
   },
   {
    "name": "fill2",
    "kind": "fill",
    "certain": true,
-   "height_source": "tag:levels",
+   "height_source": "revised",
    "polygon": {
     "outer": [
      [
@@ -873,14 +876,15 @@
     "inners": []
    },
    "base": 0.0,
-   "top": 4.5,
+   "top": 11.61,
    "storeys": [
     {
      "name": "L1",
      "z0": 0.0,
-     "z1": 4.5
+     "z1": 11.61
     }
-   ]
+   ],
+   "revision": "船首下层平台取189米，与岸坡步道衔接，标高为估算。"
   }
  ]
 }

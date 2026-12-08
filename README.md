@@ -27,6 +27,7 @@
 - **完成**：60 个由智能体逐栋建造的程序，全部编译通过。包括来福士、洪崖洞、解放碑片区、江北嘴、南岸、人民大礼堂，六座跨江大桥（千厮门、东水门、朝天门、黄花园、石板坡、南纪门），长江索道，以及三种船型共七艘游轮。
 - **普通街区**使用 `cityagent/skills/district.py` 按轮廓、楼层和用途生成。原有 1,933 个草图中，1,926 个已有窗墙、屋顶和部分阳台。另有 7 个轮廓的底部高于地面，尚待核实其承托建筑。现代和传统地标技能库的历史回放检查仍未全部完成。
 - **对岸补录**覆盖南滨路、北滨一路和北滨二路地面路段中心线周边 550 米内的江北和南岸陆地。使用 CBMF 独立轮廓新增江北 414 栋、南岸 1,920 栋，保留来源编号、估算楼高和预测用途。导入时排除小于 110 平方米的轮廓、与原有建筑或主次道路重叠的轮廓、跨水面及坡差过大的轮廓。抽取结果在 `data/bank_infill.json`。
+- **朝天门广场**采用 201 米主广场标高，建有零公里标志、树池、石栏及两侧题刻。沿两江约 1.05 公里的滨水段按地图岸线设置观景步道、下江梯道及四处浮码头，次级平台与码头细节为示意。
 - **滨江道路**沿 OpenStreetMap 中心线绘制南滨路、北滨一路、北滨二路、嘉陵江滨江路和长江滨江路，区分路面、高架和隧道。车道线、人行道、树木、路灯和高架护栏按路宽与地形生成。水面反射当前视角中的建筑、桥梁和灯光。
 - **可信度**按来源区分。地标查证情况见各自的 `facts.json`。普通建筑的窗墙、阳台、材质和灯光按类型推测。CBMF 补录建筑的层数由估高推算，道路附属设施的位置为程序布置，均未经逐栋或逐点实测。
 
@@ -54,9 +55,9 @@ python3 -m http.server 8765 --directory viewer
 google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1920,1080 --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=20000 --screenshot=renders/夜晚.png "http://localhost:8765/?shot=confluence&time=night&t=30"
 ```
 
-视角有 `confluence`、`jiefangbei`、`hongyadong`、`jiangbeizui`、`nanbin`、`nanbinStreet`（南滨路沿线）、`beibin`（北滨一路）、`chaotianmen`、`cableway`、`hall`、`over`。
+视角有 `confluence`、`jiefangbei`、`hongyadong`、`jiangbeizui`、`nanbin`、`nanbinStreet`（南滨路沿线）、`beibin`（北滨一路）、`chaotianmenPlaza`（朝天门广场）、`chaotianmenQuay`（朝天门码头）、`chaotianmen`（朝天门大桥）、`cableway`、`hall`、`over`。
 
-完整分辨率为 1920 × 1080，昼夜总览使用相同的机位和游轮时刻。 [两江交汇 · 白天](renders/白天.png) · [两江交汇 · 夜晚](renders/夜晚.png) · [南滨路沿线 · 白天](renders/南滨路沿线_白天.png) · [北滨一路 · 夜晚](renders/北滨一路_夜晚.png)
+完整分辨率为 1920 × 1080，昼夜总览使用相同的机位和游轮时刻。 [两江交汇 · 白天](renders/白天.png) · [两江交汇 · 夜晚](renders/夜晚.png) · [南滨路沿线 · 白天](renders/南滨路沿线_白天.png) · [北滨一路 · 夜晚](renders/北滨一路_夜晚.png) · [朝天门广场 · 日景](renders/朝天门广场_日景.png) · [朝天门码头 · 夜景](renders/朝天门码头_夜景.png)
 
 ## 数据来源
 

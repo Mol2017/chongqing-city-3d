@@ -16,7 +16,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, sdk, waterfront
+from . import bank_infill, chaotianmen, sdk, waterfront
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .stamp import freestanding, recipe_seed
@@ -220,6 +220,8 @@ def roads_mesh(g: Ground, ways, built, obstacles, stats):
     bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
     parts = []
     for w in ways:
+        if w["id"] in chaotianmen.PIERS or w["id"] == chaotianmen.SERVICE_LANE:
+            continue
         if built is not None and w["kind"] in ("road", "rail") and (w["bridge"] or w["kind"] == "rail"):
             mid = LineString(w["pts"]).interpolate(0.5, normalized=True)
             if built.contains(mid):
@@ -404,6 +406,9 @@ def main():
             obstacles.append(affinity.translate(fp, ox, oy))
             for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
                 cents.append((x + ox, y + oy))
+    plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
+    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza)
+    quay = pack_mesh(store, *weld(quay_parts))
     V, F, C = terrain_mesh(g, cents)
     terrain = pack_mesh(store, V, F, C)
     V, F, C = water_mesh(g)
@@ -414,7 +419,7 @@ def main():
     stats["waterfront"] = road_stats
     roads = pack_mesh(store, V, F, C, G)
     n = store.write()
-    scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads,
+    scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))
