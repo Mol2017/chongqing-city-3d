@@ -17,6 +17,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
+from . import road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -26,11 +27,7 @@ from .ground import CELL, DATA, ROOT
 OUT = ROOT / "viewer"
 CHUNK = 12 * 1024 * 1024
 
-ROAD_W = {"motorway": 15, "trunk": 14, "primary": 13, "secondary": 10, "tertiary": 8, "unclassified": 6, "residential": 6,
-          "motorway_link": 7, "trunk_link": 7, "primary_link": 7, "secondary_link": 6, "tertiary_link": 6, "living_street": 5,
-          "service": 4, "pedestrian": 7, "footway": 2.4, "path": 2.0, "steps": 2.6, "cycleway": 2.4, "corridor": 2.4}
-ROAD_C = {"pedestrian": (0.74, 0.70, 0.64), "footway": (0.70, 0.67, 0.62), "steps": (0.66, 0.62, 0.56), "path": (0.68, 0.66, 0.6)}
-BUILT_BY_AGENTS = {"千厮门大桥", "Dongshuimen Bridge", "千厮门嘉陵江大桥", "Yangtze River Cableway"}
+ROAD_W = road_graph.WIDTH
 
 
 class Bin:
@@ -233,90 +230,32 @@ def ribbon(pts, zs, width):
     return V, np.asarray(F)
 
 
-def roads_mesh(g: Ground, ways, built, obstacles, stats, ground_lights, banks, river_lamps, traffic):
-    """built: union of the footprints of agent-built crossings; mapped bridge ways inside it are skipped."""
-    bounds = box(g.gx[0]+12, g.gy[0]+12, g.gx[-1]-12, g.gy[-1]-12)
+def railway_parts(g, ways, rail_decks):
+    """Cut only the portion of a rail way already modelled on a rail bridge."""
+    bounds = box(g.gx[0],g.gy[0],g.gx[-1],g.gy[-1])
     parts = []
     for w in ways:
-        if w["id"] in chaotianmen.PIERS or w["id"] in (chaotianmen.SERVICE_LANE, theatre.GANGWAY):
+        if w["kind"] != "rail" or w["class"] not in ("monorail","light_rail") or w["tunnel"]:
             continue
-        if built is not None and w["kind"] in ("road", "rail") and (w["bridge"] or w["kind"] == "rail"):
-            mid = LineString(w["pts"]).interpolate(0.5, normalized=True)
-            if built.contains(mid):
+        path = LineString(w["pts"]).intersection(bounds)
+        if w["bridge"]:
+            path = path.difference(rail_decks)
+        for line in road_graph.lines(path):
+            coords = np.asarray(line.segmentize(7.).coords)
+            pts = coords[np.r_[True,np.linalg.norm(np.diff(coords,axis=0),axis=1)>.01]]
+            if len(pts)<2:
                 continue
-        if w["kind"] == "road":
-            if w["tunnel"] or w["name"] in BUILT_BY_AGENTS or w["class"] in ("construction", "proposed", "abandoned", "disused", "platform", "elevator"):
-                continue
-            width = ROAD_W.get(w["class"], 5)
-            col = ROAD_C.get(w["class"], (0.27, 0.28, 0.30))
-            lift = 0.5
-        elif w["kind"] == "rail" and w["class"] in ("monorail", "light_rail") and not w["tunnel"]:
-            width, col, lift = 3.0, (0.50, 0.50, 0.52), 9.0
-        else:
-            continue
-        clipped = LineString(w["pts"]).intersection(bounds)
-        if w["id"] in theatre.REPLACED:
-            clipped = clipped.difference(theatre.WINDOW)
-        lines = list(clipped.geoms) if hasattr(clipped, "geoms") else [clipped]
-        original = []
-        for line in lines:
-            if line.geom_type != "LineString" or line.length < 4:
-                continue
-            walks, rest = banks.split_walk(w, line)
-            for walk in walks:
-                banks.walk(w, walk, width, obstacles, ground_lights)
-            original.extend(rest)
-        for line in original:
-            if line.geom_type != "LineString" or line.length < 4:
-                continue
-            name = waterfront.corridor(w)
-            if name:
-                stats["carriageway_m"][name] = round(stats["carriageway_m"].get(name, 0.) + line.length, 2)
-                parts.extend(waterfront.road_parts(g, w, line, obstacles, stats, ground_lights, river_lamps, traffic))
-                continue
-            lit = w["kind"] == "road" and w["class"] in waterfront.STREET_LAMPS
-            if lit or w["id"] in traffic.mapped_ways:
-                coords = np.asarray(line.segmentize(6.).coords)
-                pts = coords[np.r_[True, np.linalg.norm(np.diff(coords, axis=0), axis=1) > .01]]
-            else:
-                n = max(int(line.length // 12), 1)
-                pts = np.array([line.interpolate(k / n, normalized=True).coords[0] for k in range(n + 1)])
-            tz = g.z(pts[:, 0], pts[:, 1])
-            if w["bridge"] or w["kind"] == "rail":
-                z0, z1 = max(tz[0], g.level + 8), max(tz[-1], g.level + 8)
-                zs = np.maximum(np.linspace(z0, z1, len(pts)), tz) + lift
-                s = 10 if lit else 5
-                for k in range(s, len(pts) - 1, s):          # piers
-                    hgt = zs[k] - tz[k]
-                    if hgt > 3:
-                        p = sdk.box(1.6, 1.6, hgt + 2, (pts[k, 0], pts[k, 1], tz[k] + hgt / 2 - 1))
-                        parts.append((p, (0.55, 0.55, 0.55), 0))
-            else:
-                zs = tz + lift
-            tangent = road_traffic.unit(np.gradient(pts, axis=0))
-            right = np.column_stack([tangent[:,1],-tangent[:,0]])
-            if w["kind"] == "road" and (w["class"] in road_traffic.MAIN | {"residential", "unclassified"} or w["id"] in traffic.mapped_ways):
-                # Cover both edges of a hillside carriageway. Vehicles, paint and the deck all
-                # use this same surface, including where a street cuts across a steep contour.
-                left_edge, right_edge = pts-right*width/2, pts+right*width/2
-                zs = np.maximum.reduce([zs,g.z(*left_edge.T)+lift,g.z(*right_edge.T)+lift])
-                traffic.add(w, pts, zs, right, width)
-                if not w["bridge"]:
-                    for xy in (left_edge, right_edge):
-                        side = waterfront._strip(np.column_stack((xy,zs)), np.column_stack((xy,g.z(*xy.T)-.32)))
-                        parts.append((side,(.48,.46,.42),0))
-            V, F = ribbon(pts, zs, width)
-            deck = trimesh.Trimesh(V, F, process=False)
-            light = 0.
-            if lit:
-                fixtures, light = waterfront.street_lamps(w, pts, zs, width, obstacles, ground_lights, river_lamps)
-                parts.extend(fixtures)
-            parts.append((deck, col, light))
-            if w["bridge"] or w["kind"] == "rail":
-                under = deck.copy()
-                under.vertices[:, 2] -= 1.2
-                parts.append((under, (0.5, 0.5, 0.5), 0))
-    return weld(parts)
+            tz = theatre.ground_height(g,pts)
+            along = road_graph.stations(pts)
+            ends = np.maximum(tz[[0,-1]],g.level+8)
+            z = np.maximum(tz,np.interp(along,along[[0,-1]],ends))+9.
+            v,f = ribbon(pts,z,3.)
+            for dz,color in [(0.,(.50,.50,.52)),(-1.2,(.47,.47,.49))]:
+                parts.append((sdk.mesh_from(v+[0,0,dz],f),color,0))
+            for i in np.searchsorted(along,np.arange(28.,along[-1]-4,42.)):
+                h = z[i]-tz[i]
+                parts.append((sdk.box(1.6,1.6,h+1,(*pts[i],tz[i]+(h-1)/2)),(.53,.53,.52),0))
+    return parts
 
 
 # ----------------------------------------------------------------------------- buildings
@@ -380,6 +319,7 @@ def main():
     obstacles = []
     fleet = []
     traffic = road_traffic.Traffic()
+    bridges = road_bridges.Bridges()
     terraced = []
     mapped = (json.loads((f / "spec.json").read_text()) for f in folders)
     stats["bank_infill"] = {}
@@ -467,9 +407,10 @@ def main():
                                     "axis": list(j.axis), "lo": j.lower, "hi": j.upper, "mesh": pack_mesh(store, V + off, F, C, G)})
         blds.append(entry)
         if spec.get("structure"):
-            traffic.bridge(b, spec)
-            from shapely import affinity
-            structures.append(affinity.translate(Polygon(spec["site"]["footprint"]["outer"]).buffer(14), ox, oy))
+            bridges.add(b,spec)
+            if b.id in {"qiansimen_bridge","dongshuimen_bridge","chaotianmen_bridge","nanjimen_bridge"}:
+                path = np.asarray(spec["site"]["path"])[:,:2] + [ox,oy]
+                structures.append(LineString(path).buffer(16.,cap_style="flat"))
         else:
             fp = Polygon(spec["site"]["footprint"]["outer"])
             from shapely import affinity
@@ -480,7 +421,8 @@ def main():
                 cents.append((x + ox, y + oy))
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
     river_lamps = []
-    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza, river_lamps)
+    access = []
+    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza, river_lamps,access)
     quay = pack_mesh(store, *weld(quay_parts))
     obstacle_index = STRtree(obstacles)
     grounds_parts, stats["theatre"], ground_lights, site_signs, theatre_lights = theatre.build(g, district, obstacle_index, river_lamps)
@@ -495,8 +437,11 @@ def main():
     stats["navigation"] = navigation.check_fleet(fleet, banks.water)
     banks.wet_margin(district, obstacle_index)
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
-    V, F, C, G = roads_mesh(g, district["ways"], unary_union(structures) if structures else None,
-                             obstacle_index, road_stats, ground_lights, banks, river_lamps, traffic)
+    network = road_graph.RoadGraph(g,bridges,port_access=access)
+    parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic)
+    parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
+    V,F,C,G = weld(parts)
+    stats["road_network"] = dict(network.stats)
     stats["waterfront"] = road_stats
     roads = pack_mesh(store, V, F, C, road_traffic.street_light(V,G,river_lamps))
     yards, stats["quarter_grounds"] = quarter_grounds.build(g, district["ways"], obstacle_index, terraced, ROAD_W)
@@ -508,7 +453,9 @@ def main():
     bank_light = river_light.BankLight(g, banks, near_lamps)
     margins = pack_mesh(store, *weld(banks.finish(bank_light)))
     stats["shoreline"] = banks.stats
-    terrain = pack_mesh(store, *banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights)))
+    terrain_data = banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights))
+    terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
+    terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts))
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,

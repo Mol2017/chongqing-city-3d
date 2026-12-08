@@ -32,43 +32,28 @@ def _strip(left, right):
     return sdk.mesh_from(np.vstack((left, right)), faces)
 
 
-def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=None, traffic=None):
-    """A cross-section in driving direction. Offset right is the outside of a mapped one-way road."""
+def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps):
+    """Finish the mapped waterfront carriageway on its shared road-graph profile."""
     parts = []
-    # Preserve every mapped bend. Short segments drape markings and curbs over the same surface.
-    xy = np.asarray(line.segmentize(5.0).coords)
-    ds = np.linalg.norm(np.diff(xy, axis=0), axis=1)
-    xy = xy[np.r_[True, ds > .01]]
-    if len(xy) < 2:
-        return parts
-    lengths = np.r_[0., np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))]
-    directions = np.diff(xy, axis=0) / np.diff(lengths)[:, None]
-    tangent = np.vstack((directions[0], directions[:-1] + directions[1:], directions[-1]))
-    tangent /= np.maximum(np.linalg.norm(tangent, axis=1, keepdims=True), 1e-9)
-    right = np.column_stack((tangent[:, 1], -tangent[:, 0]))
+    way, xy, z = profile.way, profile.xy, profile.z
+    right, lengths = profile.right, profile.along
     lanes = int(np.clip(way.get("lanes") or 2, 1, 6))
-    half = lanes * 3.25 / 2 + .45
+    half = profile.width / 2
     sides = [1] if way.get("oneway") else [-1, 1]
     outer = half + 3.1
+    free = profile.free((lengths[:-1]+lengths[1:])/2)
 
     def ground_at(offset):
         p = xy + offset * right
         return g.z(p[:, 0], p[:, 1])
 
-    terrain = ground_at(0)
-    z = np.maximum.reduce([terrain, ground_at(-half), ground_at(half)] + [ground_at(s * outer) for s in sides]) + .42
-    if way["bridge"]:
-        ends = np.maximum(z[[0, -1]], g.level + 8)
-        z = np.maximum(z, np.interp(lengths, lengths[[0, -1]], ends))
-
-    if traffic is not None:
-        traffic.add(way, xy, z, right, 2*half, corridor(way))
-
     def edge(offset, above=0.):
         return np.column_stack((xy + right * offset, z + above))
 
     def strip(a, b, za, zb, color):
-        parts.append((_strip(edge(a, za), edge(b, zb)), color, 0))
+        left, right_edge = edge(a,za), edge(b,zb)
+        for run in profile.sections(free):
+            parts.append((_strip(left[run],right_edge[run]),color,0))
 
     lamps = {side: [] for side in sides}
     for side in sides:
@@ -76,29 +61,15 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=N
         strip(side*half, side*half, 0, .17, STONE)
     for side in (-1, 1):
         margin = side * (outer if side in sides else half)
-        bottom = (z - 1.4) if way["bridge"] else (ground_at(margin) - .45)
+        bottom = (z - 1.4) if way["bridge"] else np.minimum(z-.25, ground_at(margin)-.45)
         wall = _strip(edge(margin, .17 if side in sides else 0), np.column_stack((xy + right*margin, bottom)))
-        parts.append((wall, STONE, 0))
+        if free.all():
+            parts.append((wall, STONE, 0))
+        else:
+            for run in profile.sections(free):
+                parts.append((_strip(edge(margin,.17 if side in sides else 0)[run],
+                                     np.column_stack((xy+right*margin,bottom))[run]),STONE,0))
         strip(side*(half-.38), side*(half-.23), .045, .045, PAINT)
-
-    # Dashed lines use travelled distance, independent of OSM node spacing.
-    dashes = []
-    starts = np.arange(2., lengths[-1] - 2., 10.)
-    ends = np.minimum(starts + 4, lengths[-1])
-    for k in range(1, lanes):
-        if not way.get("oneway") and k == lanes//2:
-            continue
-        offset = (k - lanes/2) * 3.25
-        sides_of_line = [edge(offset + delta, .055) for delta in (-.10, .10)]
-        def sample(points, distances):
-            return np.column_stack([np.interp(distances, lengths, col) for col in points.T])
-        a, b = sides_of_line
-        if len(starts):
-            verts = np.stack([sample(a, starts), sample(b, starts), sample(b, ends), sample(a, ends)], axis=1)
-            faces = np.arange(len(starts))[:, None]*4 + np.array([0, 1, 2, 0, 2, 3])
-            dashes.append(sdk.mesh_from(verts.reshape(-1, 3), faces.reshape(-1, 3)))
-    if dashes:
-        parts.append((sdk.merge(dashes), PAINT, 0))
 
     rng = np.random.default_rng(way["id"])
     foliage = trimesh.creation.icosphere(subdivisions=1)
@@ -107,6 +78,8 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=N
 
     for side in sides:
         for dist in np.arange(14., lengths[-1] - 9., 31.):
+            if not profile.free(dist, 1.1):
+                continue
             pos = at(dist, side*(half + 1.7))
             if len(obstacles.query(Point(pos[:2]).buffer(1.0), predicate="intersects")):
                 continue
@@ -127,10 +100,14 @@ def road_parts(g, way, line, obstacles, stats, ground_lights=None, river_lamps=N
             for h in (.53, 1.02):
                 strip(side*(outer-.23), side*(outer-.23), h, h+.12, METAL)
             for dist in np.arange(2., lengths[-1], 6.):
+                if not profile.free(dist):
+                    continue
                 p = at(dist, side*(outer-.23))
                 parts.append((sdk.box(.14, .14, 1., p+[0, 0, .5]), METAL, 0))
             continue
         for dist in np.arange(9., lengths[-1] - 7., 17.):
+            if not profile.free(dist, 2.1):
+                continue
             p = at(dist, side*(half + 2.2))
             if p[2] < g.level + 1. or len(obstacles.query(Point(p[:2]).buffer(3.1), predicate="intersects")):
                 continue
@@ -191,7 +168,7 @@ STREET_LAMPS = {"motorway": 44., "trunk": 42., "primary": 36., "secondary": 34.,
                 "secondary_link": 34.}
 
 
-def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None):
+def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None, clear=None):
     """Small fixtures and soft pavement pools on the other mapped urban streets."""
     spacing = STREET_LAMPS[way["class"]]
     along = np.r_[0., np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
@@ -200,6 +177,8 @@ def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None
     height = 5.2 if way["class"] == "residential" else 7.2
     fixtures, pools = [], []
     for j, dist in enumerate(stations):
+        if clear is not None and not clear(dist,.8):
+            continue
         i = min(np.searchsorted(along, dist, side="right")-1, len(pts)-2)
         ds = along[i+1]-along[i]
         if ds < .01:

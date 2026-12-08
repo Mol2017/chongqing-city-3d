@@ -143,7 +143,7 @@ def make_pier(groups, way, shore, normal, idx, water, river_lamps=None):
             part(STEEL, (0.50, 0.45, 0.52), u, v, 1.81)
 
 
-def access_lane(groups, way, occupied, height_at):
+def access_lane(groups, way, occupied, height_at, road_access):
     """Surface the exposed parts of the mapped port service lane at the finished bank grade."""
     visible = LineString(way["pts"]).difference(occupied.buffer(1.9))
     for line in getattr(visible, "geoms", [visible]):
@@ -156,6 +156,8 @@ def access_lane(groups, way, occupied, height_at):
         side = np.column_stack((-tangent[:, 1], tangent[:, 0])) / np.linalg.norm(tangent, axis=1, keepdims=True)
         left, right = xy - 1.85 * side, xy + 1.85 * side
         level = np.maximum.reduce([height_at(p) for p in (left, xy, right)]) + 0.18
+        if road_access is not None:
+            road_access.append((LineString(xy),level))
         groups[("#877f70", 0)].append(strip(xyz(left, level), xyz(right, level)))
         for sign, edge in ((-1, left), (1, right)):
             curb = xyz(edge, level + 0.10)
@@ -163,7 +165,7 @@ def access_lane(groups, way, occupied, height_at):
             groups[(STONE, 0)].append(strip(curb, xyz(edge, height_at(edge) - 0.2)))
 
 
-def build(g, district, plaza, river_lamps=None):
+def build(g, district, plaza, river_lamps=None, road_access=None):
     shore, normal, stations = shore_samples(g, district)
     land = shore + 34 * normal
     upper = np.clip(gaussian_filter1d(g.z(*land.T), 8) + 0.7, 179.0, 182.5)
@@ -238,7 +240,7 @@ def build(g, district, plaza, river_lamps=None):
         return np.maximum(ground, on_berm)
 
     lane = next(w for w in district["ways"] if w["id"] == SERVICE_LANE)
-    access_lane(groups, lane, occupied, finished_grade)
+    access_lane(groups, lane, occupied, finished_grade,road_access)
     planted_area = occupied.buffer(3).union(LineString(lane["pts"]).buffer(4.4))
     gates = []
     for way in district["ways"]:

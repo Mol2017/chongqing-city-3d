@@ -38,6 +38,26 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum) 
       "#include <begin_vertex>\n vModel = transformed; vGlow = glow;" + (ground ? "" : " vParcel = parcel;"));
     var common = "uniform float uNight; varying float vGlow; varying vec3 vModel;\n";
     if (ground) {
+      if (ground === "road") {
+        common += `float roadHash(vec2 p) {
+          vec3 q = fract(p.xyx * vec3(.1031,.1379,.1247));
+          q += dot(q,q.yzx+19.41);
+          return fract((q.x+q.y)*q.z);
+        }
+        float asphaltNoise(vec2 p) {
+          vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+          return mix(mix(roadHash(i),roadHash(i+vec2(1.,0.)),f.x),
+                     mix(roadHash(i+vec2(0.,1.)),roadHash(i+1.),f.x),f.y);
+        }
+        `;
+        shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
+          #include <color_fragment>
+          float asphalt = (1.-smoothstep(.105,.17,vColor.r))*(1.-smoothstep(.012,.035,abs(vColor.r-vColor.g)));
+          vec2 p=vModel.xz, grain=p*8.;
+          float resolve=1.-smoothstep(.25,1.1,max(fwidth(grain.x),fwidth(grain.y)));
+          float tone=(asphaltNoise(p*.22)-.5)*.18+(asphaltNoise(grain)-.5)*.25*resolve;
+          diffuseColor.rgb *= 1.+asphalt*tone;`);
+      }
       if (ground === "bank") {
         shader.uniforms.uRiverDatum = riverDatum;
         common += `uniform float uRiverDatum;
@@ -97,7 +117,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum) 
           if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * vec3(2.4,1.45,.62);
           else totalEmissiveRadiance += ${ground === "theatre" ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
-            ground === true ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :
+            (ground === true || ground === "road") ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :
             "vGlow * vec3(.57,.29,.115)"};
         }`);
       return;

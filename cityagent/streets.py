@@ -1,0 +1,198 @@
+"""Assemble roads and paths from the connected profiles; retain the bespoke quay and park."""
+
+import numpy as np
+import shapely
+import trimesh
+from shapely.geometry import LineString, Polygon
+
+from . import chaotianmen, theatre, waterfront
+from . import road_details as detail
+
+WALK_COLORS = {
+    "pedestrian": (0.72, 0.69, 0.62),
+    "footway": (0.67, 0.64, 0.58),
+    "steps": (0.63, 0.60, 0.55),
+    "path": (0.65, 0.62, 0.53),
+    "cycleway": (0.49, 0.55, 0.48),
+}
+LOCAL_COLORS = {
+    "track": (0.53, 0.49, 0.41),
+    "living_street": (0.46, 0.45, 0.42),
+    "service": (0.365, 0.37, 0.37),
+}
+
+
+def mapped_walks(p, banks, obstacles, lights):
+    way = p.way
+    mids = (p.xy[:-1] + p.xy[1:]) / 2
+    keep = np.ones(len(mids), bool)
+    if way["id"] in chaotianmen.PIERS or way["id"] == theatre.GANGWAY:
+        return ~keep
+    if way["id"] in theatre.REPLACED:
+        keep &= ~shapely.intersects_xy(theatre.WINDOW, *mids.T)
+    if way["tunnel"]:
+        return keep
+    for cut in p.sections(keep):
+        walks, _ = banks.split_walk(way, LineString(p.xy[cut]))
+        for walk in walks:
+            banks.walk(way, walk, p.width, obstacles, lights)
+            keep &= ~shapely.intersects_xy(walk.buffer(0.08), *mids.T)
+    return keep
+
+
+def crossing_pavement(p, network):
+    """At a shared pedestrian crossing the walking surface continues on the asphalt."""
+    cuts = []
+    for n, k in p.refs:
+        for road, j in network.members.get(n, ()):
+            if not road.motor or abs(road.z[j] - p.z[k]) > 0.35:
+                continue
+            station = road.along[j]
+            a = max(0, np.searchsorted(road.along, station - 14.0) - 1)
+            b = min(len(road.xy), np.searchsorted(road.along, station + 14.0) + 1)
+            cuts.append(
+                LineString(road.xy[a:b]).buffer(
+                    road.width / 2 - 0.025, cap_style="flat"
+                )
+            )
+    return shapely.union_all(cuts) if cuts else None
+
+
+def walk_surface(batch, left, right, cut, color):
+    """Trim overlapping triangles at the kerb, retaining the grade of every remaining piece."""
+    if cut is None:
+        batch.band(left, right, color)
+        return
+    quads = np.stack([left[:-1], right[:-1], right[1:], left[1:]], axis=1)
+    candidates = shapely.intersects(shapely.polygons(quads[:, :, :2]), cut)
+    batch.band(left, right, color, keep=~candidates)
+    for q in quads[candidates]:
+        for tri in (q[[0, 1, 2]], q[[0, 2, 3]]):
+            base = Polygon(tri[:, :2])
+            if base.area < 0.0001:
+                continue
+            for patch in shapely.get_parts(base.difference(cut)):
+                if patch.geom_type != "Polygon" or patch.area < 0.0001:
+                    continue
+                v, f = trimesh.creation.triangulate_polygon(patch, engine="earcut")
+                uv = np.linalg.solve((tri[1:, :2] - tri[0, :2]).T, (v - tri[0, :2]).T)
+                batch.add(
+                    detail.xyz(v, tri[0, 2] + (tri[1:, 2] - tri[0, 2]) @ uv), f, color
+                )
+
+
+def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traffic):
+    parts = []
+    batch = detail.Batch()
+    cuts = []
+    traffic.configure(network)
+    for way, coords in network.areas:
+        if way["id"] in theatre.REPLACED or way["id"] in chaotianmen.PIERS:
+            continue
+        shape = (
+            Polygon(coords)
+            .buffer(0)
+            .intersection(network.bounds)
+            .difference(theatre.WINDOW)
+        )
+        if not shape.is_empty and shape.area > 0.3:
+            parts.append(
+                (
+                    theatre.paved(
+                        shape, lambda xy: theatre.ground_height(ground, xy) + 0.18, 8.0
+                    ),
+                    WALK_COLORS.get(way["class"], detail.ASPHALT),
+                    0,
+                )
+            )
+    for p in network.profiles:
+        w, kind = p.way, p.way["class"]
+        if p.motor:
+            traffic.add(p, network)
+            cuts.extend(detail.cuttings(ground, p))
+        name = waterfront.corridor(w)
+        if name:
+            detail.edge_furniture(
+                ground, p, batch, p.free((p.along[:-1] + p.along[1:]) / 2)
+            )
+            stats["carriageway_m"][name] = round(
+                stats["carriageway_m"].get(name, 0.0) + p.along[-1], 2
+            )
+            parts.extend(
+                waterfront.road_parts(ground, p, obstacles, stats, lights, river_lamps)
+            )
+            continue
+        keep = ~(p.built[:-1] & p.built[1:])
+        if not p.motor:
+            keep &= mapped_walks(p, banks, obstacles, lights)
+        free = keep & p.free((p.along[:-1] + p.along[1:]) / 2)
+        if p.motor:
+            detail.drains(batch, p, free)
+            detail.edge_furniture(ground, p, batch, free)
+        col = WALK_COLORS.get(kind, LOCAL_COLORS.get(kind, detail.ASPHALT))
+        if w["tags"].get("surface") in ("paving_stones", "sett", "cobblestone"):
+            col = (0.53, 0.51, 0.47)
+        if w["tunnel"]:
+            col = (0.275, 0.28, 0.275)
+        walk_cut = None if p.motor else crossing_pavement(p, network)
+        for run in p.sections(keep):
+            xy, z, r = p.xy[run], p.z[run], p.right[run]
+            left, right = xy - r * p.width / 2, xy + r * p.width / 2
+            top_l, top_r = detail.xyz(left, z), detail.xyz(right, z)
+            if not p.motor:
+                walk_surface(batch, top_l, top_r, walk_cut, col)
+                continue
+            light = 0.0
+            if not w["tunnel"] and kind in waterfront.STREET_LAMPS:
+                start = p.along[run.start]
+                fixtures, light = waterfront.street_lamps(
+                    w,
+                    xy,
+                    z,
+                    p.width,
+                    obstacles,
+                    lights,
+                    river_lamps,
+                    lambda s, m, profile=p, origin=start: profile.free(s + origin, m),
+                )
+                parts.extend(fixtures)
+            if np.isscalar(light):
+                batch.band(top_l, top_r, col, light)
+            else:
+                parts.append((waterfront._strip(top_l, top_r), col, light))
+            if w["tunnel"]:
+                continue
+            for edge in (top_l, top_r):
+                bottom = (
+                    z - 0.68
+                    if w["bridge"]
+                    else np.minimum(
+                        z - 0.20, theatre.ground_height(ground, edge[:, :2]) - 0.20
+                    )
+                )
+                batch.band(edge, detail.xyz(edge[:, :2], bottom), (0.49, 0.48, 0.45))
+            if w["bridge"]:
+                batch.band(
+                    top_l - [0, 0, 0.68], top_r - [0, 0, 0.68], (0.43, 0.43, 0.41)
+                )
+                along = p.along[run]
+                for s in np.arange(along[0] + 24, along[-1] - 7, 48):
+                    i = min(np.searchsorted(along, s), len(z) - 1)
+                    base = theatre.ground_height(ground, xy[i])[0]
+                    if z[i] - base > 3.4:
+                        from . import sdk
+
+                        h = z[i] - base - 0.65
+                        parts.append(
+                            (
+                                sdk.box(1.6, 1.7, h + 1, (*xy[i], base + (h - 1) / 2)),
+                                (0.50, 0.50, 0.48),
+                                0,
+                            )
+                        )
+    detail.junctions(network, batch)
+    detail.terminals(network, batch)
+    network.stats["terrain_cuttings"] = len(cuts)
+    cuts.extend(detail.portals(network, ground, batch, traffic.signs))
+    parts.extend(batch.parts())
+    return parts, cuts

@@ -128,6 +128,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="overlay" id="bottom">
     <select id="bank-view" class="view" aria-label="两江沿岸视角">
       <option value="" disabled selected>两江沿岸视角</option>
+      <optgroup label="四岸道路与桥隧">
+        <option value="roadJiangbei">千厮门大桥·江北桥头</option>
+        <option value="roadHongya">洪崖洞·渝中桥头</option>
+        <option value="roadChaotianmen">朝天门·长江滨江路</option>
+        <option value="roadNanan">南岸·东水门桥头</option>
+        <option value="roadBeibin">北滨二路·地下通道</option>
+        <option value="roadShihuang">石黄隧道·北口</option>
+      </optgroup>
       <optgroup label="街区与车流">
         <option value="streetTraffic">南滨路车流</option>
         <option value="rafflesOpposite">来福士对岸·南岸楼群</option>
@@ -268,6 +276,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       "#include <beginnormal_vertex>\n objectNormal = vec3(0.0, 1.0, 0.0);");
   }
   var matCity = citySurfaceMaterial(night, shadowNormal, false);
+  var matRoad = citySurfaceMaterial(night,shadowNormal,"road");
   var matGround = citySurfaceMaterial(night, shadowNormal, true);
   var riverDatum = {value:0};
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
@@ -322,10 +331,17 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     ctx.fillText(sign.name,35,174,449);
     ctx.font = "500 25px 'Arial',sans-serif"; ctx.fillText(sign.en,37,224,445);
     ctx.fillStyle = "#8e9a8e"; ctx.fillRect(37,288,437,2);
+    if (sign.tunnel) {
+      canvas.width = 640; canvas.height = 112;
+      ctx.fillStyle = "#264a44"; ctx.fillRect(0,0,640,112);
+      ctx.strokeStyle = "#cad9c9"; ctx.lineWidth = 3; ctx.strokeRect(7,7,626,98);
+      ctx.font = "600 70px 'Noto Sans CJK SC',sans-serif"; ctx.textAlign = "center";
+      ctx.fillStyle = "#f4f0d6"; ctx.fillText(sign.name,320,81,580);
+    }
     var texture = new THREE.CanvasTexture(canvas); texture.encoding = THREE.sRGBEncoding;
     var mat = new THREE.MeshStandardMaterial({map:texture, roughness:.95, emissive:0xffffff,
                                                emissiveMap:texture, emissiveIntensity:.10});
-    var plate = new THREE.Mesh(new THREE.PlaneGeometry(sign.bus ? .87 : 1.40,sign.bus ? .655 : 1.05), mat);
+    var plate = new THREE.Mesh(new THREE.PlaneGeometry(sign.tunnel ? 4.4 : sign.bus ? .87 : 1.40,sign.tunnel ? .77 : sign.bus ? .655 : 1.05), mat);
     plate.rotation.y = Math.atan2(sign.front[0],-sign.front[1]);
     plate.position.copy(v3([sign.xy[0],sign.xy[1],sign.z]));
     scene.add(plate);
@@ -338,7 +354,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
     scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic));
     roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
-    var roads = new THREE.Mesh(geometry(sc.roads, chunks), matGround);
+    var roads = new THREE.Mesh(geometry(sc.roads, chunks), matRoad);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
     [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.shoreline,matBank]].forEach(function (layer) {
       if (!layer[0]) return;
@@ -405,6 +421,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     $("t-day").setAttribute("aria-pressed", String(!d)); $("t-night").setAttribute("aria-pressed", String(d));
     stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
     matGround.color.set(d ? 0x8897ab : 0xffffff);
+    matRoad.color.copy(matGround.color);
     matTheatre.color.copy(matGround.color);
     matBank.color.copy(matGround.color);
     scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc8ced0, d ? 180 : 550, d ? 7300 : 10400);
@@ -435,6 +452,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    roadJiangbei: { eye:[-614,1367,274], at:[-536,1244,231] },
+    roadHongya: { eye:[-322,531,269], at:[-238,469,231] },
+    roadChaotianmen: { eye:[676,601,257], at:[615,525,205] },
+    roadNanan: { eye:[1453,-165,289], at:[1380,-222,250] },
+    roadBeibin: { eye:[-574.93,1968.49,235.2], at:[-580.2,1911.92,224.6] },
+    roadShihuang: { eye:[-1622.6,330.7,254.1], at:[-1619.2,273.8,243.5] },
     rafflesOpposite: { eye:[850,925,251], at:[1250,1050,232] },
     ciyunBank: { eye:[1033,862,224], at:[1173,867,209] },
     changjiaStreet: { eye:[86,2035,245], at:[389,2332,228] },

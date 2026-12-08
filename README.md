@@ -39,9 +39,17 @@
 
 重庆大剧院周边细化了 18 栋办公建筑。国金中心五座塔楼沿各自的平面和高度建模，主塔高 300 米。嘉陵江索道旧北站沿用历史站房的位置，可从江侧看到进深约六米的开口、站台和桁架。[国金中心建筑师资料](https://www.wongtung.com/en/projects/chongqing-ifs/) · [索道博物馆项目资料](https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/czyjs/js/202108/t20210831_9643341.html)
 
-车辆沿地面的机动车道和千厮门、东水门两座大桥的上层道路运行。小汽车、黄色出租车和公交车各有独立模型。两片街区共绘制 39 处地图人行横道、23 座公交候车亭，带信号灯的车道会停车排队。车身顺道路坡度俯仰，夜间车灯在路面形成光斑。车流密度、信号配时与车型均为模拟值。
+车辆沿四岸街道、匝道、隧道和五座公路桥行驶。小汽车、黄色出租车和公交车各有独立模型。场景有 151 处按地图定位的人行横道、23 座公交候车亭，带信号灯的车道会停车排队。车身顺道路坡度俯仰，夜间车灯在路面形成光斑。车流密度、信号配时与车型均为模拟值。
 
 在「两江沿岸视角」的「街区与车流」中选择机位。连续观看车流可用 `?view=streetTraffic&time=night`，用 `?shot=streetTraffic&time=night&t=30` 重现同一帧。[南滨路车流短片](renders/南滨路车流_十秒夜景.mp4) · [来福士对岸日景](renders/来福士对岸楼群_日景.png) · [慈云寺与安达森洋行](renders/慈云寺与安达森洋行_日景.png) · [剧院与江北嘴夜景](renders/大剧院与江北嘴街区_夜景.png)
+
+## 四岸道路与桥隧
+
+机动车道有 2,279 条 OpenStreetMap 路段，合计约 530 公里，双幅道路按各自中心线计长。其中约 33.2 公里为地下路段。路网覆盖整块 6.8 × 6.7 公里的地形，196 处道路延伸到模型边缘。[两江四岸道路总图](renders/两江四岸道路总图.png)
+
+3,035 个涉及机动车道的共享地图节点统一使用同一位置与标高。五座公路桥按模型桥面接入两岸，朝天门大桥上下层分别接入各自的引道。合成时检查 952 处有分层标记的交叉位置，上下层路面的模型高差至少 4.9 米。路面纵坡、结构高度和净空由地形及模型推演。地图中的车库、小区入口、施工边界和尽端保留在原位，路面以门槛、缘石或回车区收口。
+
+路口留出转弯开口，坡路设排水沟和雨水箅，高架外侧有护栏，127 处地上与地下的衔接设有洞口。页面底部的「四岸道路与桥隧」提供六个机位。[千厮门江北桥头](renders/千厮门江北桥头_日景.png) · [朝天门滨江路口](renders/朝天门滨江路口_日景.png) · [北滨二路地下通道](renders/北滨二路地下通道_夜景.png)
 
 ## 岸线、游轮与水面照明
 
@@ -98,8 +106,9 @@ google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1920,1
 
 ## 数据来源
 
-- 建筑、道路、江面：© OpenStreetMap 贡献者，按 [ODbL](https://opendatacommons.org/licenses/odbl/) 协议提供（`data/osm_*.json` 及由此生成的规格和模型）。
+- 建筑、道路、江面：© OpenStreetMap 贡献者，按 [ODbL](https://opendatacommons.org/licenses/odbl/) 协议提供（`data/osm_*.json`、`data/road_network.json` 及由此生成的规格和模型）。
 - 高程：AWS Open Data 上的 Terrarium 地形瓦片（Mapzen / Tilezen joerd），包含 SRTM 等公开数据源。
 - 各建筑的事实来源见各自的 `facts.json`。
 - 两岸补录数据取自 Yue Zheng 等（2026）的 *CBMF: the building main function dataset of China*。本项目裁剪、投影、去重并简化了重庆数据包中的轮廓，楼高字段源自 3D-GloBFP。[CBMF 数据与作者](https://doi.org/10.5281/zenodo.18595960) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- 道路图保留 OSM 原始节点编号。数据位于 `data/road_network.json`，常规场景合成可离线运行。更新道路线位时可用相邻 OSM XML 地图切片运行 `python -m cityagent.import_roads tile-*.osm`。
 - 重新合成使用仓库中的补录数据。若要重做数据抽取，在建模环境中另装 `pyogrio` 与 `geopandas`，解压上述记录的 `Chongqing.gdb.rar` 后运行 `python -m cityagent.bank_infill /path/to/Chongqing.gdb`。
