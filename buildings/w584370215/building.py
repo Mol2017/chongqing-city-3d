@@ -5,6 +5,7 @@ separately in buildings/yangtze_cableway) arrive in an open hall on the L7 floor
 the street entrance is on the uphill side at the L3 floor.
 """
 from cityagent.sdk import *
+from cityagent.skills.rope_platform import platform
 import math
 import numpy as np
 
@@ -217,6 +218,7 @@ def build_building(spec):
     bay = back.length / max(int(back.length // COLUMN_BAY), 1)   # same bay as the columns: sit between two of them
     add_entrance(b, "street", back, 1.5 * bay, z.storeys[STREET_STOREY - 1].z0, width=bay - 0.9, height=3.0,
                  landing_drop=3.5, fascia=0.9)
+    platform(b, CABLE_ENTRY, CABLE_DIR, dist, z_plat, HALL_HEIGHT, 7.4, "上新街站", front, u_c, 14.0)
     return b
 
 

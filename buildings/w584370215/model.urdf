@@ -115,14 +115,64 @@
   </link>
   <link name="door_street_left">
     <visual>
+      <origin xyz="-9.69619686351 13.7496654774 -8.25"/>
       <geometry><mesh filename="meshes/door_street_left.obj"/></geometry>
       <material name="door_street_left_mat"><color rgba="0.318 0.376 0.420 1"/></material>
     </visual>
   </link>
   <link name="door_street_right">
     <visual>
+      <origin xyz="-10.655765469 11.769961436 -8.25"/>
       <geometry><mesh filename="meshes/door_street_right.obj"/></geometry>
       <material name="door_street_right_mat"><color rgba="0.318 0.376 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_barriers">
+    <visual>
+      <geometry><mesh filename="meshes/platform_barriers.obj"/></geometry>
+      <material name="platform_barriers_mat"><color rgba="0.537 0.569 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_tactile">
+    <visual>
+      <geometry><mesh filename="meshes/platform_tactile.obj"/></geometry>
+      <material name="platform_tactile_mat"><color rgba="0.749 0.600 0.322 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_studs">
+    <visual>
+      <geometry><mesh filename="meshes/platform_studs.obj"/></geometry>
+      <material name="platform_studs_mat"><color rgba="0.882 0.749 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_ceiling">
+    <visual>
+      <geometry><mesh filename="meshes/platform_ceiling.obj"/></geometry>
+      <material name="platform_ceiling_mat"><color rgba="0.384 0.447 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_lamps">
+    <visual>
+      <geometry><mesh filename="meshes/platform_lamps.obj"/></geometry>
+      <material name="platform_lamps_mat"><color rgba="1.000 0.922 0.804 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_seating">
+    <visual>
+      <geometry><mesh filename="meshes/platform_seating.obj"/></geometry>
+      <material name="platform_seating_mat"><color rgba="0.573 0.467 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_board_hangers">
+    <visual>
+      <geometry><mesh filename="meshes/platform_board_hangers.obj"/></geometry>
+      <material name="platform_board_hangers_mat"><color rgba="0.420 0.439 0.424 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_nameboard">
+    <visual>
+      <geometry><mesh filename="meshes/platform_nameboard.obj"/></geometry>
+      <material name="platform_nameboard_mat"><color rgba="0.145 0.239 0.251 1"/></material>
     </visual>
   </link>
   <joint name="fix_hall_lining" type="fixed"><parent link="mass_main"/><child link="hall_lining"/></joint>
@@ -145,10 +195,18 @@
   <joint name="fix_street_landing" type="fixed"><parent link="mass_main"/><child link="street_landing"/></joint>
   <joint name="door_street_left_swing" type="revolute">
     <parent link="mass_main"/><child link="door_street_left"/>
-    <origin xyz="9.696196863506772 -13.7496654773851 8.25"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.57" upper="0.0" effort="1" velocity="1"/>
+    <origin xyz="9.69619686351 -13.7496654774 8.25"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.57" upper="0.0" effort="1" velocity="1"/>
   </joint>
   <joint name="door_street_right_swing" type="revolute">
     <parent link="mass_main"/><child link="door_street_right"/>
-    <origin xyz="10.655765469027447 -11.769961436044802 8.25"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.57" effort="1" velocity="1"/>
+    <origin xyz="10.655765469 -11.769961436 8.25"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.57" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_platform_barriers" type="fixed"><parent link="mass_main"/><child link="platform_barriers"/></joint>
+  <joint name="fix_platform_tactile" type="fixed"><parent link="mass_main"/><child link="platform_tactile"/></joint>
+  <joint name="fix_platform_studs" type="fixed"><parent link="mass_main"/><child link="platform_studs"/></joint>
+  <joint name="fix_platform_ceiling" type="fixed"><parent link="mass_main"/><child link="platform_ceiling"/></joint>
+  <joint name="fix_platform_lamps" type="fixed"><parent link="mass_main"/><child link="platform_lamps"/></joint>
+  <joint name="fix_platform_seating" type="fixed"><parent link="mass_main"/><child link="platform_seating"/></joint>
+  <joint name="fix_platform_board_hangers" type="fixed"><parent link="mass_main"/><child link="platform_board_hangers"/></joint>
+  <joint name="fix_platform_nameboard" type="fixed"><parent link="mass_main"/><child link="platform_nameboard"/></joint>
 </robot>

@@ -4,26 +4,26 @@
  "stage": null,
  "errors": [],
  "warnings": [
-  "plan outline matches the map footprint poorly (IoU 0.09)",
+  "plan outline matches the map footprint poorly (IoU 0.08)",
   "model top 133.9 m is far from the spec height 57.3 m"
  ],
  "metrics": {
-  "triangles": 9080,
-  "parts": 12,
-  "joints": 2,
+  "triangles": 58440,
+  "parts": 81,
+  "joints": 6,
   "height_m": 133.94,
   "spec_height_m": 57.3,
   "storeys": 1,
-  "footprint_iou": 0.092,
+  "footprint_iou": 0.076,
   "bounds": [
    [
-    -518.44,
+    -518.42,
     -287.89,
     54.01
    ],
    [
     518.52,
-    287.88,
+    287.89,
     133.94
    ]
   ]

@@ -28,3 +28,6 @@ this building does not model them.
 ## Palette
 wall `#d8d3c6`, trim `#b9b4a8`, glass `#3d5566`, hall lining `#77736b`, sign red `#b8322a`,
 steel `#8a8f94`, doors `#51606b`, paving `#9d9a92`.
+
+## 站台细节
+沿停靠槽设置连续扶手和止步线，中央站台在车门对应处留出上落客开口。座椅布置在两侧，顶灯照向站台，江侧屋顶牌和大厅站名牌使用模型空间题字。

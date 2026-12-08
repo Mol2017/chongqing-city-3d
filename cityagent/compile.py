@@ -169,9 +169,31 @@ def facts_check(b, facts):
 
 def export(b: sdk.Building, out: Path):
     scene = trimesh.Scene()
+    movable = {j.child: j for j in b.joints.values()}
+
+    def link_origin(name):
+        # SDK meshes share one modelling frame. In URDF each fixed accessory
+        # inherits its nearest moving parent's frame at the assembled pose.
+        seen = set()
+        while name is not None and name not in movable:
+            if name in seen:
+                raise CompileError('export', f'cyclic fixed links at {name}')
+            seen.add(name)
+            name = b.parts[name].parent
+        return np.array(movable[name].origin) if name is not None else np.zeros(3)
+
+    def xyz(values):
+        return ' '.join(f'{v:.12g}' for v in values)
+
     for p in b.parts.values():
         m = p.mesh.copy()
-        m.visual = trimesh.visual.ColorVisuals(m, face_colors=np.tile(np.r_[np.array(p.color) * 255, 255].astype(np.uint8), (len(m.faces), 1)))
+        if getattr(b, 'cableway', None) and p.semantic == 'glass':
+            rgba = np.r_[np.array(p.color)*255, 58].astype(np.uint8)
+            material = trimesh.visual.material.PBRMaterial(baseColorFactor=rgba, alphaMode='BLEND',
+                                                          metallicFactor=0., roughnessFactor=.23)
+            m.visual = trimesh.visual.TextureVisuals(material=material)
+        else:
+            m.visual = trimesh.visual.ColorVisuals(m, face_colors=np.tile(np.r_[np.array(p.color) * 255, 255].astype(np.uint8), (len(m.faces), 1)))
         scene.add_geometry(m, node_name=p.name, geom_name=p.name)
     (out / "model.glb").write_bytes(scene.export(file_type="glb"))
     mesh_dir = out / "meshes"
@@ -182,11 +204,15 @@ def export(b: sdk.Building, out: Path):
     for p in b.parts.values():
         p.mesh.export(mesh_dir / f"{p.name}.obj")
         r, g, bl = p.color
-        lines += [f'  <link name="{p.name}">', "    <visual>",
+        alpha = .23 if getattr(b, 'cableway', None) and p.semantic == 'glass' else 1
+        frame = link_origin(p.name)
+        lines += [f'  <link name="{p.name}">', "    <visual>"]
+        if np.any(frame):
+            lines.append(f'      <origin xyz="{xyz(-frame)}"/>')
+        lines += [
                   f'      <geometry><mesh filename="meshes/{p.name}.obj"/></geometry>',
-                  f'      <material name="{p.name}_mat"><color rgba="{r:.3f} {g:.3f} {bl:.3f} 1"/></material>',
+                  f'      <material name="{p.name}_mat"><color rgba="{r:.3f} {g:.3f} {bl:.3f} {alpha}"/></material>',
                   "    </visual>", "  </link>"]
-    movable = {j.child: j for j in b.joints.values()}
     for p in b.parts.values():
         if p.parent is None:
             continue
@@ -194,7 +220,7 @@ def export(b: sdk.Building, out: Path):
         if j:
             lim = "" if j.kind == "continuous" else f'<limit lower="{j.lower}" upper="{j.upper}" effort="1" velocity="1"/>'
             lines += [f'  <joint name="{j.name}" type="{j.kind}">', f'    <parent link="{j.parent}"/><child link="{j.child}"/>',
-                      f'    <origin xyz="{j.origin[0]} {j.origin[1]} {j.origin[2]}"/><axis xyz="{j.axis[0]} {j.axis[1]} {j.axis[2]}"/>{lim}',
+                      f'    <origin xyz="{xyz(np.asarray(j.origin) - link_origin(j.parent))}"/><axis xyz="{j.axis[0]} {j.axis[1]} {j.axis[2]}"/>{lim}',
                       "  </joint>"]
         else:
             lines += [f'  <joint name="fix_{p.name}" type="fixed"><parent link="{p.parent}"/><child link="{p.name}"/></joint>']

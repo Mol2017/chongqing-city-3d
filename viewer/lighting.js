@@ -23,12 +23,12 @@ function facadeCoordinates(building, positions) {
   return new THREE.BufferAttribute(data, 3);
 }
 
-function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum) {
+function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, downlights) {
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
   var lights = (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground : "building-surface-" + lights.length; };
+  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground : "building-surface-" + lights.length + (downlights ? "-downlit" : ""); };
   mat.onBeforeCompile = function (shader) {
     shadowNormal(shader);
     shader.uniforms.uNight = night;
@@ -123,6 +123,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum) 
       return;
     }
     if (lights.length) {
+      if (downlights) common += "#define STATION_DOWNLIGHTS\n";
       shader.uniforms.uFixtures = { value: lights };
       common += "#define FIXTURE_COUNT " + lights.length + "\nuniform vec4 uFixtures[FIXTURE_COUNT];\n";
     }
@@ -220,6 +221,15 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     diffuse *= (.77+.15*glassTone+.11*skyAmount)*(.78+.22*joints);
     diffuse *= mix(vec3(.82,.97,.99),vec3(.99,1.02,.95),glassTone);
   }
+  if (code == 188. || code == 196. || code == 198. || code == 200.) {
+    if (uNight > .5) {
+      float facing=.48+.52*abs(dot(n,vec3(-.68,.16,.71)));
+      vec3 spill=code==200.?vec3(.92,.68,.43):code==198.?vec3(.24,.15,.10):
+                 code==188.?vec3(.23,.14,.10):vec3(.075,.081,.09);
+      light+=diffuse*spill*facing;
+    }
+    return;
+  }
   if (uNight < .5) {
     if (glass || shopfront || code==162. || code==174.) {
       vec3 ray = normalize(cameraPosition-vModel);
@@ -249,6 +259,10 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
       vec3 ray=uFixtures[i].xyz-vModel;
       float d2=max(dot(ray,ray),.01);
       float incident=.19+.81*abs(dot(n,ray*inversesqrt(d2)));
+      #ifdef STATION_DOWNLIGHTS
+        float vertical=ray.y*inversesqrt(d2);
+        incident *= smoothstep(.15,.78,vertical) * (1.-smoothstep(9.65,10.45,ray.y)) * .70;
+      #endif
       pool += uFixtures[i].w*incident*(1.-smoothstep(400.,1024.,d2))/(5.+d2);
     }
     light += diffuse * vec3(1.,.70,.39)*min(pool,1.35);

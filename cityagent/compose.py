@@ -303,6 +303,47 @@ def draft_parts(spec):
     return b
 
 
+def cable_assemblies(b):
+    """Partition the complete car assemblies by rigid body and glazing material."""
+    cars = b.cableway['cars']
+    result = {name: {} for name in cars}
+    owners = {}
+    for part in b.parts.values():
+        # Parts are inserted after their parent by the landmark builder.
+        car, group = owners.get(part.parent, (None, None))
+        if part.name in cars:
+            car = group = part.name
+        elif car and part.name in cars[car]['groups']:
+            group = part.name
+        if car:
+            owners[part.name] = (car, group)
+            key = (group, part.semantic == 'glass')
+            result[car].setdefault(key, []).append((part.mesh, part.color, lighting.surface_code(b, part)))
+    return result, owners
+
+
+def pack_cableway(b, entry, assemblies, store, offset):
+    """Keep each accessory on its own moving parent and export the surveyed plan with its modelled sag."""
+    rig = b.cableway
+    route = np.array(rig['path']); route[:, 1:] += offset
+    entry['cableway'] = {k: rig[k] for k in ('direction', 'travel', 'dwell', 'ramp')}
+    entry['cableway']['path'] = route.round(5).tolist()
+    for name, parts in assemblies.items():
+        info = rig['cars'][name]
+        origin = np.asarray(b.joints[name+'_run'].origin) + offset
+        car = dict(name=name, kind='cable_route', origin=origin.round(5).tolist(), lateral=info['lateral'],
+                   restPitch=info['restPitch'], pieces=[])
+        for (group, glass), material_parts in parts.items():
+            v, f, colors, codes = weld(material_parts)
+            mesh = pack_mesh(store, v + offset, f, colors, codes)
+            if group == name and not glass:
+                car['mesh'] = mesh
+            else:
+                motion = info['groups'].get(group, {'role':'body'})
+                car['pieces'].append(dict(**motion, glass=glass, mesh=mesh))
+        entry['moving'].append(car)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     g = Ground()
@@ -357,13 +398,20 @@ def main():
         ox, oy = spec["site"]["origin"]; gz = spec["site"]["ground_z"]
         off = np.array([ox, oy, gz])
         cruise = spec["site"].get("cruise")
-        movable = {} if cruise else {j.child: j for j in b.joints.values()}
-        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in movable]
+        cable = getattr(b, "cableway", None)
+        assemblies, cable_parts = cable_assemblies(b) if cable else ({}, {})
+        movable = {} if cruise or cable else {j.child: j for j in b.joints.values()}
+        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in movable and p.name not in cable_parts]
         entry = {"id": spec["id"], "name": spec.get("name"), "zh": spec.get("name_zh"), "stage": stage,
                  "o": [round(ox, 2), round(oy, 2), round(gz, 2)], "h": round(float(b.bounds()[1][2]), 1),
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
                  "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if hasattr(b, 'lettering'):
+            entry['lettering'] = [dict(s, at=(np.array(s['at'])+off).round(5).tolist()) for s in b.lettering]
+        if hasattr(b, 'platform_lamps'):
+            entry['platformLighting'] = True
+            entry['lamps'] = [[*(off+lamp[:3]),lamp[3]] for lamp in b.platform_lamps]
         if quarter:
             entry["quarter"] = quarter
         if b.id == "w230583762":
@@ -400,6 +448,8 @@ def main():
             entry["mesh"] = pack_mesh(store, V + off, F, C, G)
             if spec.get("ship"):
                 fleet.append((b.id, np.linalg.norm(V[:,:2], axis=1).max(), [[ox,oy]]))
+        if cable:
+            pack_cableway(b, entry, assemblies, store, off)
         for name, j in movable.items():
             p = b.parts[name]
             V, F, C, G = weld([(p.mesh, p.color, lighting.surface_code(b, p))])

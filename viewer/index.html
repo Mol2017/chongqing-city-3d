@@ -128,6 +128,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="overlay" id="bottom">
     <select id="bank-view" class="view" aria-label="两江沿岸视角">
       <option value="" disabled selected>两江沿岸视角</option>
+      <optgroup label="长江索道">
+        <option value="cableway">随轿厢过江</option>
+        <option value="cableSpan">两岸索线全景</option>
+        <option value="cableXinhua">新华路站·北站台</option>
+        <option value="cableBoarding">新华路站·候车区</option>
+        <option value="cableShangxin">上新街站·南站台</option>
+      </optgroup>
       <optgroup label="四岸道路与桥隧">
         <option value="roadJiangbei">千厮门大桥·江北桥头</option>
         <option value="roadHongya">洪崖洞·渝中桥头</option>
@@ -190,6 +197,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/Reflector.js"></script>
 <script src="navigation.js"></script>
+<script src="cableway.js"></script>
 <script src="traffic.js"></script>
 <script src="river.js"></script>
 <script src="district.js"></script>
@@ -239,11 +247,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   scene.add(sun, sun.target);
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
-  var theatreFocus = false;
+  var theatreFocus = false, cableClose = false;
   function updateTheatreFocus(radius) {
     var target = controls.target;
     var close = radius < 680 && Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
-    var near = close ? Math.min(8,Math.max(.28,radius*.060)) : 8;
+    controls.minDistance = close || cableClose ? 5 : 40;
+    var near = close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
     if (Math.abs(camera.near-near) > Math.max(.015,near*.06)) {
       camera.near = near; camera.updateProjectionMatrix();
     }
@@ -257,12 +266,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     sun.shadow.camera.updateProjectionMatrix();
     sun.shadow.normalBias = close ? .045 : .30;
     sun.shadow.bias = close ? -.000045 : -.00022;
-    controls.minDistance = close ? 5 : 40;
     renderer.shadowMap.needsUpdate = true;
   }
 
   var night = { value: 0 }, waterTime = { value: 0 };
-  var traffic = riverTraffic(), roadFleet = null;
+  var traffic = riverTraffic(), roadFleet = null, cableService = null;
+  var glazing;
   scene.add(citySky(night));
   var drawWithBloom = nightBloom(renderer);
   function drawCity() {
@@ -318,7 +327,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var loader = new THREE.TextureLoader(), light = sc.riverLight;
       var lightMap = light ? Promise.all([loader.loadAsync(light.file), light.heads ? loader.loadAsync(light.heads) : null])
                            : Promise.resolve([]);
-      return Promise.all([Promise.all(jobs),lightMap]).then(function (data) { build(sc,data[0],data[1]); });
+      var paneMaps = sc.buildings.some(b=>b.cableway) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
+      return Promise.all([Promise.all(jobs),lightMap,paneMaps]).then(function (data) {
+        data[2].forEach(map=>{map.minFilter=THREE.LinearFilter; map.generateMipmaps=false;});
+        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1]);
+      });
     }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
   }
 
@@ -368,12 +381,32 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       counts[b.stage]++;
       if (b.stage === "base" && b.mesh && !(b.moving || []).length) { staticDistrict.push(b); return; }
       var group = new THREE.Group(); group.userData.b = b; b.group = group; b.meshes = [];
-      b.mat = b.lamps && b.lamps.length ? citySurfaceMaterial(night, shadowNormal, false, b.lamps) : matCity;
+      b.mat = b.lamps && b.lamps.length ? citySurfaceMaterial(night, shadowNormal, false, b.lamps, null, b.platformLighting) : matCity;
       if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks, b), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
+      if (b.cableway) cableService = cablewayService(b.cableway);
+      const carPivots = {};
       (b.moving || []).forEach(function (j) {
         var o = v3(j.origin), pivot = new THREE.Group(); pivot.position.copy(o);
         var m = new THREE.Mesh(geometry(j.mesh, chunks, b), b.mat); m.position.copy(o).multiplyScalar(-1); m.userData.b = b;
         pivot.add(m); group.add(pivot); b.meshes.push(m);
+        if (j.kind === "cable_route") {
+          const parts = [];
+          j.pieces.forEach(piece => {
+            const mount = new THREE.Group();
+            let g = geometry(piece.mesh,chunks,b);
+            if (piece.glass) {
+              // Each flat pane reflects one continuous skyline through all of its triangles.
+              const flat = g.toNonIndexed(); g.dispose(); g=flat; g.computeVertexNormals();
+            }
+            const part = new THREE.Mesh(g,piece.glass ? glazing : b.mat);
+            part.userData.b=b; part.userData.surface=part.material;
+            part.position.copy(o).multiplyScalar(-1);
+            mount.add(part); pivot.add(mount); b.meshes.push(part);
+            parts.push({role:piece.role,travel:piece.travel,pivot:mount});
+          });
+          carPivots[j.name]=pivot; cableService.add(j,pivot,parts);
+          return;
+        }
         if (j.kind === "river_route") {
           traffic.add(j.route,pivot,group);
           b.shipPivot = pivot;
@@ -387,6 +420,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
           period: j.kind === "cruise" ? Math.max(40, Math.abs(hi - lo) / 5) : j.kind === "prismatic" ? Math.max(12, Math.abs(hi - lo) / 9) : 7 });
       });
       b.meshes.forEach(function(m) { m.castShadow = !b.ship || !b.moving.length; m.receiveShadow = true; });
+      (b.lettering || []).forEach(sign => {
+        const face=cableLettering(sign), holder=carPivots[sign.owner] || group;
+        if (holder!==group) face.position.sub(holder.position);
+        face.userData.b=b;face.userData.surface=face.material;holder.add(face);b.meshes.push(face);
+      });
+      if (b.cableway) Object.values(carPivots).forEach(pivot => pivot.traverse(m => {m.castShadow=false;}));
       scene.add(group); buildings.push(b);
     });
     tiles = districtTiles(staticDistrict, chunks, geometry, matCity);
@@ -446,7 +485,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     buildings.forEach(function (b) {
       b.group.visible = visible[b.stage];
       var mat = b === selected ? selMat : (byMethod ? stageMat[b.stage] : b.mat);
-      b.meshes.forEach(function (m) { m.material = mat; });
+      b.meshes.forEach(function (m) {
+        if (m.userData.inscription) m.visible = !byMethod && b !== selected;
+        else m.material = (b === selected || byMethod) ? mat : (m.userData.surface || mat);
+      });
     });
   }
 
@@ -488,15 +530,29 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     chaotianmenPlaza: { eye: [652, 1264, 339], at: [510, 1004, 193] },
     chaotianmenQuay: { eye: [841, 815, 203], at: [543, 1001, 195] },
     chaotianmen: { eye: [1150, 2250, 330], at: [-210, 3020, 235] },
-    cableway: { eye: [1250, -1050, 330], at: [520, -280, 250] },
+    cableway: { ride: true, offset: [13.2,1.8,.55], eye:[544,-316,244], at:[530,-320,242] },
+    cableSpan: { eye:[1002,582,481], at:[530,-320,251], span:true },
+    cableXinhua: { eye:[58,-72,295], at:[24,-46,290], station:true, landmark:'w584370214' },
+    cableBoarding: { eye:[27.25,-47.12,288.27], at:[22.8,-40.72,287.9], station:true },
+    cableShangxin: { eye:[1010,-570.5,250.5], at:[1036,-595,245.3], station:true, landmark:'w584370215' },
     hall: { eye: [-2380, -150, 370], at: [-2790, 370, 250] },
     over: { eye: [900, -5200, 3600], at: [-100, 500, 200] }
   };
-  var flight = null;
+  var flight = null, rideFocus = null, cableOverview = false, rideAngle = 0, autoRide = false;
   function fly(name, instant) {
     var v = VIEWS[name]; if (!v) return;
     $("bank-view").value = Array.from($("bank-view").options).some(o => o.value === name) ? name : "";
     var e = v3(v.eye), a = v3(v.at);
+    cableClose = !!(v.ride || v.station);
+    cableOverview = !!v.span;
+    const atTime = Number.isFinite(T0) ? T0 : waterTime.value;
+    rideFocus = v.ride && cableService ? cableService.focus(atTime) : null;
+    autoRide = !!rideFocus;
+    if (rideFocus) {
+      rideAngle=cableService.approachAngle(atTime);
+      a.copy(rideFocus); e.copy(a).add(v3(v.offset).applyAxisAngle(camera.up,rideAngle));
+    }
+    flight = null;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (instant || reduce) { camera.position.copy(e); controls.target.copy(a); updateOrbit(); return; }
     flight = { e0: camera.position.clone(), a0: controls.target.clone(), e1: e, a1: a, t: 0 };
@@ -576,7 +632,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   window.addEventListener("resize", resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
   var Q = {}; (location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) { var p = kv.split("="); if (p[0]) Q[p[0]] = decodeURIComponent(p[1] || ""); });
-  var T0 = Q.t != null ? parseFloat(Q.t) : null;          // freeze moving parts at a given time (for still renders)
+  var T0 = Number.isFinite(parseFloat(Q.t)) ? parseFloat(Q.t) : null;          // freeze moving parts at a given time (for still renders)
   if (Q.time) timeOfDay = Q.time === "night" ? "night" : "day";
   if (Q.shot) { document.querySelectorAll(".overlay, #card, #tags").forEach(function (e) { e.style.display = "none"; }); }
   var clock = new THREE.Clock(), q = new THREE.Quaternion(), tmp = new THREE.Vector3();
@@ -585,12 +641,22 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (!pendingFrame) { pendingFrame = true; requestAnimationFrame(frame); }
   }
   controls.addEventListener("change", scheduleFrame);
+  controls.addEventListener("start", function () { autoRide=false; });
   function frame() {
     pendingFrame = false;
     if (!loaded) return;
     if (!fixedShot) scheduleFrame();
     var dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
     waterTime.value = T0 == null ? t : T0;
+    if (cableService) glazing.userData.openSpan.value=cableService.update(waterTime.value);
+    if (rideFocus) {
+      const now=cableService.focus(waterTime.value), delta=now.clone().sub(rideFocus);
+      const eye=flight ? flight.e1 : camera.position, target=flight ? flight.a1 : controls.target;
+      eye.add(delta); target.add(delta);
+      const angle=cableService.approachAngle(waterTime.value);
+      if (autoRide && angle!==rideAngle) eye.sub(target).applyAxisAngle(camera.up,angle-rideAngle).add(target);
+      rideAngle=angle; rideFocus.copy(now);
+    }
     if (flight) {
       flight.t = Math.min(1, flight.t + dt / 1.6);
       var k = flight.t < 0.5 ? 4 * flight.t * flight.t * flight.t : 1 - Math.pow(-2 * flight.t + 2, 3) / 2;
@@ -620,7 +686,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         L.p.z = L.b.shipPivot.position.z;
       }
       tmp.copy(L.p).project(camera);
-      var show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && camera.position.distanceTo(L.p) < L.range;
+      var show = tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);
         if (lx - lw / 2 < 8 || lx + lw / 2 > w - 8 || ly < 30) show = false;

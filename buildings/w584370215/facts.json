@@ -1,5 +1,6 @@
 {
  "sources": [
+  "https://www.cqsuodao.com/",
   "https://zh.wikipedia.org/wiki/长江索道",
   "https://en.wikipedia.org/wiki/Yangtze_River_Cableway",
   "spec.json (OpenStreetMap 建筑轮廓 + 地形瓦片)",
@@ -13,14 +14,25 @@
   "规格默认的19层、60.3米明显偏高；南站是坡地上的塔式站房，站台在高处，乘客乘电梯或走楼梯上下（模型自身知识，可信度低）",
   "模型取9层、34.5米，站台设在7层楼面（23.25米）：这样两站站台高差为46.9米，与资料的47米一致。层数和高度为估计，未能查证",
   "索道大厅朝西北（临江）开敞，宽约19米、高约10米，内有两条轿厢停靠槽；尺寸按索道模型推定，非实测",
-  "外观按外露混凝土框架加玻璃窗建模，屋顶有红色“长江索道”招牌，街面入口设在东南侧3层楼面（8.25米）；均为模型自身知识或推定，可信度低，模型不含文字"
+  "站台朝江侧开敞。模型按两条停靠槽布置临边栏杆、防滑提示带、候车座椅和顶灯，站台设施与招牌排版按场景推演。"
  ],
  "confidence": "low",
  "declared": {
   "height_m": 38.6,
   "storeys": 9,
-  "has_parts": ["mass_main", "hall_lining", "hall_frame", "columns_front", "sign_river", "street_canopy", "door_street"],
-  "has_joints": ["door_street_left_swing", "door_street_right_swing"]
+  "has_parts": [
+   "mass_main",
+   "hall_lining",
+   "hall_frame",
+   "columns_front",
+   "sign_river",
+   "street_canopy",
+   "door_street"
+  ],
+  "has_joints": [
+   "door_street_left_swing",
+   "door_street_right_swing"
+  ]
  },
  "notes": "height_m 为模型最高点：屋面34.5米，加女儿墙和屋顶招牌。钢索、支架、轿厢属于 buildings/yangtze_cableway，本模型只留出开敞的索道大厅。"
 }

@@ -5,6 +5,7 @@ buildings/yangtze_cableway) arrive in an open hall on the L4 floor of the river-
 entrance is on the uphill side, two floors up from the lowest ground.
 """
 from cityagent.sdk import *
+from cityagent.skills.rope_platform import platform
 import math
 import numpy as np
 
@@ -213,6 +214,7 @@ def build_building(spec):
     b.add("sign_posts", merge(posts, posts2), STEEL, "structure")
     bay = back.length / max(int(back.length // 5.8), 1)        # same bay as the pilasters: sit between two of them
     add_entrance(b, "street", back, 2.5 * bay, z.storeys[STREET_STOREY - 1].z0, width=bay - 0.9)
+    platform(b, CABLE_ENTRY, CABLE_DIR, dist, z_plat, HALL_HEIGHT, 8.0, "新华路站", front, u_c, 16.0)
     return b
 
 

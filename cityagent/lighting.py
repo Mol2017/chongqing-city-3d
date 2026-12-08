@@ -22,6 +22,10 @@ CRYSTAL_GLASS = 174
 SHOP_WINDOW = 178
 CEREMONIAL_WINDOW = 186
 CROWN = 194
+SIGN_ENAMEL = 188
+CABIN_METAL = 196
+CABIN_PAINT = 198
+CABIN_INTERIOR = 200
 FIXTURE = 204
 GUEST_GLASS = 231
 SECONDARY_OFFICE = 235
@@ -102,6 +106,16 @@ DEFAULT = {"sign": FIXTURE, "glass": CURTAIN_WALL, "window": WINDOW}
 
 def surface_code(building, part):
     bid = building.id
+    if bid in ('w584370214','w584370215') and part.name.startswith('sign_'):
+        return SIGN_ENAMEL / 255 if part.semantic == 'sign' else 0.0
+    if bid == 'yangtze_cableway' and part.name.startswith(('cabin_a', 'cabin_b')):
+        if part.semantic == 'sign':
+            return FIXTURE / 255
+        interior = ('_coats_', '_trousers', '_skin', '_hair', '_interior', '_rails', '_straps')
+        if any(k in part.name for k in interior):
+            return CABIN_INTERIOR / 255
+        metal = ('_roof','_hub','_bogie','_ladder','_hanger','_underside','_maintenance','_seals','_sashes')
+        return (CABIN_METAL if any(k in part.name for k in metal) else CABIN_PAINT) / 255
     for prefixes, code in LANDMARKS.get(bid, BRIDGES.get(bid, ())):
         if part.name.startswith(prefixes):
             if code in (GREY_BRICK, OCHRE_BRICK) and part.semantic != "wall":
