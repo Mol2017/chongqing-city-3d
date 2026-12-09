@@ -1,0 +1,15 @@
+{
+ "sources": [
+  "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982335.html",
+  "https://www.openstreetmap.org/way/481835399",
+  "https://www.openstreetmap.org/way/584178334",
+  "https://www.openstreetmap.org/node/6874556537"
+ ],
+ "facts": [
+  "轨道交通2号线在李子坝正街39号与商住楼合建，列车穿过楼内的高架车站。",
+  "站楼轮廓、两股轨道、两侧站台和临江观景平台位置取自开放街图。",
+  "浅绿色住宅、橙红色裙楼、洞口和露台参考重庆市政府刊载的实景照片。楼高、轨面标高、窗格和照明按场景估算。"
+ ],
+ "confidence": "medium",
+ "declared": {}
+}

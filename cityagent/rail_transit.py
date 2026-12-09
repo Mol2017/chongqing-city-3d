@@ -24,6 +24,13 @@ STOPS = (
     ("大溪沟", "Daxigou", -2342.0, 871.0),
     ("曾家岩", "Zengjiayan", -3154.0, 911.0),
 )
+WEST_TRACKS = ((825814197, 775318791, 775318790), (825814199, 584178334, 584178337))
+WEST_STOPS = (
+    ("牛角沱", "Niujiaotuo", -3889.64, 275.24),
+    ("李子坝", "Liziba", -4367.45, -589.62),
+    ("佛图关", "Fotuguan", -4961.77, -985.17),
+)
+LIZIBA_RAIL_Z = 232.0
 
 CONCRETE = (0.64, 0.62, 0.57)
 WEB = (0.48, 0.47, 0.44)
@@ -86,9 +93,16 @@ class Track:
 
 
 class LineTwo:
-    def __init__(self, ways, west):
+    def __init__(self, ways, west, extension=None):
         self.west = float(west)
-        self.reference = LineString(ways[815816609]["pts"])
+        ids_by_track = MONORAIL
+        self.stations = STOPS
+        if extension:
+            ways = {**ways, **{int(i): {"pts": pts} for i, pts in extension.items()}}
+            ids_by_track = [core + extra for core, extra in zip(MONORAIL, WEST_TRACKS)]
+            self.stations += WEST_STOPS
+        reference = [ways[i]["pts"] for i in ids_by_track[0][3:]]
+        self.reference = LineString(np.vstack([reference[0], *[p[1:] for p in reference[1:]]]))
         # Station platforms have level landings. The crossing at 440 m is
         # below Huanghuayuan Bridge; a ridge rises between Daxigou and Zengjiayan.
         knots = [
@@ -133,10 +147,15 @@ class LineTwo:
             208.5,
             207,
         ]
+        if extension:
+            # Level landings at the mapped stops. The west-bank profile climbs the Eling hillside.
+            knots[-1:] = [2460, 2620, 2810, 3048, 3189, 3420, 3710, 4040, 4185, 4450, 4773, 4915, 5300, 6100]
+            heights[-1:] = [218, 223, 219.4, 208.8, 208.8, 215, 228.5, LIZIBA_RAIL_Z,
+                            LIZIBA_RAIL_Z, 246, 263.5, 263.5, 279, 286]
         self.axis = np.arange(knots[0], knots[-1] + 1.0)
         self.z = gaussian_filter1d(np.interp(self.axis, knots, heights), 7.0, mode="nearest")
         self.tracks = []
-        for k, ids in enumerate(MONORAIL):
+        for k, ids in enumerate(ids_by_track):
             ways_xy = [np.asarray(ways[i]["pts"])[:: 1 if not k else -1] for i in ids]
             east = LineString(ways_xy[0])
             # Stage the next train completely inside the eastern tunnel.
@@ -157,22 +176,12 @@ class LineTwo:
             lengths = [len(p) - 1 for p in sections]
             ends = np.cumsum(lengths[:3])
             t.visible = [(d[ends[0]], d[ends[1]]), (d[ends[2]], cut)]
-            t.stops = [(name, t.project([x, y])) for name, en, x, y in STOPS]
+            t.stops = [(name, t.project([x, y])) for name, en, x, y in self.stations]
             self.tracks.append(t)
         main = self.tracks[0]
-        self.mid = Track(
-            (
-                main.p
-                + self.tracks[1].point(
-                    np.interp(
-                        main.s,
-                        np.r_[0, np.array(main.visible).ravel(), main.s[-1]],
-                        np.r_[0, np.array(self.tracks[1].visible).ravel(), self.tracks[1].s[-1]],
-                    )
-                )
-            )
-            / 2
-        )
+        other = self.tracks[1]
+        opposite_s = shapely.line_locate_point(other.line, shapely.points(main.p[:, :2]))
+        self.mid = Track((main.p + other.point(opposite_s)) / 2)
 
     def limit_roads(self, p):
         if p.way["id"] == 39933918:
@@ -383,7 +392,7 @@ class PierSites:
             if p.motor
             and not p.way["tunnel"]
             and np.min(p.xy[:, 0]) < -1080
-            and np.max(p.xy[:, 1]) > 210
+            and (np.max(p.xy[:, 1]) > 210 or np.min(p.xy[:, 0]) < -3200)
         ]
         self.index = STRtree([LineString(p.xy) for p in self.roads])
 
@@ -436,6 +445,9 @@ def monorail_beams(b, layout, ground, sites):
             offsets = sites.offsets(t, s, 0, -2.12)
             if not offsets:
                 continue
+            centre = Point(t.point(s)[0, :2])
+            bearings = [-layout.tracks[0].line.distance(centre), layout.tracks[1].line.distance(centre)]
+            cap = max(abs(bearings[0]), bearings[1]) + .8
             for off in offsets:
                 pillar(b, t, s, off, ground, -2.12, 9.0)
             if any(abs(off) > 0.2 for off in offsets):
@@ -454,16 +466,16 @@ def monorail_beams(b, layout, ground, sites):
                 t,
                 [s - 0.85, s + 0.85],
                 [
-                    (-2.80, -1.55),
-                    (2.80, -1.55),
-                    (2.80, -1.9),
+                    (-cap, -1.55),
+                    (cap, -1.55),
+                    (cap, -1.9),
                     (0.9, -2.66),
                     (-0.9, -2.66),
-                    (-2.8, -1.9),
+                    (-cap, -1.9),
                 ],
                 CONCRETE,
             )
-            for off in (-2.0, 2.0):
+            for off in bearings:
                 slab(b, t, [s - 0.45, s + 0.45], off - 0.42, off + 0.42, -1.58, 0.13, SHADOW)
     # Keep the train visible into the open ends of the short covered way. The
     # lining, roof and the adjacent building shell enclose the rest of the bore.
@@ -486,7 +498,7 @@ def monorail_beams(b, layout, ground, sites):
 
 
 def station(b, layout, ground, idx, signs, sites):
-    name, en, _, _ = STOPS[idx]
+    name, en, _, _ = layout.stations[idx]
     for k, t in enumerate(layout.tracks):
         s = t.stops[idx][1]
         side = -1 if k == 0 else 1  # side platforms open on each train's right
@@ -759,7 +771,18 @@ def build(layout, six, ground, profiles, pack):
     beams = Batch()
     monorail_beams(beams, layout, ground, sites)
     finish(beams)
-    for i in range(len(STOPS)):
+    for i, (name, en, x, y) in enumerate(layout.stations):
+        if name == "李子坝":
+            # Its platforms and portals are part of the residential building mesh.
+            for k, track in enumerate(layout.tracks):
+                for shift in (-42., 42.):
+                    s = track.stops[i][1] + shift
+                    u = 3.65 if k else -3.65
+                    at = track.point(s, u, 3.72)[0]
+                    tangent = track.point(s+1., u, 3.72)[0] - at
+                    signs.append({"name":name, "en":en, "at":at.round(3).tolist(),
+                                  "dir":tangent[:2].round(4).tolist(), "direction":"较场口" if k else "鱼洞"})
+            continue
         platform = Batch()
         station(platform, layout, ground, i, signs, sites)
         finish(platform)

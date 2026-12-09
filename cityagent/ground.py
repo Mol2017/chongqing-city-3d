@@ -59,7 +59,7 @@ def num(v):
 
 # ----------------------------------------------------------------------------- terrain
 
-def load_terrain():
+def load_terrain(bounds=TERRAIN_BOUNDS):
     z = 13
     tiles = sorted(DATA.glob("terrain/13_*.png"))
     xs = sorted({int(t.stem.split("_")[1]) for t in tiles})
@@ -77,8 +77,8 @@ def load_terrain():
         fy = (1 - np.arcsinh(np.tan(np.radians(lat))) / math.pi) / 2 * n
         return (fx - xs[0]) * 256, (fy - ys[0]) * 256
 
-    gx = np.arange(TERRAIN_BOUNDS[0], TERRAIN_BOUNDS[2] + 1, CELL)
-    gy = np.arange(TERRAIN_BOUNDS[1], TERRAIN_BOUNDS[3] + 1, CELL)
+    gx = np.arange(bounds[0], bounds[2] + 1, CELL)
+    gy = np.arange(bounds[1], bounds[3] + 1, CELL)
     X, Y = np.meshgrid(gx, gy)
     col, row = px(Y / KY + LAT0, X / KX + LON0)
     Z = map_coordinates(mosaic, [row, col], order=1, mode="nearest")
@@ -105,8 +105,8 @@ class Terrain:
         return self.at(p[:, 0], p[:, 1])
 
 
-def build_terrain(water_poly):
-    gx, gy, Z = load_terrain()
+def build_terrain(water_poly, bounds=TERRAIN_BOUNDS):
+    gx, gy, Z = load_terrain(bounds)
     raw = Z.copy()
     X, Y = np.meshgrid(gx, gy)
     from shapely import contains_xy

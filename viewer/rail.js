@@ -80,6 +80,8 @@ const railSpecs = {
   },
 };
 
+const lizibaRiverView = {eye:[-4360.49,-441.99,230], at:[-4352.11,-571.16,240]};
+
 function railPoint(rows, s, out) {
   let lo = 0,
     hi = rows.length - 1;
@@ -518,18 +520,19 @@ function railStationMaterial(data, night, shadowNormal) {
     axes.push(new THREE.Vector2(a.x - b.x, a.z - b.z).normalize());
   });
   const compile = base.onBeforeCompile;
-  base.customProgramCacheKey = () => "station-platforms";
+  const stationCount = origins.length;
+  base.customProgramCacheKey = () => "station-platforms-" + stationCount;
   base.onBeforeCompile = (shader) => {
     compile(shader);
     shader.uniforms.railOrigins = { value: origins };
     shader.uniforms.railAxes = { value: axes };
     shader.fragmentShader =
-      "uniform vec3 railOrigins[3]; uniform vec2 railAxes[3];\n" +
+      `uniform vec3 railOrigins[${stationCount}]; uniform vec2 railAxes[${stationCount}];\n` +
       shader.fragmentShader.replace(
         "#include <emissivemap_fragment>",
         `
       #include <emissivemap_fragment>
-      for(int i=0;i<3;i++){
+      for(int i=0;i<${stationCount};i++){
         vec3 delta=vModel-railOrigins[i];vec2 dir=railAxes[i];
         vec2 p=vec2(dot(delta.xz,dir),dot(delta.xz,vec2(-dir.y,dir.x)));
         if(abs(p.x)>58.||abs(p.y)>11.)continue;
@@ -721,9 +724,13 @@ function cityRailTransit(scene, data, night, maps) {
     return departure + Math.ceil((earliest - departure) / headway) * headway;
   }
   const departureW = west.timetable.arrivals["黄花园"] + dwell - west.zero;
-  const arrivalW = west.timetable.arrivals["曾家岩"] - west.zero;
-  const departureE = following(east.timetable.arrivals["曾家岩"] + dwell - east.zero, arrivalW + 6);
-  const arrivalE = departureE + east.timetable.arrivals["黄花园"] - east.timetable.arrivals["曾家岩"] - dwell;
+  const lizibaIndex = west.track.stops.findIndex(stop => stop.name === "李子坝");
+  const world = ([east,north,height]) => new THREE.Vector3(east,height,-north);
+  const lizibaOffset = world(lizibaRiverView.eye).sub(world(lizibaRiverView.at));
+  const endIndex = west.track.stops.length - 1, endStop = west.track.stops[endIndex].name;
+  const arrivalW = west.timetable.arrivals[endStop] - west.zero;
+  const departureE = following(east.timetable.arrivals[endStop] + dwell - east.zero, arrivalW + 6);
+  const arrivalE = departureE + east.timetable.arrivals["黄花园"] - east.timetable.arrivals[endStop] - dwell;
   const cycle = following(departureW, arrivalE + 6) - departureW;
   function platformFocus(index) {
     const stop = west.track.stops[index];
@@ -746,6 +753,12 @@ function cityRailTransit(scene, data, night, maps) {
         .addScaledVector(up, 7.6),
     };
     const ease = THREE.MathUtils.smoothstep(Math.min(elapsed, duration - elapsed), 0, 12);
+    if (lizibaIndex >= 0) {
+      // Watch the train enter the residential block from the river while the driver runs inside.
+      const distance = Math.abs(state.s - service.track.stops[lizibaIndex].s);
+      const exterior = 1 - THREE.MathUtils.smoothstep(distance, 54, 310);
+      view.offset.lerp(lizibaOffset, exterior);
+    }
     if (ease < 1) {
       const station = platformFocus(elapsed < duration / 2 ? origin : destination);
       view.at.lerp(station.at, 1 - ease);
@@ -755,10 +768,14 @@ function cityRailTransit(scene, data, night, maps) {
   }
   function focus(t) {
     const time = departureW + mod(t - departureW, cycle);
-    if (time < arrivalW) return leg(west, time - departureW, "黄花园", arrivalW - departureW, 0, 2);
-    if (time < departureE) return platformFocus(2);
-    if (time < arrivalE) return leg(east, time - departureE, "曾家岩", arrivalE - departureE, 2, 0);
+    if (time < arrivalW) return leg(west, time - departureW, "黄花园", arrivalW - departureW, 0, endIndex);
+    if (time < departureE) return platformFocus(endIndex);
+    if (time < arrivalE) return leg(east, time - departureE, endStop, arrivalE - departureE, endIndex, 0);
     return platformFocus(0);
   }
-  return { update, focus };
+  function photoDelay(now) {
+    const arrival = east.timetable.arrivals["李子坝"];
+    return arrival === undefined ? 0 : mod(arrival + dwell + 9.8 - east.zero - now, headway);
+  }
+  return { update, focus, photoDelay };
 }

@@ -12,13 +12,13 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
-from scipy.ndimage import distance_transform_edt, gaussian_filter
+from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filter
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya
-from . import jiefangbei, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
+from . import jiefangbei, liziba, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -102,15 +102,16 @@ class Ground:
 
 def terrain_mesh(g: Ground, footprints, ground_lights):
     X, Y = np.meshgrid(g.gx, g.gy)
+    step = float(g.gx[1] - g.gx[0])
     built = np.zeros(g.Z.shape, bool)
     for (x, y) in footprints:
-        c = int(round((x - g.gx[0]) / CELL)); r = int(round((y - g.gy[0]) / CELL))
+        c = int(round((x - g.gx[0]) / step)); r = int(round((y - g.gy[0]) / step))
         if 0 <= r < built.shape[0] and 0 <= c < built.shape[1]:
             built[r, c] = True
-    d = distance_transform_edt(~built) * CELL
+    d = distance_transform_edt(~built) * step
     urban = gaussian_filter(np.clip(1 - d / 110.0, 0, 1), 1.2)
     h = g.Z - g.level
-    slope = np.hypot(*np.gradient(g.Z, CELL))
+    slope = np.hypot(*np.gradient(g.Z, step))
     rng = np.random.default_rng(7)
     noise = gaussian_filter(rng.normal(size=g.Z.shape), 1.5)
     green = np.array([0.33, 0.40, 0.29]) + 0.04 * noise[..., None]
@@ -139,11 +140,11 @@ def terrain_mesh(g: Ground, footprints, ground_lights):
     light = np.zeros_like(g.Z)
     if len(ground_lights):
         xy = np.asarray(ground_lights)
-        c = np.clip(np.rint((xy[:, 0]-g.gx[0])/CELL).astype(int),0,len(g.gx)-1)
-        r = np.clip(np.rint((xy[:, 1]-g.gy[0])/CELL).astype(int),0,len(g.gy)-1)
+        c = np.clip(np.rint((xy[:, 0]-g.gx[0])/step).astype(int),0,len(g.gx)-1)
+        r = np.clip(np.rint((xy[:, 1]-g.gy[0])/step).astype(int),0,len(g.gy)-1)
         sources = np.zeros_like(built)
         sources[r,c] = True
-        lamp_distance = distance_transform_edt(~sources)*CELL
+        lamp_distance = distance_transform_edt(~sources)*step
         light = .078*np.exp(-(lamp_distance/23.)**2) * np.clip((h-1)/6,0,1)
     return V, F, np.clip(col.reshape(-1, 3), 0, 1), light.ravel()
 
@@ -156,12 +157,11 @@ def water_mesh(g: Ground):
     0 on the Jiangbei bank, q on the peninsula bank and 1 on the Nan'an bank (q = the Jialing's share of
     the flow). Water with psi < q came down the Jialing. Downstream of the tip the edge is blurred."""
     from scipy import sparse
-    from scipy.ndimage import binary_dilation, distance_transform_edt, label
+    from scipy.ndimage import label
     from scipy.sparse.csgraph import dijkstra
     from scipy.sparse.linalg import spsolve
     Q_JIALING = 0.36
     wet = g.Z < g.level
-    X, Y = np.meshgrid(g.gx, g.gy)
     nr, nc = wet.shape
 
     def cell(x, y):
@@ -205,6 +205,12 @@ def water_mesh(g: Ground):
     t = t[near_idx[0], near_idx[1]]                       # extend under the banks
     jialing, yangtze = np.array([0.16, 0.37, 0.38]), np.array([0.53, 0.44, 0.31])
     col = jialing * (1 - t[..., None]) + yangtze * t[..., None]
+    return water_surface(g, wet, col)
+
+
+def water_surface(g, wet, col):
+    X, Y = np.meshgrid(g.gx, g.gy)
+    nr, nc = wet.shape
     near = binary_dilation(wet, iterations=2)
     i = np.arange(nr * nc).reshape(nr, nc)
     use = near[:-1, :-1] | near[:-1, 1:] | near[1:, 1:] | near[1:, :-1]
@@ -354,7 +360,9 @@ def main():
     district = json.loads((DATA / "district.json").read_text())
     shopping_square = jiefangbei.Layout(g, district["ways"])
     railways = {w["id"]: w for w in district["ways"] if w["kind"] == "rail"}
-    monorail = rail_transit.LineTwo(railways,g.gx[0])
+    west = liziba.WestDistrict(g)
+    monorail = rail_transit.LineTwo(railways,west.gx[0],west.data["tracks"])
+    west.clear_track(monorail)
     arche = {}
     for name in ("archetypes.json", "archetypes_banks.json"):
         if (DATA / name).exists():
@@ -373,7 +381,7 @@ def main():
     mapped = (json.loads((f / "spec.json").read_text()) for f in folders)
     stats["bank_infill"] = {}
     stats["quarters"] = {}
-    for spec in chain(mapped, bank_infill.specs()):
+    for spec in chain(mapped, bank_infill.specs(), west.buildings()):
         f = ROOT / "buildings" / spec["id"]
         if spec["id"] in skip:
             continue
@@ -520,7 +528,9 @@ def main():
             building["lamps"] = theatre_lights[building["id"]]
     grounds = pack_mesh(store, *weld(grounds_parts))
     V, F, C = water_mesh(g)
-    water = pack_mesh(store, V, F, C)
+    wv, wf, wc = water_surface(west, west.Z < west.level,
+                               np.broadcast_to([.16,.37,.38], (*west.Z.shape,3)))
+    water = pack_mesh(store, np.vstack([V,wv]), np.vstack([F,wf+len(V)]), np.vstack([C,wc]))
     from shapely.ops import unary_union
     banks = shoreline.Banks(g, district, obstacles)
     islets, mark = river_islands.load(g, district)
@@ -575,14 +585,18 @@ def main():
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
     shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
     shallows["beacon"] = beacon
-    rail = rail_transit.build(monorail,rail_transit.line_six(railways),g,network.profiles,lambda parts: pack_mesh(store,*weld(parts)))
+    west_roads, west_profiles = west.streets(monorail)
+    rail = rail_transit.build(monorail,rail_transit.line_six(railways),west,[*network.profiles,*west_profiles],lambda parts: pack_mesh(store,*weld(parts)))
+    west_terrain = pack_mesh(store, *west.tint_slopes(terrain_mesh(west,cents,[])))
+    west_streets = pack_mesh(store, *weld(west_roads.parts()+west.surroundings(monorail).parts()))
     for entry, origin, parts in daylight_meshes:
         vertices, faces, colours, codes = weld(parts)
         entry["daylightMesh"] = pack_mesh(store, vertices + origin, faces, colours, codes)
     shopping_grounds = pack_mesh(store, *weld(shopping_parts))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
-             "railTransit": rail, "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
+             "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,
+             "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "jiefangbeiGrounds": shopping_grounds, "jiefangbeiSigns": shopping_signs, "shoreline": margins, "riverLight": spill,
              "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,

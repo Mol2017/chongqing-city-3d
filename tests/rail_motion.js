@@ -42,6 +42,19 @@ for (const line of data.lines) {
 }
 const scene = new THREE.Scene(),
   service = ctx.cityRailTransit(scene, data, { value: 0 }, []);
+// The scenic view opens on the front carriage emerging from the northeast portal.
+const inbound = data.lines.find(line => line.id === "2").tracks[1];
+const inboundSchedule = ctx.railTimetable(inbound, -1, specs["2"]);
+const stop = inbound.stops.find(stop => stop.name === "李子坝").s;
+for (const now of [0, 43, 280, 682.5]) {
+  const delay = service.photoDelay(now);
+  assert(delay >= 0 && delay < specs["2"].headway);
+  const age = (now + delay + inboundSchedule.arrivals["黄花园"] + 3) % specs["2"].headway;
+  const trains = Array.from({length:Math.ceil(inboundSchedule.duration / specs["2"].headway)},
+    (_,i) => inboundSchedule.sample(age + i * specs["2"].headway)).filter(Boolean);
+  assert(trains.some(t => t.speed > 0 && t.doors === 0 &&
+    t.s - 3 * specs["2"].pitch < stop - 60 && t.s + 3 * specs["2"].pitch > stop - 60));
+}
 const cars = scene.children.filter((m) => m.isInstancedMesh);
 let previous,
   open = 0;

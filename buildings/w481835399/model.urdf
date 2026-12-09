@@ -1,0 +1,141 @@
+<robot name="w481835399">
+  <link name="commercial_podium">
+    <visual>
+      <geometry><mesh filename="meshes/commercial_podium.obj"/></geometry>
+      <material name="commercial_podium_mat"><color rgba="0.902 0.871 0.824 1"/></material>
+    </visual>
+  </link>
+  <link name="through_station_ceiling">
+    <visual>
+      <geometry><mesh filename="meshes/through_station_ceiling.obj"/></geometry>
+      <material name="through_station_ceiling_mat"><color rgba="0.859 0.843 0.780 1"/></material>
+    </visual>
+  </link>
+  <link name="side_platform_0">
+    <visual>
+      <geometry><mesh filename="meshes/side_platform_0.obj"/></geometry>
+      <material name="side_platform_0_mat"><color rgba="0.761 0.757 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_edge_0">
+    <visual>
+      <geometry><mesh filename="meshes/platform_edge_0.obj"/></geometry>
+      <material name="platform_edge_0_mat"><color rgba="0.835 0.678 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="side_platform_1">
+    <visual>
+      <geometry><mesh filename="meshes/side_platform_1.obj"/></geometry>
+      <material name="side_platform_1_mat"><color rgba="0.761 0.757 0.706 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_edge_1">
+    <visual>
+      <geometry><mesh filename="meshes/platform_edge_1.obj"/></geometry>
+      <material name="platform_edge_1_mat"><color rgba="0.835 0.678 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="mineral_render">
+    <visual>
+      <geometry><mesh filename="meshes/mineral_render.obj"/></geometry>
+      <material name="mineral_render_mat"><color rgba="0.898 0.871 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="railings_and_grilles">
+    <visual>
+      <geometry><mesh filename="meshes/railings_and_grilles.obj"/></geometry>
+      <material name="railings_and_grilles_mat"><color rgba="0.529 0.576 0.576 1"/></material>
+    </visual>
+  </link>
+  <link name="portal_lining">
+    <visual>
+      <geometry><mesh filename="meshes/portal_lining.obj"/></geometry>
+      <material name="portal_lining_mat"><color rgba="0.314 0.345 0.341 1"/></material>
+    </visual>
+  </link>
+  <link name="platform_luminaires">
+    <visual>
+      <geometry><mesh filename="meshes/platform_luminaires.obj"/></geometry>
+      <material name="platform_luminaires_mat"><color rgba="0.957 0.902 0.780 1"/></material>
+    </visual>
+  </link>
+  <link name="recessed_window_bays">
+    <visual>
+      <geometry><mesh filename="meshes/recessed_window_bays.obj"/></geometry>
+      <material name="recessed_window_bays_mat"><color rgba="0.302 0.384 0.404 1"/></material>
+    </visual>
+  </link>
+  <link name="white_window_surrounds">
+    <visual>
+      <geometry><mesh filename="meshes/white_window_surrounds.obj"/></geometry>
+      <material name="white_window_surrounds_mat"><color rgba="0.867 0.851 0.788 1"/></material>
+    </visual>
+  </link>
+  <link name="burnt_orange_piers">
+    <visual>
+      <geometry><mesh filename="meshes/burnt_orange_piers.obj"/></geometry>
+      <material name="burnt_orange_piers_mat"><color rgba="0.843 0.427 0.220 1"/></material>
+    </visual>
+  </link>
+  <link name="ochre_piers">
+    <visual>
+      <geometry><mesh filename="meshes/ochre_piers.obj"/></geometry>
+      <material name="ochre_piers_mat"><color rgba="0.886 0.655 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="vermilion_piers">
+    <visual>
+      <geometry><mesh filename="meshes/vermilion_piers.obj"/></geometry>
+      <material name="vermilion_piers_mat"><color rgba="0.776 0.341 0.224 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_planting">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_planting.obj"/></geometry>
+      <material name="terrace_planting_mat"><color rgba="0.396 0.506 0.361 1"/></material>
+    </visual>
+  </link>
+  <link name="residential_mint_render">
+    <visual>
+      <geometry><mesh filename="meshes/residential_mint_render.obj"/></geometry>
+      <material name="residential_mint_render_mat"><color rgba="0.761 0.843 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="stair_towers">
+    <visual>
+      <geometry><mesh filename="meshes/stair_towers.obj"/></geometry>
+      <material name="stair_towers_mat"><color rgba="0.694 0.788 0.749 1"/></material>
+    </visual>
+  </link>
+  <link name="apartment_windows">
+    <visual>
+      <geometry><mesh filename="meshes/apartment_windows.obj"/></geometry>
+      <material name="apartment_windows_mat"><color rgba="0.514 0.608 0.624 1"/></material>
+    </visual>
+  </link>
+  <link name="shaded_windows">
+    <visual>
+      <geometry><mesh filename="meshes/shaded_windows.obj"/></geometry>
+      <material name="shaded_windows_mat"><color rgba="0.325 0.427 0.455 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_through_station_ceiling" type="fixed"><parent link="commercial_podium"/><child link="through_station_ceiling"/></joint>
+  <joint name="fix_side_platform_0" type="fixed"><parent link="commercial_podium"/><child link="side_platform_0"/></joint>
+  <joint name="fix_platform_edge_0" type="fixed"><parent link="commercial_podium"/><child link="platform_edge_0"/></joint>
+  <joint name="fix_side_platform_1" type="fixed"><parent link="commercial_podium"/><child link="side_platform_1"/></joint>
+  <joint name="fix_platform_edge_1" type="fixed"><parent link="commercial_podium"/><child link="platform_edge_1"/></joint>
+  <joint name="fix_mineral_render" type="fixed"><parent link="commercial_podium"/><child link="mineral_render"/></joint>
+  <joint name="fix_railings_and_grilles" type="fixed"><parent link="commercial_podium"/><child link="railings_and_grilles"/></joint>
+  <joint name="fix_portal_lining" type="fixed"><parent link="commercial_podium"/><child link="portal_lining"/></joint>
+  <joint name="fix_platform_luminaires" type="fixed"><parent link="commercial_podium"/><child link="platform_luminaires"/></joint>
+  <joint name="fix_recessed_window_bays" type="fixed"><parent link="commercial_podium"/><child link="recessed_window_bays"/></joint>
+  <joint name="fix_white_window_surrounds" type="fixed"><parent link="commercial_podium"/><child link="white_window_surrounds"/></joint>
+  <joint name="fix_burnt_orange_piers" type="fixed"><parent link="commercial_podium"/><child link="burnt_orange_piers"/></joint>
+  <joint name="fix_ochre_piers" type="fixed"><parent link="commercial_podium"/><child link="ochre_piers"/></joint>
+  <joint name="fix_vermilion_piers" type="fixed"><parent link="commercial_podium"/><child link="vermilion_piers"/></joint>
+  <joint name="fix_terrace_planting" type="fixed"><parent link="commercial_podium"/><child link="terrace_planting"/></joint>
+  <joint name="fix_residential_mint_render" type="fixed"><parent link="commercial_podium"/><child link="residential_mint_render"/></joint>
+  <joint name="fix_stair_towers" type="fixed"><parent link="commercial_podium"/><child link="stair_towers"/></joint>
+  <joint name="fix_apartment_windows" type="fixed"><parent link="commercial_podium"/><child link="apartment_windows"/></joint>
+  <joint name="fix_shaded_windows" type="fixed"><parent link="commercial_podium"/><child link="shaded_windows"/></joint>
+</robot>

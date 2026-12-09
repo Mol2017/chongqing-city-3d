@@ -1,0 +1,28 @@
+{
+ "id": "w481835399",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 35060,
+  "parts": 20,
+  "joints": 0,
+  "height_m": 72.29,
+  "spec_height_m": 70.5,
+  "storeys": 19,
+  "footprint_iou": 0.954,
+  "bounds": [
+   [
+    -45.5,
+    -54.37,
+    0.0
+   ],
+   [
+    47.76,
+    52.52,
+    72.29
+   ]
+  ]
+ }
+}

@@ -185,6 +185,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="hallOver">礼堂与博物馆全景</option>
       </optgroup>
       <optgroup label="轨道交通">
+        <option value="railLiziba">李子坝 · 临江看列车穿楼</option>
+        <option value="railLizibaDeck">李子坝 · 街边观景平台</option>
         <option value="railRide">2号线 · 跟随滨江单轨</option>
         <option value="railHuang">2号线 · 黄花园站</option>
         <option value="railDaxi">2号线 · 大溪沟站台</option>
@@ -252,6 +254,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="chaotianmenQuay">朝天门码头</button>
     <button type="button" class="view" data-view="chaotianmen">朝天门大桥</button>
     <button type="button" class="view" data-view="railRide">滨江轻轨</button>
+    <button type="button" class="view" data-view="railLiziba">李子坝穿楼</button>
     <button type="button" class="view" data-view="cableway">长江索道</button>
     <button type="button" class="view" data-view="hall">人民大礼堂</button>
     <button type="button" class="view" data-view="islandSanhu">江中小岛</button>
@@ -331,7 +334,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   scene.add(sun, sun.target);
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
-  var railClose=false, railFocus=null, autoRail=false;
+  var railClose=false, railFocus=null, autoRail=false, railTimeOffset=0;
   var shadowSite = "", cableClose = false, islandBounds = [];
   function updateLocalShadows(radius) {
     var target = controls.target;
@@ -515,7 +518,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
     const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
     matJiefangbei = citySurfaceMaterial(night, shadowNormal, "jiefangbei", litDisplays);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank]].forEach(function (layer) {
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.lizibaTerrain,matBank],[sc.lizibaStreets,matGround]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
@@ -672,6 +675,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     rafflesSails: {eye:[1008,1257,301], at:[425,737,354], landmark:"raffles_city"},
     rafflesCrystal: {eye:[653,518,484], at:[422,786,443], landmark:"raffles_city"},
     railRide: {rail:true, follow:true, eye:[-1832,640,207], at:[-1802,603,200]},
+    railLiziba: {...lizibaRiverView, rail:true, trainPhoto:true, fitAspect:1.38, landmark:"w481835399",
+                portrait:{eye:[-4318.36,-444.49,224], at:[-4326,-540,238], fitAspect:.91}},
+    railLizibaDeck: {rail:true, trainPhoto:true, eye:[-4308.24,-450.3,207.4], at:[-4347.13,-563.6,239],
+                     fitAspect:1.12, landmark:"w481835399"},
     railHuang: {rail:true, eye:[-1640,572,211], at:[-1723,566,197.2]},
     railDaxi: {rail:true, eye:[-2397,890,202.4], at:[-2350,875,201.55]},
     railBoard: {rail:true, eye:[-2346,877,201.75], at:[-2366,876,201.55]},
@@ -761,7 +768,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     camera.updateProjectionMatrix();
   }
   function railFocusAt(time) {
-    const pose=railService.focus(time);
+    const pose=railService.focus(time+railTimeOffset);
     pose.offset.multiplyScalar(THREE.MathUtils.clamp(1/camera.aspect,1,1.85));
     return pose;
   }
@@ -769,6 +776,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var v = VIEWS[name]; if (!v) return;
     $("bank-view").value = Array.from($("bank-view").options).some(o => o.value === name) ? name : "";
     var pose = viewPose(v);
+    const startTrainPhoto = v.trainPhoto && !VIEWS[framedView]?.trainPhoto;
     framedView = v.fitAspect ? name : null;
     frameCityInfo(!!framedView);
     fitView(pose);
@@ -776,6 +784,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     cableClose = !!(v.ride || v.station);
     cableOverview = !!v.span;
     const atTime = Number.isFinite(T0) ? T0 : waterTime.value;
+    if (startTrainPhoto && railService && T0 === null) {
+      const now=atTime+railTimeOffset;
+      railTimeOffset+=railService.photoDelay(now);
+    }
     railClose=!!v.rail;
     const focus=v.follow && railService ? railFocusAt(atTime) : null;
     railFocus=focus ? focus.at : null; autoRail=!!focus;
@@ -887,7 +899,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
     waterTime.value = T0 == null ? t : T0;
     if (cableService) glazing.userData.openSpan.value=cableService.update(waterTime.value);
-    if (railService) railService.update(waterTime.value);
+    if (railService) railService.update(waterTime.value+railTimeOffset);
     if (railFocus) {
       const now=railFocusAt(waterTime.value), delta=now.at.clone().sub(railFocus);
       const eye=flight ? flight.e1 : camera.position, target=flight ? flight.a1 : controls.target;
