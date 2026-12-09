@@ -15,11 +15,19 @@ WAREHOUSE_YARD = box(1158, 791, 1239, 893)
 
 @lru_cache(maxsize=1)
 def planted_land():
+    source = quarters.extract()
+    wooded = source.get("hillside_cover", {}).get("wood", [])
     gardens = unary_union(
-        [Polygon(p["outer"]).buffer(0) for p in quarters.extract()["gardens"]]
+        [Polygon(p["outer"], p.get("inners", [])).buffer(0) for p in [*source["gardens"], *wooded]]
     )
     housing = unary_union([p for p, style, _ in quarters.areas() if style == "housing"])
     return gardens, housing
+
+
+@lru_cache(maxsize=1)
+def bare_hillside():
+    cover = quarters.extract().get("hillside_cover", {})
+    return unary_union([Polygon(p["outer"], p["inners"]) for p in cover.get("bare", [])])
 
 
 def tint(x, y, color):
@@ -27,12 +35,12 @@ def tint(x, y, color):
     gardens, housing = planted_land()
     green = shapely.contains_xy(gardens, x, y)
     courts = shapely.contains_xy(housing, x, y)
+    bare = shapely.contains_xy(bare_hillside(), x, y)
+    color = np.where(bare[..., None], color * 0.24 + np.array([0.53, 0.445, 0.345]) * 0.76, color)
     return np.where(
         green[..., None],
         color * 0.34 + np.array([0.40, 0.48, 0.35]) * 0.66,
-        np.where(
-            courts[..., None], color * 0.67 + np.array([0.48, 0.49, 0.39]) * 0.33, color
-        ),
+        np.where(courts[..., None], color * 0.67 + np.array([0.48, 0.49, 0.39]) * 0.33, color),
     )
 
 

@@ -1,7 +1,7 @@
 """Street-scale architectural details for mapped buildings in the two waterfront districts."""
 
 import numpy as np
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import split
 
 from .. import sdk
@@ -434,7 +434,68 @@ def temple_house(b, z):
     paint(b, z.name + "_courses", belts, "#b0a797", "ornament")
 
 
+def hillside_podium(b, z):
+    """Build level, stepped wings across the measured grade of a connected hillside podium."""
+    grad = np.asarray(b.spec["site"]["grade"])
+    slope = np.linalg.norm(grad)
+    uphill = grad / slope if slope > 1.e-8 else np.array([1., 0.])
+    across = np.array([-uphill[1], uphill[0]])
+    polygon = z.polygon
+    points = np.asarray(polygon.exterior.coords)
+    stations = points @ uphill
+    span = max(1.0, np.ptp(stations))
+    count = max(1, int(np.ceil(span * slope / 3.4)))
+    limit = float(np.max(abs(points @ across))) + 5.0
+    div = np.linspace(stations.min() - 0.05, stations.max() + 0.05, count + 1)
+    walls, roofs, coping, panes, sills = [], [], [], [], []
+    for a, end in zip(div[:-1], div[1:]):
+        belt = Polygon(
+            [uphill * s + across * u for s, u in ((a, -limit), (end, -limit), (end, limit), (a, limit))]
+        )
+        for wing in sdk._as_polys(polygon.intersection(belt)):
+            if wing.area < 0.15:
+                continue
+            base = (a + end) * slope / 2
+            top = base + z.height
+            bottom = min(-0.3, a * slope - 1.5)
+            walls.append(sdk.extrude(wing, top - bottom, bottom))
+            roofs.append(sdk.extrude(wing, 0.18, top - 0.02))
+            tier = sdk.Zone("terrace", wing, base, top, [])
+            for e in sorted(tier.edges(2.4, 0.24), key=lambda edge: -edge.length)[:18]:
+                mid = e.point(e.length / 2)[:2]
+                if polygon.boundary.distance(Point(mid)) > 0.40:
+                    continue
+                coping.append(sdk.wall_slab(e, 0.0, e.length, top + 0.13, top + 0.59, 0.15))
+                bays = max(1, min(12, round(e.length / 5.4)))
+                w = e.length / bays
+                floors = max(1, min(5, round(z.height / 3.45)))
+                rise = z.height / floors
+                for floor in range(floors):
+                    zz = base + floor * rise
+                    sills.append(
+                        sdk.wall_slab(e, 0.0, e.length, zz + rise - 0.34, zz + rise - 0.13, 0.19)
+                    )
+                    for k in range(bays):
+                        panes.append(
+                            sdk.wall_panel(
+                                e, (k + 0.10) * w, (k + 0.91) * w, zz + 0.72, zz + rise - 0.54, 0.075
+                            )
+                        )
+    paint(b, "terraced_masonry", walls, "#ae9d87", "wall")
+    paint(b, "flat_terraces", roofs, "#9c9988", "roof")
+    paint(b, "stone_parapets", coping, "#bfb7a5", "structure")
+    paint(b, "street_windows", panes, "#5d7374", "window")
+    paint(b, "sill_courses", sills, "#b8ad99", "ornament")
+
+
 def build_frontage(b, seed, style):
+    if style == "podium":
+        for z in b.zones.values():
+            hillside_podium(b, z)
+        return
+    if style == "house":
+        recipe_district(b, seed, "tenement")
+        return
     if style in ("housing", "office"):
         recipe_district(
             b, seed, "office_tower" if style == "office" else "residential_tower"

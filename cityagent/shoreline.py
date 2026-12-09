@@ -190,6 +190,95 @@ class Banks:
     def add(self, color, mesh, glow=0):
         self.groups[color, glow].append(mesh)
 
+    def theatre_foreshore(self, xy, inland, clear, instances, paths, buildings):
+        """Bedded sandstone and seasonal shingle exposed below Jiangbeizui's park promenade."""
+        rng = np.random.default_rng(964676427)
+        reach = ((xy[:, 0] - 145) / 112) ** 2 + ((xy[:, 1] - 1307) / 165) ** 2
+        for a, b in runs(clear & (reach < 1)):
+            if b - a < 4:
+                continue
+            bank = xy[a:b]
+            normals = inland[a:b]
+            along = np.r_[0, np.cumsum(np.linalg.norm(np.diff(bank, axis=0), axis=1))]
+            # Narrow bedding planes project into the water in overlapping, tapering noses.
+            for k, centre in enumerate(np.arange(10, along[-1], 25.0)):
+                radius = 10.5 + 2.2 * np.sin(k * 1.63)
+                middle = abs(along - centre) < radius
+                if middle.sum() < 3:
+                    continue
+                t = np.clip((along[middle] - centre) / radius, -1, 1)
+                envelope = 1 - t * t
+                for band, colour in enumerate(("#696e64", "#918575", "#a5967f")):
+                    if (k + band * 3) % 5 == 0:
+                        continue
+                    across = -1.6 + band * 2.8 + 1.8 * t + 1.25 * np.sin(t * 2.1 + k * 0.82)
+                    rear = bank[middle] + normals[middle] * across[:, None]
+                    broken = 0.75 + 0.4 * np.sin(t * 6.7 + k) + 0.20 * np.cos(t * 13.0 + band)
+                    nose = rear - normals[middle] * (envelope * broken * (2.4 + band * 0.46))[:, None]
+                    z_back = ground_height(self.g, rear) + 0.16 + envelope * 0.28
+                    z_land = ground_height(self.g, nose)
+                    z_front = np.maximum(z_land + 0.06, z_back - 0.12 - envelope * 0.16)
+                    if np.max(z_front) < self.g.level - 0.08:
+                        continue
+                    z_front = z_land + np.clip(z_front - z_land, 0.045, 0.64 + 0.3 * envelope)
+                    front = xyz(nose, z_front)
+                    self.add(colour, chaotianmen.strip(xyz(rear, z_back), front))
+                    joint = xyz(nose + normals[middle] * 0.06, z_front - 0.19)
+                    self.add("#686659", chaotianmen.strip(front, joint))
+                    self.add(
+                        "#837867",
+                        chaotianmen.strip(
+                            joint,
+                            xyz(nose + normals[middle] * 0.18, np.minimum(z_front - 0.22, z_land - 0.12)),
+                        ),
+                    )
+                    self.stats["theatre_shelves"] += 1
+            for i in range(0, len(bank), 2):
+                n = normals[i]
+                tangent = np.array([n[1], -n[0]])
+                direction = np.arctan2(tangent[1], tangent[0])
+                for _ in range(19):
+                    q = bank[i] + tangent * rng.normal(0, 2.9) + n * rng.uniform(-2.4, 6.7)
+                    z = ground_height(self.g, q)[0]
+                    if not self.g.level - 0.75 < z < self.g.level + 4.8:
+                        continue
+                    size = rng.uniform(0.2, 1.05)
+                    wet = z < self.g.level + 0.55
+                    colours = (
+                        ("#62665c", "#757266", "#666959") if wet else ("#a09178", "#b2a089", "#958978")
+                    )
+                    instances["rock", rng.choice(colours)].append(
+                        (
+                            *q,
+                            z - 0.04,
+                            direction + rng.normal(0, 0.45),
+                            size * 1.25,
+                            size * 0.76,
+                            size * 0.64,
+                        )
+                    )
+                    self.stats["theatre_shingle"] += 1
+                # Narrow swathes of sedge settle above the frequently scoured rock.
+                if np.sin(i * 0.23) < -0.12:
+                    continue
+                for _ in range(15):
+                    q = bank[i] + tangent * rng.normal(0, 3.4) + n * rng.uniform(7, 16)
+                    z = ground_height(self.g, q)[0]
+                    if not self.g.level + 1.2 < z < self.g.level + 7.6:
+                        continue
+                    disk = Point(q).buffer(0.8)
+                    if (
+                        paths.query(disk, predicate="intersects").size
+                        or buildings.query(disk, predicate="intersects").size
+                    ):
+                        continue
+                    size = rng.uniform(0.69, 1.53)
+                    colour = rng.choice(("#798051", "#87905b", "#999268"))
+                    instances["sedge", colour].append(
+                        (*q, z - 0.06, direction + rng.uniform(-1, 1), size, size, size)
+                    )
+                    self.stats["theatre_sedges"] += 1
+
     def wet_margin(self, district, obstacles):
         """Irregular sandstone bedding and moisture-loving vegetation at the actual waterline."""
         rng = np.random.default_rng(914157)
@@ -235,12 +324,14 @@ class Banks:
                 if not w["tunnel"] and w["kind"] in ("road", "rail")
             ]
         )
-        self.stats.update({"rock_ledges": 0, "shrub_groups": 0})
+        self.stats.update(dict.fromkeys(("rock_ledges","shrub_groups","theatre_shelves","theatre_shingle","theatre_sedges"), 0))
         instances = defaultdict(list)
         for bank, xy, n, crossing in self.rows:
             if bank == "江心洲":
                 continue  # Individual island meshes supply terrain, cobbles and vegetation here.
             clear = ~shapely.intersects_xy(self.protected, *xy.T) & crossing
+            if bank == "江北":
+                self.theatre_foreshore(xy, n, clear, instances, planted_clearance, obstacles)
             grade = (ground_height(self.g, xy + n * 11) - self.g.level) / 11
             seam = np.sin(xy[:, 0] * 0.016 + xy[:, 1] * 0.022 + np.sin(xy[:, 0] * 0.028))
             for a, b in runs(clear & (grade > 0.30) & (grade < 1.65) & (seam > 0.12)):
@@ -363,6 +454,45 @@ class Banks:
             return [], [line]
         return detailed, linear_parts(line.difference(unary_union(detailed)))
 
+    def nanbin_wall(self, edge, outward, height, along, clear):
+        """Mortared battered stone and a continuous coping below Nanbin's mapped public footway."""
+        low_xy = edge + outward * 3.8
+        foot = ground_height(self.g, low_xy) - 0.28
+        cap = height - 0.14
+        # Each row is built on a common batter and ends below the visible
+        # ground. The outside face and the steep turf meet without a free edge.
+        previous = xyz(low_xy, foot)
+        for k, color in enumerate(("#897d68", "#9c8e77", "#aa9b80", "#afa58d"), 1):
+            t = k / 4
+            target = xyz(low_xy + (edge - low_xy) * t, foot + (cap - foot) * t)
+            self.add(color, chaotianmen.strip(previous, target))
+            seam = previous * 0.075 + target * 0.925
+            self.add(
+                "#776e60",
+                chaotianmen.strip(seam + 0.025 * xyz(outward, 0.0), target + 0.025 * xyz(outward, 0.0)),
+            )
+            for i in range(k % 2, len(edge) - 1, 2):
+                d = outward[i] * 0.045
+                self.add("#756e61", sdk.beam(previous[i] + [*d, 0], target[i] + [*d, 0], 0.065, 0.06))
+            previous = target
+        lip = xyz(edge + outward * 0.30, height + 0.11)
+        self.add("#c5bba1", chaotianmen.strip(xyz(edge - outward * 0.11, height + 0.045), lip))
+        self.add("#a4967e", chaotianmen.strip(lip, lip - [0, 0, 0.32]))
+        count = 0
+        for distance in np.arange(13.0, along[-1] - 2.0, 18.5):
+            i = min(len(edge) - 2, np.searchsorted(along, distance))
+            if not clear[i]:
+                continue
+            p = edge[i] + outward[i] * 0.14
+            t = np.array([outward[i, 1], -outward[i, 0]])
+            z = height[i] + 0.72
+            self.add(STEEL, oriented_box((0.82, 0.14, 0.16), p, z, t))
+            self.add(LENS, oriented_box((0.69, 0.10, 0.065), p + outward[i] * 0.07, z - 0.04, t), 0.83)
+            self.lights.append((*p, z, "low"))
+            count += 1
+        self.stats["nanbin_wall_m"] = self.stats.get("nanbin_wall_m", 0) + round(along[-1])
+        self.stats["nanbin_rail_lights"] = self.stats.get("nanbin_rail_lights", 0) + count
+
     def walk(self, way, line, width, obstacles, ground_lights):
         """Replace the mapped ribbon with a supported cross-section and a river-facing edge."""
         g = self.g
@@ -410,6 +540,9 @@ class Banks:
         drop = height - ground_height(g, right + n * 2.8)
         railing = (slope < 0.50) & ((drop > 0.95) | ((nearest < 27) & (kind != "path")))
         dist_to_node = self.junctions.query(right)[0]
+        if way["id"] == 1430576446:
+            railing = slope < .50
+            self.nanbin_wall(right,n,height,along,dist_to_node>3.3)
         railing &= dist_to_node > 3.3
         for a, b in runs(railing):
             if b - a < 3:
@@ -518,6 +651,12 @@ class Banks:
         slope = np.maximum(0, ground_height(g, indices + self.inland[near] * 5) - z) / 5
         cover = np.clip((h - 3.5) / 8.0, 0, 1) * np.clip(1.2 - slope, 0, 1) * (0.38 + 0.55 * seams)
         mottled = mottled * (1 - cover[:, None]) + np.array([0.39, 0.43, 0.29]) * cover[:, None]
+        # Grey damp shale below the theatre lightens to bands of dry ochre at the flood mark.
+        theatre_reach = np.clip(1-((x-145)/112)**2-((y-1307)/165)**2,0,1)
+        band = theatre_reach * np.clip((7.5-h)/3,0,1) * np.clip((19-distance)/9,0,1)
+        dry = np.clip((h-.5)/2.9,0,1)[:,None]
+        sediment = (1-dry)*np.array([.374,.389,.355]) + dry*np.array([.62,.57,.48])
+        mottled += (sediment+grain[:,None]-mottled)*band[:,None]
         fade = (
             np.clip((15.0 - h) / 6.0, 0, 1) * np.clip((53.0 - distance) / 21.0, 0, 1) * np.clip(h + 1.5, 0, 1)
         )

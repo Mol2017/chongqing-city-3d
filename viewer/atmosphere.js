@@ -1,8 +1,8 @@
 // The sky is fixed to the horizon, including in the river's reflected camera.
 // Haze is concentrated over the built-up peninsula and financial district.
-function citySky(night, daySun) {
+function citySky(night, daySun, overview = {value:0}) {
   var material = new THREE.ShaderMaterial({
-    uniforms: { uNight: night, uSun: {value: daySun.clone().normalize()} }, side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false,
+    uniforms: { uNight: night, uOverview: overview, uSun: {value: daySun.clone().normalize()} }, side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false,
     vertexShader: `
       varying vec3 vDirection;
       void main() {
@@ -11,7 +11,7 @@ function citySky(night, daySun) {
         gl_Position=clip.xyww;
       }`,
     fragmentShader: `
-      uniform float uNight; uniform vec3 uSun;
+      uniform float uNight, uOverview; uniform vec3 uSun;
       varying vec3 vDirection;
       float cloudNoise(vec3 p) {
         vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -32,6 +32,9 @@ function citySky(night, daySun) {
         float haze=exp(-h*7.);
         vec3 dark=mix(vec3(.028,.044,.084),vec3(.170,.190,.231),haze);
         dark+=vec3(.074,.030,.009)*min(1.,city)*exp(-h*12.);
+        float below=smoothstep(-.025,.37,-ray.y);
+        float aerial=uOverview*below;
+        dark=mix(dark,mix(vec3(.105,.149,.206),vec3(.043,.069,.111),below),aerial);
         if(uNight>.5) { gl_FragColor=vec4(dark,1.); return; }
         float sun=max(0.,dot(ray,uSun));
         vec3 day=mix(vec3(.38,.55,.72),vec3(.79,.82,.84),exp(-h*3.2));
@@ -39,6 +42,7 @@ function citySky(night, daySun) {
         float veil=.61*cloudNoise(p)+.27*cloudNoise(p*2.08)+.12*cloudNoise(p*4.3);
         day=mix(day,vec3(.85,.87,.88),.21*smoothstep(.38,.76,veil)*smoothstep(.01,.19,h));
         day+=vec3(.11,.085,.052)*pow(sun,8.)+vec3(.06,.055,.045)*pow(sun,90.);
+        day=mix(day,mix(vec3(.71,.78,.82),vec3(.57,.68,.74),below),aerial);
         gl_FragColor=vec4(day,1.);
       }`
   });

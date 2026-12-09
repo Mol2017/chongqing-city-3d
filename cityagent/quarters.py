@@ -31,6 +31,8 @@ def areas():
 
 
 def frontage(spec, archetype):
+    if "slope_frontage" in spec:
+        return spec["slope_frontage"], "千佛寺东侧坡地"
     bid = spec["id"]
     if bid in WAREHOUSES:
         return "warehouse", "安达森洋行仓库群"

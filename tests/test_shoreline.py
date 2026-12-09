@@ -6,6 +6,7 @@ import unittest
 import numpy as np
 import shapely
 
+from cityagent import chaotianmen, harbour
 from cityagent.compose import Ground, terrain_mesh
 from cityagent.ground import DATA
 from cityagent.shoreline import Banks
@@ -48,6 +49,20 @@ class ShorelineTest(unittest.TestCase):
                         for w in self.district["ways"] if w["kind"] == "bridge_area"]
         edge = np.column_stack([g.gx, np.full(len(g.gx), g.gy[-1])])
         np.testing.assert_array_equal(b.curve.offset(np.vstack([quay, edge, *bridge_edges])), 0.)
+
+    def test_berthed_hulls_stand_clear_of_their_pontoon(self):
+        shore, normal, stations = chaotianmen.shore_samples(self.g, self.district)
+        _, boats = harbour.plan(shore, normal, stations, self.district, self.g.level)
+        self.assertEqual(len(boats), 3)
+        for berth in boats.values():
+            hull = harbour.build(berth).parts["displacement_hull"].mesh
+            origin = np.asarray(berth.spec["site"]["origin"])
+            ring = shapely.MultiPoint(hull.vertices[:, :2] + origin).convex_hull
+            self.assertTrue(self.banks.water.covers(ring))
+            cross = (hull.vertices[:, :2] + origin - berth.float_point) @ berth.inland
+            # Floating landing has a 7.7 m beam and the boarding plate spans the fenders.
+            self.assertGreater(-cross.max() - 3.85, 0.45)
+            self.assertLess(-cross.max() - 3.85, 0.9)
 
     def test_ground_stays_oriented_and_meets_coarse_cells(self):
         class NoLamps:

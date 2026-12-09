@@ -26,7 +26,6 @@ ATRIUM_GLASS = hex_color("#9cc3cf")
 LAWN = hex_color("#7d9a63")
 TREE = hex_color("#557c49")
 DECK = hex_color("#c4bcaa")
-POOL = hex_color("#4aa3b8")
 PALE_GLASS = hex_color("#a9d2db")
 DOOR = hex_color("#3a525c")
 
@@ -421,50 +420,18 @@ def add_sail_tower(b, zone_name, tag, sail_bearing, deck_z, back_lean, top_depth
 
 # ---------------------------------------------------------------- the Crystal
 
-def tube_scales(d_start, d_end, open_len, blend, nose_len, prow_len, rail):
-    """(width, canopy, belly) scale factors of a sky-tube section, given its distance from the
-    open-deck end (d_start) and from the closed nose (d_end). Both ends are rounded in plan."""
-    kw = kt = kb = 1.0
-    if d_end < nose_len:
-        q = 1 - d_end / nose_len
-        kw = kt = kb = math.sqrt(max(1 - 0.9 * q * q, 0.0))
-    if d_start < open_len:
-        kt = rail
-    elif d_start < open_len + blend:
-        x = (d_start - open_len) / blend
-        kt = rail + (1 - rail) * (3 * x * x - 2 * x ** 3)
-    if d_start < prow_len:
-        q = 1 - d_start / prow_len
-        kw = min(kw, math.sqrt(max(1 - 0.85 * q * q, 0.0)))
-        kb = min(kb, math.sqrt(max(1 - 0.6 * q * q, 0.0)))
-    return kw, kt, kb
-
-
-def add_sky_tube(b, zone_name, n_stations=45, belly=7.0, ring_pts=20, open_len=30.0, blend=14.0,
-                 nose_len=30.0, prow_len=24.0, rail=0.03, arc_div=12, grid_bar=0.55, rim_size=0.6,
+def add_sky_tube(b, zone_name, n_stations=45, belly=9.5, nose_len=30.0,
+                 arc_div=12, grid_bar=0.55, rim_size=0.6,
                  hull=CRYSTAL_HULL, glass=CRYSTAL_GLASS, rib=CRYSTAL_RIB, deck=DECK, light=LIGHT_LINE):
-    """Curved, egg-section glass gridshell lying on tower tops (a 'horizontal skyscraper').
-
-    The centre line and width come from the zone polygon. Below the deck line (zone base + `belly`)
-    the section is a pale metal hull; above it a glass canopy carries a diagrid of white ribs
-    (`arc_div` divisions over the arch). The east end closes as a rounded nose over `nose_len`; the
-    west `open_len` metres are an open-air deck with a rounded prow. A warm-white rim line ('sign')
-    runs along the deck line on both sides.
-    Returns a dict (points, tangents, normals, half_width, deck_z, stations, scales, open)."""
+    """Barrel gridshell with a cut-open west end, a glazed conservatory and the enclosed club."""
     z = b.zone(zone_name)
     pts, tan, width = centreline_of(z.polygon, n_stations)
-    nrm = np.column_stack([-tan[:, 1], tan[:, 0]])                # up x tangent: the left (north) side
-    st = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
-    total = st[-1]
-    half_w, deck_z, r_top = width / 2, z.base + belly, z.top - (z.base + belly)
-    sc = [tube_scales(s, total - s, open_len, blend, nose_len, prow_len, rail) for s in st]
-
-    th = np.linspace(0, 2 * math.pi, ring_pts, endpoint=False)
-    rings = []
-    for (kw, kt, kb), s in zip(sc, st):
-        rings.append(([(half_w * kw * math.cos(a), (r_top * kt if math.sin(a) >= 0 else belly * kb) * math.sin(a))
-                       for a in th], s))
-    b.add("crystal_hull", bend_along(loft(rings), st, pts, nrm, deck_z), hull, "structure")
+    nrm = np.column_stack([-tan[:, 1], tan[:, 0]])
+    st = np.r_[0., np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    half_w, deck_z = width / 2, z.base + belly
+    r_top = z.top - deck_z
+    taper = np.maximum(0., 1. - (st[-1] - st) / nose_len)
+    sc = np.repeat(np.sqrt(1. - .9 * taper[:, None] ** 2), 3, axis=1)
 
     n3 = np.column_stack([nrm, np.zeros(len(nrm))])
 
@@ -475,24 +442,63 @@ def add_sky_tube(b, zone_name, n_stations=45, belly=7.0, ring_pts=20, open_len=3
         xy = pts[k] + nrm[k] * s
         return np.array([xy[0], xy[1], deck_z + h])
 
-    canopy = [k for k in range(n_stations) if sc[k][1] * r_top > 2.0]
-    open_k = [k for k in range(n_stations) if sc[k][1] * r_top <= 2.0]
-    arc = np.radians(np.linspace(4, 176, arc_div + 1))
-    b.add("crystal_glass", shape_strip([[surf(k, a, 0.15) for a in arc] for k in canopy]), glass, "glass")
-    b.add("crystal_deck", shape_strip([[surf(k, a, 0.12) for a in arc] for k in open_k + [canopy[0]]]), deck, "floor")
+    # The end photograph (CTBUH, fig. 8) shows complete steel hoops right to the
+    # exposed west face. Only the lower half is metal there. The projecting glass
+    # floor has open air below; glazing starts farther back behind the lip.
+    canopy = list(range(n_stations))
+    garden_end = int(np.searchsorted(st, 41))
+    club_end = int(np.searchsorted(st, 116))
+    arc = np.linspace(0., math.pi, arc_div + 1)
+    underside = np.linspace(math.pi, 2 * math.pi, 21)
+    lower = [[surf(k, a) for a in underside] for k in canopy]
+    # Triangular fan closes the belly at the open end without a coincident edge.
+    lower_tip = np.asarray(lower[0])
+    tip_center = np.r_[pts[0], deck_z]
+    end_face = mesh_from(np.vstack([tip_center, lower_tip]),
+                         [(0, i + 2, i + 1) for i in range(len(lower_tip) - 1)])
+    east_ring = [surf(canopy[-1], a) for a in np.linspace(0, 2 * math.pi, 32, endpoint=False)]
+    east_face = mesh_from(np.vstack([np.r_[pts[-1], deck_z], east_ring]),
+                          [(0, i + 1, (i + 1) % len(east_ring) + 1) for i in range(len(east_ring))])
+    b.add("crystal_hull", merge(shape_strip(lower), end_face, east_face), hull, "structure")
+    b.add("crystal_deck", shape_strip([[surf(k, 0.), surf(k, math.pi)] for k in canopy]), deck, "floor")
 
-    # Each glazing bay returns into a folded aluminium blade. Use the same curved
-    # centreline and tapered section as the hull, stopping short of the open deck.
-    # The exterior glazing sits in front of the structural diagrid. Leave the
-    # end arch and open observation deck exposed.
-    outer_arc = np.radians(np.linspace(4, 176, 37))
-    outer_glass = [[surf(k, a, .71) for a in outer_arc] for k in canopy[1:-1]]
-    b.add("crystal_outer_glazing", shape_strip(outer_glass), glass, "glass")
+    # Leave the first bays open to the sky. Glazing around the garden and on the
+    # clubhouse's river side is drawn with genuine transparency in the viewer and GLB.
+    garden = [k for k in canopy if 14. <= st[k] and k <= garden_end]
+    glazed = [[surf(k, a, .15) for a in arc] for k in garden]
+    side_arc = arc[:5]
+    # Glazed partition between the outdoor observation deck and the climate-controlled garden.
+    # Clear entrance doors at the centre retain the depth and view through the conservatory.
+    portal = garden[0]
+    divisions = np.linspace(0., math.pi, 15)
+    crown = np.asarray([surf(portal, a) for a in divisions])
+    sill = crown.copy()
+    sill[:,2] = deck_z+.08
+    bulkhead = shape_strip([[bottom,top] for bottom,top in zip(sill[1:-1],crown[1:-1])])
+    uprights = [beam(bottom,top,.105,.12) for bottom,top in zip(sill[1:-1],crown[1:-1])]
+    for h in (2.8, 5.9, 9.1):
+        y = math.sqrt(max(0.,1-(h/r_top)**2)) * half_w
+        centre = np.r_[pts[portal],deck_z+h]
+        uprights.append(beam(centre-n3[portal]*y,centre+n3[portal]*y,.13,.12))
+    for shift in (-2.25,0.,2.25):
+        foot = np.r_[pts[portal] + nrm[portal]*shift, deck_z+.08]
+        uprights.append(beam(foot,foot+[0,0,2.72],.13,.13))
+    b.add("crystal_garden_mullions", merge(uprights), hex_color("#a2aaab"), "structure")
+    b.add("crystal_clear_canopy",
+          merge(shape_strip(glazed),bulkhead,
+                shape_strip([[surf(k, a, .15) for a in side_arc] for k in range(garden_end, club_end + 1)])),
+          PALE_GLASS, "glass")
+    def enclosure(proud):
+        # Higher clubhouse roof and opaque cladding beyond it retain the distant skyline.
+        return merge(shape_strip([[surf(k, a, proud) for a in arc[4:]] for k in range(garden_end, club_end + 1)]),
+                     shape_strip([[surf(k, a, proud) for a in arc] for k in range(club_end, n_stations)]))
+    b.add("crystal_glass", enclosure(.15), glass, "glass")
+    b.add("crystal_outer_glazing", enclosure(.71), glass, "glass")
     blades = []
     angles = np.linspace(0, 2 * math.pi, 48, endpoint=False)
     cosine, sine = np.cos(angles), np.sin(angles)
     scales = np.asarray(sc)
-    for station in np.arange(st[canopy[0]] + 2.0, st[canopy[-1]] - 1.0, 4.55):
+    for station in np.arange(st[garden_end] + 1., st[-1] - 1., 4.55):
         centre = np.array([np.interp(station, st, axis) for axis in pts.T])
         tangent = np.array([np.interp(station, st, axis) for axis in tan.T])
         tangent /= np.linalg.norm(tangent)
@@ -525,7 +531,7 @@ def add_sky_tube(b, zone_name, n_stations=45, belly=7.0, ring_pts=20, open_len=3
             side = np.cross(radial, tang)
             side /= np.maximum(np.linalg.norm(side, axis=1, keepdims=True), 1e-9)
             bars.append(shape_bar(path, side, radial, grid_bar, grid_bar))
-    for k in (canopy[0], canopy[-1]):                              # end arches
+    for k in [*range(garden_end + 1), canopy[-1]]:                  # exposed conservatory hoops and end arches
         radial = [n3[k] * math.cos(a) + UP * math.sin(a) for a in arc]
         t3 = np.array([tan[k][0], tan[k][1], 0.0])
         bars.append(shape_bar([surf(k, a, 0.3) for a in arc], t3, radial, 0.6, 0.6))
@@ -537,43 +543,108 @@ def add_sky_tube(b, zone_name, n_stations=45, belly=7.0, ring_pts=20, open_len=3
         rims.append(shape_bar([surf(k, side, 0.3) for k in range(n_stations)], UP, radial, rim_size, rim_size))
     b.add("crystal_rim_light", merge(rims), light, "sign")
     return {"points": pts, "tangents": tan, "normals": nrm, "half_width": half_w, "deck_z": deck_z,
-            "stations": st, "scales": sc, "open": open_k}
+            "stations": st}
 
 
-def add_sky_deck(b, tube, pool_span=(2, 4), pool_offsets=(2.5, 8.5), tree_offset=5.5,
-                 platform_len=10.0, platform_width=11.0, rail_h=1.3,
-                 pool=POOL, tree=TREE, glass=PALE_GLASS, rail=CRYSTAL_RIB):
-    """Furnish the open end of a sky tube: pool, trees, glass balustrade and a glass-floored
-    viewing platform projecting `platform_len` past the tip."""
-    pts, tan, nrm, zd = tube["points"], tube["tangents"], tube["normals"], tube["deck_z"]
-    hw, sc, open_k = tube["half_width"], tube["scales"], tube["open"]
-    k0, k1 = pool_span
-    north = [pts[k] + nrm[k] * pool_offsets[1] for k in range(k0, k1 + 1)]
-    south = [pts[k] + nrm[k] * pool_offsets[0] for k in range(k0, k1 + 1)]
-    b.add("crystal_pool", extrude(Polygon(south + north[::-1]), 0.5, zd + 0.4), pool, "floor")
-    trees = []
-    for i, k in enumerate(open_k[1:]):
-        off = -tree_offset if (k0 <= k <= k1 or i % 2 == 0) else tree_offset
-        p = pts[k] + nrm[k] * off
-        trees.append(shape_tree(5.5, 2.2, (p[0], p[1], zd + 0.3)))
-    b.add("crystal_trees", merge(trees), tree, "ornament")
-    rails = []
-    for side in (1, -1):
-        edge = [pts[k] + nrm[k] * side * (hw * sc[k][0] - 0.5) for k in open_k]
-        lo = [np.array([p[0], p[1], zd + 0.1]) for p in edge]
-        hi = [np.array([p[0], p[1], zd + 0.1 + rail_h]) for p in edge]
-        rails.append(shape_strip([lo, hi] if side < 0 else [lo[::-1], hi[::-1]]))
-        rails.append(shape_strip([lo[::-1], hi[::-1]] if side < 0 else [lo, hi]))
-    b.add("crystal_rail", merge(rails), glass, "glass")
-    tip, out, across = pts[0], -tan[0], nrm[0]
-    quad = [tip - out * 4 - across * platform_width / 2, tip + out * platform_len - across * platform_width / 2,
-            tip + out * platform_len + across * platform_width / 2, tip - out * 4 + across * platform_width / 2]
-    loop = [np.array([q[0], q[1], zd + 0.1 + rail_h]) for q in quad]
-    posts = [shape_bar([np.array([q[0], q[1], zd]), np.array([q[0], q[1], zd + 0.1 + rail_h])],
-                       (1, 0, 0), (0, 1, 0), 0.2, 0.2) for q in quad]
-    b.add("crystal_viewing_deck", extrude(Polygon(quad), 0.45, zd - 0.35), glass, "glass")
-    b.add("crystal_viewing_rail", merge([shape_bar(loop, UP, np.array([across[0], across[1], 0.0]), 0.2, 0.2)] + posts),
-          rail, "structure")
+def add_sky_deck(b, tube):
+    """West observation deck, planted conservatory and the next enclosed clubhouse bay (CTBUH fig. 7–9)."""
+    pts, normal, along = tube["points"], tube["normals"], tube["tangents"]
+    st, zd = tube["stations"], tube["deck_z"]
+
+    def at(s, u, h=0.):
+        if s < 0.:
+            xy = pts[0] + s * along[0] + u * normal[0]
+        else:
+            xy = [np.interp(s, st, axis) for axis in (pts + u * normal).T]
+        return np.r_[xy, zd + h]
+
+    # Elliptical, cantilevered lip. The flat panel grid, curved nosing and outward
+    # leaning windscreen meet the open end of the barrel at s=0.
+    a = np.linspace(-math.pi / 2, math.pi / 2, 17)
+    lip = [(-6.4 * math.cos(v), 10.8 * math.sin(v)) for v in a]
+    glass_floor = Polygon(lip)
+    # A single upper face prevents double-blending; the slim exposed edge is metal.
+    def surface(poly, h):
+        xy = np.asarray(poly.exterior.coords[:-1])
+        c = poly.centroid.coords[0]
+        return mesh_from(np.array([at(*c, h), *[at(s, u, h) for s, u in xy]]),
+                         [(0, i + 1, (i + 1) % len(xy) + 1) for i in range(len(xy))])
+    b.add("crystal_viewing_deck", surface(glass_floor, .06), PALE_GLASS, "glass")
+    steel, panes, edges, lights = [], [], [], []
+    lower = [at(s, u, .08) for s, u in lip]
+    upper = [at(s - .66 * math.cos(v), u + .66 * math.sin(v), 2.70) for (s, u), v in zip(lip, a)]
+    # Side returns run along the cut face to the springing of the first hoop.
+    for side, idx in [(-1, 0), (1, -1)]:
+        foot, head = at(0., side * 15.05, .08), at(0., side * 15.48, 2.7)
+        panes.append(shape_strip([[foot, lower[idx]], [head, upper[idx]]]))
+        steel.append(beam(foot, head, .15))
+        edges.append(beam(foot, lower[idx], .19, .31))
+    panes.append(shape_strip([lower, upper]))
+    b.add("crystal_viewing_windscreen", merge(panes), PALE_GLASS, "glass")
+    for i, (p, q) in enumerate(zip(lower, upper)):
+        if i % 2 == 0:
+            steel.append(beam(p - UP * .20, q + UP * .1, .16, .13))
+        if i:
+            edges.append(beam(lower[i-1] - UP * .20, p - UP * .20, .22, .36))
+            steel.append(beam(upper[i-1], q, .045))
+            steel.append(beam(.57 * lower[i-1] + .43 * upper[i-1], .57 * p + .43 * q, .075))
+    run, span = np.asarray(lip).T
+    for u in (-7.2, -3.6, 0., 3.6, 7.2):
+        steel.append(beam(at(np.interp(u, span, run), u, -.075), at(0., u, -.075), .13, .17))
+    for s in (-4.2, -2.1):
+        half = np.interp(s, run[len(a)//2:], span[len(a)//2:])
+        steel.append(beam(at(s, -half, -.075), at(s, half, -.075), .13, .17))
+    for u in (-8.2, -4.1, 0., 4.1, 8.2):
+        reach = -6.4 * math.sqrt(1. - (u / 10.8) ** 2)
+        edges.append(beam(at(0., u, -1.12), at(reach, u, -.20), .19, .25))
+    b.add("crystal_viewing_rail", merge(steel), hex_color("#707e82"), "structure")
+    b.add("crystal_viewing_nosing", merge(edges), hex_color("#a4aeb0"), "structure")
+
+    beds, trunks, leaves = [], [], [[], [], []]
+    def bed(start, end, u, radius):
+        rect = Polygon([(start, u-radius), (end, u-radius), (end, u+radius), (start, u+radius)])
+        rounded = rect.buffer(1., quad_segs=3)
+        return Polygon([at(s, v)[:2] for s, v in list(rounded.exterior.coords)])
+    for start, end, u, r in [(8., 23., 4.6, 2.4), (17., 36., -5.4, 2.8), (30., 41., 5.4, 2.)]:
+        border = bed(start, end, u, r)
+        beds.append(extrude(border, .43, zd + .03))
+        leaves[0].append(extrude(border.buffer(-.36), .16, zd + .45))
+    rng = np.random.default_rng(137)
+    for start,end,offset,radius in [(8.,23.,4.6,2.4),(17.,36.,-5.4,2.8),(30.,41.,5.4,2.)]:
+        for i in range(round((end-start)*2)):
+            pos = at(rng.uniform(start,end),offset+rng.uniform(-radius+.3,radius-.3),.56)
+            spread = rng.uniform(.46,.99)
+            leaves[i%3].append(translate(scale(sphere(1.,subdivisions=1),spread,spread*.78,spread*.61),*pos))
+    for k, (s, u, h) in enumerate([(10., 4.6, 7.1), (18., 4.4, 9.2), (20., -5.5, 8.5),
+                                    (28., -5.6, 10.2), (35., 5.2, 8.1), (34., -5., 6.7)]):
+        root = at(s, u, .50)
+        fork = root + np.array([.15, -.18, h * .44])
+        trunks.append(beam(root, fork, .23, .24))
+        for j in range(6):
+            ang = j * math.pi / 3 + k + rng.uniform(-.26, .26)
+            extent = rng.uniform(.8, 2.1)
+            crown = root + [math.cos(ang) * extent, math.sin(ang) * extent, h * rng.uniform(.72, .93)]
+            trunks.append(beam(fork, crown, .12))
+            foliage = sphere(1., subdivisions=1)
+            foliage.apply_scale([rng.uniform(1.2, 2.), rng.uniform(1.2, 1.85), rng.uniform(1.3, 2.25)])
+            foliage.apply_translation(crown)
+            leaves[(j+k) % 3].append(foliage)
+        lights.append(beam(root + [-.47, 0, .03], root + [-.24, 0, .03], .16))
+    b.add("crystal_garden_planters", merge(beds), hex_color("#afa99b"), "wall")
+    b.add("crystal_garden_branches", merge(trunks), hex_color("#71634e"), "structure")
+    for k, col in enumerate(("#587449", "#47664e", "#749060")):
+        b.add(f"crystal_garden_foliage_{k}", merge(leaves[k]), hex_color(col), "ornament")
+    b.add("crystal_garden_uplights", merge(lights), LIGHT_LINE, "sign")
+
+    # The project section places the 50 m pool inside the clubhouse, beyond the trees.
+    def pool_outline(start, stop, left, right):
+        run = np.linspace(start, stop, 16)
+        return Polygon([at(s, left)[:2] for s in run] + [at(s, right)[:2] for s in run[::-1]])
+    b.add("crystal_pool_coping", extrude(pool_outline(58., 109., 2., 10.8), .25, zd+.04),
+          hex_color("#a6a798"), "floor")
+    b.add("crystal_pool", extrude(pool_outline(58.5, 108.5, 2.5, 10.3), .035, zd+.295),
+          hex_color("#508b91"), "floor")
+    b.transparent_parts = ("crystal_viewing_deck", "crystal_viewing_windscreen", "crystal_clear_canopy")
 
 
 def add_sky_link(b, name, p0, p1, z, width=6.0, height=4.5, glass=CRYSTAL_GLASS, frame=CRYSTAL_HULL):
@@ -848,7 +919,7 @@ def run_tests(b):
     assert abs(top - 354.5) < 1.0, f"sail tip should reach 354.5 m, got {top:.1f}"
     # the Crystal: sits on 250 m, about 26.5 m high, close to 300 m long
     lo, hi = b.parts["crystal_hull"].mesh.bounds
-    assert abs(lo[2] - 250.0) < 0.6 and abs(hi[2] - 276.5) < 0.6, (lo[2], hi[2])
+    assert abs(lo[2] - 250.0) < 0.6 and abs(b.parts["crystal_glass"].mesh.bounds[1, 2] - 276.5) < 0.6, (lo[2], hi[2])
     assert 265 < float(np.linalg.norm((hi - lo)[:2])) < 320
     lum = lambda c: 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
     bearings = []

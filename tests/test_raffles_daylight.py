@@ -27,5 +27,6 @@ class RafflesDaylightTest(unittest.TestCase):
         core = finish_codes(site["mesh"])
         self.assertNotIn(lighting.CRYSTAL_FOLD, core)
         self.assertTrue({lighting.CRYSTAL_FRAME, lighting.SAIL_FINS, lighting.CHAMPAGNE_EDGE} <= core)
-        triangles = site["mesh"]["nt"] + envelope["nt"] + sum(j["mesh"]["nt"] for j in site["moving"])
+        self.assertGreater(site["transparentMesh"]["nt"], 80)
+        triangles = site["mesh"]["nt"] + envelope["nt"] + site["transparentMesh"]["nt"] + sum(j["mesh"]["nt"] for j in site["moving"])
         self.assertEqual(triangles, site["tris"])

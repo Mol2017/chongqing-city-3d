@@ -16,7 +16,7 @@ from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filt
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
+from . import bank_infill, chaotianmen, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya, hongya_hillside
 from . import jiefangbei, liziba, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
@@ -369,7 +369,7 @@ def main():
             arche.update(json.loads((DATA / name).read_text()))
     folders = sorted(p for p in (ROOT / "buildings").iterdir() if (p / "spec.json").exists())
     building_openings = []
-    daylight_meshes = []
+    material_layers = []
     blds, cents, structures, stats = [], [], [], {"strong": 0, "base": 0, "draft": 0, "failed": []}
     skip = absorbed_ids()
     stats["absorbed"] = len(skip)
@@ -382,7 +382,9 @@ def main():
     mapped = (json.loads((f / "spec.json").read_text()) for f in folders)
     stats["bank_infill"] = {}
     stats["quarters"] = {}
-    for spec in chain(mapped, bank_infill.specs(), west.buildings()):
+    port = harbour.plan(*chaotianmen.shore_samples(g,district),district,g.level)
+    moorings = port[1]
+    for spec in chain(mapped, bank_infill.specs(), west.buildings(), (m.spec for m in moorings.values())):
         f = ROOT / "buildings" / spec["id"]
         if spec["id"] in skip:
             continue
@@ -395,6 +397,11 @@ def main():
             else:
                 stats["failed"].append([spec["id"], rep["stage"], rep["errors"][0][:200] if rep["errors"] else ""])
                 b = None
+        elif spec["id"] in moorings:
+            b = harbour.build(moorings[spec["id"]])
+            validate(b)
+            connectivity(b)
+            stage = "base"
         elif spec.get("tier") == "base" and freestanding(spec):
             b = sdk.Building(spec)
             archetype = spec.get("archetype") or (arche.get(b.id) or {}).get("archetype", "generic")
@@ -430,20 +437,24 @@ def main():
             movable.pop("metro_train", None)
             moving_parts.add("metro_train")
         daylight_parts = getattr(b, "daylight_parts", ())
-        excluded_parts = set(movable).union(cable_parts, moving_parts, daylight_parts)
+        clear_parts = getattr(b, "transparent_parts", ())
+        excluded_parts = set(movable).union(cable_parts, moving_parts, daylight_parts, clear_parts)
         static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in excluded_parts]
         entry = {"id": spec["id"], "name": spec.get("name"), "zh": spec.get("name_zh"), "stage": stage,
                  "o": [round(ox, 2), round(oy, 2), round(gz, 2)], "h": round(float(b.bounds()[1][2]), 1),
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
                  "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if b.id in moorings:
+            entry["facts"] = ["靠泊在朝天门浮动码头，船型、尺度和停靠位置为场景布置。"]
         if hasattr(b, 'facade_levels'):
             entry['facadeLevels'] = list(b.facade_levels)
-        if daylight_parts:
-            parts = [b.parts[name] for name in daylight_parts]
-            daylight_meshes.append((entry, off, [
-                (p.mesh, p.color, lighting.surface_code(b, p)) for p in parts
-            ]))
+        for key, names in (("daylightMesh", daylight_parts), ("transparentMesh", clear_parts)):
+            if names:
+                parts = [b.parts[name] for name in names]
+                material_layers.append((entry, key, off, [
+                    (p.mesh, p.color, lighting.surface_code(b, p)) for p in parts
+                ]))
         if getattr(b, "displays", None):
             entry["displays"] = [dict(s, at=(np.array(s["at"])+off).round(4).tolist()) for s in b.displays]
         if hasattr(b, 'lettering'):
@@ -523,7 +534,7 @@ def main():
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
     river_lamps = []
     access = []
-    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza, river_lamps,access)
+    quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza, river_lamps,access,port)
     quay = pack_mesh(store, *weld(quay_parts))
     obstacle_index = STRtree(obstacles)
     grounds_parts, stats["theatre"], ground_lights, site_signs, theatre_lights = theatre.build(g, district, obstacle_index, river_lamps)
@@ -579,12 +590,14 @@ def main():
     terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
     terrain_data = monorail.cut_ground(terrain_data)
     terrain_data = river_islands.cover_old_dem(terrain_data, islets, banks.channel)
-    cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data)
+    hongya_grounds = {}
+    cliff_access = next(p for p in network.profiles if p.way["id"] == 809713506)
+    cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data, hongya_grounds, cliff_access)
     hillside_cut, hillside, hill_detail, walk_lamps = hongya_hillside.build(
         g, terrain_data, network, obstacle_index, bluff_footings, cliff_cut, building_openings)
-    hongya_grounds = {"cliff": pack_mesh(store,*cliff), "hillside": pack_mesh(store,*hillside),
-                     "details": pack_mesh(store,*weld(cliff_detail + hill_detail)), "walkLamps": walk_lamps,
-                     "water": pack_mesh(store,*falls)}
+    hongya_grounds.update({"cliff": pack_mesh(store,*cliff), "hillside": pack_mesh(store,*hillside),
+                     "details": pack_mesh(store,*weld(cliff_detail + hill_detail)), "walkLamps": walk_lamps + hongya_grounds.pop("courtLamps"),
+                     "water": pack_mesh(store,*falls)})
     building_openings.extend([cliff_cut, hillside_cut, shopping_square.domain.buffer(-.04)])
     terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts + building_openings))
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
@@ -595,9 +608,9 @@ def main():
     rail = rail_transit.build(monorail,rail_transit.line_six(railways),west,[*network.profiles,*west_profiles],lambda parts: pack_mesh(store,*weld(parts)))
     west_terrain = pack_mesh(store, *west.tint_slopes(terrain_mesh(west,cents,[])))
     west_streets = pack_mesh(store, *weld(west_roads.parts()+west.surroundings(monorail).parts()))
-    for entry, origin, parts in daylight_meshes:
+    for entry, key, origin, parts in material_layers:
         vertices, faces, colours, codes = weld(parts)
-        entry["daylightMesh"] = pack_mesh(store, vertices + origin, faces, colours, codes)
+        entry[key] = pack_mesh(store, vertices + origin, faces, colours, codes)
     shopping_grounds = pack_mesh(store, *weld(shopping_parts))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,

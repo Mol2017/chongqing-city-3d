@@ -172,6 +172,11 @@ def export(b: sdk.Building, out: Path):
     movable = {j.child: j for j in b.joints.values()}
     cableway = bool(getattr(b, 'cableway', None))
 
+    clear_parts = set(getattr(b, "transparent_parts", ()))
+
+    def clear_glass(part):
+        return part.name in clear_parts or (cableway and part.semantic == "glass")
+
     def link_origin(name):
         # SDK meshes share one modelling frame. In URDF each fixed accessory
         # inherits its nearest moving parent's frame at the assembled pose.
@@ -197,10 +202,10 @@ def export(b: sdk.Building, out: Path):
             material = trimesh.visual.material.PBRMaterial(baseColorFactor=rgba, emissiveFactor=emission,
                                                           metallicFactor=0., roughnessFactor=.40)
             m.visual = trimesh.visual.TextureVisuals(material=material)
-        elif cableway and p.semantic == 'glass':
+        elif clear_glass(p):
             rgba = np.r_[np.array(p.color)*255, 58].astype(np.uint8)
             material = trimesh.visual.material.PBRMaterial(baseColorFactor=rgba, alphaMode='BLEND',
-                                                          metallicFactor=0., roughnessFactor=.23)
+                                                          metallicFactor=0., roughnessFactor=.23, doubleSided=True)
             m.visual = trimesh.visual.TextureVisuals(material=material)
         else:
             m.visual = trimesh.visual.ColorVisuals(m, face_colors=np.tile(np.r_[np.array(p.color) * 255, 255].astype(np.uint8), (len(m.faces), 1)))
@@ -214,7 +219,7 @@ def export(b: sdk.Building, out: Path):
     for p in b.parts.values():
         p.mesh.export(mesh_dir / f"{p.name}.obj")
         r, g, bl = p.color
-        alpha = .23 if cableway and p.semantic == 'glass' else 1
+        alpha = .23 if clear_glass(p) else 1
         frame = link_origin(p.name)
         lines += [f'  <link name="{p.name}">', "    <visual>"]
         if np.any(frame):

@@ -27,9 +27,9 @@ Podium (`add_podium_terraces`): rounded corners (6 m), terraces stepping up towa
 54 m (inset 20 m, the south-west lobe). Terrain is not modelled.
 
 Crystal (`add_sky_tube`): centre line fitted to the mapped polygon (quadratic), egg section
-31 m wide, 250 to 276.5 m: pale metal hull below the deck line at 257 m, glass gridshell above.
-East end is a rounded nose 23 m past T5; the west end is a rounded prow 27 m past T2 whose last
-30 m are an open deck with trees, pool and a glass-floored viewing platform. Two small enclosed
+31 m wide, 250 to 276.5 m: pale metal hull below the deck line at 259.5 m, glass gridshell above.
+East end is a rounded nose 23 m past T5; the west end is a full steel arch with a cantilevered glass floor, splayed windscreen and garden.
+The 50 m pool is in the enclosed club beyond the trees (CTBUH 2020, figures 7–9). Two small enclosed
 links (6 m wide) run from the north side to T3N and T4N at deck level.
 
 ## L3 facade
@@ -67,7 +67,7 @@ podium_wall, podium_terrace_N_wall, *_joints, *_parapet, *_shopfront, roof_garde
 skylights, atrium_glass, atrium_ribs, atrium_<side>_glass / _frame; per tower: tower_glass_<t>,
 tower_north_glass_<t>, tower_spandrels_<t>, sail_screen_<t>, sail_fins_<t>, sail_light_<t>,
 tower_roof_<t>; crystal_hull, crystal_glass, crystal_ribs, crystal_rim_light, crystal_deck,
-crystal_pool, crystal_trees, crystal_rail, crystal_viewing_deck, sky_link_3n, sky_link_4n,
+crystal_pool, crystal_clear_canopy, crystal_viewing_windscreen, crystal_viewing_deck, sky_link_3n, sky_link_4n,
 entrance_stair, entrance_canopy, door_main_1..4.
 
 ## Joints

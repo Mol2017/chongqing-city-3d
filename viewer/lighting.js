@@ -711,20 +711,27 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
 }`;
 
 // Thin streams on the stepped Hongya Dicui rock face. The shot clock and the live clock share one uniform.
-function hongyaWaterMaterial(night, clock) {
+function hongyaWaterMaterial(night, clock, square) {
   const material = new THREE.MeshStandardMaterial({vertexColors:true, flatShading:true, side:THREE.DoubleSide,
     roughness:.39, metalness:.08, transparent:true, opacity:.68, depthWrite:false});
   material.onBeforeCompile = function(shader) {
+    const inlet = square?.inlet || [-479,420,213];
+    shader.uniforms.uPlungePool = {value:new THREE.Vector3(inlet[0],inlet[2],-inlet[1])};
     shader.uniforms.uFallsTime = clock;
     shader.uniforms.uFallsNight = night;
     shader.vertexShader = "varying vec3 vFalls;\n" + shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\n vFalls = transformed;");
-    shader.fragmentShader = "varying vec3 vFalls; uniform float uFallsTime, uFallsNight;\n" +
+    shader.fragmentShader = "varying vec3 vFalls; uniform vec3 uPlungePool; uniform float uFallsTime, uFallsNight;\n" +
       shader.fragmentShader.replace("#include <emissivemap_fragment>", `
         #include <emissivemap_fragment>
         float striation=.5+.5*sin(dot(vFalls.xz,vec2(12.03,-5.44))+.42*vFalls.y);
         float wave=.5+.5*sin(vFalls.y*3.15+uFallsTime*5.4+striation*3.6);
-        diffuseColor.a*=.33+.59*wave;
+        float basin = 1.-smoothstep(.015,.095,abs(vFalls.y-uPlungePool.y));
+        float radius = length(vFalls.xz-uPlungePool.xz);
+        float ripple = .5+.5*sin(radius*5.8-uFallsTime*3.2+.23*sin(vFalls.z*3.2));
+        wave=mix(wave,.45+.3*ripple*exp(-radius*.29),basin);
+        diffuseColor.rgb+=basin*exp(-radius*1.1)*vec3(.15,.16,.13)*ripple;
+        diffuseColor.a*=mix(.33+.59*wave,.73,basin);
         diffuseColor.rgb*=.86+.16*wave;
         totalEmissiveRadiance+=vec3(.19,.26,.24)*(.32+.68*wave)*mix(.42,.85,uFallsNight);
       `);

@@ -53,9 +53,14 @@ def specs():
         levels = max(1, round(h / (3.1 if row["use"] == "Residential" else 3.8)))
         zone = {"name": "main", "polygon": row["footprint"], "base": 0., "top": h,
                 "height_source": "cbmf", "storeys": storeys_for(0., h, levels)}
-        yield {"id": row["id"], "tier": "base", "bank": row["bank"], "archetype": archetype,
-               "site": {"origin": row["origin"], "ground_z": row["ground_z"], "footprint": row["footprint"]},
-               "massing": [zone]}
+        site = {"origin": row["origin"], "ground_z": row["ground_z"], "footprint": row["footprint"]}
+        spec = {"id": row["id"], "tier": "base", "bank": row["bank"], "archetype": archetype,
+                "site": site, "massing": [zone]}
+        if "grade" in row:
+            site["grade"] = row["grade"]
+        if "slope_frontage" in row:
+            spec["slope_frontage"] = row["slope_frontage"]
+        yield spec
 
 
 def prepare(path):

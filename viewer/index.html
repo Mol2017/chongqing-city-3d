@@ -143,6 +143,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       <option value="" disabled selected>两江沿岸视角</option>
       <optgroup label="重庆来福士">
         <option value="rafflesSails">江上·八座帆形塔楼</option>
+        <option value="rafflesDeckWest">水晶连廊·西端玻璃观景台</option>
         <option value="rafflesCrystal">水晶连廊·玻璃与铝板</option>
       </optgroup>
       <optgroup label="庆隆海客瀛洲">
@@ -167,6 +168,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="hongyaFront">江上·临江立面</option>
         <option value="hongyaArcade">嘉滨路·山墙与门廊</option>
         <option value="hongyaTerrace">上层露台·瓦顶与客廊</option>
+        <option value="dicuiSquare">洪崖滴翠·一层广场</option>
         <option value="hongyaFalls">洪崖滴翠·崖壁双亭</option>
         <option value="hongyaRiver">江北岸·楼群全景</option>
       </optgroup>
@@ -217,6 +219,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       </optgroup>
       <optgroup label="街区与车流">
         <option value="streetTraffic">南滨路车流</option>
+        <option value="nananHillside">南岸·千佛寺东侧坡地住宅</option>
         <option value="rafflesOpposite">来福士对岸·南岸楼群</option>
         <option value="ciyunBank">慈云寺与安达森洋行</option>
         <option value="changjiaStreet">长嘉汇与弹子石老街</option>
@@ -226,6 +229,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       </optgroup>
       <optgroup label="岸线与游轮">
         <option value="bankLamps">南滨路水岸灯影</option>
+        <option value="eastwardConfluence">东水门望朝天门</option>
+        <option value="nanbinWalk">南滨路·临水步道</option>
+        <option value="portBerths">朝天门·趸船与泊位</option>
+        <option value="theatreShallows">大剧院·消落带江滩</option>
         <option value="riverCruises">朝天门游轮航线</option>
         <option value="jialingShore">嘉陵江滩与步道</option>
       </optgroup>
@@ -262,7 +269,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="hall">人民大礼堂</button>
     <button type="button" class="view" data-view="islandSanhu">江中小岛</button>
     <button type="button" class="view" data-view="over">全景</button>
-    <span id="hint">拖动旋转 · 滚轮缩放<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+    <span id="hint">拖动旋转 · 滚轮缩放<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </div>
 
   <div class="panel" id="status">正在加载两江四岸…</div>
@@ -377,9 +384,23 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var night = { value: 0 }, waterTime = { value: 0 };
   var traffic = riverTraffic(), roadFleet = null, railService = null, cableService = null;
   var glazing;
-  scene.add(citySky(night,daySun));
+  const crystalGlass = new THREE.MeshPhongMaterial({
+    vertexColors:true, transparent:true, opacity:.31, side:THREE.DoubleSide,
+    depthWrite:false, specular:0xa4c8d2, shininess:88
+  });
+  const overviewAtmosphere = {value:0};
+  scene.add(citySky(night,daySun,overviewAtmosphere));
   var drawWithBloom = nightBloom(renderer);
   function drawCity() {
+    // A kilometre of empty air above the city should not veil the near bank
+    // like a kilometre of humid air at street level. Ease both fog planes as
+    // the orbit pulls back, also during flights and manual zoom.
+    const distance = camera.position.distanceTo(controls.target);
+    const high = Math.max(0, camera.position.y - waterLevel - 175);
+    const lift = Math.min(high * 1.6, Math.max(0, distance - 850) * .84);
+    overviewAtmosphere.value = THREE.MathUtils.smoothstep(lift,1800,4300);
+    scene.fog.near = (night.value ? 180 : 700) + lift;
+    scene.fog.far = (night.value ? 7300 : 10000) + lift * 1.48;
     if (night.value && !byMethod) drawWithBloom(scene, camera);
     else renderer.render(scene, camera);
   }
@@ -502,8 +523,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
                          w:info.span[0]/2+22,h:info.span[1]/2+22,extent:Math.max(115,Math.max(...info.span)*.63)});
     });
     if (sc.hongyaRavine) {
+      (sc.hongyaRavine.lettering || []).forEach(sign => scene.add(modelLettering(sign)));
       const sandstone=hongyaRockMaterial(night,shadowNormal,sc.hongyaRavine.walkLamps);
-      for (const [key, material] of [["cliff",sandstone],["hillside",sandstone],["details",matGround],["water",hongyaWaterMaterial(night,waterTime)]]) {
+      for (const [key, material] of [["cliff",sandstone],["hillside",sandstone],["details",matGround],["water",hongyaWaterMaterial(night,waterTime,sc.hongyaRavine.square)]]) {
         if (!sc.hongyaRavine[key]) continue;
         const mesh = new THREE.Mesh(geometry(sc.hongyaRavine[key],chunks), material);
         mesh.castShadow = key !== "water";
@@ -534,13 +556,20 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
       counts[b.stage]++;
-      if (b.stage === "base" && b.mesh && !b.daylightMesh && !(b.displays || []).length && !(b.lamps || []).length && !(b.moving || []).length) { staticDistrict.push(b); return; }
+      if (b.stage === "base" && !b.ship && b.mesh && !b.daylightMesh && !b.transparentMesh && !(b.displays || []).length && !(b.lamps || []).length && !(b.moving || []).length) { staticDistrict.push(b); return; }
       var group = new THREE.Group(); group.userData.b = b; b.group = group; b.meshes = [];
       b.mat = b.lamps && b.lamps.length ? citySurfaceMaterial(night, shadowNormal, false, b.lamps, null, b.platformLighting, null, !!b.windowBays) : matCity;
       if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks, b), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
       if (b.daylightMesh) {
         const detail = new THREE.Mesh(geometry(b.daylightMesh,chunks,b), b.mat);
         detail.userData.b=b; group.add(detail); b.meshes.push(detail); daylightDetails.push(detail);
+      }
+      if (b.transparentMesh) {
+        const g = geometry(b.transparentMesh, chunks, b);
+        g.computeVertexNormals();
+        const pane = new THREE.Mesh(g, crystalGlass);
+        pane.userData.b=b; pane.userData.surface=crystalGlass;
+        group.add(pane); b.meshes.push(pane);
       }
       if (b.cableway) cableService = cablewayService(b.cableway);
       const carPivots = {};
@@ -580,7 +609,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         movers.push({ angularSpeed: angularSpeed, pivot: pivot, origin: o, axis: ax, kind: j.kind, lo: lo, hi: hi, phase: movers.length * 2.4,
           period: j.kind === "cruise" ? Math.max(40, Math.abs(hi - lo) / 5) : j.kind === "prismatic" ? Math.max(12, Math.abs(hi - lo) / 9) : 7 });
       });
-      b.meshes.forEach(function(m) { m.castShadow = !b.ship || !b.moving.length; m.receiveShadow = true; });
+      b.meshes.forEach(function(m) { m.castShadow = !m.material.transparent && (!b.ship || !b.moving.length); m.receiveShadow = true; });
       for (const display of b.displays || []) {
         const map = posters[display.art];
         if (!map) continue;
@@ -648,6 +677,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       renderer.shadowMap.needsUpdate = true;
     }
     night.value = d ? 1 : 0;
+    crystalGlass.opacity = d ? .25 : .31;
+    crystalGlass.emissive.set(d ? 0x172829 : 0x060e10);
     streetDisplays.forEach(material => { material.emissiveIntensity = d ? .88 : .22; });
     daylightDetails.forEach(mesh => { mesh.visible = !d; });
     ["strong", "base", "draft"].forEach(function (k) {
@@ -676,6 +707,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    eastwardConfluence: {eye:[595.95,-1441.28,1173.83], at:[342.22,528.65,337.53], fitAspect:1.447},
+    nananHillside: {eye:[1510,1860,421], at:[1199,1537,242], fitAspect:1.15},
+    rafflesDeckWest: {eye:[275,858,478], at:[331,826,453], fitAspect:1.12, landmark:"raffles_city"},
+    nanbinWalk: {eye:[1050,690,201], at:[1124,558,174], fitAspect:1.10},
+    portBerths: {eye:[979,1075,283], at:[695,863,172], fitAspect:1.32},
+    theatreShallows: {eye:[256,1422,194], at:[104,1288,170], fitAspect:1.2},
+    dicuiSquare: {eye:[-479.32,476.09,235], at:[-475.89,416.71,225.25], fitAspect:1.15, pedestrian:true},
     haike: {eye:[860,432,251], at:[533,367,282]},
     haikeCrown: {eye:[632,403,376], at:[537,438,345]},
     rafflesSails: {eye:[1008,1257,301], at:[425,737,354], landmark:"raffles_city"},
@@ -842,7 +880,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   $("close").addEventListener("click", function () { select(null); });
 
   var STAGE = { strong: "地标 · 智能体逐栋建造", base: "街区 · 由技能库建造", draft: "仅草图体量" };
-  var ARCH = { office_tower: "写字楼", residential_tower: "住宅塔楼", slab_block: "板式住宅", hotel_tower: "酒店", mall_podium: "商场裙楼", midrise_commercial: "多层商业", tenement: "老式住宅楼", lowrise_shop: "低层商铺", heritage_western: "近代西式建筑", heritage_chinese: "传统中式建筑", temple: "寺庙", civic: "公共建筑", school: "学校", hospital: "医院", transport: "交通设施", industrial: "工业建筑", pavilion_small: "亭台小品", generic: "一般建筑" };
+  var ARCH = { moored_vessel: "港区靠泊船舶", office_tower: "写字楼", residential_tower: "住宅塔楼", slab_block: "板式住宅", hotel_tower: "酒店", mall_podium: "商场裙楼", midrise_commercial: "多层商业", tenement: "老式住宅楼", lowrise_shop: "低层商铺", heritage_western: "近代西式建筑", heritage_chinese: "传统中式建筑", temple: "寺庙", civic: "公共建筑", school: "学校", hospital: "医院", transport: "交通设施", industrial: "工业建筑", pavilion_small: "亭台小品", generic: "一般建筑" };
   var CONF = { high: "高", medium: "中", low: "低" };
   var SRC = { "cbmf": "CBMF 所收录的 3D-GloBFP 估算楼高", "tag:height": "地图上的高度标注", "tag:levels": "地图上的层数标注", "default": "按占地面积估计", "revised": "由智能体修订", "researched": "按建筑公开资料建模", "estimated": "按照片和地形估算" };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -864,18 +902,19 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var h = '<div class="stage-tag"><span class="sw" style="background:var(--' + b.stage + ')"></span>' + STAGE[b.stage] + "</div>";
     h += "<h2>" + esc(zh || b.name || b.quarter || "未命名建筑") + "</h2>";
     h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(b.quarter === "慈云寺" ? "寺院建筑" : (ARCH[b.arch] || b.arch)) : "") + "</p>";
-    h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.structure ? "跨度段" : "层数") + "</dt><dd>" + b.lv + "</dd></div><div><dt>地面高程</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
+    h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.ship ? "甲板层数" : b.structure ? "跨度段" : "层数") + "</dt><dd>" + b.lv + "</dd></div><div><dt>" + (b.ship ? "水面高程" : "地面高程") + "</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
       "<div><dt>部件</dt><dd>" + b.parts + "</dd></div><div><dt>三角面</dt><dd>" + b.tris.toLocaleString("zh-CN") + "</dd></div><div><dt>活动关节</dt><dd>" + (b.moving ? b.moving.length : 0) + "</dd></div></dl>";
     if (b.quarter && (zh || b.name)) h += '<p class="note">' + esc(b.quarter) + '</p>';
     if (b.ship) {
       var passage = b.moving.find(j => j.kind === "river_route");
       h += '<p class="note">' + (passage ? '模拟航行中，直线巡航约 ' + (passage.route.speed*3.6).toFixed(1) + ' 公里/小时，转弯自动减速。' : '停靠码头。') + '</p>';
     }
-    if (b.stage === "base" && !(b.facts && b.facts.length)) h += '<p class="note">立面、屋顶和夜间窗灯按建筑类型生成。</p>';
+    if (b.stage === "base" && !b.ship && !(b.facts && b.facts.length)) h += '<p class="note">立面、屋顶和夜间窗灯按建筑类型生成。</p>';
+    if (b.arch === "moored_vessel") h += '<p class="note">船型、尺寸与泊位按场景布置。</p>';
     if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。数据集估高 ' + b.source_height.toFixed(1) + ' 米，层数由高度推算。轮廓、楼高和用途来自 Zheng 等人的 CBMF 数据集（CC BY 4.0）。</p>';
     if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
     if (b.skills && b.skills.length) { h += "<h3>程序里的函数</h3><div class=\"chips\">" + b.skills.map(function (s) { return "<code>" + esc(s) + "</code>"; }).join("") + "</div>"; }
-    h += '<p class="note">高度来源：' + b.src.map(function (s) { return SRC[s] || s; }).join("、") + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + "地图编号 " + esc(b.id) + "。</p>";
+    h += '<p class="note">高度来源：' + (b.arch === "moored_vessel" ? "按船型与甲板层数估算" : b.src.map(function (s) { return SRC[s] || s; }).join("、")) + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + (b.ship ? "场景编号 " : "地图编号 ") + esc(b.id) + "。</p>";
     $("card-body").innerHTML = h; card.hidden = false; card.scrollTop = 0;
   }
 

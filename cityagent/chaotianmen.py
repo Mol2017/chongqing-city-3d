@@ -13,7 +13,7 @@ from shapely import contains_xy
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from . import sdk
+from . import harbour, sdk
 from .ships import SHIPS
 
 
@@ -77,12 +77,24 @@ def grade_bank(g, shore, inland, stations, upper):
     g.Z[mask] = original + blend * (np.minimum(original, target) - original)
 
 
-def make_pier(groups, way, shore, normal, idx, water, river_lamps=None):
-    """A sloping gangway follows the OSM line from the lower walk to a moored pontoon."""
-    length = PIERS[way["id"]]
+def pier_frame(way, shore_point, inward):
     pts = np.asarray(way["pts"], float)
-    if np.linalg.norm(pts[-1] - shore[idx]) < np.linalg.norm(pts[0] - shore[idx]):
+    if np.linalg.norm(pts[-1] - shore_point) < np.linalg.norm(pts[0] - shore_point):
         pts = pts[::-1]
+    berth = {1499726170: "ship_palace_b", 1499726167: "ship_liner_a"}.get(way["id"])
+    if berth:
+        heading = np.array(SHIPS[berth][-1])
+        cross = np.array([heading[1], -heading[0]]) / np.linalg.norm(heading)
+        inward = cross * np.sign(np.dot(cross, inward))
+    axis = np.array([-inward[1], inward[0]])
+    centre = pts[-1] - 3.65 * inward
+    return pts, centre, inward, axis
+
+
+def make_pier(groups, way, shore, normal, idx, water, river_lamps=None):
+    """Connect a waterside gate to its parallel floating pontoon."""
+    length = way.get("length") or PIERS[way["id"]]
+    pts, centre, inward, axis = pier_frame(way, shore[idx], normal[idx])
     land = shore[idx] + 6.8 * normal[idx]
     line = LineString(np.vstack([land, pts]))
     along = np.linspace(0, line.length, max(3, round(line.length / 4.5)) + 1)
@@ -101,14 +113,6 @@ def make_pier(groups, way, shore, normal, idx, water, river_lamps=None):
             groups[(STEEL, 0)].append(sdk.beam(edge[i], top[i], 0.11))
             groups[(STEEL, 0)].append(sdk.beam(edge[i], top[i + 1], 0.10))
     # Berths run parallel to the local bank. Meet the gangway on the shore side.
-    inward = normal[idx]
-    berth = {1499726170: "ship_palace_b", 1499726167: "ship_liner_a"}.get(way["id"])
-    if berth:
-        heading = np.array(SHIPS[berth][-1])
-        cross = np.array([heading[1], -heading[0]]) / np.linalg.norm(heading)
-        inward = cross * np.sign(np.dot(cross, inward))
-    axis = np.array([-inward[1], inward[0]])
-    centre = xy[-1] - 3.65 * inward
     angle = np.degrees(np.arctan2(axis[1], axis[0]))
 
     def part(color, size, u, v, h, glow=0):
@@ -165,7 +169,7 @@ def access_lane(groups, way, occupied, height_at, road_access):
             groups[(STONE, 0)].append(strip(curb, xyz(edge, height_at(edge) - 0.2)))
 
 
-def build(g, district, plaza, river_lamps=None, road_access=None):
+def build(g, district, plaza, river_lamps=None, road_access=None, port=None):
     shore, normal, stations = shore_samples(g, district)
     land = shore + 34 * normal
     upper = np.clip(gaussian_filter1d(g.z(*land.T), 8) + 0.7, 179.0, 182.5)
@@ -192,19 +196,58 @@ def build(g, district, plaza, river_lamps=None, road_access=None):
     water = g.level
     low = water + 4.9
     # Lower apron at the landing gates, toe below water for a continuous wet edge.
-    surface(-7.5, water - 2.1, 1.8, low - 0.55, WET_STONE)
-    surface(1.8, low - 0.55, 1.8, low, COPING)
-    surface(1.8, low, 8.0, low, "#b6aa93")
-    surface(2.15, low + 0.03, 2.40, low + 0.03, COPING)
-    # Fresnel-like glints alone leave the walkway black at night. Bake a soft pool
-    # around each modeled lamp into the promenade vertices, as on the river roads.
+    # A continuous stepped toe crosses the water plane. Each course has a
+    # level tread and vertical riser, with stone headers oriented along the
+    # bank. A single inclined face used to read as triangular facets from above.
     lit_surfaces = []
+    flood_toe = np.linspace(-8.6, 1.8, 12)
+    heights = np.linspace(water - 1.90, low - 0.06, len(flood_toe))
+    face_stones = ("#817967", "#8b816e", "#958977", "#9e907a")
+    for k, (x, xx) in enumerate(zip(flood_toe[:-1], flood_toe[1:])):
+        z, top = heights[k : k + 2]
+        surface(x, z, x, top, face_stones[min(3, k // 3)])
+        surface(x, top, xx, top, ("#9b9079", "#a79c85")[k % 2])
+        if k in (3, 6, 9):
+            surface(x - 0.035, top - 0.15, x - 0.035, top - 0.065, "#afa58d")
+        for j in range(1 + (k % 3), len(shore) - 1, 4):
+            a = np.r_[shore[j] + normal[j] * x, top + 0.018]
+            c = np.r_[shore[j] + normal[j] * xx, top + 0.019]
+            groups[("#847d6d", 0)].append(sdk.beam(a, c, 0.052, 0.032))
+    surface(1.8, heights[-1], 1.8, low, COPING)
+    surface(2.15, low + 0.036, 2.40, low + 0.036, COPING)
+    # Concealed lights face the lower promenade. Bake pools into the same
+    # pavement the fixtures light, rather than brightening the whole bank.
+    lamp_ids = np.arange(7, len(shore) - 2, 11)
+    distance = np.min(abs(stations[:, None] - stations[lamp_ids]), axis=1)
+    for x, xx in ((1.8, 3.0), (3.0, 5.9), (5.9, 8.0)):
+        spill = np.r_[
+            0.06 + 0.32 * np.exp(-((distance / 6.5) ** 2) - ((x - 4.1) / 4.7) ** 2),
+            0.06 + 0.32 * np.exp(-((distance / 6.5) ** 2) - ((xx - 4.1) / 4.7) ** 2),
+        ]
+        lit_surfaces.append((strip(at(x, low), at(xx, low)), sdk.hex_color("#b6aa93"), spill))
+    for j in lamp_ids:
+        a, b = at(2.68, low + 0.06)[j : j + 2]
+        groups[(STEEL, 0)].append(sdk.beam(a, b, 0.24, 0.12))
+        groups[(LAMP, 0.79)].append(sdk.beam(a + [0, 0, 0.07], b + [0, 0, 0.07], 0.12, 0.035))
+        if river_lamps is not None:
+            point = shore[j] + normal[j] * 2.7
+            river_lamps.append((*point, low + 0.22, "low"))
+    for j in range(3, len(shore) - 1, 8):
+        axis = [-normal[j, 1], normal[j, 0]]
+        post = shore[j] + normal[j] * 3.2
+        for x in (-0.38, 0.38):
+            pt = post + np.array(axis) * x
+            groups[(STEEL, 0)].append(sdk.cylinder(0.17, 0.42, 10, (*pt, low)))
+            groups[(STEEL, 0)].append(sdk.cylinder(0.24, 0.09, 10, (*pt, low + 0.38)))
     lamp_distance = np.min(abs(stations[:, None] - stations[::12]), axis=1)
     offsets = (29.5, 32.0, 34.3, 35.5)
     for left, right in zip(offsets[:-1], offsets[1:]):
         positions = strip(at(left, upper), at(right, upper))
         level = np.concatenate(
-            [0.025 + 0.40 * np.exp(-((lamp_distance / 8.0) ** 2) - ((x - 34.3) / 5.5) ** 2) for x in (left, right)]
+            [
+                0.025 + 0.40 * np.exp(-((lamp_distance / 8.0) ** 2) - ((x - 34.3) / 5.5) ** 2)
+                for x in (left, right)
+            ]
         )
         lit_surfaces.append((positions, sdk.hex_color("#beb39e"), level))
     surface(29.7, upper + 0.035, 30.1, upper + 0.035, COPING)
@@ -243,13 +286,15 @@ def build(g, district, plaza, river_lamps=None, road_access=None):
     access_lane(groups, lane, occupied, finished_grade,road_access)
     planted_area = occupied.buffer(3).union(LineString(lane["pts"]).buffer(4.4))
     gates = []
-    for way in district["ways"]:
-        if way["id"] in PIERS:
+    new_pier, boats = port if port is not None else harbour.plan(shore, normal, stations, district, water)
+    for way in [*district["ways"],new_pier]:
+        if way["id"] in PIERS or way is new_pier:
             ends = np.array(way["pts"])[[0, -1]]
             distances, indices = tree.query(ends)
             idx = indices[np.argmin(distances)]
             gates.append(stations[idx])
             make_pier(groups, way, shore, normal, idx, water, river_lamps)
+    harbour.connect(groups, boats, water, river_lamps)
     prow = stations[tree.query([526, 1120])[1]]
     # Meet the actual outer stair of the mapped plaza with a level belvedere.
     # Its tread-to-riser ratio is 2:1. Extend slightly beneath a tread to seal the joint.
@@ -371,6 +416,6 @@ def build(g, district, plaza, river_lamps=None, road_access=None):
     parts = [(sdk.merge(meshes), sdk.hex_color(color), glow) for (color, glow), meshes in groups.items()]
     return parts + lit_surfaces, {
         "shore_m": round(stations[-1]),
-        "floating_piers": len(gates),
+        "floating_piers": len(gates), "moored_additions": len(boats), "flood_toe_courses": len(flood_toe)-1,
         "stair_flights": len(flights),
     }

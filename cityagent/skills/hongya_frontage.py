@@ -154,7 +154,303 @@ def graded_rim(g, terrain, bounds=None):
     return sample
 
 
-def ravine(g, terrain=None):
+class DicuiSquare:
+    """The level entrance court, plunge pool and return stair share the same rock cutting."""
+
+    # Each reversal climbs inland to the next shelf, instead of stacking flights at the same toe.
+    turns = np.array([[-132.8, 23.5], [-126.1, 20.3], [-132.8, 16.4], [-126.2, 12.7], [-131.25, 9.5]])
+    width = 1.82
+
+    def __init__(self, rim, upper, road):
+        if road is None:
+            self.kerb = np.array(
+                [
+                    [-135, 35.3],
+                    [-131, 32.5],
+                    [-127.6, 30.1],
+                    [-123.4, 27.4],
+                    [-120.3, 25.1],
+                    [-117.3, 24.7],
+                    [-114.4, 24.3],
+                    [-110.4, 26.0],
+                    [-106, 27.8],
+                ]
+            )
+            self.street_z = rim(xy(*self.kerb.T)) + 0.09
+        else:
+            side = np.sign(road.right @ V)
+            edge = road.xy - road.right * (side * road.width / 2)[:, None]
+            uv = (edge - ORIGIN) @ np.column_stack([U, V])
+            near = (uv[:, 0] > -152) & (uv[:, 0] < -94) & (uv[:, 1] > 17) & (uv[:, 1] < 42)
+            index = np.flatnonzero(near)
+            index = index[np.argsort(uv[index, 0])]
+            self.kerb, self.street_z = uv[index], road.z[index] + 0.09
+        self.floor = np.interp(-131.0, self.kerb[:, 0], self.street_z) + 0.065
+        self.levels = np.linspace(self.floor, upper, len(self.turns))
+        self.pool = self.floor - 0.47
+
+    def grade(self, rows):
+        uv = (rows[:, :, :2] - ORIGIN) @ np.column_stack([U, V])
+        u, v = uv[:, :, 0], uv[:, :, 1]
+        height = rows[:, :, 2]
+
+        def cut(target, weight):
+            height[:] += np.minimum(0, target - height) * np.clip(weight, 0, 1)
+
+        edge = np.minimum((u + 135.0) / 1.2, (-105.0 - u) / 2.5)
+        apron = np.minimum.reduce([edge, (v - 11.8) / 4.0, (33.2 - v) / 1.5])
+        # Keep the natural shoulder beneath the stairs west of the catch basin.
+        shoulder = np.clip((u + 128.0) / 2.0, 0, 1) + np.clip((v - 20.0) / 3.0, 0, 1)
+        cut(self.floor - 0.32, np.minimum(apron, shoulder))
+        basin = np.minimum.reduce(
+            [(u + 127.3) / 1.5, (-113.8 - u) / 1.5, (v - 7.4) / 3.3, (21.5 - v) / 2.5]
+        )
+        cut(self.pool - 0.77, basin)
+        for i, (a, b) in enumerate(zip(self.turns, self.turns[1:])):
+            d = b - a
+            t = np.clip(((uv - a) @ d) / (d @ d), 0, 1)
+            distance = np.linalg.norm(uv - a - t[..., None] * d, axis=2)
+            level = self.levels[i] + t * (self.levels[i + 1] - self.levels[i])
+            bearing = np.clip((2.15 - distance) / 0.95, 0, 1) * np.clip(edge, 0, 1)
+            rough = 0.10 * np.sin(u * 2.6 + v * 0.37)
+            height[:] += bearing * (level - 0.38 + rough - height)
+
+    def build(self, decor, rock, water, metadata):
+        floor, pool = self.floor, self.pool
+        neutral = ("#9d9e97", "#939892", "#a4a69d", "#91948d", "#9b9c94")
+        angle = np.degrees(np.arctan2(U[1], U[0]))
+
+        def add(mesh, color, glow=0.13):
+            decor.append((mesh, sdk.hex_color(color), glow))
+
+        def block(u, v, w, d, bottom, top, color, glow=0.13):
+            unit = sdk.rotate_z(sdk.box(w, d, top - bottom), angle)
+            add(sdk.translate(unit, *xy(u, v), (top + bottom) / 2), color, glow)
+
+        # The southern edge of OSM way 809713506 curves into the cliff. Size the
+        # turnout from the solved kerb and join it along its entire frontage.
+        us = np.linspace(-133.75, -106.8, 32)
+        near_v = np.interp(us, self.kerb[:, 0], self.kerb[:, 1]) - 0.055
+        road_z = np.interp(us, self.kerb[:, 0], self.street_z)
+        transition = np.maximum(1.0, np.abs(floor - road_z) * 2.0 + 0.46)
+        rear = [
+            (-133.75, 22.6),
+            (-132.4, 22.6),
+            (-126.2, 18.65),
+            (-125.7, 18.6),
+            (-116.3, 18.6),
+            (-114.4, 16.8),
+            (-109.1, 16.8),
+            (-106.8, 19.6),
+        ]
+        back_v = np.interp(us, *np.asarray(rear).T)
+        transition = np.minimum(transition, np.maximum(0.45, near_v - back_v - 0.65))
+        inner_v = near_v - transition
+        boundary = [*rear, *zip(us[::-1], inner_v[::-1])]
+        pavement = Polygon(boundary)
+        foundation_z = min(floor - 3.0, road_z.min() - 1.0)
+        add(
+            sdk.extrude(Polygon([xy(*p) for p in boundary]), floor + 0.005 - foundation_z, foundation_z),
+            "#807c70",
+        )
+        # Stagger the paving to avoid a regular grid of uninterrupted seams.
+        lower, upper = pavement.bounds[1::2]
+        light_uv = np.array([[-126.0, 19.45], [-115.45, 19.1], [-131.0, 26.6], [-108.3, 21.3]])
+        for k, y in enumerate(np.arange(lower, upper, 0.98)):
+            for j, x in enumerate(np.arange(-136.0 + (k % 2) * 0.93, -105, 1.86)):
+                slab = Polygon(
+                    [
+                        (x + 0.026, y + 0.020),
+                        (x + 1.834, y + 0.020),
+                        (x + 1.834, y + 0.960),
+                        (x + 0.026, y + 0.960),
+                    ]
+                ).intersection(pavement)
+                if slab.geom_type == "Polygon" and slab.area > 0.035:
+                    ring = [xy(*p) for p in slab.exterior.coords]
+                    distance = np.min(np.sum((light_uv - [x + 0.93, y + 0.48]) ** 2, axis=1))
+                    spill = 0.13 + 0.36 * np.exp(-distance / 9.0)
+                    add(sdk.extrude(Polygon(ring), 0.042, floor), neutral[(j * 7 + k * 3) % 5], spill)
+
+        def front_row(t, z):
+            q = xy(us, (1 - t) * inner_v + t * near_v)
+            return np.column_stack([q, np.broadcast_to(z, len(us))])
+
+        def band(a, b, color):
+            n = len(a)
+            j = np.arange(n - 1)
+            f = np.vstack(
+                [np.column_stack([j, j + 1, n + j + 1]), np.column_stack([j, n + j + 1, n + j])]
+            )
+            add(sdk.mesh_from(np.vstack([a, b]), f), color)
+
+        # Shallow stone treads run out into an almost level entry at the west end.
+        for j in range(10):
+            t, tt = j / 10, (j + 1) / 10
+            z0 = (1 - t) * (floor + 0.042) + t * road_z
+            z1 = (1 - tt) * (floor + 0.042) + tt * road_z
+            band(front_row(t, z0), front_row(tt, z0), "#a29e90")
+            band(front_row(tt, z0), front_row(tt, z1), "#918c7c")
+        for i in (0, -1):
+            a = xy(us[i], inner_v[i])
+            b = xy(us[i], near_v[i])
+            band(
+                np.array([[*a, floor], [*b, road_z[i]]]),
+                np.array([[*a, foundation_z], [*b, foundation_z]]),
+                "#8d897c",
+            )
+        for u, v in light_uv:
+            block(u, v, 0.44, 0.30, floor + 0.044, floor + 0.13, "#66685c")
+            block(u, v, 0.33, 0.21, floor + 0.13, floor + 0.155, "#f1cb85", 0.86)
+        entrance = np.argmin(abs(us + 131))
+        # Waterfalls meet this shallow catch basin. The water plane is distinct from the apron.
+        lip = [
+            (-126.05, 19.7),
+            (-125.2, 16.25),
+            (-122.25, 15.1),
+            (-118.6, 15.5),
+            (-115.5, 16.95),
+            (-114.7, 20.45),
+            (-116.5, 22.44),
+            (-125.4, 22.44),
+        ]
+        lip = [(u, v - 4) for u, v in lip]
+        ring = np.array([xy(*p) for p in lip])
+        add(sdk.extrude(Polygon(ring), 0.62, pool - 0.83), "#535f56", 0.10)
+        centre = np.r_[xy(-120.6, 15.1), pool]
+        first = len(water[0])
+        water[0].extend([centre, *[np.r_[p, pool] for p in ring]])
+        water[2].extend([[0.39, 0.54, 0.49]] * (len(ring) + 1))
+        for k in range(len(ring)):
+            water[1].append([first, first + k + 1, first + 1 + (k + 1) % len(ring)])
+        for a, b in zip(lip[4:], lip[5:]):
+            add(sdk.beam((*xy(*a), pool + 0.14), (*xy(*b), pool + 0.14), 0.21, 0.24), "#827f71")
+        # The photograph shows low cut-stone posts with two slack chains in front of the falls.
+        post_uv = [
+            (-127.9, 22.03),
+            (-125.45, 22.86),
+            (-123.13, 22.86),
+            (-120.81, 22.86),
+            (-118.49, 22.86),
+            (-116.18, 22.8),
+            (-114.25, 21.22),
+            (-111.8, 21.22),
+        ]
+        post_uv = [(u, v - 4) for u, v in post_uv]
+        for u, v in post_uv:
+            block(u, v, 0.44, 0.44, floor + 0.041, floor + 0.19, "#7c827d")
+            block(u, v, 0.32, 0.32, floor + 0.19, floor + 0.81, "#a1a49c")
+            block(u, v, 0.43, 0.43, floor + 0.81, floor + 0.93, "#b3b4a8")
+        for a, b in zip(post_uv, post_uv[1:]):
+            for h in (0.49, 0.75):
+                pts = [
+                    (
+                        *xy(*(np.array(a) * (1 - t) + np.array(b) * t)),
+                        floor + h - 0.16 * np.sin(t * np.pi),
+                    )
+                    for t in np.linspace(0, 1, 6)
+                ]
+                add(sdk.tube(pts, 0.036, 6), "#434c48", 0.11)
+        # Treads lie on the sculpted rock. Short turn landings follow the hill towards the lookout.
+        for i, (a, b) in enumerate(zip(self.turns, self.turns[1:])):
+            lo, hi = self.levels[i : i + 2]
+            length = np.linalg.norm(b - a)
+            direction = (b - a) / length
+            side = np.array([-direction[1], direction[0]])
+            # The low side of each flight faces the river.
+            if side[1] < 0:
+                side = -side
+            inset = 0.69
+            start, end = a + direction * inset, b - direction * inset
+            steps = int(np.ceil((hi - lo) / 0.172))
+            chain = np.linspace(start, end, steps + 1)
+
+            def edge(point, offset):
+                return xy(*(point + side * offset))
+
+            for j, (c, d) in enumerate(zip(chain, chain[1:])):
+                z = lo + (j + 1) * (hi - lo) / steps
+                ring = Polygon(
+                    [
+                        edge(c, -self.width / 2),
+                        edge(d, -self.width / 2),
+                        edge(d, self.width / 2),
+                        edge(c, self.width / 2),
+                    ]
+                )
+                add(sdk.extrude(ring, 0.69, z - 0.69), "#8b8476", 0.15)
+                add(
+                    sdk.extrude(ring.buffer(0.032, join_style=2), 0.10, z - 0.095),
+                    neutral[(j + i) % 5],
+                    0.17,
+                )
+            for t in np.linspace(0, 1, 5):
+                pt = edge(start * (1 - t) + end * t, self.width * 0.47)
+                add(sdk.cylinder(0.056, 0.91, 8, (*pt, lo + t * (hi - lo))), "#6a695c")
+            add(
+                sdk.beam(
+                    (*edge(start, self.width * 0.47), lo + 0.91),
+                    (*edge(end, self.width * 0.47), hi + 0.91),
+                    0.097,
+                    0.089,
+                ),
+                "#796f58",
+            )
+        for point, z in zip(self.turns, self.levels):
+            block(*point, 2.03, 1.84, z - 0.72, z, "#9b9789", 0.16)
+            block(*point, 0.27, 0.23, z + 0.012, z + 0.044, "#e3bf85", 0.76)
+        # A small face of weathered rock carries the red cliff inscription beside the water.
+        ins_u, ins_v = -116.64, 13.35
+        z = floor + 3.12
+        points = [
+            (-2.9, -1.7),
+            (-2.15, -0.28),
+            (-1.72, 0.12),
+            (1.60, 0.12),
+            (2.45, -0.41),
+            (2.91, -1.37),
+            (2.27, -4.8),
+            (-1.46, -5.2),
+        ]
+        rings = []
+        for dz, scale, shift in [(pool - z - 0.48, 1.39, 0.34), (1.06, 1.0, 0.0), (1.87, 0.86, -0.76)]:
+            row = np.array([xy(ins_u + a * scale, ins_v + b * scale + shift) for a, b in points])
+            rings.append((row, z + dz))
+        slab = sdk.loft(rings)
+        crest = slab.vertices[:, 2] > z + 1.5
+        slab.vertices[crest, 2] += 0.51 * np.sin(slab.vertices[crest, 0] * 0.97)
+        # Use the same sediment, crevices and moss shader as the adjoining ravine.
+        count = len(slab.vertices)
+        rock[1] = np.vstack([rock[1], slab.faces + len(rock[0])])
+        rock[0] = np.vstack([rock[0], slab.vertices])
+        rock[2] = np.vstack([rock[2], np.tile([0.51, 0.449, 0.369], (count, 1))])
+        rock[3] = np.r_[rock[3], np.full(count, 0.12)]
+        if metadata is not None:
+            metadata["lettering"] = [
+                {
+                    "text": "洪崖滴翠",
+                    "ink": "#a53524",
+                    "typeface": "serif",
+                    "inkGlow": 0.32,
+                    "at": [*xy(ins_u, ins_v + 0.23), z + 0.05],
+                    "normal": V.tolist(),
+                    "width": 3.43,
+                    "height": 1.13,
+                }
+            ]
+            metadata["courtLamps"] = [[*xy(u, v), floor + 0.17] for u, v in light_uv]
+            metadata["square"] = {
+                "name": "滴翠广场",
+                "area": round(pavement.area, 1),
+                "floor": floor,
+                "pool": pool,
+                "upperLanding": float(self.levels[-1]),
+                "entrance": [*xy(us[entrance], near_v[entrance]), road_z[entrance]],
+                "inlet": [*xy(-120.7, 14.38), pool],
+            }
+
+
+def ravine(g, terrain=None, metadata=None, road=None):
     """Recessed rock, planted shelves and small wet channels below OSM waterfall node 4143911790."""
     rng = np.random.default_rng(4143911790)
     lip = np.array([-120.89, -4.47])
@@ -229,14 +525,22 @@ def ravine(g, terrain=None):
         ledge = crest - d - 0.10 * (u - lip[0]) + rough + fault
         rows.append(np.column_stack([q, dem + blend * (ledge - dem)]))
     rows = np.asarray(rows)
+    old_lookout = np.interp(-130.6, u, rows[8, :, 2]) + 0.59
+    court = DicuiSquare(rim, old_lookout, road)
+    # Refine between the existing ledges so the thin diagonal treads bear on continuous sandstone.
+    t = np.arange(4) / 4.
+    subdivided = rows[:-1,None] + t[None,:,None,None]*(rows[1:,None]-rows[:-1,None])
+    stone_rows = np.concatenate([subdivided.reshape(-1,len(u),3),rows[-1:]])
+    court.grade(stone_rows)
+    rows = stone_rows[::4]
     boundary = np.vstack([rows[0, :, :2], rows[1:, -1, :2], rows[-1, -2::-1, :2], rows[-2:0:-1, 0, :2]])
     surface = []
     colors = []
-    for i in range(len(rows) - 1):
-        for j in range(len(u) - 1):
-            a, b, c, d = rows[i, j], rows[i, j + 1], rows[i + 1, j + 1], rows[i + 1, j]
-            steep = abs(c[2] - a[2]) / max(0.5, v[i + 1] - v[i]) > 1.5
-            damp = np.exp(-(((u[j] - lip[0] - 1.3 * np.sin(i * 0.48)) / 4.1) ** 2))
+    for i in range(len(stone_rows)-1):
+        for j in range(len(u)-1):
+            a,b,c,d=stone_rows[i,j],stone_rows[i,j+1],stone_rows[i+1,j+1],stone_rows[i+1,j]
+            steep = abs(d[2]-a[2])/max(.10,np.linalg.norm(d[:2]-a[:2])) > 1.5
+            damp = np.exp(-((u[j]-lip[0]-1.3*np.sin(i*.12))/4.1)**2)
             sandstone = np.array([0.455, 0.408, 0.346]) if steep else np.array([0.414, 0.43, 0.341])
             base = sandstone * (1 - 0.32 * damp)
             for tri in ((a, b, c), (a, c, d)):
@@ -265,6 +569,8 @@ def ravine(g, terrain=None):
     for k in (2, 6, 8, 10, 12, 14, 16):
         for j in range(14):
             x = rng.uniform(u[1] + 0.4, u[-2] - 0.4)
+            if k >= 10 or (k >= 6 and x < -126.5):
+                continue
             if abs(x - lip[0]) < (1.5 if j % 3 else 2.7):
                 continue
             p = on_row(x, k)
@@ -282,7 +588,7 @@ def ravine(g, terrain=None):
     for k in (2, 4, 6, 8, 10, 12, 14):
         for j in range(12):
             x = rng.uniform(u[2], u[-3])
-            if abs(x - lip[0]) < 2.1:
+            if k >= 10 or (k >= 6 and x < -126.5) or abs(x - lip[0]) < 2.1:
                 continue
             base = on_row(x, k) + np.r_[V * 0.16, 0.10]
             for n in range(7):
@@ -303,9 +609,9 @@ def ravine(g, terrain=None):
         (trimesh.Trimesh(vertices=leaves, faces=leaf_faces, process=False), (0.265, 0.375, 0.228), 0.17)
     )
     # Two small timber lookouts bracket the water in the November street view.
-    for x, k, size in [(-130.6, 8, 4.55), (-110.4, 13, 3.85)]:
+    for x, k, size in [(-130.6, 8, 4.55), (-110.4, 8, 3.85)]:
         point = on_row(x, k)
-        base = point[2] + 0.59
+        base = old_lookout if x == -130.6 else point[2] + 0.59
         h = 2.82
 
         def pt(a, b, z, point=point):
@@ -351,9 +657,10 @@ def ravine(g, terrain=None):
         offset = (n - 11) * 0.155 + 0.13 * np.sin(n * 1.8)
         half = 0.019 + 0.045 * rng.uniform(0.56, 1.52)
         start = 2 if n not in (0, 1, 12) else 5
-        end = 16 if n % 5 else 13
+        end = 8 if n % 5 else 6
         section = []
-        for k in range(start, end + 1):
+        for row in range(start*4, end*4 + 1):
+            k = row / 4
             f = (k - start) / max(1.0, end - start)
             drift = (
                 0.78 * np.sin(k * 0.33 + n * 0.08)
@@ -361,12 +668,15 @@ def ravine(g, terrain=None):
                 + 0.38 * np.tanh(offset) * np.sin(k * 0.42)
             )
             centre = lip[0] + offset * (0.62 + 0.38 * f) + drift
-            section.extend(
-                [
-                    on_row(centre + sign * half * (0.74 + 0.45 * f), k) + np.r_[V * 0.18, 0.17]
-                    for sign in (-1, 1)
-                ]
-            )
+            # Trace the densely cut wall. Straight interpolation between old ledges
+            # would pass behind the convex shoulder halfway down the plunge.
+            for side in (-1,1):
+                x = centre + side*half*(.74+.45*f)
+                contact=np.array([np.interp(x,u,axis) for axis in stone_rows[row].T])
+                section.append(contact+np.r_[V*.36,.19])
+        if n % 5:
+            for sign in (-1,1):
+                section.append(np.r_[xy(centre + sign*half,14.38+.51*np.sin(n*1.32)),court.pool+.035])
         old = len(water_pos)
         water_pos.extend(section)
         water_col.extend(
@@ -374,5 +684,6 @@ def ravine(g, terrain=None):
         )
         for j in range(0, len(section) - 2, 2):
             water_faces.extend([(old + j, old + j + 1, old + j + 3), (old + j, old + j + 3, old + j + 2)])
+    court.build(decor,rock,(water_pos,water_faces,water_col),metadata)
     water = [np.array(water_pos), np.array(water_faces), np.array(water_col), np.zeros(len(water_pos))]
     return Polygon(boundary), rock, decor, water

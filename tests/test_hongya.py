@@ -124,6 +124,21 @@ class HongyaTest(unittest.TestCase):
         self.assertTrue(details)
         self.assertGreater(len(water[1]), 100)
 
+    def test_dicui_water_reaches_the_basin_below_the_paved_court(self):
+        metadata = {}
+        _, _, _, water = site.ravine(Ground(), metadata=metadata)
+        square = metadata["square"]
+        self.assertGreater(square["area"], 140)
+        self.assertGreater(square["upperLanding"] - square["floor"], 8)
+        self.assertGreater(square["floor"] - square["pool"], 0.3)
+        self.assertGreaterEqual(np.count_nonzero(np.isclose(water[0][:, 2], square["pool"])), 8)
+        self.assertGreaterEqual(np.count_nonzero(np.isclose(water[0][:, 2], square["pool"] + 0.035)), 20)
+        # Coarse spans formerly cut behind the convex rock halfway down the waterfall.
+        z = water[0][water[1], 2]
+        mid_fall = (z.mean(axis=1) > square["floor"] + 4) & (z.mean(axis=1) < square["upperLanding"])
+        self.assertTrue(mid_fall.any())
+        self.assertLess(np.ptp(z[mid_fall], axis=1).max(), 7.0)
+
     def test_cutting_beside_the_waterfall_remains_sealed_after_road_grading(self):
         g = Ground()
         corners = np.asarray(
