@@ -456,6 +456,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var islandMaterials = {reef:citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum),
                          alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
   var matJiefangbei, matLanding;
+  var bridgePavement = new THREE.Group();
+  scene.add(bridgePavement);
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
   var gateRailLights, gatePanels, gateCanopyNight;
   var matSquare = citySurfaceMaterial(night, shadowNormal, "square");
@@ -546,7 +548,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       ctx.fillStyle="#24704f"; ctx.fillRect(0,0,384,112);
       ctx.fillStyle="#f5f9f6"; ctx.font="italic bold 91px sans-serif"; ctx.textAlign="center";
       ctx.fillText("CRT",190,89);
-    } else if (sign.tunnel) {
+    } else if (sign.tunnel || sign.bridge) {
       canvas.width = 640; canvas.height = 112;
       ctx.fillStyle = "#264a44"; ctx.fillRect(0,0,640,112);
       ctx.strokeStyle = "#cad9c9"; ctx.lineWidth = 3; ctx.strokeRect(7,7,626,98);
@@ -556,7 +558,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var texture = new THREE.CanvasTexture(canvas); texture.encoding = THREE.sRGBEncoding;
     var mat = new THREE.MeshStandardMaterial({map:texture, roughness:.95, emissive:0xffffff,
                                                emissiveMap:texture, emissiveIntensity:.10});
-    var size = sign.station ? [4.40,.62] : sign.stationMark ? [1.64,.46] : sign.tunnel ? [4.4,.77] : sign.bus ? [.87,.655] : [1.40,1.05];
+    var size = sign.station ? [4.40,.62] : sign.stationMark ? [1.64,.46] : (sign.tunnel || sign.bridge) ? [4.4,.77] : sign.bus ? [.87,.655] : [1.40,1.05];
     var plate = new THREE.Mesh(new THREE.PlaneGeometry(...size), mat);
     plate.rotation.y = Math.atan2(sign.front[0],-sign.front[1]);
     plate.position.copy(v3([sign.xy[0],sign.xy[1],sign.z]));
@@ -607,6 +609,27 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
+    if (sc.bridgeApproaches) {
+      const menu = document.createElement("optgroup");
+      menu.label = "桥头上桥段";
+      const surfaces = (sc.bridgeJoints || []).slice();
+      const pool = new THREE.MeshBasicMaterial({vertexColors:true, transparent:true,
+        blending:THREE.CustomBlending, blendEquation:THREE.MaxEquation, blendSrc:THREE.OneFactor,
+        blendDst:THREE.OneFactor, depthWrite:false, side:THREE.DoubleSide,
+        polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1});
+      sc.bridgeApproaches.forEach(function (head) {
+        VIEWS[head.key] = head.view;
+        menu.appendChild(new Option(head.label, head.key));
+        surfaces.push(head.mesh);
+        if (head.pavementLight) bridgePavement.add(new THREE.Mesh(geometry(head.pavementLight,chunks),pool));
+      });
+      $("bank-view").appendChild(menu);
+      surfaces.forEach(function (surface) {
+        const mesh = new THREE.Mesh(geometry(surface,chunks),matTheatre);
+        mesh.castShadow = mesh.receiveShadow = true;
+        scene.add(mesh);
+      });
+    }
     if (sc.qiansimenScreens) scene.add(new THREE.Mesh(geometry(sc.qiansimenScreens,chunks),crystalGlass));
     if (sc.dongshuimenHead) {
       const layer = sc.dongshuimenHead;
@@ -635,7 +658,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       gateRailLights = new THREE.Mesh(geometry(layer.rails,chunks),lenses);
       gateRailLights.visible = timeOfDay === "night"; scene.add(gateRailLights);
     }
-    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || [],sc.jiefangbeiSigns || [],sc.dongshuimenSigns || []).forEach(addSiteSign);
+    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || [],sc.jiefangbeiSigns || [],sc.dongshuimenSigns || [],sc.bridgeSigns || []).forEach(addSiteSign);
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
@@ -765,6 +788,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       renderer.shadowMap.needsUpdate = true;
     }
     night.value = d ? 1 : 0;
+    bridgePavement.visible = d;
     crystalGlass.opacity = d ? .25 : .31;
     crystalGlass.emissive.set(d ? 0x172829 : 0x060e10);
     streetDisplays.forEach(material => { material.emissiveIntensity = d ? .88 : .22; });

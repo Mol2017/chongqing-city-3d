@@ -2,18 +2,19 @@
 
 import json
 from types import SimpleNamespace
+from collections import defaultdict
 
 import numpy as np
 import shapely
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, map_coordinates
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import LineString, MultiPoint, Point, Polygon
 from shapely.ops import unary_union
 
 from . import rail_transit as rail
 from . import sdk
 from .bank_infill import _archetype
 from .ground import DATA, build_terrain, num, poly_json
-from .road_details import Batch
+from .road_details import Batch, xyz
 
 AXIS = np.array([0.639, 0.769])
 AXIS /= np.linalg.norm(AXIS)
@@ -30,7 +31,7 @@ def world(s, n):
     return ORIGIN + s * AXIS + n * RIVER
 
 
-def paint_road(roads, xy, normal, zl, zr, half, at, bridge):
+def paint_road(roads, xy, normal, zl, zr, half, at, bridge, one_way_lanes=0):
     def edge(side, h):
         u = (side / half + 1) / 2
         return np.column_stack([xy + side * normal, zr * (1 - u) + zl * u + h])
@@ -41,8 +42,240 @@ def paint_road(roads, xy, normal, zl, zr, half, at, bridge):
             roads.band(edge(side, -0.83), edge(side, 0.36), WALL)
     if half >= 3.1:
         for side in [-half + 0.2, half - 0.2]:
-            roads.band(edge(side - 0.06, 0.24), edge(side + 0.06, 0.24), (0.74, 0.72, 0.64))
-        roads.band(edge(-0.075, 0.26), edge(0.075, 0.26), (0.81, 0.65, 0.35), keep=np.mod(at[:-1], 18) < 9)
+            roads.band(
+                edge(side - 0.06, 0.24), edge(side + 0.06, 0.24), (0.74, 0.72, 0.64)
+            )
+        if one_way_lanes:
+            for offset in np.linspace(-half, half, one_way_lanes + 1)[1:-1]:
+                roads.band(
+                    edge(offset - 0.075, 0.265),
+                    edge(offset + 0.075, 0.265),
+                    (0.86, 0.85, 0.79),
+                    keep=np.mod(at[:-1], 15) < 8,
+                )
+        else:
+            roads.band(
+                edge(-0.075, 0.26),
+                edge(0.075, 0.26),
+                (0.81, 0.65, 0.35),
+                keep=np.mod(at[:-1], 18) < 9,
+            )
+
+
+# Principal river spans in the mapped western strip.
+RIVER_SPANS = {40541136: "渝澳大桥", 40541141: "牛角沱嘉陵江大桥"}
+
+
+def match_seat(road, end, seat, reach):
+    distance = road.along if end == 0 else road.along[-1] - road.along
+    blend = 1 - np.minimum(distance / min(reach, road.along[-1]), 1.0)
+    blend = blend**2 * (3 - 2 * blend)
+    for edge in (road.left_z, road.right_z):
+        edge += (seat - edge[end]) * blend
+    road.z = (road.left_z + road.right_z) / 2
+
+
+def seat_river_decks(profiles):
+    """Seat the two full spans on their approach roads instead of following the riverbed DEM."""
+    ends = defaultdict(list)
+    for p in profiles:
+        for k in (0, -1):
+            ends[tuple(p.xy[k].round(2))].append((p, k))
+    # Shared western map vertices are the only legal bridge/ground transitions.
+    # Give short urban flyovers the adjacent street's cross section as well.
+    for incident in ends.values():
+        bridge_ends = [(p, k) for p, k in incident if p.way["bridge"]]
+        street_ends = [(p, k) for p, k in incident if not p.way["bridge"]]
+        if not (bridge_ends and street_ends) or any(
+            p.way["id"] in RIVER_SPANS for p, k in bridge_ends
+        ):
+            continue
+        preferred, j = max(street_ends, key=lambda v: v[0].width)
+        seat = preferred.z[j]
+        for road, k in incident:
+            match_seat(road, k, seat, 55.0)
+    for span in (p for p in profiles if p.way["id"] in RIVER_SPANS):
+        levels = []
+        for k in (0, -1):
+            incident = [
+                (p, j) for p, j in ends[tuple(span.xy[k].round(2))] if p is not span
+            ]
+            # The through roadway is the best surveyed seat. At a fork the other
+            # incoming legs must meet the same seat even if their DEM samples differ.
+            best = sorted(incident, key=lambda v: (-v[0].width, v[0].way["bridge"]))
+            seat = float(best[0][0].z[best[0][1]]) if best else float(span.z[k])
+            levels.append(seat)
+            for p, j in incident:
+                match_seat(p, j, seat, 85.0)
+        t = span.along / span.along[-1]
+        span.z = levels[0] * (1 - t) + levels[1] * t + 2.8 * t * (1 - t)
+        span.left_z = span.z.copy()
+        span.right_z = span.z.copy()
+
+
+# Each covered reach has exactly two OSM nodes. Use the ends of the original
+# ways for both mouths, in the same order as the mapped tunnel below Niujiaotuo.
+BINJIANG_TUNNELS = {
+    176512371: ((247039108, -1), (176512359, 0)),
+    176512373: ((583110816, -1), (176512361, 0)),
+}
+
+
+def binjiang_underpasses(profiles, roads):
+    by_id = {p.way["id"]: p for p in profiles}
+    roof_limit = by_id[40541141].z[0] - 6.65
+    for way_id, connections in BINJIANG_TUNNELS.items():
+        mouths = []
+        levels = []
+        for way, k in connections:
+            p = by_id[way]
+            seat = min(p.z[k], roof_limit)
+            match_seat(p, k, seat, 62.0)
+            mouths.append(p.xy[k])
+            levels.append(seat)
+        delta = mouths[1] - mouths[0]
+        length = np.linalg.norm(delta)
+        at = rail.grid(0, length, 2.6)
+        tangent = delta / length
+        normal = np.array([tangent[1], -tangent[0]])
+        xy = mouths[0] + at[:, None] * tangent
+        z = np.interp(at, [0, length], levels)
+        n = np.tile(normal, (len(xy), 1))
+        deck = z + 0.21
+        # Two clear lanes in each bore and chamfered shoulders below the upper road.
+        half = 4.85
+        section = (
+            (-half, -0.08),
+            (-half, 4.40),
+            (-half + 0.71, 5.13),
+            (half - 0.71, 5.13),
+            (half, 4.40),
+            (half, -0.08),
+        )
+
+        def edge(u, h):
+            return xyz(xy + normal * u, deck + h)
+
+        for (a, h), (b, j) in zip(section, section[1:]):
+            roads.band(edge(a, h), edge(b, j), (0.36, 0.38, 0.375), 0.12)
+        roads.band(edge(-half - 0.53, 5.84), edge(half + 0.53, 5.84), WALL)
+        for side in (-1, 1):
+            roads.band(
+                edge(side * (half + 0.53), -0.2), edge(side * (half + 0.53), 5.84), WALL
+            )
+            roads.band(
+                edge(side * (half - 0.04), 1.05),
+                edge(side * (half - 0.04), 1.18),
+                (0.71, 0.68, 0.53),
+                0.23,
+            )
+            roads.band(
+                edge(side * (half - 0.10), 3.83),
+                edge(side * (half - 0.10), 3.97),
+                (0.88, 0.82, 0.66),
+                0.78,
+                keep=(at[:-1] % 9) < 3.1,
+            )
+        for k in (0, -1):
+
+            def ring(enlarge):
+                return np.array(
+                    [
+                        np.r_[
+                            xy[k] + normal * (u + np.sign(u) * enlarge),
+                            deck[k] + h + (enlarge if h > 1 else 0),
+                        ]
+                        for u, h in section
+                    ]
+                )
+
+            inside = ring(0)
+            outside = ring(0.55)
+            roads.band(inside, outside, (0.64, 0.64, 0.59), 0.18)
+            # Line the short concrete throat and join its two outside shoulders to the incoming road.
+            landward = tangent * (-1 if k == 0 else 1)
+            incoming, _ = connections[k]
+            h = by_id[incoming].width / 2
+            for side in (-1, 1):
+                door = xy[k] + side * normal * half
+                edge_out = xy[k] + side * normal * h
+                tri = np.array([door, edge_out, door - landward * 4.0])
+                roads.add(xyz(tri, deck[k] + 0.018), [[0, 1, 2]], (0.29, 0.295, 0.295))
+        # Emit normal pavement and retain the underlying connected profile for clearance checks.
+        profiles.append(
+            SimpleNamespace(
+                xy=xy,
+                along=at,
+                z=z,
+                left_z=z.copy(),
+                right_z=z.copy(),
+                right=n,
+                width=half * 2,
+                motor=True,
+                way={
+                    "id": way_id,
+                    "tunnel": True,
+                    "bridge": False,
+                    "class": "primary",
+                    "zh": "嘉陵江滨江路",
+                },
+            )
+        )
+
+
+def dress_western_junctions(ground, roads, profiles):
+    """Close seams and cut the hillside only where a landing or a joining ramp occupies it."""
+    centers = np.vstack([p.xy[[0, -1]] for p in profiles if p.way["id"] in RIVER_SPANS])
+    nodes = defaultdict(list)
+    cuts = []
+    for p in profiles:
+        radius = np.min(np.linalg.norm(p.xy[:, None, :] - centers, axis=2), axis=1)
+        if radius.min() > 144:
+            continue
+        for k in (0, -1):
+            if radius[k] < 144:
+                nodes[tuple(p.xy[k].round(2))].append((p, k))
+        side = p.right * (p.width / 2)
+        left, right = p.xy - side, p.xy + side
+        zl, zr = p.left_z + 0.21, p.right_z + 0.21
+        # A sloping road spans the coarse DEM triangles. Clip along its true edge
+        # where the hillside can emerge through it, including the verge of an underpass.
+        buried = (radius < 144) & (
+            (ground.z(*p.xy.T) > p.z - 0.65)
+            | (ground.z(*left.T) > zl - 0.65)
+            | (ground.z(*right.T) > zr - 0.65)
+        )
+        runs = np.flatnonzero(np.diff(np.r_[False, buried[:-1] | buried[1:], False]))
+        for a, b in runs.reshape(-1, 2):
+            j = slice(a, b + 1)
+            poly = Polygon(np.vstack([left[j], right[j][::-1]])).buffer(0)
+            if poly.is_empty:
+                continue
+            cuts.extend(shapely.get_parts(poly))
+            for edge, level in ((left, zl), (right, zr)):
+                g = ground.z(*edge[j].T)
+                # A stone cut face joins high ground, a short return seats the fill side.
+                roads.band(xyz(edge[j], level[j] - 0.04), xyz(edge[j], g - 0.35), WALL)
+    for items in nodes.values():
+        if len(items) < 2:
+            continue
+        p, k = items[0]
+        z = p.z[k] + 0.21
+        same = [(v, j) for v, j in items if abs(v.z[j] + 0.21 - z) < 0.36]
+        if len(same) < 2:
+            continue
+        sides = [
+            v.xy[j] + sign * v.right[j] * (v.width / 2)
+            for v, j in same
+            for sign in (-1, 1)
+        ]
+        hull = MultiPoint(sides).convex_hull
+        if hull.geom_type == "Polygon" and hull.area > 0.02:
+            ring = np.asarray(hull.exterior.coords)[:-1]
+            roads.fan(
+                np.r_[p.xy[k], z + 0.009], xyz(ring, z + 0.009), (0.29, 0.295, 0.295)
+            )
+    return cuts
 
 
 class WestDistrict:
@@ -50,7 +283,9 @@ class WestDistrict:
         self.data = json.loads((DATA / "liziba.json").read_text())
         self.core = core
         self.bounds = self.data["bounds"]
-        self.wet = unary_union([Polygon(p["outer"], p["inners"]) for p in self.data["water"]])
+        self.wet = unary_union(
+            [Polygon(p["outer"], p["inners"]) for p in self.data["water"]]
+        )
         coarse, self.level = build_terrain(self.wet, self.bounds)
         self.cell = 10.0
         self.gx = np.arange(coarse.gx[0], coarse.gx[-1] + 1, self.cell)
@@ -65,7 +300,9 @@ class WestDistrict:
         n = (x - ORIGIN[0]) * RIVER[0] + (y - ORIGIN[1]) * RIVER[1]
         # The coarse DSM contains the station roof. Restore the lower street terrace
         # on the river side and the rising slope behind the residential wings.
-        w = np.clip((175 - abs(s - 18)) / 35, 0, 1) * np.clip((70 - abs(n - 8)) / 24, 0, 1)
+        w = np.clip((175 - abs(s - 18)) / 35, 0, 1) * np.clip(
+            (70 - abs(n - 8)) / 24, 0, 1
+        )
         street = STREET_Z - 0.45 + np.clip(-n - 9, 0, 65) * 0.53
         self.Z[:] += w * (street - self.Z)
 
@@ -207,16 +444,43 @@ class WestDistrict:
                 zl = np.maximum(grade + 0.12, zl + 0.04)
                 zr = np.maximum(grade + 0.12, zr + 0.04)
 
-            paint_road(roads, xy, normal, zl, zr, half, at, bridge)
             profiles.append(
                 SimpleNamespace(
                     xy=xy,
                     along=at,
                     z=(zl + zr) / 2,
-                    width=half * 2,
+                    left_z=zl.copy(),
+                    right_z=zr.copy(),
+                    right=-normal,
+                    width=2 * half,
                     motor=True,
-                    way={"id": row["id"], "tunnel": False, "zh": row["name"]},
+                    way={
+                        "id": row["id"],
+                        "tunnel": False,
+                        "bridge": bridge,
+                        "class": row["road"],
+                        "zh": row["name"],
+                    },
                 )
+            )
+        seat_river_decks(profiles)
+        binjiang_underpasses(profiles, roads)
+        self.approach_cuts = dress_western_junctions(self, roads, profiles)
+        for p in profiles:
+            paint_road(
+                roads,
+                p.xy,
+                -p.right,
+                p.left_z,
+                p.right_z,
+                p.width / 2,
+                p.along,
+                p.way["bridge"],
+                one_way_lanes=4
+                if p.way["id"] in RIVER_SPANS
+                else 2
+                if p.way["tunnel"]
+                else 0,
             )
         return roads, profiles
 

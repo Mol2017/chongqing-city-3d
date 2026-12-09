@@ -107,6 +107,12 @@
       <material name="approach_deck_lower_mat"><color rgba="0.725 0.710 0.667 1"/></material>
     </visual>
   </link>
+  <link name="approach_walk">
+    <visual>
+      <geometry><mesh filename="meshes/approach_walk.obj"/></geometry>
+      <material name="approach_walk_mat"><color rgba="0.553 0.561 0.557 1"/></material>
+    </visual>
+  </link>
   <link name="approach_asphalt">
     <visual>
       <geometry><mesh filename="meshes/approach_asphalt.obj"/></geometry>
@@ -157,18 +163,21 @@
   </link>
   <link name="metro_train">
     <visual>
+      <origin xyz="-105.573962196 -5.53336456127 -73.867038212"/>
       <geometry><mesh filename="meshes/metro_train.obj"/></geometry>
       <material name="metro_train_mat"><color rgba="0.890 0.898 0.902 1"/></material>
     </visual>
   </link>
   <link name="metro_train_glass">
     <visual>
+      <origin xyz="-105.573962196 -5.53336456127 -73.867038212"/>
       <geometry><mesh filename="meshes/metro_train_glass.obj"/></geometry>
       <material name="metro_train_glass_mat"><color rgba="0.208 0.259 0.310 1"/></material>
     </visual>
   </link>
   <link name="metro_train_stripe">
     <visual>
+      <origin xyz="-105.573962196 -5.53336456127 -73.867038212"/>
       <geometry><mesh filename="meshes/metro_train_stripe.obj"/></geometry>
       <material name="metro_train_stripe_mat"><color rgba="0.941 0.769 0.098 1"/></material>
     </visual>
@@ -190,6 +199,7 @@
   <joint name="fix_pier_bearings" type="fixed"><parent link="arch_chords"/><child link="pier_bearings"/></joint>
   <joint name="fix_approach_deck_upper" type="fixed"><parent link="arch_chords"/><child link="approach_deck_upper"/></joint>
   <joint name="fix_approach_deck_lower" type="fixed"><parent link="arch_chords"/><child link="approach_deck_lower"/></joint>
+  <joint name="fix_approach_walk" type="fixed"><parent link="arch_chords"/><child link="approach_walk"/></joint>
   <joint name="fix_approach_asphalt" type="fixed"><parent link="arch_chords"/><child link="approach_asphalt"/></joint>
   <joint name="fix_approach_tracks" type="fixed"><parent link="arch_chords"/><child link="approach_tracks"/></joint>
   <joint name="fix_approach_railings" type="fixed"><parent link="arch_chords"/><child link="approach_railings"/></joint>
@@ -200,7 +210,7 @@
   <joint name="fix_lamps" type="fixed"><parent link="arch_chords"/><child link="lamps"/></joint>
   <joint name="metro_run" type="prismatic">
     <parent link="arch_chords"/><child link="metro_train"/>
-    <origin xyz="105.57396219622777 5.533364561274197 73.86703821196816"/><axis xyz="-0.9971308280977423 -0.07499350138407272 0.0102998255940423"/><limit lower="-330.0" upper="330.0" effort="1" velocity="1"/>
+    <origin xyz="105.573962196 5.53336456127 73.867038212"/><axis xyz="-0.9971308280977423 -0.07499350138407272 0.0102998255940423"/><limit lower="-330.0" upper="330.0" effort="1" velocity="1"/>
   </joint>
   <joint name="fix_metro_train_glass" type="fixed"><parent link="metro_train"/><child link="metro_train_glass"/></joint>
   <joint name="fix_metro_train_stripe" type="fixed"><parent link="metro_train"/><child link="metro_train_stripe"/></joint>

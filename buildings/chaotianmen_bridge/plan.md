@@ -66,7 +66,7 @@ over 3 panels.
 
 `arch_chords`, `arch_webs`, `arch_bracing`, `hangers`, `tie_girders`, `deck_upper`, `deck_upper_walk`,
 `deck_lower`, `deck_beams`, `barriers`, `railings`, `lamps`, `rail_tracks`, `pier_main`, `pier_side`,
-`pier_bearings`, `rail_steel`, `approach_deck_upper`, `approach_deck_lower`, `approach_asphalt`, `approach_tracks`,
+`pier_bearings`, `rail_steel`, `approach_deck_upper`, `approach_deck_lower`, `approach_asphalt`, `approach_walk`, `approach_tracks`,
 `approach_railings`, `approach_barriers`, `approach_piers`, `abutments`, `portal_dark`,
 `metro_train` (+ `metro_train_glass`, `metro_train_stripe`).
 

@@ -447,6 +447,11 @@ def add_double_deck_approach(b_lists, axis, s_bridge, s_end, gap, upper_width, l
     rails = [translate(shape_railing(s_hi - s_lo, 1.3, 8.0), 0, sg * (upper_width / 2 - 0.1), 0) for sg in (-1, 1)]
     b_lists["railings"].append(axis.place(merge(rails), s=s_lo, on_deck=True))
     kerbs = [box(s_hi - s_lo, 0.45, 0.9, center=((s_hi - s_lo) / 2, t, 0.45)) for t in (-upper_width / 2 + 4.2, 0.0, upper_width / 2 - 4.2)]
+    # The two footways continue along the concrete approaches outside the traffic barriers.
+    for side in (-1, 1):
+        width = 3.75
+        tread = box(s_hi - s_lo, width, .17, center=((s_hi-s_lo)/2, side*(upper_width/2-width/2), .085))
+        b_lists["walk"].append(axis.place(tread, s=s_lo, on_deck=True))
     b_lists["asphalt"].append(axis.place(box(s_hi - s_lo, upper_width - 9.0, 0.12, center=((s_hi - s_lo) / 2, 0, 0.06)), s=s_lo, on_deck=True))
     b_lists["barriers"].append(axis.place(merge(kerbs), s=s_lo, on_deck=True))
     low_rails = [translate(shape_railing(l_hi - l_lo, 1.2, 8.0), 0, sg * (lower_width / 2 - 0.2), -gap + 0.5) for sg in (-1, 1)]
@@ -508,11 +513,12 @@ def build_building(spec):
     end = info["end"]
     add_main_decks(b, axis, S_CENTRE, xs, end)
     add_piers(b, axis, S_CENTRE, info)
-    lists = {k: [] for k in ("upper", "lower", "tracks", "railings", "barriers", "piers", "abutments", "portal_dark", "asphalt")}
+    lists = {k: [] for k in ("upper", "lower", "tracks", "railings", "barriers", "piers", "abutments", "portal_dark", "asphalt", "walk")}
     add_double_deck_approach(lists, axis, S_CENTRE - end, 0.0, TIE_GAP, UPPER_WIDTH, LOWER_WIDTH, APPROACH_SPAN, 11.0)
     add_double_deck_approach(lists, axis, S_CENTRE + end, axis.length, TIE_GAP, UPPER_WIDTH, LOWER_WIDTH, APPROACH_SPAN, 11.0)
     b.add("approach_deck_upper", merge(lists["upper"]), CONCRETE, "floor")
     b.add("approach_deck_lower", merge(lists["lower"]), CONCRETE, "floor")
+    b.add("approach_walk", merge(lists["walk"]), WALK, "floor")
     b.add("approach_asphalt", merge(lists["asphalt"]), ASPHALT, "floor")
     b.add("approach_tracks", merge(lists["tracks"]), TRACKBED, "floor")
     b.add("approach_railings", merge(lists["railings"]), RAILING, "structure")

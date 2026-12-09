@@ -16,7 +16,7 @@ from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filt
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, dongshuimen_head, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
+from . import bank_infill, bridge_approaches, chaotianmen, dongshuimen_head, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya, hongya_hillside, qiansimen_landing
 from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
@@ -609,6 +609,11 @@ def main():
                      "details": pack_mesh(store,*weld(cliff_detail + hill_detail)), "walkLamps": walk_lamps + hongya_grounds.pop("courtLamps"),
                      "water": pack_mesh(store,*falls)})
     building_openings.extend([cliff_cut, hillside_cut, shopping_square.domain.buffer(-.04)])
+    west_roads, west_profiles = west.streets(monorail)
+    rail_site = json.loads((ROOT / "buildings/nanjimen_bridge/spec.json").read_text())["site"]
+    heads, head_signs, rail_cuts, local_joints, transitions = bridge_approaches.build(
+        g, bridges, network, west, west_profiles, rail_site, railways, river_lamps, terrain_data)
+    building_openings.extend(rail_cuts)
     v,f,c,glow = road_details.cut_terrain(terrain_data,cuts + building_openings)
     pv,pf,pc,pg = park_terrain
     terrain = pack_mesh(store,np.vstack([v,pv]),np.vstack([f,pf+len(v)]),np.vstack([c,pc]),np.r_[glow,pg])
@@ -616,9 +621,9 @@ def main():
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
     shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
     shallows["beacon"] = beacon
-    west_roads, west_profiles = west.streets(monorail)
     rail = rail_transit.build(monorail,rail_transit.line_six(railways),west,[*network.profiles,*west_profiles],lambda parts: pack_mesh(store,*weld(parts)))
-    west_terrain = pack_mesh(store, *west.tint_slopes(terrain_mesh(west,cents,[])))
+    west_land = west.tint_slopes(terrain_mesh(west,cents,[]))
+    west_terrain = pack_mesh(store,*road_details.cut_terrain(west_land,west.approach_cuts))
     west_streets = pack_mesh(store, *weld(west_roads.parts()+west.surroundings(monorail).parts()))
     for entry, key, origin, parts in material_layers:
         vertices, faces, colours, codes = weld(parts)
@@ -628,8 +633,17 @@ def main():
     gate = {key: pack_mesh(store, *weld(parts)) for key, parts in gate_layers.items()}
     landing = pack_mesh(store, *weld(bridgehead))
     landing_glass = pack_mesh(store, *weld(screens))
+    approaches = []
+    for info,parts,pavement in heads:
+        entry = dict(info,mesh=pack_mesh(store,*weld(parts)))
+        if pavement is not None:
+            entry["pavementLight"] = pack_mesh(store,*pavement)
+        approaches.append(entry)
+    joints = [pack_mesh(store,*weld(parts)) for parts in local_joints]
+    stats["bridge_approaches"] = {"banks": len(heads), "street_transitions": transitions}
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay, "quayWalks": quay_walks,
+             "bridgeApproaches": approaches, "bridgeJoints": joints, "bridgeSigns": head_signs,
              "qiansimenLanding": landing, "qiansimenScreens": landing_glass, "qiansimenLamps": landing_lamps,
              "dongshuimenHead": gate, "dongshuimenSigns": gate_signs,
              "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,

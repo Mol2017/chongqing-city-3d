@@ -4,6 +4,7 @@ import numpy as np
 import shapely
 from shapely.geometry import LineString, Point, Polygon
 
+from .bridge_lamps import arm_tips
 from .road_graph import MAJOR, frame, lines, stations, unit
 from .skills import qiansimen_landing
 
@@ -48,9 +49,10 @@ class Crossing:
         off = np.r_[spec["site"]["origin"], spec["site"]["ground_z"]]
         path = np.asarray(spec["site"]["path"])[:, :2] + off[:2]
         self.axis = LineString(path)
+        self.lamp_heads = arm_tips(parts["lamps"].mesh,off)
         self.upper = Surface([parts[k].mesh for k in high], off)
-        walk = "deck_upper_walk" if self.key == "chaotianmen_bridge" else "sidewalks"
-        self.walk = Surface([parts[walk].mesh], off)
+        walk = ("deck_upper_walk", "approach_walk") if self.key == "chaotianmen_bridge" else ("sidewalks",)
+        self.walk = Surface([parts[k].mesh for k in walk], off)
         self.lower = Surface([parts[k].mesh for k in low], off) if low else None
         self.zone = self.axis.buffer(67)
         self.layer = {
@@ -174,7 +176,11 @@ class Bridges:
         for bridge in self.items:
             if p.way["id"] == qiansimen_landing.ENTRY_RAMP and bridge.key == "qiansimen_bridge":
                 bridge.fit_entry_lane(p)
-            elif bridge.name in p.way["zh"]:
+            elif bridge.name in p.way["zh"] or (
+                bridge.key == "chaotianmen_bridge"
+                and p.way["id"] in (137406458, 137432989)
+            ):
+                # The upper slab extends 28 m beyond the OSM bridge ways onto Wuhong Road.
                 bridge.fit(p)
             elif not p.motor and p.way["bridge"] and 0 < p.way["layer"] < bridge.layer:
                 # Public stairs and pedestrian ramps wind beneath the upper carriageway
