@@ -181,6 +181,314 @@ def cliff_garden(decor, surface):
             )
 
 
+PLATFORM_LIGHTS = [(-125.45, 22.80), (-113.35, 21.10)]
+PLATFORM_OUTLINE = [
+    (-124.74, 18.32),
+    (-124.1, 17.35),
+    (-116.20, 17.35),
+    (-114.9, 18.28),
+    (-114.9, 21.42),
+    (-124.74, 21.42),
+]
+
+
+def forecourt(decor, court):
+    """The photographed stone platform, bell rack, drums and Han-style gate pier."""
+    floor = court.floor
+    deck = floor + 0.54
+    angle = np.degrees(np.arctan2(site.U[1], site.U[0]))
+
+    fixtures = np.array([point(u, v, floor + .16) for u, v in PLATFORM_LIGHTS])
+
+    def put(mesh, color, glow=0.20):
+        # Bake the two recessed forecourt floods onto the stone and performance setting.
+        distance2 = ((mesh.vertices[:, None] - fixtures) ** 2).sum(axis=2)
+        # Ground intensities above 0.5 are reserved for the luminous face of a lamp.
+        incidence = np.exp(-distance2.min(axis=1) / 38.0)
+        decor.append((mesh, sdk.hex_color(color), glow + (0.49 - glow) * incidence))
+
+    def block(u, v, z, w, d, h, color, glow=0.20):
+        put(sdk.translate(sdk.rotate_z(sdk.box(w, d, h), angle), *point(u, v, z + h / 2)), color, glow)
+
+    def bar(a, b, w, color, glow=0.20, depth=None):
+        put(sdk.beam(point(*a), point(*b), w, depth), color, glow)
+
+    def slab(poly, z, h, color, glow=0.20):
+        put(sdk.extrude(sdk.Polygon(site.xy(*np.array(poly).T)), h, z), color, glow)
+
+    # A low slab bridges the front of the catch basin. The toe, open bays and
+    # three steps on its east side are visible from the lower public approach.
+    slab(PLATFORM_OUTLINE, deck - 0.30, 0.30, "#b7b4a4", 0.28)
+    for u in (-124.0, -120.55, -116.1):
+        block(u, 20.62, court.pool - 0.57, 0.59, 1.19, deck - 0.25 - (court.pool - 0.57), "#827d6e")
+    for j, (u, w) in enumerate(
+        [(-124.42, 1.52), (-122.9, 1.80), (-121.1, 1.78), (-119.32, 1.77), (-117.55, 1.82), (-115.73, 0.83)]
+    ):
+        block(u + w / 2, 21.41, deck - 0.24, w - 0.026, 0.13, 0.19, ("#a49f90", "#b7b4a4")[j % 2], 0.27)
+    for j in range(3):
+        block(-114.72 + j * 0.36, 20.14, floor + 0.045, 0.36, 1.76, 0.495 - 0.165 * j, "#b1ad9f", 0.27)
+    # Abutments and broken horizontal beds are visible through the gap beneath the deck.
+    rng = np.random.default_rng(713509)
+    for u, v, rx, ry in [
+        (-123.7, 21.80, 0.88, 0.54),
+        (-122.3, 21.91, 0.95, 0.48),
+        (-119.9, 21.75, 0.79, 0.55),
+        (-118.45, 21.88, 1.03, 0.49),
+        (-116.3, 21.65, 0.73, 0.46),
+        (-125.4, 17.1, 0.67, 0.50),
+        (-124.8, 16.5, 0.69, 0.47),
+        (-124.6, 18.1, 0.41, 0.59),
+        (-124.0, 19.1, 0.93, 0.50),
+        (-122.3, 19.6, 0.72, 0.50),
+        (-116.1, 19.5, 0.67, 0.52),
+        (-115.1, 18.0, 0.75, 0.59),
+        (-114.7, 16.65, 0.85, 0.64),
+        (-115.2, 15.55, 0.66, 0.46),
+    ]:
+        theta = np.linspace(0, 2 * np.pi, 9, endpoint=False)
+        edge = rng.uniform(0.80, 1.14, len(theta))
+        z = court.pool - rng.uniform(0.15, 0.32)
+        rings = []
+        for k, f in enumerate((0.76, 1.0, 0.86, 0.64)):
+            pts = site.xy(u + f * rx * edge * np.cos(theta) + k * 0.035, v + f * ry * edge * np.sin(theta))
+            rings.append((pts, z + (0.0, 0.23, 0.49, 0.72)[k]))
+        put(sdk.loft(rings), ("#827f73", "#959384", "#747b71")[rng.integers(3)], 0.19)
+    # Posts stop short of the access stair. A pair of sagging chains hangs on their river face.
+    posts = [
+        (-124.45, 19.10),
+        (-124.45, 21.13),
+        (-122.2, 21.13),
+        (-119.96, 21.13),
+        (-117.67, 21.13),
+        (-115.18, 21.13),
+    ]
+    for u, v in posts:
+        block(u, v, deck, 0.36, 0.36, 0.13, "#8b877a")
+        block(u, v, deck + 0.13, 0.25, 0.25, 0.44, "#a6a396", 0.24)
+        block(u, v, deck + 0.57, 0.36, 0.34, 0.11, "#bab6a7", 0.28)
+        put(
+            sdk.loft(
+                [
+                    (
+                        site.xy(
+                            *np.array([(u - r, v - r), (u + r, v - r), (u + r, v + r), (u - r, v + r)]).T
+                        ),
+                        deck + h,
+                    )
+                    for r, h in ((0.17, 0.68), (0.09, 0.79))
+                ]
+            ),
+            "#aaa698",
+            0.26,
+        )
+    for a, b in pairwise(posts):
+        for h in (0.45, 0.61):
+            chain = [
+                point(*(np.array(a) * (1 - t) + np.array(b) * t), deck + h - 0.14 * np.sin(t * np.pi))
+                for t in np.linspace(0, 1, 8)
+            ]
+            put(sdk.tube(chain, 0.029, 6), "#4f534d", 0.17)
+
+    # Two horizontal ranks of cast bells hang freely from a mortised dark timber rack.
+    cu, cv = -120.1, 18.75
+    for side in (-1, 1):
+        u = cu + 1.77 * side
+        block(u, cv, deck, 0.35, 0.80, 0.10, "#756547")
+        block(u, cv, deck + 0.1, 0.13, 0.17, 2.04, "#694f39")
+        bar((u, cv - 0.31, deck + 0.13), (u, cv, deck + 0.8), 0.075, "#76563a")
+    for h in (1.20, 2.09):
+        block(cu, cv, deck + h, 3.91, 0.17, 0.13, "#775a3a", 0.29)
+        for side in (-1, 1):
+            block(cu + side * 1.94, cv, deck + h + 0.02, 0.14, 0.23, 0.13, "#b39858", 0.38)
+    for row, (count, rail) in enumerate(((6, 2.09), (4, 1.20))):
+        for j, u in enumerate(np.linspace(cu - 1.40, cu + 1.40, count)):
+            radius = (0.23 if row == 0 else 0.16) * (1 - 0.22 * j / (count - 1))
+            h = radius * 2.45
+            top = deck + rail - 0.15
+            bell = [
+                (
+                    sdk.ring(radius * f, radius * 0.73 * f, 10, site.xy(u, cv), angle * np.pi / 180),
+                    top - d * h,
+                )
+                for f, d in [(1.0, 1.0), (0.91, 0.84), (0.75, 0.22), (0.58, 0.0)]
+            ]
+            put(sdk.loft(bell), "#ae965b", 0.35)
+            bar((u, cv, top), (u, cv, deck + rail + 0.025), 0.058, "#8f7950", 0.30)
+    for u in (cu - 3.15, cu + 3.15):
+        # Drum heads face the river. The shell, skin, studs and trestles remain distinct up close.
+        v = cv + 0.25
+        z = deck + 1.11
+        radius = 0.73
+        theta = np.arange(22) * 2 * np.pi / 22
+
+        def circle(r, offset):
+            return np.array([point(u + r * np.cos(t), v + offset, z + r * np.sin(t)) for t in theta])
+
+        rings = [
+            circle(radius * f, dy)
+            for f, dy in ((0.95, -0.25), (1.0, -0.16), (1.03, 0), (1.0, 0.16), (0.95, 0.25))
+        ]
+        indices = [
+            tri
+            for k in range(4)
+            for j in range(22)
+            for tri in [
+                (22 * k + j, 22 * k + (j + 1) % 22, 22 * (k + 1) + (j + 1) % 22),
+                (22 * k + j, 22 * (k + 1) + (j + 1) % 22, 22 * (k + 1) + j),
+            ]
+        ]
+        put(sdk.mesh_from(np.vstack(rings), indices), "#96483b", 0.33)
+        for sign in (-1, 1):
+            skin = circle(radius * 0.93, sign * 0.254)
+            put(
+                sdk.mesh_from(
+                    np.vstack([point(u, v + sign * 0.254, z), skin]),
+                    [(0, j + 1, (j + 1) % 22 + 1) for j in range(22)],
+                ),
+                "#cbcab8",
+                0.27,
+            )
+            for i in range(2):
+                us = u + sign * (0.63 if i == 0 else 0.44)
+                bar((us, v - 0.05, deck + 0.04), (u + sign * 0.41, v - 0.05, z + 0.02), 0.10, "#765545")
+        for t in theta[::2]:
+            stud = point(u + radius * 0.95 * np.cos(t), v + 0.259, z + radius * 0.95 * np.sin(t))
+            put(sdk.translate(sdk.sphere(0.032, subdivisions=0), *stud), "#b6a16b", 0.33)
+    # The skin is recessed inside a narrow laced hoop. The clapper lip and shoulder
+    # lines keep the silhouette of each bell legible against the moving white water.
+    for u in (cu - 3.15, cu + 3.15):
+        v, z = cv + 0.25, deck + 1.11
+        for sign in (-1, 1):
+            pts = [
+                point(u + 0.69 * np.cos(t), v + sign * 0.256, z + 0.69 * np.sin(t))
+                for t in np.linspace(0, 2 * np.pi, 25)
+            ]
+            put(sdk.tube(pts, 0.035, 6), "#996c4a", 0.35)
+    for count, rail, radius in ((6, 2.09, 0.23), (4, 1.20, 0.16)):
+        for j, u in enumerate(np.linspace(cu - 1.40, cu + 1.40, count)):
+            r = radius * (1 - 0.22 * j / (count - 1))
+            bottom = deck + rail - 0.15 - r * 2.45
+            for dz, scale in ((0.035, 1.0), (0.21, 0.85)):
+                band = sdk.loft(
+                    [
+                        (
+                            sdk.ring(r * scale, r * 0.74 * scale, 10, site.xy(u, cv), np.radians(angle)),
+                            bottom + dz + h,
+                        )
+                        for h in (0, 0.027)
+                    ]
+                )
+                put(band, "#c4aa69", 0.41)
+    # The four-legged bronze vessel stands slightly in front of the rack.
+    vu, vv = cu + 1.06, cv + 1.07
+    for dx in (-0.44, 0.44):
+        for dy in (-0.23, 0.23):
+            bar(
+                (vu + dx * 1.09, vv + dy * 1.1, deck + 0.015),
+                (vu + dx, vv + dy, deck + 0.38),
+                0.11,
+                "#977943",
+                0.34,
+            )
+    block(vu, vv, deck + 0.34, 1.16, 0.69, 0.56, "#a78a4e", 0.35)
+    block(vu, vv, deck + 0.88, 1.28, 0.78, 0.105, "#b39a60", 0.37)
+    block(vu, vv, deck + 0.987, 1.02, 0.53, 0.018, "#5b5142", 0.19)
+    for x in np.linspace(-0.44, 0.44, 5):
+        for sign in (-1, 1):
+            bar(
+                (vu + x - 0.075, vv + 0.354, deck + 0.62),
+                (vu + x, vv + 0.357, deck + 0.62 + sign * 0.09),
+                0.036,
+                "#c1a166",
+                0.37,
+            )
+            bar(
+                (vu + x + 0.075, vv + 0.354, deck + 0.62),
+                (vu + x, vv + 0.357, deck + 0.62 + sign * 0.09),
+                0.036,
+                "#c1a166",
+                0.37,
+            )
+
+    # A tall que and its lower companion stand east of the water, near the Jiabin Road entrance.
+    def stone_que(u, v, height, width):
+        sections = [
+            (0, 1.1),
+            (0.05, 1.1),
+            (0.07, 0.92),
+            (0.10, 0.78),
+            (0.55, 0.72),
+            (0.58, 0.84),
+            (0.63, 0.84),
+            (0.65, 0.96),
+            (0.69, 0.88),
+            (0.72, 0.94),
+            (0.76, 0.89),
+            (0.80, 1.08),
+            (0.83, 1.24),
+        ]
+        for i, ((h0, r0), (h1, r1)) in enumerate(pairwise(sections)):
+            levels = []
+            for h, r in ((h0, r0), (h1, r1)):
+                a = width * r / 2
+                b = a * 0.77
+                levels.append(
+                    (
+                        site.xy(
+                            *np.array([(u - a, v - b), (u + a, v - b), (u + a, v + b), (u - a, v + b)]).T
+                        ),
+                        floor + 0.045 + h * height,
+                    )
+                )
+            put(sdk.loft(levels), ("#aaa28e", "#b8ad94", "#a79d87")[i % 3], 0.24)
+        a = width * 0.71
+        depth = a * 0.84
+        # Low stone hip with a short ridge and projecting tips under the stack of carved courses.
+        verts = [
+            point(u + sx * a, v + sy * depth, floor + 0.83 * height + 0.045)
+            for sx, sy in [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+        ]
+        verts.extend([point(u + sx * a * 0.45, v, floor + 0.98 * height + 0.045) for sx in (-1, 1)])
+        put(
+            sdk.mesh_from(
+                verts,
+                [(0, 1, 5), (0, 5, 4), (1, 2, 5), (2, 3, 4), (2, 4, 5), (3, 0, 4), (0, 2, 1), (0, 3, 2)],
+            ),
+            "#777563",
+            0.23,
+        )
+        bar(
+            (u - a * 0.54, v, floor + height * 0.98 + 0.035),
+            (u + a * 0.54, v, floor + height * 0.98 + 0.035),
+            0.13,
+            "#9c957f",
+            0.26,
+        )
+        for side in (-1, 1):
+            block(
+                u + side * width * 0.27,
+                v + width * 0.287,
+                floor + height * 0.13,
+                0.089,
+                0.051,
+                0.365 * height,
+                "#958e7b",
+                0.23,
+            )
+        return [*point(u, v, floor + 0.045), height]
+
+    pier = stone_que(-111.05, 20.00, 5.72, 1.42)
+    stone_que(-112.50, 20.34, 2.80, 0.90)
+    return {
+        "platform": [*point(cu, 19.38, deck)],
+        "platformArea": round(sdk.Polygon(PLATFORM_OUTLINE).area, 2),
+        "stairFoot": point(-113.82, 20.14, floor + 0.045).tolist(),
+        "gatePier": pier,
+        "bells": 10,
+        "drums": 2,
+    }
+
+
 def landmarks(decor, rock, surface, court, metadata):
     floor = court.floor
     angle = np.degrees(np.arctan2(site.U[1], site.U[0]))

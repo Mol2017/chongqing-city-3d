@@ -142,6 +142,46 @@ class HongyaTest(unittest.TestCase):
         self.assertTrue(mid_fall.any())
         self.assertLess(np.ptp(z[mid_fall], axis=1).max(), 7.0)
 
+    def test_dicui_platform_meets_its_steps_and_bridges_the_plunge_pool(self):
+        meta = {}
+        _, _, details, water = site.ravine(Ground(), metadata=meta)
+        square = meta["square"]
+        upper = np.asarray(square["forecourt"]["platform"])
+        foot = np.asarray(square["forecourt"]["stairFoot"])
+        self.assertGreater(square["forecourt"]["platformArea"], 30)
+        self.assertAlmostEqual(foot[2], square["floor"] + 0.045)
+        self.assertLess(upper[2] - square["floor"], 0.6)
+        self.assertGreater((foot[:2] - upper[:2]) @ site.U, 5.0)
+        stage_stone = [light for _, color, light in details if np.allclose(color, sdk.hex_color("#b7b4a4"))]
+        self.assertTrue(stage_stone)
+        self.assertTrue(all(np.max(light) < 0.5 for light in stage_stone))
+        treads = sorted(mesh.bounds[1, 2] for mesh, color, _ in details
+                        if np.allclose(color, sdk.hex_color("#b1ad9f")))
+        self.assertEqual(len(treads), 3)
+        np.testing.assert_allclose(np.diff([foot[2], *treads]), 0.165, atol=0.002)
+        self.assertAlmostEqual(upper[2], treads[-1])
+        # Catch basin triangles actually pass beneath the platform and join the lower fall.
+        wet = water[0][water[1]]
+        pond = [sdk.Polygon(tri[:, :2]) for tri in wet if np.allclose(tri[:, 2], square["pool"])]
+        self.assertTrue(any(face.covers(Point(upper[:2])) for face in pond))
+        self.assertTrue(any(face.covers(Point(square["inlet"][:2])) for face in pond))
+
+    def test_rock_stays_below_the_descending_jiabin_entrance_treads(self):
+        def street_grade(q):
+            return 213.2 - .14 * ((q - site.ORIGIN) @ site.U + 118)
+
+        court = site.DicuiSquare(street_grade, 232.0, road=None)
+        u = np.array([-116.0, -114.4, -112.2])
+        kerb = np.interp(u, court.kerb[:, 0], court.kerb[:, 1]) - .055
+        road = np.interp(u, court.kerb[:, 0], court.street_z)
+        run = np.maximum(1.0, abs(court.floor - road) * 2 + .46)
+        for fraction in (.25, .65, .95, 1.0):
+            q = site.xy(u, kerb - (1 - fraction) * run)
+            rock = np.column_stack([q, road + 5])[None, :, :]
+            court.grade(rock)
+            tread = (court.floor + .042) * (1 - fraction) + fraction * road
+            self.assertTrue(np.all(rock[0, :, 2] < tread - .15))
+
     def test_pavilion_crossing_meets_both_decks_above_the_cascade(self):
         meta = {}
         _, _, details, water = site.ravine(Ground(), metadata=meta)
@@ -219,6 +259,21 @@ class HongyaTest(unittest.TestCase):
                 roof = building.parts["ridge_caps"].mesh
                 self.assertGreater(roof.extents[2], 12)
                 self.assertGreater(building.parts["red_stair_rail"].mesh.extents[2], 8)
+                # The two ridges above the lower frontage overlap in plan but sit on different rows.
+                origin = json.loads((ROOT / "buildings" / bid / "spec.json").read_text())["site"]["origin"]
+                uv = (roof.vertices[:, :2] + origin - site.ORIGIN) @ np.column_stack([site.U, site.V])
+                shared = np.abs(uv[:, 0] + 162.7) < 0.4
+                near = shared & (roof.vertices[:, 2] < 17)
+                far = shared & (roof.vertices[:, 2] > 21)
+                self.assertTrue(near.any() and far.any())
+                self.assertGreater(uv[near, 1].max() - uv[far, 1].max(), 4.0)
+                # The red external stair has two rising flights and one full-length level gallery.
+                stair = building.parts["outside_stair"].mesh
+                tread_z = np.unique(stair.vertices[:, 2].round(5))
+                self.assertLess(np.diff(tread_z).max(), 0.184)
+                landing = stair.vertices[np.isclose(stair.vertices[:, 2], 7.58), :2] @ site.U
+                self.assertGreater(np.ptp(landing), 6.5)
+                self.assertGreaterEqual(len(building.facade_lamps), 3)
             else:
                 columns = building.parts["pale_pilasters"].mesh
                 v = columns.vertices[:, :2] @ site.V

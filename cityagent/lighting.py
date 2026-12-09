@@ -79,7 +79,11 @@ RETAIL = (
 )
 
 LANDMARKS = {
-    "w809713509": ((("sash_glass_0",), BALCONY_DOOR), (("sash_glass_2",), 0)),
+    "w809713509": (
+        (("sash_glass_0",), 209), (("sash_glass_1",), 219), (("sash_glass_2",), 216),
+        (("fired_tiles", "gallery_pent_roofs"), 207), (("porch_lanterns",), 213),
+        (("recessed_storey", "stone_footing"), 215), (("landing_lenses",), FIXTURE),
+    ),
     "w809713507": ((("reflecting_windows",), GUEST_GLASS), (("opening_lights",), 0)),
     "w412612153": RETAIL,
     "w412612145": RETAIL,

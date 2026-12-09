@@ -99,7 +99,9 @@ function nightBloom(renderer) {
     if (!full) {
       var supportsMSAA=renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget;
       var Target=supportsMSAA ? THREE.WebGLMultisampleRenderTarget : THREE.WebGLRenderTarget;
-      full=new Target(1,1,{format:THREE.RGBAFormat});
+      // The packed depth/stencil attachment gives the night pass 24-bit depth.
+      // At street-level camera distances the 16-bit target overlaps sashes and plaster.
+      full=new Target(1,1,{format:THREE.RGBAFormat,stencilBuffer:true});
       if (supportsMSAA) full.samples=2;
       full.texture.encoding=THREE.sRGBEncoding;
       small=new THREE.WebGLRenderTarget(1,1,{depthBuffer:false,stencilBuffer:false});

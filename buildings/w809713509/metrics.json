@@ -5,23 +5,23 @@
  "errors": [],
  "warnings": [],
  "metrics": {
-  "triangles": 4794,
-  "parts": 34,
+  "triangles": 5764,
+  "parts": 45,
   "joints": 0,
-  "height_m": 29.89,
+  "height_m": 29.47,
   "spec_height_m": 29.3,
   "storeys": 6,
-  "footprint_iou": 0.864,
+  "footprint_iou": 0.918,
   "bounds": [
    [
-    -38.41,
-    -11.21,
-    -1.5
+    -36.68,
+    -11.06,
+    -1.02
    ],
    [
-    35.15,
-    10.85,
-    29.89
+    35.0,
+    10.78,
+    29.47
    ]
   ]
  }

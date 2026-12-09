@@ -3,6 +3,7 @@
 import numpy as np
 import trimesh
 from shapely import STRtree, points, polygons
+from shapely.affinity import affine_transform
 from shapely.geometry import Polygon
 
 from .. import sdk
@@ -226,6 +227,23 @@ class DicuiSquare:
             [(u + 127.3) / 1.5, (-113.8 - u) / 1.5, (v - 7.4) / 3.3, (21.5 - v) / 2.5]
         )
         cut(self.pool - 0.77, basin)
+        # The platform bridges the water rather than resting on the tiled apron.
+        inlet = np.minimum.reduce([(u + 125.1) / 0.7, (-114.8 - u) / 0.65,
+                                   (v - 15.0) / 1.2, (23.15 - v) / 0.8])
+        cut(self.pool - 0.60, inlet)
+        # The cliff grid must also clear the curved, descending service lane.
+        kerb = np.interp(u, self.kerb[:, 0], self.kerb[:, 1])
+        road = np.interp(u, self.kerb[:, 0], self.street_z)
+        # Cap terrain at the underside of every approach tread, including the
+        # long east flight where the street lies well below the level court.
+        run = np.maximum(1.0, abs(self.floor - road) * 2.0 + 0.46)
+        progress = np.clip((v - kerb + run + .055) / run, 0, 1)
+        apron_z = self.floor + 0.042 + (road - self.floor - 0.042) * progress
+        curb_cut = np.minimum.reduce([edge, (v - kerb + run + .75) / .62, (33.2 - v) / 1.2])
+        cut(apron_z - 0.36, curb_cut)
+        lane = np.minimum.reduce([edge, (v - kerb + 0.65) / 0.60,
+                                  (kerb + 4.8 - v), (33.2 - v) / 1.2])
+        cut(road - 0.34, lane)
         for i, (a, b) in enumerate(zip(self.turns, self.turns[1:])):
             d = b - a
             t = np.clip(((uv - a) @ d) / (d @ d), 0, 1)
@@ -267,15 +285,19 @@ class DicuiSquare:
         transition = np.minimum(transition, np.maximum(0.45, near_v - back_v - 0.65))
         inner_v = near_v - transition
         boundary = [*rear, *zip(us[::-1], inner_v[::-1])]
-        pavement = Polygon(boundary)
+        cove = Polygon([(-124.48, 15), (-115.4, 15), (-115.4, 22.65), (-124.48, 22.65)])
+        # Keep a clear walking strip even when a standalone preview derives the kerb from the DEM.
+        inside_walk = Polygon([(us[0], -40), (us[-1], -40), *zip(us[::-1], inner_v[::-1] - 1.15)])
+        pavement = Polygon(boundary).difference(cove.intersection(inside_walk))
+        to_world = [U[0], V[0], U[1], V[1], *ORIGIN]
         foundation_z = min(floor - 3.0, road_z.min() - 1.0)
         add(
-            sdk.extrude(Polygon([xy(*p) for p in boundary]), floor + 0.005 - foundation_z, foundation_z),
+            sdk.extrude(affine_transform(pavement, to_world), floor + 0.005 - foundation_z, foundation_z),
             "#807c70",
         )
         # Stagger the paving to avoid a regular grid of uninterrupted seams.
         lower, upper = pavement.bounds[1::2]
-        light_uv = np.array([[-126.0, 19.45], [-115.45, 19.1], [-131.0, 26.6], [-108.3, 21.3]])
+        light_uv = np.array([*hongya_dicui.PLATFORM_LIGHTS, [-127.6, 26.0], [-108.3, 21.3]])
         for k, y in enumerate(np.arange(lower, upper, 0.98)):
             for j, x in enumerate(np.arange(-136.0 + (k % 2) * 0.93, -105, 1.86)):
                 slab = Polygon(
@@ -286,11 +308,10 @@ class DicuiSquare:
                         (x + 0.026, y + 0.960),
                     ]
                 ).intersection(pavement)
-                if slab.geom_type == "Polygon" and slab.area > 0.035:
-                    ring = [xy(*p) for p in slab.exterior.coords]
+                if slab.area > 0.05:
                     distance = np.min(np.sum((light_uv - [x + 0.93, y + 0.48]) ** 2, axis=1))
-                    spill = 0.13 + 0.36 * np.exp(-distance / 9.0)
-                    add(sdk.extrude(Polygon(ring), 0.042, floor), neutral[(j * 7 + k * 3) % 5], spill)
+                    spill = 0.17 + 0.32 * np.exp(-distance / 10.5)
+                    add(sdk.extrude(affine_transform(slab, to_world), 0.042, floor), neutral[(j * 7 + k * 3) % 5], spill)
 
         def front_row(t, z):
             q = xy(us, (1 - t) * inner_v + t * near_v)
@@ -311,6 +332,9 @@ class DicuiSquare:
             z1 = (1 - tt) * (floor + 0.042) + tt * road_z
             band(front_row(t, z0), front_row(tt, z0), "#a29e90")
             band(front_row(tt, z0), front_row(tt, z1), "#918c7c")
+        # A flush stone drain traces the last tread and leaves the street-level entrance clear.
+        lower_tread = 0.1 * (floor + 0.042) + 0.9 * road_z + 0.016
+        band(front_row(0.924, lower_tread), front_row(0.962, lower_tread), "#666b65")
         for i in (0, -1):
             a = xy(us[i], inner_v[i])
             b = xy(us[i], near_v[i])
@@ -331,8 +355,8 @@ class DicuiSquare:
             (-118.6, 15.5),
             (-115.5, 16.95),
             (-114.7, 20.45),
-            (-116.5, 22.44),
-            (-125.4, 22.44),
+            (-116.5, 26.1),
+            (-124.45, 26.1),
         ]
         lip = [(u, v - 4) for u, v in lip]
         ring = np.array([xy(*p) for p in lip])
@@ -345,32 +369,6 @@ class DicuiSquare:
             water[1].append([first, first + k + 1, first + 1 + (k + 1) % len(ring)])
         for a, b in zip(lip[4:], lip[5:]):
             add(sdk.beam((*xy(*a), pool + 0.14), (*xy(*b), pool + 0.14), 0.21, 0.24), "#827f71")
-        # The photograph shows low cut-stone posts with two slack chains in front of the falls.
-        post_uv = [
-            (-127.9, 22.03),
-            (-125.45, 22.86),
-            (-123.13, 22.86),
-            (-120.81, 22.86),
-            (-118.49, 22.86),
-            (-116.18, 22.8),
-            (-114.25, 21.22),
-            (-111.8, 21.22),
-        ]
-        post_uv = [(u, v - 4) for u, v in post_uv]
-        for u, v in post_uv:
-            block(u, v, 0.44, 0.44, floor + 0.041, floor + 0.19, "#7c827d")
-            block(u, v, 0.32, 0.32, floor + 0.19, floor + 0.81, "#a1a49c")
-            block(u, v, 0.43, 0.43, floor + 0.81, floor + 0.93, "#b3b4a8")
-        for a, b in zip(post_uv, post_uv[1:]):
-            for h in (0.49, 0.75):
-                pts = [
-                    (
-                        *xy(*(np.array(a) * (1 - t) + np.array(b) * t)),
-                        floor + h - 0.16 * np.sin(t * np.pi),
-                    )
-                    for t in np.linspace(0, 1, 6)
-                ]
-                add(sdk.tube(pts, 0.036, 6), "#434c48", 0.11)
         # Treads lie on the sculpted rock. Short turn landings follow the hill towards the lookout.
         for i, (a, b) in enumerate(zip(self.turns, self.turns[1:])):
             lo, hi = self.levels[i : i + 2]
@@ -419,11 +417,13 @@ class DicuiSquare:
         for point, z in zip(self.turns, self.levels):
             block(*point, 2.03, 1.84, z - 0.72, z, "#9b9789", 0.16)
             block(*point, 0.27, 0.23, z + 0.012, z + 0.044, "#e3bf85", 0.76)
+        forecourt = hongya_dicui.forecourt(decor, self)
         if metadata is not None:
             metadata["courtLamps"] = [[*xy(u, v), floor + 0.17] for u, v in light_uv]
             metadata["square"] = {
                 "name": "滴翠广场",
-                "area": round(pavement.area, 1),
+                "forecourt": forecourt,
+                "area": round(pavement.union(Polygon(hongya_dicui.PLATFORM_OUTLINE)).area, 1),
                 "floor": floor,
                 "pool": pool,
                 "upperLanding": float(self.levels[-1]),

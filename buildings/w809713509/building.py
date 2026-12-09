@@ -1,306 +1,533 @@
-"""Limewashed hillside houses above the Dicui Square entrance, inside the mapped parcel."""
+"""The limewashed house group immediately west of Dicui Falls, seen from Jiabin Road."""
+
+import math
 
 import numpy as np
-
 from cityagent import sdk
 from cityagent.skills import hongya_frontage as site
 
 
-def build_building(spec):
-    b = sdk.Building(spec)
-    origin = np.array(spec["site"]["origin"])
-    basis = np.column_stack([site.U, site.V])
-    ring = (np.array(b.footprint.exterior.coords) + origin - site.ORIGIN) @ basis
-    lot = sdk.Polygon(ring)
-    materials = {}
-    angle = np.degrees(np.arctan2(site.U[1], site.U[0]))
+# Station increases east towards the falls. Setbacks are measured from the long
+# downhill edge of the OSM parcel. Several ridges overlap in depth in the river view.
+WINGS = [
+    # use, west, east, back, front, first floor, storeys, storey height, ridge towards river
+    ("west_return", -206.0, -195.8, -14.0, -3.4, 5.6, 3, 3.15, False),
+    ("west_gable", -195.8, -186.6, -15.0, -2.7, 6.0, 5, 3.48, True),
+    ("link", -186.6, -180.7, -15.0, -3.8, 6.0, 5, 3.36, False),
+    ("high_house", -180.7, -169.1, -16.0, -0.32, 6.6, 6, 3.30, True),
+    ("upper_house", -169.1, -156.3, -23.0, -6.10, 7.9, 4, 3.12, True),
+    ("gallery", -169.1, -156.3, -6.10, 0.10, 1.4, 3, 3.06, True),
+    ("east_ridge", -156.3, -144.8, -21.0, -4.42, 2.6, 3, 3.14, False),
+    ("east_gable", -144.8, -134.5, -22.0, -4.10, 1.1, 4, 3.03, True),
+]
+PLASTER = ("#e3d9c4", "#e6e0d1", "#ded6c6")
+TIMBER = "#665147"
+SAND = "#bea484"
 
-    def xy(u, v):
-        return site.xy(u, v) - origin
 
-    def p(u, v, z):
-        return np.r_[xy(u, v), z]
+def pieces(g):
+    return (
+        [g]
+        if g.geom_type == "Polygon"
+        else [p for p in g.geoms if p.geom_type == "Polygon" and p.area > 0.005]
+    )
 
-    def add(name, mesh, color, semantic):
-        materials.setdefault((name, color, semantic), []).append(mesh)
 
-    def block(name, u, v, z, w, d, h, color, semantic="structure"):
-        mesh = sdk.rotate_z(sdk.box(w, d, h), angle)
-        add(name, sdk.translate(mesh, *p(u, v, z + h / 2)), color, semantic)
+def rectangle(left, back, right, front):
+    return sdk.Polygon([(left, back), (right, back), (right, front), (left, front)])
 
-    def post(name, u, v, z, w, d, h, color):
-        # Two crossed strips retain the silhouette of narrow timber/stair uprights.
-        pts = [
-            p(u + dx, v + dy, z + ht)
-            for dx, dy in [(-w / 2, 0), (w / 2, 0), (0, -d / 2), (0, d / 2)]
-            for ht in (0, h)
+
+class CliffHouses:
+    def __init__(self, spec):
+        self.b = sdk.Building(spec)
+        self.origin = np.array(spec["site"]["origin"])
+        self.parts = {}
+        self.lamps = []
+        ring = (np.asarray(self.b.footprint.exterior.coords) + self.origin - site.ORIGIN) @ np.column_stack(
+            [site.U, site.V]
+        )
+        ring[:, 1] -= self.front(ring[:, 0])
+        self.lot = sdk.Polygon(ring)
+
+    @staticmethod
+    def front(s):
+        return 33.79 - 0.13 * (s + 160.0)
+
+    def p(self, station, setback, z):
+        return np.r_[site.xy(station, self.front(station) + setback) - self.origin, z]
+
+    def plan(self, poly):
+        return sdk.Polygon([self.p(s, y, 0)[:2] for s, y in poly.exterior.coords])
+
+    def put(self, name, mesh, color, role="structure"):
+        self.parts.setdefault((name, color, role), []).append(mesh)
+
+    def quad(self, name, a, b, c, d, color, role="structure"):
+        self.put(name, sdk.mesh_from([a, b, c, d], [(0, 1, 2), (0, 2, 3)]), color, role)
+
+    def rod(self, name, a, b, width, color, depth=None):
+        self.put(name, sdk.beam(a, b, width, depth), color)
+
+    def upright(self, name, foot, top, width, color):
+        # Posts disappear into a rail or slab at each end.
+        x = np.r_[site.U * width * 0.5, 0.0]
+        y = np.r_[site.V * width * 0.5, 0.0]
+        ring = np.array([-x - y, x - y, x + y, -x + y])
+        faces = [
+            f for j in range(4) for f in [(j, (j + 1) % 4, 4 + (j + 1) % 4), (j, 4 + (j + 1) % 4, 4 + j)]
         ]
-        add(name, sdk.mesh_from(pts, [(0, 1, 2), (2, 1, 3), (4, 6, 5), (5, 6, 7)]), color, "structure")
+        self.put(name, sdk.mesh_from(np.vstack([foot + ring, top + ring]), faces), color)
 
-    def front_wall(patch, u):
-        strip = patch.intersection(
-            sdk.Polygon([(u - 0.001, -40), (u + 0.001, -40), (u + 0.001, 55), (u - 0.001, 55)])
-        )
-        return strip.bounds[3]
-
-    def bar(a, c, width, shade="#6c5547"):
-        add("timber_trim", sdk.beam(p(*a), p(*c), width), shade, "structure")
-
-    # u decreases uphill to the west. The taller white house is set above its
-    # eastern neighbours, while the last, lower wing exposes a side stair.
-    wings = [
-        (-207, -193, 3.7, 4, False),
-        (-193, -179, 7.5, 6, True),
-        (-179, -169, 4.8, 5, True),
-        (-169, -158.7, 3.8, 3, False),
-        (-158.7, -150.7, 2.6, 4, True),
-        (-150.7, -142.9, 1.5, 3, False),
-        (-142.9, -134, 0.4, 3, True),
-    ]
-    for i, (lo, hi, floor, levels, cross_gable) in enumerate(wings):
-        patch = lot.intersection(sdk.Polygon([(lo, -40), (hi, -40), (hi, 55), (lo, 55)]))
-        xmin, _, xmax, _ = patch.bounds
-        plan = sdk.Polygon([xy(*q) for q in patch.exterior.coords])
-        putty = ("#e3dece", "#ece4d5", "#e7e1d4", "#d6c8ad")[i % 4]
-        eave = floor + levels * 3.05
-        add("rock_plinth", sdk.extrude(plan, floor + 1.5, -1.5), "#897967", "wall")
-        add("limewash_" + str(i % 4), sdk.extrude(plan, eave - floor, floor), putty, "wall")
-
-        # Two planar roof pitches meet on a real ridge. Run alternate ridges
-        # riverward to expose the triangular plaster gables in the photograph.
-        axis = 0 if cross_gable else 1
-        ridge = (patch.bounds[axis] + patch.bounds[axis + 2]) / 2
-        half = (patch.bounds[axis + 2] - patch.bounds[axis]) / 2 + 0.45
-        rise = min(3.75, half * 0.54)
-
-        def roof_height(a, eave=eave, rise=rise, ridge=ridge, half=half):
-            return eave + rise * np.maximum(0, 1 - np.abs(a - ridge) / half)
-
-        for side in (0, 1):
-            if axis == 0:
-                rectangle = (
-                    [(-260, -45), (ridge, -45), (ridge, 70), (-260, 70)]
-                    if side == 0
-                    else [(ridge, -45), (-60, -45), (-60, 70), (ridge, 70)]
-                )
-            else:
-                rectangle = (
-                    [(-260, -45), (-60, -45), (-60, ridge), (-260, ridge)]
-                    if side == 0
-                    else [(-260, ridge), (-60, ridge), (-60, 70), (-260, 70)]
-                )
-            clip = sdk.Polygon(rectangle)
-            for is_roof, face in [
-                (False, patch.intersection(clip)),
-                (True, patch.buffer(0.47, join_style=2).intersection(clip)),
-            ]:
-                plane = sdk.Polygon([xy(*q) for q in face.exterior.coords])
-                mesh = sdk.extrude(plane, 0.21, eave)
-                coord = ((mesh.vertices[:, :2] + origin - site.ORIGIN) @ basis)[:, axis]
-                lift = roof_height(coord) - eave
-                if is_roof:
-                    mesh.vertices[:, 2] += lift
-                    add("fired_tile_" + str(i % 3), mesh, ("#676762", "#6d695f", "#5d625e")[i % 3], "roof")
-                else:
-                    roofline = mesh.vertices[:, 2] > eave + 0.1
-                    mesh.vertices[roofline, 2] += lift[roofline] - 0.16
-                    add("gable_render", mesh, putty, "wall")
-        ridge_strip = patch.buffer(0.42, join_style=2).intersection(
-            sdk.Polygon(
-                [(ridge - 0.015, -45), (ridge + 0.015, -45), (ridge + 0.015, 60), (ridge - 0.015, 60)]
-            )
-            if axis == 0
-            else sdk.Polygon(
-                [(-250, ridge - 0.015), (-65, ridge - 0.015), (-65, ridge + 0.015), (-250, ridge + 0.015)]
-            )
-        )
-        a, bx, c, d = ridge_strip.bounds
-        ends = [(ridge, bx), (ridge, d)] if cross_gable else [(a, ridge), (c, ridge)]
-        add(
-            "ridge_caps",
-            sdk.beam(p(*ends[0], eave + rise + 0.23), p(*ends[1], eave + rise + 0.23), 0.23, 0.26),
-            "#867d6e",
-            "roof",
-        )
-        # A slender bargeboard follows each edge of the visible gable/long eave.
-        corners = [
-            x
-            for x, y in patch.exterior.coords
-            if xmin + 0.2 < x < xmax - 0.2 and abs(y - front_wall(patch, x)) < 0.12
-        ]
-        ridge_stations = [ridge] if cross_gable else []
-        stations = np.unique([xmin + 0.06, *corners, *ridge_stations, xmax - 0.06])
-        near = np.array([front_wall(patch, s) for s in stations])
-        line = np.column_stack([stations, near + 0.39, roof_height(stations if cross_gable else near) + 0.12])
-        for k, start in enumerate(line[:-1]):
-            bar(start, line[k + 1], 0.20)
-        for level in range(levels):
-            z = floor + level * 3.05
-            for k in range(len(stations) - 1):
-                bar(
-                    (stations[k], near[k] + 0.08, z + 0.20),
-                    (stations[k + 1], near[k + 1] + 0.08, z + 0.20),
-                    0.16,
-                )
-        count = max(2, round((xmax - xmin) / 3.1))
-        for j in range(count):
-            x = xmin + (j + 0.5) * (xmax - xmin) / count
-            n = front_wall(patch, x)
-            w = (xmax - xmin) / count
-            post("frame_posts", x - w * 0.41, n + 0.08, floor, 0.16, 0.23, eave - floor, "#86715d")
-            if floor > 2.2:
-                block(
-                    "basement_doors",
-                    x,
-                    n + 0.09,
-                    0.19,
-                    w * 0.53,
-                    0.19,
-                    min(2.3, floor - 0.35),
-                    "#594e42",
-                    "wall",
-                )
-            for level in range(levels):
-                z = floor + level * 3.05
-                color = ("#64706e", "#889594", "#495854")[(i + j * 2 + level) % 3]
-                # Planar panes and mullions give the timber bays a readable scale.
-                face = [
-                    p(x + dx, n + 0.23 - 0.122 * dx, z + dz)
-                    for dx, dz in [(-w * 0.29, 0.86), (w * 0.29, 0.86), (w * 0.29, 2.28), (-w * 0.29, 2.28)]
+    def lanterns(self, at, x, z):
+        for k in range(2):
+            centre = at(x, 0.32, z - 0.56 * k)
+            shell = sdk.loft(
+                [
+                    (sdk.ring(r, r, 8), h)
+                    for r, h in [(0.12, -0.27), (0.23, -0.10), (0.23, 0.10), (0.12, 0.27)]
                 ]
-                add(
-                    "sash_glass_" + str((i + j * 2 + level) % 3),
-                    sdk.mesh_from(face, [(0, 2, 1), (0, 3, 2)]),
-                    color,
+            )
+            self.put("porch_lanterns", sdk.translate(shell, *centre), "#b84531", "sign")
+            self.rod("lantern_fittings", centre + [0, 0, -0.39], centre + [0, 0, -0.24], 0.062, "#a9814b")
+        self.lamps.append([*(at(x, 0.76, z - 0.2)), 4.4])
+
+    def wall(self, a, b, base, storeys, step, wing, tint, front, side, serial):
+        """A punched wall. Each pane sits behind four actual reveals on its own face plane."""
+        start, end = self.p(*a, 0), self.p(*b, 0)
+        d = end - start
+        length = np.linalg.norm(d)
+        along = d / length
+        outside = np.array([along[1], -along[0], 0.0])  # counter-clockwise parcel edge
+
+        def at(x, y, z):
+            return start + x * along + y * outside + [0.0, 0.0, z]
+
+        def rect(name, x0, x1, z0, z1, y, color, role="structure"):
+            self.quad(name, at(x0, y, z0), at(x1, y, z0), at(x1, y, z1), at(x0, y, z1), color, role)
+
+        eave = base + storeys * step
+        paint = PLASTER[tint]
+        if not (front or side) or length < 2.15:
+            rect("limewash_" + str(tint), 0, length, base, eave, 0, paint, "wall")
+            return
+        count = max(1, round(length / (3.25 if front else 4.3)))
+        pitch = length / count
+        wide = wing in ("link", "east_ridge", "gallery")
+        w = pitch * (0.74 if wide else 0.61)
+        for level in range(storeys):
+            z = base + level * step
+            bottom, top = z + 0.69, z + step - 0.53
+            rect("limewash_" + str(tint), 0, length, z, bottom, 0, paint, "wall")
+            rect("limewash_" + str(tint), 0, length, top, z + step, 0, paint, "wall")
+            rect(
+                "ochre_floor_bands",
+                0,
+                length,
+                z + 0.11,
+                z + (0.55 if wing in ("west_gable", "high_house") else 0.35),
+                0.027,
+                SAND,
+            )
+            rect("timber_floor_beams", 0, length, top + 0.075, top + 0.17, 0.035, TIMBER)
+            for j in range(count):
+                x = (j + 0.5) * pitch
+                left, right = x - w / 2, x + w / 2
+                if j == 0:
+                    rect("limewash_" + str(tint), 0, left, bottom, top, 0, paint, "wall")
+                next_jamb = right + pitch - w if j + 1 < count else length
+                rect("limewash_" + str(tint), right, next_jamb, bottom, top, 0, paint, "wall")
+                recessed = -0.24 if front else -0.18
+                for zz in (bottom, top):
+                    self.quad(
+                        "window_reveals",
+                        at(left, 0, zz),
+                        at(right, 0, zz),
+                        at(right, recessed, zz),
+                        at(left, recessed, zz),
+                        "#9b8c76",
+                    )
+                for xx in (left, right):
+                    self.quad(
+                        "window_reveals",
+                        at(xx, 0, bottom),
+                        at(xx, recessed, bottom),
+                        at(xx, recessed, top),
+                        at(xx, 0, top),
+                        "#9b8c76",
+                    )
+                turn = (serial * 7 + j * 17 + level * 13) % 11
+                glass = 0 if turn in (0, 3, 7) else 1 if turn in (2, 4, 5, 8) else 2
+                rect(
+                    "sash_glass_" + str(glass),
+                    left,
+                    right,
+                    bottom,
+                    top,
+                    recessed,
+                    ("#a99576", "#889190", "#555e60")[glass],
                     "window",
                 )
-                sill = [
-                    p(x + dx, n - 0.122 * dx + dy, z + dz)
-                    for dx in (-w * 0.34, w * 0.34)
-                    for dy, dz in [(0.32, 0.76), (0.32, 0.89), (0.04, 0.89)]
-                ]
-                add(
-                    "sash_sills",
-                    sdk.mesh_from(sill, [(0, 1, 4), (0, 4, 3), (1, 2, 5), (1, 5, 4)]),
-                    "#8d7f6e",
-                    "structure",
-                )
-                if (i + level) % 3 == 0:
-                    post("window_stiles", x, n + 0.29, z + 0.84, 0.07, 0.095, 1.45, "#6f6557")
-        # Some river-facing rooms open onto roofed timber galleries. They occupy
-        # individual bays, with a clear setback and projecting eave between wings.
-        for j in range(count):
-            x = xmin + (j + 0.5) * (xmax - xmin) / count
-            n = front_wall(patch, x)
-            w = (xmax - xmin) / count
-            if (i in (0, 2, 3, 5) and j != count - 1) or (i == 1 and j == 0):
-                z = floor + 3.05 * (1 if i in (1, 2) else 0)
-                block("gallery_deck", x, n + 0.54, z + 0.045, w + 0.04, 1.37, 0.18, "#a39781", "floor")
-                for side in (-1, 1):
-                    if j == 0 or side == 1:
-                        block(
-                            "gallery_columns",
-                            x + side * w * 0.46,
-                            n + 1.13,
-                            z + 0.22,
-                            0.105,
-                            0.125,
-                            2.44,
-                            "#7e6653",
-                        )
-                block("gallery_rails", x, n + 1.18, z + 0.97, w, 0.084, 0.12, "#806957")
-                for off in (-0.32, -0.10, 0.12, 0.34):
-                    post("gallery_balusters", x + w * off, n + 1.18, z + 0.24, 0.06, 0.073, 0.74, "#87725d")
-                brim = [
-                    p(x + dx, n + dy, z + dz)
-                    for dx, dy, dz in [
-                        (-w * 0.52, -0.08, 2.99),
-                        (w * 0.52, -0.08, 2.99),
-                        (w * 0.52, 1.41, 2.60),
-                        (-w * 0.52, 1.41, 2.60),
-                    ]
-                ]
-                add("gallery_tile_canopies", sdk.mesh_from(brim, [(0, 1, 2), (0, 2, 3)]), "#655f54", "roof")
-                block("gallery_fascia", x, n + 1.41, z + 2.49, w * 1.04, 0.105, 0.12, "#796d5a")
-            if i in (1, 4, 6) and j in (0, count - 1):
-                for dz in (0, 0.38):
-                    lantern = sdk.sphere(1, subdivisions=0)
-                    lantern.apply_scale([0.22, 0.19, 0.22])
-                    add(
-                        "vermilion_lanterns",
-                        sdk.translate(lantern, *p(x, n + 0.36, eave - 0.49 - dz)),
-                        "#a63c30",
-                        "structure",
+                rect("window_stiles", x - 0.037, x + 0.037, bottom, top, recessed + 0.043, TIMBER)
+                rect("window_stiles", left, right, top - 0.41, top - 0.34, recessed + 0.043, TIMBER)
+                # Ochre blinds and red panels fill individual lower sashes in the photograph.
+                if turn in (4, 9) and front:
+                    rect(
+                        "closed_blinds",
+                        left + 0.08,
+                        x - 0.07,
+                        bottom + 0.11,
+                        bottom + 0.74,
+                        recessed + 0.061,
+                        "#ae8263",
                     )
-        for h in np.arange(0.65, floor - 0.2, 0.84):
-            for k, start in enumerate(stations[:-1]):
-                end = stations[k + 1]
-                face = [
-                    p(s, n + 0.16, h + dh)
-                    for s, n in [(start, near[k]), (end, near[k + 1])]
-                    for dh in (0, 0.045)
+        if not front:
+            return
+        for j in range(count + 1):
+            x = np.clip(j * pitch, 0.08, length - 0.08)
+            rect("timber_uprights", x - 0.07, x + 0.07, base, eave, 0.041, TIMBER)
+        if wing == "high_house" and length > 7:
+            # Narrow, full-height ornamental spine beside the stacked projecting windows.
+            x = length - 0.65
+            rect("plaster_spine", x - 0.58, x + 0.58, base, eave, 0.085, "#e8dfc9")
+            for k in range(1, storeys):
+                z = base + k * step + 0.52
+                poly = [
+                    at(x + 0.40 * np.cos(t), 0.103, z + 0.45 * np.sin(t)) for t in np.arange(8) * np.pi / 4
                 ]
-                add("stone_joints", sdk.mesh_from(face, [(0, 1, 3), (0, 3, 2)]), "#726a59", "wall")
-        if cross_gable:
-            n = front_wall(patch, ridge)
-            bar((ridge, n + 0.1, eave + 0.09), (ridge, n + 0.1, eave + rise - 0.3), 0.18)
-            for sign in (-1, 1):
-                d = sign * 0.26 * (xmax - xmin)
-                bar(
-                    (ridge + d, n - 0.122 * d + 0.11, eave + 0.12),
-                    (ridge, n + 0.11, eave + rise - 0.42),
-                    0.14,
+                self.put(
+                    "octagonal_plaques",
+                    sdk.mesh_from([at(x, 0.14, z), *poly], [(0, j + 1, 1 + (j + 1) % 8) for j in range(8)]),
+                    "#ae816f",
                 )
-    # External red return stair at the exposed west side of the tall house.
-    for k in range(3):
-        xa, xb = (-199.2, -193.5) if k % 2 == 0 else (-193.5, -199.2)
-        v = 39.35 - k * 0.91
-        bottom = 2.55 + k * 3.05
-        for j in range(19):
-            t = (j + 0.5) / 19
-            block(
-                "outside_stair",
-                xa + (xb - xa) * t,
-                v,
-                bottom + 3.05 * (j + 1) / 19 - 0.23,
-                abs(xb - xa) / 19 + 0.01,
-                1.05,
-                0.23,
-                "#998e7c",
+        if wing == "west_gable" and length > 6:
+            x0, x1 = length * 0.32, length * 0.91
+            z = base + 2 * step
+            self.quad(
+                "oriel_apron",
+                at(x0, -0.09, z),
+                at(x1, -0.09, z),
+                at(x1, 1.20, z + 0.22),
+                at(x0, 1.20, z + 0.22),
+                "#9c8267",
+            )
+            rect("oriel_apron", x0, x1, z + 0.22, z + 0.77, 1.20, "#9c8267")
+            rect("sash_glass_1", x0, x1, z + 0.77, z + step - 0.25, 1.17, "#889190", "window")
+            for x in np.linspace(x0 + 0.06, x1 - 0.06, 4):
+                rect("timber_uprights", x - 0.06, x + 0.06, z + 0.73, z + step - 0.18, 1.22, TIMBER)
+            for x in (x0, x1):
+                self.quad(
+                    "oriel_cheeks",
+                    at(x, 0, z),
+                    at(x, 1.2, z + 0.22),
+                    at(x, 1.2, z + step - 0.13),
+                    at(x, 0, z + step + 0.48),
+                    "#d3c5ab",
+                    "wall",
+                )
+            self.quad(
+                "gallery_pent_roofs",
+                at(x0 - 0.24, -0.10, z + step + 0.56),
+                at(x1 + 0.24, -0.10, z + step + 0.56),
+                at(x1 + 0.24, 1.54, z + step - 0.13),
+                at(x0 - 0.24, 1.54, z + step - 0.13),
+                "#6c695f",
+                "roof",
+            )
+        if wing in ("gallery", "east_ridge", "west_gable") and length > 5:
+            self.gallery(at, length, base + step, step)
+        if wing in ("high_house", "east_gable", "gallery") and length > 5:
+            self.lanterns(at, min(1.0, length * 0.15), eave - 0.70)
+
+    def gallery(self, at, length, z, step):
+        start, end = 0.30, length - 0.27
+        deck = [at(start, -0.12, z), at(end, -0.12, z), at(end, 1.22, z), at(start, 1.22, z)]
+        self.quad("timber_balconies", *deck, "#9a8872", "floor")
+        self.quad(
+            "balcony_aprons", deck[2], deck[3], deck[3] - [0, 0, 0.28], deck[2] - [0, 0, 0.28], "#947a60"
+        )
+        for h in (0.48, 0.99):
+            self.rod("gallery_rails", at(start, 1.13, z + h), at(end, 1.13, z + h), 0.075, TIMBER)
+        n = max(3, round(length / 1.45))
+        for i, x in enumerate(np.linspace(start, end, n + 1)):
+            h = step - 0.22 if i in (0, n) or i % 3 == 0 else 0.94
+            self.upright("gallery_posts", at(x, 1.13, z + 0.03), at(x, 1.13, z + h), 0.095, TIMBER)
+        self.quad(
+            "gallery_pent_roofs",
+            at(start - 0.15, -0.10, z + step + 0.24),
+            at(end + 0.15, -0.10, z + step + 0.24),
+            at(end + 0.15, 1.51, z + step - 0.32),
+            at(start - 0.15, 1.51, z + step - 0.32),
+            "#6c695f",
+            "roof",
+        )
+
+    def roof(self, patch, axis, base):
+        outer = patch.buffer(0.34, join_style=2)
+        lo = patch.bounds[axis]
+        hi = patch.bounds[axis + 2]
+        ridge = (lo + hi) * 0.5
+        half = (hi - lo) * 0.5
+        rise = min(2.95, max(1.15, half * 0.47))
+
+        def z(q):
+            return base + rise * (1.0 - abs(q[axis] - ridge) / half)
+
+        for sign in (-1, 1):
+            l, r = (-350, ridge) if sign == -1 else (ridge, 350)
+            clip = rectangle(l, -350, r, 350) if axis == 0 else rectangle(-350, l, 350, r)
+            for poly in pieces(outer.intersection(clip)):
+                top = sdk.extrude(self.plan(poly), 0.20, base - 0.05)
+                for pt in top.vertices:
+                    uv = (pt[:2] + self.origin - site.ORIGIN) @ np.column_stack([site.U, site.V])
+                    uv[1] -= self.front(uv[0])
+                    pt[2] += z(uv) - base
+                self.put("fired_tiles", top, "#736e61", "roof")
+            # Gable infill follows each pitch down to the eave.
+            for poly in pieces(patch.intersection(clip)):
+                ring = np.array(poly.exterior.coords)
+                for a, b in zip(ring, ring[1:]):
+                    if abs(a[axis] - ridge) < 0.001 and abs(b[axis] - ridge) < 0.001:
+                        continue
+                    if max(z(a), z(b)) <= base + 0.012:
+                        continue
+                    self.quad(
+                        "plaster_gables",
+                        self.p(*a, base),
+                        self.p(*b, base),
+                        self.p(*b, z(b)),
+                        self.p(*a, z(a)),
+                        "#e2d9c4",
+                        "wall",
+                    )
+                    if (a[1] + b[1]) * 0.5 >= patch.centroid.y:
+                        self.rod(
+                            "bargeboards", self.p(*a, z(a) + 0.015), self.p(*b, z(b) + 0.015), 0.13, TIMBER
+                        )
+        cross = outer.intersection(
+            rectangle(ridge - 0.002, -350, ridge + 0.002, 350)
+            if axis == 0
+            else rectangle(-350, ridge - 0.002, 350, ridge + 0.002)
+        )
+        a, y, c, d = cross.bounds
+        ends = ((ridge, y), (ridge, d)) if axis == 0 else ((a, ridge), (c, ridge))
+        self.rod(
+            "ridge_caps",
+            self.p(*ends[0], base + rise + 0.23),
+            self.p(*ends[1], base + rise + 0.23),
+            0.23,
+            "#898074",
+            0.21,
+        )
+        if axis == 0:
+            # The dark ties on the river-facing plaster gables are pegged into the roof edge.
+            # Fit them to the real downhill boundary, including the irregular eastern gable.
+            roof_edge = np.array(patch.exterior.coords)
+            for a, b in zip(roof_edge, roof_edge[1:]):
+                if abs(a[0] - b[0]) < 0.6 or (a[1] + b[1]) / 2 < patch.centroid.y:
+                    continue
+                a, b = sorted((a, b), key=lambda q: q[0])
+
+                def face(x, h):
+                    return self.p(x, np.interp(x, [a[0], b[0]], [a[1], b[1]]) + 0.082, h)
+
+                for x in np.linspace(a[0] + 0.16, b[0] - 0.16, 5):
+                    h = z(np.array([x, 0]))
+                    if h - base < 0.23:
+                        continue
+                    self.quad(
+                        "gable_trusses",
+                        face(x - 0.075, base + 0.035),
+                        face(x + 0.075, base + 0.035),
+                        face(x + 0.075, h - 0.06),
+                        face(x - 0.075, h - 0.06),
+                        TIMBER,
+                    )
+                for fraction in (0.065, 0.48):
+                    h = base + fraction * rise
+                    left, right = (
+                        max(a[0], ridge - half * (1 - fraction)),
+                        min(b[0], ridge + half * (1 - fraction)),
+                    )
+                    if right - left > 0.20:
+                        self.quad(
+                            "gable_trusses",
+                            face(left, h),
+                            face(right, h),
+                            face(right, h + 0.14),
+                            face(left, h + 0.14),
+                            TIMBER,
+                        )
+
+    def wings(self):
+        self.put("stone_footing", sdk.extrude(self.plan(self.lot), 1.25, -1.02), "#948571", "wall")
+        for i, (name, lo, hi, back, front, base, levels, step, cross_gable) in enumerate(WINGS):
+            patch = self.lot.intersection(rectangle(lo, back, hi, front))
+            rim = np.array(patch.exterior.coords)
+            if not patch.exterior.is_ccw:
+                rim = rim[::-1]
+            ymax = patch.bounds[3]
+            if base > 2.0:
+                rear = patch.intersection(rectangle(lo, back - 1, hi, ymax - 2.15))
+                self.put(
+                    "recessed_storey", sdk.extrude(self.plan(rear), base - 0.17, 0.18), "#a99c85", "wall"
+                )
+                # Masonry bays behind the open piers follow the clipped rear wall.
+                for a, b in zip(rear.exterior.coords, list(rear.exterior.coords)[1:]):
+                    if abs(a[1] - (ymax - 2.15)) > 0.03 or abs(b[1] - (ymax - 2.15)) > 0.03:
+                        continue
+                    start, end = sorted((a[0], b[0]))
+                    if end - start < 3.8:
+                        continue
+                    y = ymax - 2.15 + 0.044
+                    for x in np.linspace(start + 1.25, end - 1.25, max(2, round((end - start) / 3.3))):
+                        height = min(2.34, base - 0.48)
+                        self.quad(
+                            "undercroft_doors",
+                            self.p(x - 0.62, y, 0.24),
+                            self.p(x + 0.62, y, 0.24),
+                            self.p(x + 0.62, y, height),
+                            self.p(x - 0.62, y, height),
+                            "#624f43",
+                        )
+                        self.quad(
+                            "stone_lintels",
+                            self.p(x - 0.80, y + 0.025, height),
+                            self.p(x + 0.80, y + 0.025, height),
+                            self.p(x + 0.80, y + 0.025, height + 0.24),
+                            self.p(x - 0.80, y + 0.025, height + 0.24),
+                            "#b5a68c",
+                        )
+            floor = sdk.extrude(self.plan(patch), 0.27, base - 0.25)
+            self.put("terrace_floors", floor, "#ab9982", "floor")
+            for serial, (a, c) in enumerate(zip(rim, rim[1:])):
+                diff = c - a
+                length = np.linalg.norm(diff)
+                if length < 0.04:
+                    continue
+                facing = -diff[0] / length
+                riverward = facing > 0.72
+                side = abs(facing) < 0.4 and (
+                    (c[1] > a[1] and name in ("east_gable", "gallery"))
+                    or (c[1] < a[1] and name in ("west_gable", "west_return"))
+                )
+                self.wall(a, c, base, levels, step, name, i % 3, riverward, side, i * 8 + serial)
+                if riverward:
+                    for t in np.linspace(0.07, 0.93, max(2, round(length / 3.1))):
+                        station, depth = a + t * diff
+                        self.upright(
+                            "open_undercroft",
+                            self.p(station, depth - 0.24, 0.16),
+                            self.p(station, depth - 0.24, base),
+                            0.36,
+                            "#88796a",
+                        )
+            self.roof(patch, 0 if cross_gable else 1, base + levels * step)
+
+    def stair(self):
+        # From the lower veranda, one red diagonal reaches a level gallery;
+        # the second climbs beside the outer end house into its uphill doorway.
+        nodes = [(-183.8, -2.70, 3.41), (-190.4, -0.78, 7.58), (-197.1, -0.02, 7.58), (-203.9, -2.44, 11.90)]
+        for a, c in zip(nodes, nodes[1:]):
+            p, q = self.p(*a), self.p(*c)
+            side = q[:2] - p[:2]
+            side = np.r_[-side[1], side[0], 0.0] / np.linalg.norm(side)
+            steps = max(1, math.ceil(abs(q[2] - p[2]) / 0.183))
+            for j in range(steps):
+                left = p + (q - p) * j / steps
+                right = p + (q - p) * (j + 1) / steps
+                last = left.copy()
+                last[2] = right[2]
+                self.quad(
+                    "outside_stair",
+                    last - side * 0.62,
+                    right - side * 0.62,
+                    right + side * 0.62,
+                    last + side * 0.62,
+                    "#ac9985",
+                    "floor",
+                )
+                if steps > 1:
+                    self.quad(
+                        "outside_stair_risers",
+                        left - side * 0.62,
+                        left + side * 0.62,
+                        last + side * 0.62,
+                        last - side * 0.62,
+                        "#967a67",
+                        "floor",
+                    )
+            for edge in (-1, 1):
+                offset = side * edge * 0.65
+                self.rod("red_stair_stringer", p + offset, q + offset, 0.18, "#a9473c", 0.25)
+                self.rod(
+                    "red_stair_rail", p + offset + [0, 0, 0.97], q + offset + [0, 0, 0.97], 0.09, "#b44c43"
+                )
+                self.quad(
+                    "red_stair_apron",
+                    p + offset + [0, 0, 0.12],
+                    q + offset + [0, 0, 0.12],
+                    q + offset + [0, 0, 0.46],
+                    p + offset + [0, 0, 0.46],
+                    "#a4443d",
+                )
+                for t in np.linspace(0.02, 0.98, max(3, round(np.linalg.norm((q - p)[:2]) / 0.84))):
+                    foot = p + (q - p) * t + offset
+                    self.upright(
+                        "red_stair_balusters", foot + [0, 0, 0.4], foot + [0, 0, 0.98], 0.06, "#8d4940"
+                    )
+        # Flush end platforms connect the stair to the footprint at both doorways.
+        for node, wall_depth in ((nodes[0], -3.8 - 2.15), (nodes[-1], -3.4)):
+            s, y, z = node
+            self.quad(
+                "end_landings",
+                self.p(s - 0.71, wall_depth - 0.10, z),
+                self.p(s + 0.71, wall_depth - 0.10, z),
+                self.p(s + 0.71, y + 0.18, z),
+                self.p(s - 0.71, y + 0.18, z),
+                "#a99580",
                 "floor",
             )
-        for dy in (-0.52, 0.52):
-            a = (xa, v + dy, bottom)
-            c = (xb, v + dy, bottom + 3.05)
-            add("red_stair_stringer", sdk.beam(p(*a), p(*c), 0.21, 0.24), "#9c493b", "structure")
-            add(
-                "red_stair_rail",
-                sdk.beam(p(a[0], a[1], a[2] + 1.0), p(c[0], c[1], c[2] + 1.0), 0.095, 0.12),
-                "#b04d40",
-                "structure",
+            self.quad(
+                "stair_doors",
+                self.p(s - 0.49, wall_depth + 0.053, z),
+                self.p(s + 0.49, wall_depth + 0.053, z),
+                self.p(s + 0.49, wall_depth + 0.053, z + 2.10),
+                self.p(s - 0.49, wall_depth + 0.053, z + 2.10),
+                "#67574b",
+                "wall",
             )
-            for t in np.linspace(0, 1, 8):
-                post(
-                    "red_stair_posts",
-                    xa + (xb - xa) * t,
-                    v + dy,
-                    bottom + t * 3.05,
-                    0.048,
-                    0.065,
-                    1.0,
-                    "#a95345",
+        for s, y, z in (nodes[1], nodes[-1]):
+            self.upright(
+                "landing_lamp_posts", self.p(s, y + 0.57, z), self.p(s, y + 0.57, z + 1.26), 0.084, "#796958"
+            )
+            self.put(
+                "landing_lenses",
+                sdk.translate(sdk.box(0.18, 0.14, 0.15), *self.p(s, y + 0.57, z + 1.33)),
+                "#ebc895",
+                "sign",
+            )
+            self.lamps.append([*self.p(s, y + 1.02, z + 1.46), 5.6])
+        for s, y, z in (nodes[0], nodes[1], nodes[-1]):
+            for d in (-0.5, 0.5):
+                self.upright(
+                    "bridge_columns", self.p(s, y + d, 0.10), self.p(s, y + d, z - 0.10), 0.23, "#847464"
                 )
-        block("stair_landings", xb, v - 0.45, bottom + 2.83, 1.22, 1.99, 0.22, "#a2937e", "floor")
 
-    for (name, color, semantic), meshes in materials.items():
-        # Plaster gables on different wings share a part only when their finish matches.
-        label = name + "_" + color[1:] if name == "gable_render" else name
-        b.add(label, sdk.merge(meshes), sdk.hex_color(color), semantic)
-    return b
+    def finish(self):
+        self.wings()
+        self.stair()
+        for (name, color, role), meshes in self.parts.items():
+            self.b.add(name, sdk.merge(meshes), sdk.hex_color(color), role)
+        self.b.facade_lamps = np.array(self.lamps)
+        return self.b
+
+
+def build_building(spec):
+    return CliffHouses(spec).finish()
 
 
 def run_tests(b):
-    assert b.storey_count == 6
-    assert 28 < b.bounds()[1][2] < 32
-    assert b.parts["ridge_caps"].mesh.extents[2] > 12
-    assert b.parts["red_stair_rail"].mesh.extents[2] > 8
+    assert b.storey_count == 6 and 28.0 < b.bounds()[1][2] < 31.5
+    assert b.parts["ridge_caps"].mesh.extents[2] > 12.0
+    assert b.parts["red_stair_rail"].mesh.extents[2] > 8.0
+    assert len(b.facade_lamps) >= 3

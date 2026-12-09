@@ -613,6 +613,37 @@ def plants(batch, surface, corridors, obstacles, ravine, domain):
                 0.035,
             )
 
+    # In the river photograph, broadleaf crowns frame the feet of the white houses.
+    # Keep the taller trees off the stair landings and clear the mapped footpaths.
+    bank_trees = [
+        (-145.0, 33.2, 2.5), (-149.0, 34.0, 3.4), (-153.0, 35.2, 3.0),
+        (-157.0, 36.8, 2.3), (-161.0, 37.2, 2.25), (-165.0, 38.0, 2.5),
+        (-169.0, 38.0, 1.9), (-173.0, 38.4, 2.0), (-177.0, 38.8, 1.9),
+        (-181.0, 39.2, 1.8), (-185.0, 39.2, 1.3), (-197.0, 40.4, 1.15),
+        (-205.0, 28.0, 1.2), (-209.0, 41.6, 3.15),
+    ]
+    detailed = sdk.sphere(1, subdivisions=2)
+    for j, (u, v, reach) in enumerate(bank_trees):
+        q = site.xy(u, v)
+        root = shapely.Point(q)
+        if (
+            not domain.covers(root)
+            or obstacles.query(root, predicate="dwithin", distance=reach).size
+            or corridors.query(root, predicate="dwithin", distance=reach).size
+        ):
+            continue
+        foot = float(surface(q)[0]) - 0.18
+        fork = np.r_[q, foot + reach * 1.18]
+        shell(batch, sdk.beam(np.r_[q, foot], fork, reach * 0.105), (0.35, 0.31, 0.23), 0.10)
+        for k, a in enumerate(np.arange(5) * 2.40 + j):
+            spread = reach * (0.19 if k == 0 else 0.51)
+            tip = fork + [spread * np.cos(a), spread * np.sin(a), reach * (0.50 + 0.27 * np.cos(a))]
+            shell(batch, sdk.beam(fork, tip, reach * 0.056), (0.39, 0.34, 0.25), 0.12)
+            radius = reach * (0.55 + 0.07 * np.sin(j + k))
+            texture = 1 + 0.09 * np.sin(detailed.vertices @ [13.5, 7.0, 18.6] + j + k)
+            leaves = tip + detailed.vertices * texture[:, None] * [radius, radius * 0.96, radius * 0.81]
+            batch.add(leaves, detailed.faces, greens[(j + k) % 4], 0.08)
+
 
 def build(g, terrain, network, obstacles, footings, ravine, openings, metadata=None):
     # Retain only roads and walks in this part of the riverbank; buried routes have their own geometry.

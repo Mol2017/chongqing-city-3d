@@ -1,239 +1,316 @@
 <robot name="w809713509">
-  <link name="rock_plinth">
+  <link name="stone_footing">
     <visual>
-      <geometry><mesh filename="meshes/rock_plinth.obj"/></geometry>
-      <material name="rock_plinth_mat"><color rgba="0.537 0.475 0.404 1"/></material>
+      <geometry><mesh filename="meshes/stone_footing.obj"/></geometry>
+      <material name="stone_footing_mat"><color rgba="0.580 0.522 0.443 1"/></material>
+    </visual>
+  </link>
+  <link name="recessed_storey">
+    <visual>
+      <geometry><mesh filename="meshes/recessed_storey.obj"/></geometry>
+      <material name="recessed_storey_mat"><color rgba="0.663 0.612 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="undercroft_doors">
+    <visual>
+      <geometry><mesh filename="meshes/undercroft_doors.obj"/></geometry>
+      <material name="undercroft_doors_mat"><color rgba="0.384 0.310 0.263 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_lintels">
+    <visual>
+      <geometry><mesh filename="meshes/stone_lintels.obj"/></geometry>
+      <material name="stone_lintels_mat"><color rgba="0.710 0.651 0.549 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_floors">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_floors.obj"/></geometry>
+      <material name="terrace_floors_mat"><color rgba="0.671 0.600 0.510 1"/></material>
     </visual>
   </link>
   <link name="limewash_0">
     <visual>
       <geometry><mesh filename="meshes/limewash_0.obj"/></geometry>
-      <material name="limewash_0_mat"><color rgba="0.890 0.871 0.808 1"/></material>
+      <material name="limewash_0_mat"><color rgba="0.890 0.851 0.769 1"/></material>
     </visual>
   </link>
-  <link name="gable_render_e3dece">
+  <link name="ochre_floor_bands">
     <visual>
-      <geometry><mesh filename="meshes/gable_render_e3dece.obj"/></geometry>
-      <material name="gable_render_e3dece_mat"><color rgba="0.890 0.871 0.808 1"/></material>
+      <geometry><mesh filename="meshes/ochre_floor_bands.obj"/></geometry>
+      <material name="ochre_floor_bands_mat"><color rgba="0.745 0.643 0.518 1"/></material>
     </visual>
   </link>
-  <link name="fired_tile_0">
+  <link name="timber_floor_beams">
     <visual>
-      <geometry><mesh filename="meshes/fired_tile_0.obj"/></geometry>
-      <material name="fired_tile_0_mat"><color rgba="0.404 0.404 0.384 1"/></material>
+      <geometry><mesh filename="meshes/timber_floor_beams.obj"/></geometry>
+      <material name="timber_floor_beams_mat"><color rgba="0.400 0.318 0.278 1"/></material>
     </visual>
   </link>
-  <link name="ridge_caps">
+  <link name="window_reveals">
     <visual>
-      <geometry><mesh filename="meshes/ridge_caps.obj"/></geometry>
-      <material name="ridge_caps_mat"><color rgba="0.525 0.490 0.431 1"/></material>
-    </visual>
-  </link>
-  <link name="timber_trim">
-    <visual>
-      <geometry><mesh filename="meshes/timber_trim.obj"/></geometry>
-      <material name="timber_trim_mat"><color rgba="0.424 0.333 0.278 1"/></material>
-    </visual>
-  </link>
-  <link name="frame_posts">
-    <visual>
-      <geometry><mesh filename="meshes/frame_posts.obj"/></geometry>
-      <material name="frame_posts_mat"><color rgba="0.525 0.443 0.365 1"/></material>
-    </visual>
-  </link>
-  <link name="basement_doors">
-    <visual>
-      <geometry><mesh filename="meshes/basement_doors.obj"/></geometry>
-      <material name="basement_doors_mat"><color rgba="0.349 0.306 0.259 1"/></material>
+      <geometry><mesh filename="meshes/window_reveals.obj"/></geometry>
+      <material name="window_reveals_mat"><color rgba="0.608 0.549 0.463 1"/></material>
     </visual>
   </link>
   <link name="sash_glass_0">
     <visual>
       <geometry><mesh filename="meshes/sash_glass_0.obj"/></geometry>
-      <material name="sash_glass_0_mat"><color rgba="0.392 0.439 0.431 1"/></material>
-    </visual>
-  </link>
-  <link name="sash_sills">
-    <visual>
-      <geometry><mesh filename="meshes/sash_sills.obj"/></geometry>
-      <material name="sash_sills_mat"><color rgba="0.553 0.498 0.431 1"/></material>
+      <material name="sash_glass_0_mat"><color rgba="0.663 0.584 0.463 1"/></material>
     </visual>
   </link>
   <link name="window_stiles">
     <visual>
       <geometry><mesh filename="meshes/window_stiles.obj"/></geometry>
-      <material name="window_stiles_mat"><color rgba="0.435 0.396 0.341 1"/></material>
-    </visual>
-  </link>
-  <link name="sash_glass_1">
-    <visual>
-      <geometry><mesh filename="meshes/sash_glass_1.obj"/></geometry>
-      <material name="sash_glass_1_mat"><color rgba="0.533 0.584 0.580 1"/></material>
+      <material name="window_stiles_mat"><color rgba="0.400 0.318 0.278 1"/></material>
     </visual>
   </link>
   <link name="sash_glass_2">
     <visual>
       <geometry><mesh filename="meshes/sash_glass_2.obj"/></geometry>
-      <material name="sash_glass_2_mat"><color rgba="0.286 0.345 0.329 1"/></material>
+      <material name="sash_glass_2_mat"><color rgba="0.333 0.369 0.376 1"/></material>
     </visual>
   </link>
-  <link name="gallery_deck">
+  <link name="closed_blinds">
     <visual>
-      <geometry><mesh filename="meshes/gallery_deck.obj"/></geometry>
-      <material name="gallery_deck_mat"><color rgba="0.639 0.592 0.506 1"/></material>
+      <geometry><mesh filename="meshes/closed_blinds.obj"/></geometry>
+      <material name="closed_blinds_mat"><color rgba="0.682 0.510 0.388 1"/></material>
     </visual>
   </link>
-  <link name="gallery_columns">
+  <link name="sash_glass_1">
     <visual>
-      <geometry><mesh filename="meshes/gallery_columns.obj"/></geometry>
-      <material name="gallery_columns_mat"><color rgba="0.494 0.400 0.325 1"/></material>
+      <geometry><mesh filename="meshes/sash_glass_1.obj"/></geometry>
+      <material name="sash_glass_1_mat"><color rgba="0.533 0.569 0.565 1"/></material>
     </visual>
   </link>
-  <link name="gallery_rails">
+  <link name="timber_uprights">
     <visual>
-      <geometry><mesh filename="meshes/gallery_rails.obj"/></geometry>
-      <material name="gallery_rails_mat"><color rgba="0.502 0.412 0.341 1"/></material>
+      <geometry><mesh filename="meshes/timber_uprights.obj"/></geometry>
+      <material name="timber_uprights_mat"><color rgba="0.400 0.318 0.278 1"/></material>
     </visual>
   </link>
-  <link name="gallery_balusters">
+  <link name="open_undercroft">
     <visual>
-      <geometry><mesh filename="meshes/gallery_balusters.obj"/></geometry>
-      <material name="gallery_balusters_mat"><color rgba="0.529 0.447 0.365 1"/></material>
+      <geometry><mesh filename="meshes/open_undercroft.obj"/></geometry>
+      <material name="open_undercroft_mat"><color rgba="0.533 0.475 0.416 1"/></material>
     </visual>
   </link>
-  <link name="gallery_tile_canopies">
+  <link name="fired_tiles">
     <visual>
-      <geometry><mesh filename="meshes/gallery_tile_canopies.obj"/></geometry>
-      <material name="gallery_tile_canopies_mat"><color rgba="0.396 0.373 0.329 1"/></material>
+      <geometry><mesh filename="meshes/fired_tiles.obj"/></geometry>
+      <material name="fired_tiles_mat"><color rgba="0.451 0.431 0.380 1"/></material>
     </visual>
   </link>
-  <link name="gallery_fascia">
+  <link name="plaster_gables">
     <visual>
-      <geometry><mesh filename="meshes/gallery_fascia.obj"/></geometry>
-      <material name="gallery_fascia_mat"><color rgba="0.475 0.427 0.353 1"/></material>
+      <geometry><mesh filename="meshes/plaster_gables.obj"/></geometry>
+      <material name="plaster_gables_mat"><color rgba="0.886 0.851 0.769 1"/></material>
     </visual>
   </link>
-  <link name="stone_joints">
+  <link name="bargeboards">
     <visual>
-      <geometry><mesh filename="meshes/stone_joints.obj"/></geometry>
-      <material name="stone_joints_mat"><color rgba="0.447 0.416 0.349 1"/></material>
+      <geometry><mesh filename="meshes/bargeboards.obj"/></geometry>
+      <material name="bargeboards_mat"><color rgba="0.400 0.318 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="ridge_caps">
+    <visual>
+      <geometry><mesh filename="meshes/ridge_caps.obj"/></geometry>
+      <material name="ridge_caps_mat"><color rgba="0.537 0.502 0.455 1"/></material>
     </visual>
   </link>
   <link name="limewash_1">
     <visual>
       <geometry><mesh filename="meshes/limewash_1.obj"/></geometry>
-      <material name="limewash_1_mat"><color rgba="0.925 0.894 0.835 1"/></material>
+      <material name="limewash_1_mat"><color rgba="0.902 0.878 0.820 1"/></material>
     </visual>
   </link>
-  <link name="gable_render_ece4d5">
+  <link name="oriel_apron">
     <visual>
-      <geometry><mesh filename="meshes/gable_render_ece4d5.obj"/></geometry>
-      <material name="gable_render_ece4d5_mat"><color rgba="0.925 0.894 0.835 1"/></material>
+      <geometry><mesh filename="meshes/oriel_apron.obj"/></geometry>
+      <material name="oriel_apron_mat"><color rgba="0.612 0.510 0.404 1"/></material>
     </visual>
   </link>
-  <link name="fired_tile_1">
+  <link name="oriel_cheeks">
     <visual>
-      <geometry><mesh filename="meshes/fired_tile_1.obj"/></geometry>
-      <material name="fired_tile_1_mat"><color rgba="0.427 0.412 0.373 1"/></material>
+      <geometry><mesh filename="meshes/oriel_cheeks.obj"/></geometry>
+      <material name="oriel_cheeks_mat"><color rgba="0.827 0.773 0.671 1"/></material>
     </visual>
   </link>
-  <link name="vermilion_lanterns">
+  <link name="gallery_pent_roofs">
     <visual>
-      <geometry><mesh filename="meshes/vermilion_lanterns.obj"/></geometry>
-      <material name="vermilion_lanterns_mat"><color rgba="0.651 0.235 0.188 1"/></material>
+      <geometry><mesh filename="meshes/gallery_pent_roofs.obj"/></geometry>
+      <material name="gallery_pent_roofs_mat"><color rgba="0.424 0.412 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="timber_balconies">
+    <visual>
+      <geometry><mesh filename="meshes/timber_balconies.obj"/></geometry>
+      <material name="timber_balconies_mat"><color rgba="0.604 0.533 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="balcony_aprons">
+    <visual>
+      <geometry><mesh filename="meshes/balcony_aprons.obj"/></geometry>
+      <material name="balcony_aprons_mat"><color rgba="0.580 0.478 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_rails">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_rails.obj"/></geometry>
+      <material name="gallery_rails_mat"><color rgba="0.400 0.318 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_posts">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_posts.obj"/></geometry>
+      <material name="gallery_posts_mat"><color rgba="0.400 0.318 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="gable_trusses">
+    <visual>
+      <geometry><mesh filename="meshes/gable_trusses.obj"/></geometry>
+      <material name="gable_trusses_mat"><color rgba="0.400 0.318 0.278 1"/></material>
     </visual>
   </link>
   <link name="limewash_2">
     <visual>
       <geometry><mesh filename="meshes/limewash_2.obj"/></geometry>
-      <material name="limewash_2_mat"><color rgba="0.906 0.882 0.831 1"/></material>
+      <material name="limewash_2_mat"><color rgba="0.871 0.839 0.776 1"/></material>
     </visual>
   </link>
-  <link name="gable_render_e7e1d4">
+  <link name="plaster_spine">
     <visual>
-      <geometry><mesh filename="meshes/gable_render_e7e1d4.obj"/></geometry>
-      <material name="gable_render_e7e1d4_mat"><color rgba="0.906 0.882 0.831 1"/></material>
+      <geometry><mesh filename="meshes/plaster_spine.obj"/></geometry>
+      <material name="plaster_spine_mat"><color rgba="0.910 0.875 0.788 1"/></material>
     </visual>
   </link>
-  <link name="fired_tile_2">
+  <link name="octagonal_plaques">
     <visual>
-      <geometry><mesh filename="meshes/fired_tile_2.obj"/></geometry>
-      <material name="fired_tile_2_mat"><color rgba="0.365 0.384 0.369 1"/></material>
+      <geometry><mesh filename="meshes/octagonal_plaques.obj"/></geometry>
+      <material name="octagonal_plaques_mat"><color rgba="0.682 0.506 0.435 1"/></material>
     </visual>
   </link>
-  <link name="limewash_3">
+  <link name="porch_lanterns">
     <visual>
-      <geometry><mesh filename="meshes/limewash_3.obj"/></geometry>
-      <material name="limewash_3_mat"><color rgba="0.839 0.784 0.678 1"/></material>
+      <geometry><mesh filename="meshes/porch_lanterns.obj"/></geometry>
+      <material name="porch_lanterns_mat"><color rgba="0.722 0.271 0.192 1"/></material>
     </visual>
   </link>
-  <link name="gable_render_d6c8ad">
+  <link name="lantern_fittings">
     <visual>
-      <geometry><mesh filename="meshes/gable_render_d6c8ad.obj"/></geometry>
-      <material name="gable_render_d6c8ad_mat"><color rgba="0.839 0.784 0.678 1"/></material>
+      <geometry><mesh filename="meshes/lantern_fittings.obj"/></geometry>
+      <material name="lantern_fittings_mat"><color rgba="0.663 0.506 0.294 1"/></material>
     </visual>
   </link>
   <link name="outside_stair">
     <visual>
       <geometry><mesh filename="meshes/outside_stair.obj"/></geometry>
-      <material name="outside_stair_mat"><color rgba="0.600 0.557 0.486 1"/></material>
+      <material name="outside_stair_mat"><color rgba="0.675 0.600 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="outside_stair_risers">
+    <visual>
+      <geometry><mesh filename="meshes/outside_stair_risers.obj"/></geometry>
+      <material name="outside_stair_risers_mat"><color rgba="0.588 0.478 0.404 1"/></material>
     </visual>
   </link>
   <link name="red_stair_stringer">
     <visual>
       <geometry><mesh filename="meshes/red_stair_stringer.obj"/></geometry>
-      <material name="red_stair_stringer_mat"><color rgba="0.612 0.286 0.231 1"/></material>
+      <material name="red_stair_stringer_mat"><color rgba="0.663 0.278 0.235 1"/></material>
     </visual>
   </link>
   <link name="red_stair_rail">
     <visual>
       <geometry><mesh filename="meshes/red_stair_rail.obj"/></geometry>
-      <material name="red_stair_rail_mat"><color rgba="0.690 0.302 0.251 1"/></material>
+      <material name="red_stair_rail_mat"><color rgba="0.706 0.298 0.263 1"/></material>
     </visual>
   </link>
-  <link name="red_stair_posts">
+  <link name="red_stair_apron">
     <visual>
-      <geometry><mesh filename="meshes/red_stair_posts.obj"/></geometry>
-      <material name="red_stair_posts_mat"><color rgba="0.663 0.325 0.271 1"/></material>
+      <geometry><mesh filename="meshes/red_stair_apron.obj"/></geometry>
+      <material name="red_stair_apron_mat"><color rgba="0.643 0.267 0.239 1"/></material>
     </visual>
   </link>
-  <link name="stair_landings">
+  <link name="red_stair_balusters">
     <visual>
-      <geometry><mesh filename="meshes/stair_landings.obj"/></geometry>
-      <material name="stair_landings_mat"><color rgba="0.635 0.576 0.494 1"/></material>
+      <geometry><mesh filename="meshes/red_stair_balusters.obj"/></geometry>
+      <material name="red_stair_balusters_mat"><color rgba="0.553 0.286 0.251 1"/></material>
     </visual>
   </link>
-  <joint name="fix_limewash_0" type="fixed"><parent link="rock_plinth"/><child link="limewash_0"/></joint>
-  <joint name="fix_gable_render_e3dece" type="fixed"><parent link="rock_plinth"/><child link="gable_render_e3dece"/></joint>
-  <joint name="fix_fired_tile_0" type="fixed"><parent link="rock_plinth"/><child link="fired_tile_0"/></joint>
-  <joint name="fix_ridge_caps" type="fixed"><parent link="rock_plinth"/><child link="ridge_caps"/></joint>
-  <joint name="fix_timber_trim" type="fixed"><parent link="rock_plinth"/><child link="timber_trim"/></joint>
-  <joint name="fix_frame_posts" type="fixed"><parent link="rock_plinth"/><child link="frame_posts"/></joint>
-  <joint name="fix_basement_doors" type="fixed"><parent link="rock_plinth"/><child link="basement_doors"/></joint>
-  <joint name="fix_sash_glass_0" type="fixed"><parent link="rock_plinth"/><child link="sash_glass_0"/></joint>
-  <joint name="fix_sash_sills" type="fixed"><parent link="rock_plinth"/><child link="sash_sills"/></joint>
-  <joint name="fix_window_stiles" type="fixed"><parent link="rock_plinth"/><child link="window_stiles"/></joint>
-  <joint name="fix_sash_glass_1" type="fixed"><parent link="rock_plinth"/><child link="sash_glass_1"/></joint>
-  <joint name="fix_sash_glass_2" type="fixed"><parent link="rock_plinth"/><child link="sash_glass_2"/></joint>
-  <joint name="fix_gallery_deck" type="fixed"><parent link="rock_plinth"/><child link="gallery_deck"/></joint>
-  <joint name="fix_gallery_columns" type="fixed"><parent link="rock_plinth"/><child link="gallery_columns"/></joint>
-  <joint name="fix_gallery_rails" type="fixed"><parent link="rock_plinth"/><child link="gallery_rails"/></joint>
-  <joint name="fix_gallery_balusters" type="fixed"><parent link="rock_plinth"/><child link="gallery_balusters"/></joint>
-  <joint name="fix_gallery_tile_canopies" type="fixed"><parent link="rock_plinth"/><child link="gallery_tile_canopies"/></joint>
-  <joint name="fix_gallery_fascia" type="fixed"><parent link="rock_plinth"/><child link="gallery_fascia"/></joint>
-  <joint name="fix_stone_joints" type="fixed"><parent link="rock_plinth"/><child link="stone_joints"/></joint>
-  <joint name="fix_limewash_1" type="fixed"><parent link="rock_plinth"/><child link="limewash_1"/></joint>
-  <joint name="fix_gable_render_ece4d5" type="fixed"><parent link="rock_plinth"/><child link="gable_render_ece4d5"/></joint>
-  <joint name="fix_fired_tile_1" type="fixed"><parent link="rock_plinth"/><child link="fired_tile_1"/></joint>
-  <joint name="fix_vermilion_lanterns" type="fixed"><parent link="rock_plinth"/><child link="vermilion_lanterns"/></joint>
-  <joint name="fix_limewash_2" type="fixed"><parent link="rock_plinth"/><child link="limewash_2"/></joint>
-  <joint name="fix_gable_render_e7e1d4" type="fixed"><parent link="rock_plinth"/><child link="gable_render_e7e1d4"/></joint>
-  <joint name="fix_fired_tile_2" type="fixed"><parent link="rock_plinth"/><child link="fired_tile_2"/></joint>
-  <joint name="fix_limewash_3" type="fixed"><parent link="rock_plinth"/><child link="limewash_3"/></joint>
-  <joint name="fix_gable_render_d6c8ad" type="fixed"><parent link="rock_plinth"/><child link="gable_render_d6c8ad"/></joint>
-  <joint name="fix_outside_stair" type="fixed"><parent link="rock_plinth"/><child link="outside_stair"/></joint>
-  <joint name="fix_red_stair_stringer" type="fixed"><parent link="rock_plinth"/><child link="red_stair_stringer"/></joint>
-  <joint name="fix_red_stair_rail" type="fixed"><parent link="rock_plinth"/><child link="red_stair_rail"/></joint>
-  <joint name="fix_red_stair_posts" type="fixed"><parent link="rock_plinth"/><child link="red_stair_posts"/></joint>
-  <joint name="fix_stair_landings" type="fixed"><parent link="rock_plinth"/><child link="stair_landings"/></joint>
+  <link name="end_landings">
+    <visual>
+      <geometry><mesh filename="meshes/end_landings.obj"/></geometry>
+      <material name="end_landings_mat"><color rgba="0.663 0.584 0.502 1"/></material>
+    </visual>
+  </link>
+  <link name="stair_doors">
+    <visual>
+      <geometry><mesh filename="meshes/stair_doors.obj"/></geometry>
+      <material name="stair_doors_mat"><color rgba="0.404 0.341 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="landing_lamp_posts">
+    <visual>
+      <geometry><mesh filename="meshes/landing_lamp_posts.obj"/></geometry>
+      <material name="landing_lamp_posts_mat"><color rgba="0.475 0.412 0.345 1"/></material>
+    </visual>
+  </link>
+  <link name="landing_lenses">
+    <visual>
+      <geometry><mesh filename="meshes/landing_lenses.obj"/></geometry>
+      <material name="landing_lenses_mat"><color rgba="0.922 0.784 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="bridge_columns">
+    <visual>
+      <geometry><mesh filename="meshes/bridge_columns.obj"/></geometry>
+      <material name="bridge_columns_mat"><color rgba="0.518 0.455 0.392 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_recessed_storey" type="fixed"><parent link="stone_footing"/><child link="recessed_storey"/></joint>
+  <joint name="fix_undercroft_doors" type="fixed"><parent link="stone_footing"/><child link="undercroft_doors"/></joint>
+  <joint name="fix_stone_lintels" type="fixed"><parent link="stone_footing"/><child link="stone_lintels"/></joint>
+  <joint name="fix_terrace_floors" type="fixed"><parent link="stone_footing"/><child link="terrace_floors"/></joint>
+  <joint name="fix_limewash_0" type="fixed"><parent link="stone_footing"/><child link="limewash_0"/></joint>
+  <joint name="fix_ochre_floor_bands" type="fixed"><parent link="stone_footing"/><child link="ochre_floor_bands"/></joint>
+  <joint name="fix_timber_floor_beams" type="fixed"><parent link="stone_footing"/><child link="timber_floor_beams"/></joint>
+  <joint name="fix_window_reveals" type="fixed"><parent link="stone_footing"/><child link="window_reveals"/></joint>
+  <joint name="fix_sash_glass_0" type="fixed"><parent link="stone_footing"/><child link="sash_glass_0"/></joint>
+  <joint name="fix_window_stiles" type="fixed"><parent link="stone_footing"/><child link="window_stiles"/></joint>
+  <joint name="fix_sash_glass_2" type="fixed"><parent link="stone_footing"/><child link="sash_glass_2"/></joint>
+  <joint name="fix_closed_blinds" type="fixed"><parent link="stone_footing"/><child link="closed_blinds"/></joint>
+  <joint name="fix_sash_glass_1" type="fixed"><parent link="stone_footing"/><child link="sash_glass_1"/></joint>
+  <joint name="fix_timber_uprights" type="fixed"><parent link="stone_footing"/><child link="timber_uprights"/></joint>
+  <joint name="fix_open_undercroft" type="fixed"><parent link="stone_footing"/><child link="open_undercroft"/></joint>
+  <joint name="fix_fired_tiles" type="fixed"><parent link="stone_footing"/><child link="fired_tiles"/></joint>
+  <joint name="fix_plaster_gables" type="fixed"><parent link="stone_footing"/><child link="plaster_gables"/></joint>
+  <joint name="fix_bargeboards" type="fixed"><parent link="stone_footing"/><child link="bargeboards"/></joint>
+  <joint name="fix_ridge_caps" type="fixed"><parent link="stone_footing"/><child link="ridge_caps"/></joint>
+  <joint name="fix_limewash_1" type="fixed"><parent link="stone_footing"/><child link="limewash_1"/></joint>
+  <joint name="fix_oriel_apron" type="fixed"><parent link="stone_footing"/><child link="oriel_apron"/></joint>
+  <joint name="fix_oriel_cheeks" type="fixed"><parent link="stone_footing"/><child link="oriel_cheeks"/></joint>
+  <joint name="fix_gallery_pent_roofs" type="fixed"><parent link="stone_footing"/><child link="gallery_pent_roofs"/></joint>
+  <joint name="fix_timber_balconies" type="fixed"><parent link="stone_footing"/><child link="timber_balconies"/></joint>
+  <joint name="fix_balcony_aprons" type="fixed"><parent link="stone_footing"/><child link="balcony_aprons"/></joint>
+  <joint name="fix_gallery_rails" type="fixed"><parent link="stone_footing"/><child link="gallery_rails"/></joint>
+  <joint name="fix_gallery_posts" type="fixed"><parent link="stone_footing"/><child link="gallery_posts"/></joint>
+  <joint name="fix_gable_trusses" type="fixed"><parent link="stone_footing"/><child link="gable_trusses"/></joint>
+  <joint name="fix_limewash_2" type="fixed"><parent link="stone_footing"/><child link="limewash_2"/></joint>
+  <joint name="fix_plaster_spine" type="fixed"><parent link="stone_footing"/><child link="plaster_spine"/></joint>
+  <joint name="fix_octagonal_plaques" type="fixed"><parent link="stone_footing"/><child link="octagonal_plaques"/></joint>
+  <joint name="fix_porch_lanterns" type="fixed"><parent link="stone_footing"/><child link="porch_lanterns"/></joint>
+  <joint name="fix_lantern_fittings" type="fixed"><parent link="stone_footing"/><child link="lantern_fittings"/></joint>
+  <joint name="fix_outside_stair" type="fixed"><parent link="stone_footing"/><child link="outside_stair"/></joint>
+  <joint name="fix_outside_stair_risers" type="fixed"><parent link="stone_footing"/><child link="outside_stair_risers"/></joint>
+  <joint name="fix_red_stair_stringer" type="fixed"><parent link="stone_footing"/><child link="red_stair_stringer"/></joint>
+  <joint name="fix_red_stair_rail" type="fixed"><parent link="stone_footing"/><child link="red_stair_rail"/></joint>
+  <joint name="fix_red_stair_apron" type="fixed"><parent link="stone_footing"/><child link="red_stair_apron"/></joint>
+  <joint name="fix_red_stair_balusters" type="fixed"><parent link="stone_footing"/><child link="red_stair_balusters"/></joint>
+  <joint name="fix_end_landings" type="fixed"><parent link="stone_footing"/><child link="end_landings"/></joint>
+  <joint name="fix_stair_doors" type="fixed"><parent link="stone_footing"/><child link="stair_doors"/></joint>
+  <joint name="fix_landing_lamp_posts" type="fixed"><parent link="stone_footing"/><child link="landing_lamp_posts"/></joint>
+  <joint name="fix_landing_lenses" type="fixed"><parent link="stone_footing"/><child link="landing_lenses"/></joint>
+  <joint name="fix_bridge_columns" type="fixed"><parent link="stone_footing"/><child link="bridge_columns"/></joint>
 </robot>
