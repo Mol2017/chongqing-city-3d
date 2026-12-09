@@ -5,7 +5,7 @@ import shapely
 import trimesh
 from shapely.geometry import LineString, Polygon
 
-from . import chaotianmen, jiefangbei, peoples_square, river_islands, theatre, waterfront
+from . import chaotianmen, dongshuimen_head, jiefangbei, peoples_square, river_islands, theatre, waterfront
 from . import road_details as detail
 
 WALK_COLORS = {
@@ -119,6 +119,8 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
         w, kind = p.way, p.way["class"]
         if w["id"] in river_islands.SERVICE:
             continue  # The floodable access track is part of the island surface.
+        if w["id"] in dongshuimen_head.WALKS:
+            continue  # These six pedestrian ways share the park's walk decks, stairs and landings.
         if p.motor:
             traffic.add(p, network)
             cuts.extend(detail.cuttings(ground, p))

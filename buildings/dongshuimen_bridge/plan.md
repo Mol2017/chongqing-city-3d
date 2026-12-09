@@ -16,6 +16,11 @@ Sister of the Qiansimen bridge; pylon, stay fan, truss and sweep functions are t
 | 1033 – 1200 | Yuzhong approach: curved concrete viaduct, piers at 1066 / 1134 |
 | 1033 – 1100 | lower metro viaduct, tunnel portal at 1100 |
 
+The curved Yuzhong approach has a low concrete parapet and an open metal handrail along the
+footways. The traffic barriers carry alternating blue and pale panels, as seen above the
+covered pedestrian escalator in the park photographs. Panel spacing and the locations of the
+expansion-joint seals at the modelled supports are estimates. [Yuzhong District photographs](https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202110/t20211012_9797281.html)
+
 Spans 222.5 + 445 + 190.5 = 858 m. The deck follows `z_line` (90.1 m -> 78.3 m), unchanged.
 
 ## Pylons

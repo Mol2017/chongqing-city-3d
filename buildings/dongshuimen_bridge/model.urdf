@@ -29,6 +29,24 @@
       <material name="railings_mat"><color rgba="0.839 0.827 0.784 1"/></material>
     </visual>
   </link>
+  <link name="approach_parapets">
+    <visual>
+      <geometry><mesh filename="meshes/approach_parapets.obj"/></geometry>
+      <material name="approach_parapets_mat"><color rgba="0.839 0.827 0.784 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_barrier_panels">
+    <visual>
+      <geometry><mesh filename="meshes/approach_barrier_panels.obj"/></geometry>
+      <material name="approach_barrier_panels_mat"><color rgba="0.349 0.514 0.627 1"/></material>
+    </visual>
+  </link>
+  <link name="approach_joints">
+    <visual>
+      <geometry><mesh filename="meshes/approach_joints.obj"/></geometry>
+      <material name="approach_joints_mat"><color rgba="0.267 0.290 0.286 1"/></material>
+    </visual>
+  </link>
   <link name="truss">
     <visual>
       <geometry><mesh filename="meshes/truss.obj"/></geometry>
@@ -169,12 +187,14 @@
   </link>
   <link name="metro_train">
     <visual>
+      <origin xyz="-0.601455462111 -2.42952062619 -72.4988180567"/>
       <geometry><mesh filename="meshes/metro_train.obj"/></geometry>
       <material name="metro_train_mat"><color rgba="0.875 0.882 0.890 1"/></material>
     </visual>
   </link>
   <link name="metro_train_windows">
     <visual>
+      <origin xyz="-0.601455462111 -2.42952062619 -72.4988180567"/>
       <geometry><mesh filename="meshes/metro_train_windows.obj"/></geometry>
       <material name="metro_train_windows_mat"><color rgba="0.224 0.278 0.353 1"/></material>
     </visual>
@@ -183,6 +203,9 @@
   <joint name="fix_sidewalks" type="fixed"><parent link="deck_road"/><child link="sidewalks"/></joint>
   <joint name="fix_median" type="fixed"><parent link="deck_road"/><child link="median"/></joint>
   <joint name="fix_railings" type="fixed"><parent link="deck_road"/><child link="railings"/></joint>
+  <joint name="fix_approach_parapets" type="fixed"><parent link="deck_road"/><child link="approach_parapets"/></joint>
+  <joint name="fix_approach_barrier_panels" type="fixed"><parent link="deck_road"/><child link="approach_barrier_panels"/></joint>
+  <joint name="fix_approach_joints" type="fixed"><parent link="deck_road"/><child link="approach_joints"/></joint>
   <joint name="fix_truss" type="fixed"><parent link="deck_road"/><child link="truss"/></joint>
   <joint name="fix_deck_rail" type="fixed"><parent link="deck_road"/><child link="deck_rail"/></joint>
   <joint name="fix_rail_tracks" type="fixed"><parent link="deck_road"/><child link="rail_tracks"/></joint>
@@ -208,7 +231,7 @@
   <joint name="fix_lamps" type="fixed"><parent link="deck_road"/><child link="lamps"/></joint>
   <joint name="metro_run" type="prismatic">
     <parent link="deck_road"/><child link="metro_train"/>
-    <origin xyz="0.6014554621106352 2.429520626188133 72.49881805674782"/><axis xyz="-0.9580509756959683 0.2864276112905471 -0.009876814182432346"/><limit lower="-355.0" upper="363.0" effort="1" velocity="1"/>
+    <origin xyz="0.601455462111 2.42952062619 72.4988180567"/><axis xyz="-0.9580509756959683 0.2864276112905471 -0.009876814182432346"/><limit lower="-355.0" upper="363.0" effort="1" velocity="1"/>
   </joint>
   <joint name="fix_metro_train_windows" type="fixed"><parent link="metro_train"/><child link="metro_train_windows"/></joint>
 </robot>

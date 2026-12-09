@@ -14,7 +14,7 @@ from shapely import STRtree, affinity
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
-from . import quarters
+from . import dongshuimen_head, quarters
 from .ground import BBOX, DATA, KX, KY, LAT0, LON0, ROOT, TERRAIN_BOUNDS, poly_json
 from .sdk import storeys_for
 from .waterfront import corridor
@@ -45,6 +45,12 @@ def specs():
                       json.loads((DATA / "danzishi_blocks.json").read_text())["buildings"]):
         for extra in additions:
             rows.setdefault(extra["id"], extra)
+    for bid, outline in dongshuimen_head.survey()["outlines"].items():
+        if bid in rows:
+            if outline is None:
+                del rows[bid]
+            else:
+                rows[bid].update(outline)
     for row in rows.values():
         if near_parking.covers(Point(row["origin"])):
             footprint = affinity.translate(Polygon(row["footprint"]["outer"], row["footprint"]["inners"]), *row["origin"])

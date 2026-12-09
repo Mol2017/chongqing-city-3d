@@ -389,10 +389,31 @@ def build_building(spec):
     b.add("sidewalks", merge([shape_sweep(line, full_at, rect_ring(-11.7, -8.6, -0.02, 0.25)),
                               shape_sweep(line, full_at, rect_ring(8.6, 11.7, -0.02, 0.25))]), WALK, "floor")
     b.add("median", shape_sweep(line, main_at, rect_ring(-0.7, 0.7, -0.02, 0.45)), WALK, "floor")
-    b.add("railings", merge([shape_sweep(line, full_at, rect_ring(u - 0.08, u + 0.08, 0.0, 1.25))
-                             for u in (-11.85, 11.85)]
-                            + [shape_sweep(line, full_at, rect_ring(u - 0.15, u + 0.15, 0.0, 0.85))
-                               for u in (-8.3, 8.3)]), RAILING, "structure")
+    # At the Yuzhong bend open pedestrian parapets overlook the switchback park.
+    approach = stations(S_MAIN_1, L, 3.5)
+    outer, bend = [], []
+    for u in (-11.85, 11.85):
+        outer.append(shape_sweep(line, stations(0, S_MAIN_1, 8), rect_ring(u-.08, u+.08, 0, 1.25)))
+        bend.append(shape_sweep(line, approach, rect_ring(u-.12, u+.12, 0, .49)))
+        for h in (.72, .94, 1.24):
+            bend.append(tube([line.point(s, u, h) for s in approach], .053, 6))
+        for s in approach:
+            bend.append(cylinder(.075, .76, 8, line.point(s, u, .49)))
+    for u in (-8.3, 8.3):
+        section = rect_ring(u-.15, u+.15, 0, .85)
+        outer.append(shape_sweep(line, stations(0, S_MAIN_1, 8), section))
+        bend.append(shape_sweep(line, approach, section))
+    b.add("railings", merge(outer), RAILING, "structure")
+    b.add("approach_parapets", merge(bend), RAILING, "structure")
+    rail_caps = []
+    for s in np.arange(S_MAIN_1 + 1.0, L - 2.0, 3.5):
+        for u in (-8.3, 8.3):
+            rail_caps.append(shape_sweep(line, [s, s + 1.55], rect_ring(u-.16, u+.16, .65, .87)))
+    b.add("approach_barrier_panels", merge(rail_caps), hex_color("#5983a0"), "structure")
+    # Pairs of narrow expansion-joint edges across the roadway at approach supports.
+    seals = [shape_sweep(line, [s+d, s+d+.07], rect_ring(-8.0, 8.0, .08, .145))
+             for s in (S_MAIN_1, 1066., 1134., 1168.) for d in (-.14, .08)]
+    b.add("approach_joints", merge(seals), hex_color("#444a49"), "floor")
 
     # --- truss and lower (metro) deck
     b.add("truss", shape_warren_truss(line, S_MAIN_0, S_MAIN_1, PANEL, TW, -1.7, v_bot + 0.5), STEEL, "structure")
@@ -422,6 +443,10 @@ def build_building(spec):
 
     # --- lamps
     b.add("lamps", shape_lamp_posts(line, 20.0, L - 20.0, 40.0, 11.3), LAMP, "equipment")
+    # The curved urban approach is illuminated from the actual ends of the lamp arms.
+    b.facade_lamps = [[*line.point(s, side * (11.3 - 2.2), 8.88), 100.]
+                      for s in stations(20., L-20., 40.) if s >= S_MAIN_1
+                      for side in (-1, 1)]
 
     # --- metro Line 6 train on the lower deck, free to run along the truss
     s_train, train_len = 600.0, 6 * 19.5 + 5 * 0.6

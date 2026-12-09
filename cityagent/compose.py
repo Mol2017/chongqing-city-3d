@@ -16,7 +16,7 @@ from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filt
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, chaotianmen, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
+from . import bank_infill, chaotianmen, dongshuimen_head, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya, hongya_hillside
 from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
@@ -594,6 +594,9 @@ def main():
     terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
     terrain_data = monorail.cut_ground(terrain_data)
     terrain_data = river_islands.cover_old_dem(terrain_data, islets, banks.channel)
+    gate_layers, stats["dongshuimen_head"], gate_signs, gate_cuts, park_terrain = dongshuimen_head.build(
+        g, terrain_data, network, obstacle_index)
+    building_openings.extend(gate_cuts)
     hongya_grounds = {}
     cliff_access = next(p for p in network.profiles if p.way["id"] == 809713506)
     cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data, hongya_grounds, cliff_access)
@@ -603,7 +606,9 @@ def main():
                      "details": pack_mesh(store,*weld(cliff_detail + hill_detail)), "walkLamps": walk_lamps + hongya_grounds.pop("courtLamps"),
                      "water": pack_mesh(store,*falls)})
     building_openings.extend([cliff_cut, hillside_cut, shopping_square.domain.buffer(-.04)])
-    terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts + building_openings))
+    v,f,c,glow = road_details.cut_terrain(terrain_data,cuts + building_openings)
+    pv,pf,pc,pg = park_terrain
+    terrain = pack_mesh(store,np.vstack([v,pv]),np.vstack([f,pf+len(v)]),np.vstack([c,pc]),np.r_[glow,pg])
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
     shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
@@ -617,8 +622,10 @@ def main():
         entry[key] = pack_mesh(store, vertices + origin, faces, colours, codes)
     shopping_grounds = pack_mesh(store, *weld(shopping_parts))
     quay_walks = pack_mesh(store, *weld(walks))
+    gate = {key: pack_mesh(store, *weld(parts)) for key, parts in gate_layers.items()}
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay, "quayWalks": quay_walks,
+             "dongshuimenHead": gate, "dongshuimenSigns": gate_signs,
              "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,
              "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "jiefangbeiGrounds": shopping_grounds, "jiefangbeiSigns": shopping_signs, "shoreline": margins, "riverLight": spill,

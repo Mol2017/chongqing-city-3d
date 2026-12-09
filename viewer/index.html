@@ -229,6 +229,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="chaotianmen">朝天门大桥·下游望主拱</option>
         <option value="roadJiangbei">千厮门大桥·江北桥头</option>
         <option value="roadHongya">洪崖洞·渝中桥头</option>
+        <option value="dongshuiGate">东水门·渝中桥头俯瞰</option>
+        <option value="dongshuiWalk">东水门·十九道弯与扶梯</option>
+        <option value="xiaoshiziExit">陕西路·小什字站 8 号口</option>
         <option value="roadChaotianmen">朝天门·长江滨江路</option>
         <option value="roadNanan">南岸·东水门桥头</option>
         <option value="roadBeibin">北滨二路·地下通道</option>
@@ -452,6 +455,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
                          alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
   var matJiefangbei;
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
+  var gateRailLights, gatePanels, gateCanopyNight;
   var matSquare = citySurfaceMaterial(night, shadowNormal, "square");
   var stageMat = {}, stageHex = {};
 
@@ -525,7 +529,22 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     ctx.fillText(sign.name,35,174,449);
     ctx.font = "500 25px 'Arial',sans-serif"; ctx.fillText(sign.en,37,224,445);
     ctx.fillStyle = "#8e9a8e"; ctx.fillRect(37,288,437,2);
-    if (sign.tunnel) {
+    if (sign.station) {
+      canvas.width = 768; canvas.height = 112;
+      ctx.fillStyle = "#e6e8e4"; ctx.fillRect(0,0,768,112);
+      ctx.fillStyle = "#ab3948"; ctx.fillRect(20,16,40,80);
+      ctx.fillStyle = "#b45c93"; ctx.fillRect(67,16,40,80);
+      ctx.fillStyle = "white"; ctx.font = "bold 38px sans-serif"; ctx.fillText("1",29,70); ctx.fillText("6",76,70);
+      ctx.fillStyle = "#212b2b"; ctx.font = "600 55px 'Noto Sans CJK SC',sans-serif"; ctx.fillText(sign.name,160,66);
+      ctx.font = "21px sans-serif"; ctx.fillText(sign.en,164,94);
+      ctx.font = "600 53px sans-serif"; ctx.fillText(sign.exit,539,76);
+      ctx.font = "32px 'Noto Sans CJK SC',sans-serif"; ctx.fillText("出入口",591,73);
+    } else if (sign.stationMark) {
+      canvas.width=384; canvas.height=112;
+      ctx.fillStyle="#24704f"; ctx.fillRect(0,0,384,112);
+      ctx.fillStyle="#f5f9f6"; ctx.font="italic bold 91px sans-serif"; ctx.textAlign="center";
+      ctx.fillText("CRT",190,89);
+    } else if (sign.tunnel) {
       canvas.width = 640; canvas.height = 112;
       ctx.fillStyle = "#264a44"; ctx.fillRect(0,0,640,112);
       ctx.strokeStyle = "#cad9c9"; ctx.lineWidth = 3; ctx.strokeRect(7,7,626,98);
@@ -535,7 +554,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var texture = new THREE.CanvasTexture(canvas); texture.encoding = THREE.sRGBEncoding;
     var mat = new THREE.MeshStandardMaterial({map:texture, roughness:.95, emissive:0xffffff,
                                                emissiveMap:texture, emissiveIntensity:.10});
-    var plate = new THREE.Mesh(new THREE.PlaneGeometry(sign.tunnel ? 4.4 : sign.bus ? .87 : 1.40,sign.tunnel ? .77 : sign.bus ? .655 : 1.05), mat);
+    var size = sign.station ? [4.40,.62] : sign.stationMark ? [1.64,.46] : sign.tunnel ? [4.4,.77] : sign.bus ? [.87,.655] : [1.40,1.05];
+    var plate = new THREE.Mesh(new THREE.PlaneGeometry(...size), mat);
     plate.rotation.y = Math.atan2(sign.front[0],-sign.front[1]);
     plate.position.copy(v3([sign.xy[0],sign.xy[1],sign.z]));
     scene.add(plate);
@@ -584,7 +604,34 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
-    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || [],sc.jiefangbeiSigns || []).forEach(addSiteSign);
+    if (sc.dongshuimenHead) {
+      const layer = sc.dongshuimenHead;
+      const park = new THREE.Mesh(geometry(layer.grounds,chunks),matTheatre);
+      park.castShadow = true; park.receiveShadow = true; scene.add(park);
+      const glazing = new THREE.MeshPhongMaterial({vertexColors:true, transparent:true, opacity:.29, shininess:72,
+                                                   side:THREE.DoubleSide, depthWrite:false});
+      // The balustrades and backlit escalator canopy share one packed glass buffer, in that order.
+      const glassMesh = geometry(layer.glass,chunks);
+      const glow = glassMesh.getAttribute("glow").array, indices = glassMesh.index.array;
+      const firstRoof = indices.findIndex(i => glow[i] > .5);
+      glassMesh.addGroup(0, firstRoof < 0 ? indices.length : firstRoof, 0);
+      if (firstRoof >= 0) glassMesh.addGroup(firstRoof, indices.length - firstRoof, 1);
+      gateCanopyNight = new THREE.MeshBasicMaterial({color:0x9ad7e3,transparent:true,opacity:.39,
+                                                    side:THREE.DoubleSide,depthWrite:false});
+      gatePanels = new THREE.Mesh(glassMesh,[glazing, timeOfDay === "night" ? gateCanopyNight : glazing]);
+      gatePanels.renderOrder = 1; scene.add(gatePanels);
+      const lenses = new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+      lenses.onBeforeCompile = function(shader) {
+        shader.uniforms.uWalkTime = waterTime;
+        shader.vertexShader = "varying float vWalkPhase;\n" + shader.vertexShader.replace("#include <begin_vertex>",
+          "#include <begin_vertex>\n vWalkPhase = (position.x - 300.) / 87. + (position.z + 150.) * .002;");
+        shader.fragmentShader = "uniform float uWalkTime; varying float vWalkPhase;\n" + shader.fragmentShader.replace(
+          "#include <color_fragment>", "#include <color_fragment>\n vec3 wave=.5+.5*cos(6.28318*(vWalkPhase-uWalkTime*.024+vec3(0.,.32,.66))); diffuseColor.rgb *= .11+1.60*wave*wave;");
+      };
+      gateRailLights = new THREE.Mesh(geometry(layer.rails,chunks),lenses);
+      gateRailLights.visible = timeOfDay === "night"; scene.add(gateRailLights);
+    }
+    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || [],sc.jiefangbeiSigns || [],sc.dongshuimenSigns || []).forEach(addSiteSign);
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
@@ -691,6 +738,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   function css(name) { return getComputedStyle(stage).getPropertyValue(name).trim(); }
   var timeOfDay = null;                 // null = follow the theme; "day" | "night" once chosen
   function applyTheme() {
+    if (gateRailLights) gateRailLights.visible = timeOfDay === "night";
+    if (gatePanels) gatePanels.material[1] = timeOfDay === "night" ? gateCanopyNight : gatePanels.material[0];
     var d = timeOfDay ? timeOfDay === "night" : isDark();
     $("t-day").setAttribute("aria-pressed", String(!d)); $("t-night").setAttribute("aria-pressed", String(d));
     stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
@@ -748,6 +797,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     },
     nananHillside: {eye:[1510,1860,421], at:[1199,1537,242], fitAspect:1.15},
     nananBlocks: {eye:[2574.444,3367.482,719.151], at:[1620.877,2201.066,540.298], fitAspect:1.44},
+    dongshuiGate: {eye:[333.917,477.105,1136.055], at:[53.366,301.541,235.629], fitAspect:1.44},
+    dongshuiWalk: {eye:[348,198.5,342], at:[339,150,235], fitAspect:1.40},
+    xiaoshiziExit: {eye:[277,183.5,259.8], at:[265.3,195,250.3], fitAspect:1.35, pedestrian:true},
     rafflesDeckWest: {eye:[275,858,478], at:[331,826,453], fitAspect:1.12, landmark:"raffles_city"},
     xinyiWalk: {eye:[208,875,216], at:[116,735,177], fitAspect:1.39},
     changbinTerraces: {eye:[724,446,197], at:[627,354,171.8], fitAspect:1.39},
