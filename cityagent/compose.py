@@ -17,6 +17,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
+from .skills import hongya_frontage as hongya
 from . import peoples_square, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
@@ -354,6 +355,7 @@ def main():
         if (DATA / name).exists():
             arche.update(json.loads((DATA / name).read_text()))
     folders = sorted(p for p in (ROOT / "buildings").iterdir() if (p / "spec.json").exists())
+    building_openings = []
     blds, cents, structures, stats = [], [], [], {"strong": 0, "base": 0, "draft": 0, "failed": []}
     skip = absorbed_ids()
     stats["absorbed"] = len(skip)
@@ -397,6 +399,8 @@ def main():
         stats[stage] += 1
         ox, oy = spec["site"]["origin"]; gz = spec["site"]["ground_z"]
         off = np.array([ox, oy, gz])
+        for opening in getattr(b, "terrain_openings", ()):
+            building_openings.append(Polygon(np.asarray(opening) + off[:2]))
         cruise = spec["site"].get("cruise")
         cable = getattr(b, "cableway", None)
         assemblies, cable_parts = cable_assemblies(b) if cable else ({}, {})
@@ -499,6 +503,8 @@ def main():
     civic_grounds = pack_mesh(store,*weld(civic))
     ground_lights.extend(civic_lamps)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic)
+    parts.extend(hongya.viaduct_supports(g))
+    parts.extend(hongya.lookout_walk(network))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
     V,F,C,G = weld(parts)
     stats["road_network"] = dict(network.stats)
@@ -516,7 +522,11 @@ def main():
     terrain_data = banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights))
     terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
     terrain_data = river_islands.cover_old_dem(terrain_data, islets, banks.channel)
-    terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts))
+    cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data)
+    hongya_grounds = {"cliff": pack_mesh(store,*cliff), "details": pack_mesh(store,*weld(cliff_detail)),
+                     "water": pack_mesh(store,*falls)}
+    building_openings.append(cliff_cut)
+    terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts + building_openings))
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
     shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
@@ -525,7 +535,7 @@ def main():
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "shoreline": margins, "riverLight": spill,
-             "riverIslands": island_meshes, "islandWater": shallows,
+             "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))

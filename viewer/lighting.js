@@ -97,6 +97,21 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
             float damp=1.-smoothstep(.2,2.5,height);
             diffuseColor.rgb*=1.+mineral*(.36*mottle+.36*grit-.15*seam-.14*damp);
           }`);
+        if (ground === "bank") {
+          shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>",`
+            #include <color_fragment>
+            vec2 cliffDelta=vModel.xz-vec2(-469.49,-399.38);
+            if (abs(cliffDelta.x)<58. && abs(cliffDelta.y)<67.) {
+              float lateral=dot(cliffDelta,vec2(.94021185,-.34059020));
+              float forward=dot(cliffDelta,vec2(-.34059020,-.94021185));
+              float blend=(1.-smoothstep(22.,40.,abs(lateral)))*(1.-smoothstep(23.,36.,abs(forward-11.)));
+              vec2 face=vec2(lateral+.18*forward,vModel.y*.81+forward*.47);
+              float mass=bedding(face*.61)+.37*bedding(face*2.1);
+              vec3 cliffColor=mix(vec3(.136,.112,.085),vec3(.069,.093,.050),smoothstep(.43,.76,mass));
+              cliffColor*=.70+.34*mass+.19*bedding(face*9.5);
+              diffuseColor.rgb=mix(diffuseColor.rgb,cliffColor,blend*.95);
+            }`);
+        }
         if (island) {
           shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", `
             #include <roughnessmap_fragment>
@@ -226,6 +241,81 @@ float fieldNoise(vec2 p) {
              mix(roomHash(i+vec2(0.,1.)),roomHash(i+vec2(1.)),f.x),f.y);
 }
 
+// Hongyadong's exposed timber, lime infill, windows and applied luminaires have distinct night responses.
+void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
+  vec2 en = vModel.xz-vec2(-357.35232,-444.75831);
+  vec2 u = vec2(.94021185,-.34059020), v = vec2(-.34059020,-.94021185);
+  float along = dot(en,u), across = dot(en,v), z = vModel.y-197.87;
+  float bay = abs(dot(n.xz,u))>.65 ? across : along;
+  float height = z-(6.32-.082*along);
+  float room = roomHash(vec2(floor((bay+1.12)/3.36),floor((height+.28)/4.0)));
+  float grain = fieldNoise(vec2(bay*2.8,z*.31))-.5;
+  float post = .5+.5*cos((bay+.82)*1.88);
+  float band = fract((height+.18)/3.93);
+  float warmth = (.12+.88*pow(post,4.))*(.22+.78*exp(-band*2.9));
+  if (code==207. || code==220. || code==221.) {
+    // Rows break across each pitch. The tangent follows the actual roof normal, including cross-gables.
+    vec2 slope=n.xz/max(.001,length(n.xz));
+    float roll=dot(en,vec2(-slope.y,slope.x))/.24, course=z/.17;
+    float rib=aperture(roll,.08,.38,fwidth(roll)), lap=aperture(course,.78,.96,fwidth(course));
+    color*=.83+.22*rib-.11*lap+.12*fieldNoise(en*.9);
+    if(uNight>.5) {
+      float wash=.09+.91*smoothstep(.22,.84,fieldNoise(vec2(along*.073,across*.142)));
+      if(code==220.) light+=vec3(.48,.207,.054)*wash;
+      else if(code==221.) light+=vec3(.46,.19,.034)*(.29+.71*wash);
+      else light+=vec3(.27,.135,.047)*(.23+.77*rib)*(.47+.53*abs(n.y))*wash;
+    }
+  } else if (code==206. || code==208. || code==212. || code==214. || code==215.) {
+    if(code==206.) color*=.96+.18*grain;
+    if(code==208. || code==215.) color*=.94+.11*fieldNoise(vec2(bay*.9,z*.8));
+    if(code==215.) {
+      float row=z/.50, joint=aperture(row,.06,.98,fwidth(row));
+      float block=bay/1.12+mod(floor(row),2.)*.5;
+      color*=.72+.28*joint*aperture(block,.028,.978,fwidth(block));
+    }
+    if(uNight>.5){
+      if(code==214.) light+=vec3(.87,.42,.105)*(.12+.88*exp(-band*2.2));
+      else if(code==212.) light+=vec3(.35,.173,.053)*(.24+.76*post)*(.29+2.15*color.r);
+      else light+=vec3(.32,.165,.065)*(code==206.? .23 : code==208.? .56 : .41)*(.095+warmth);
+    }
+  } else if (code==209. || code==210. || code==216. || code==219.) {
+    float vertical=aperture(bay/.92,.06,.97,fwidth(bay)/.92);
+    vec3 view=normalize(cameraPosition-vModel);
+    float facing=abs(dot(n,view)),sky=.5+.5*smoothstep(-.4,.8,reflect(-view,n).y);
+    if(code==216.) color=mix(color,vec3(.18,.20,.185)*sky,.36);
+    else {
+      color*=.72+.21*vertical+.18*room;
+      if(uNight<.5) {
+        float pane=floor(bay/.92), blind=aperture(z/.25,.11,.47,fwidth(z)*4.);
+        float interior=fieldNoise(vec2(bay*.79,z*.88));
+        vec3 glass=mix(vec3(.67,.72,.71),vec3(1.01,1.12,1.13),sky);
+        color*=glass*(.63+.57*interior+.16*room);
+        if(code==209.) color*=1.+.14*(blind-.58)*step(.59,roomHash(vec2(pane,floor(z/3.83))));
+        if(code==210.) color+=vec3(.019,.026,.029)*sky*vertical;
+      }
+    }
+    if(uNight>.5) {
+      if(code==216.) light+=mix(vec3(.025,.032,.035),vec3(.13,.119,.092),room)*(.38+.58*vertical);
+      else if(code==210.) {
+        vec3 shop=mix(vec3(.78,.39,.14),vec3(.57,.72,.76),smoothstep(-.025,.095,color.b-color.r));
+        float display=fieldNoise(vec2(bay*1.12,z*1.8));
+        float shelves=aperture(z/1.5,.14,.90,fwidth(z)/1.5);
+        light+=shop*(.27+.6*display+.18*room)*(.30+.70*shelves)*(.49+.51*vertical);
+      } else {
+        vec3 inside=mix(vec3(.44,.20,.065),vec3(.69,.44,.21),room);
+        float occupied=code==219.? .055+.15*room : .24+.70*room;
+        light+=inside*occupied*vertical*(.37+.62*aperture(z/3.89,.08,.87,fwidth(z)/3.89));
+      }
+      light+=vec3(.008,.014,.019)*sky*(1.-.58*facing);
+    }
+  } else if (uNight>.5) {
+    if(code==211.) light+=vec3(2.60,1.17,.22)*(.83+.17*room);
+    else if(code==213.) light+=vec3(1.18,.072,.016)*(.69+.31*post);
+    else if(code==217.) light+=color.r>color.g*2.8 ? vec3(1.66,.048,.016) : vec3(1.22,.60,.15);
+    else if(code==218.) light+=vec3(.27,.64,.32)*aperture(z/.27,.06,.73,fwidth(z)/.27);
+  }
+}
+
 void shadeFacade(inout vec3 diffuse, inout vec3 light) {
   float code = floor(vGlow*255.+.5);
   // Parcel identity is discrete. Perspective interpolation can perturb even equal vertex
@@ -241,6 +331,7 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
   float ht = clamp(story/numberOfFloors,0.,1.);
   vec3 crossN = cross(dFdx(vModel), dFdy(vModel));
   vec3 n = crossN * inversesqrt(max(dot(crossN,crossN),1.e-16));
+  if (code>=206. && code<=221.) { hongyaSurface(code,n,diffuse,light); return; }
   float facadeAxis = abs(n.x)>abs(n.z) ? vModel.z : vModel.x;
   bool housing = type < 1.5;
   bool office = type > 1.5 && type < 2.5;
@@ -433,3 +524,71 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     light += diffuse*1.65 + .018;
   }
 }`;
+
+// Thin streams on the stepped Hongya Dicui rock face. The shot clock and the live clock share one uniform.
+function hongyaWaterMaterial(night, clock) {
+  const material = new THREE.MeshStandardMaterial({vertexColors:true, flatShading:true, side:THREE.DoubleSide,
+    roughness:.39, metalness:.08, transparent:true, opacity:.68, depthWrite:false});
+  material.onBeforeCompile = function(shader) {
+    shader.uniforms.uFallsTime = clock;
+    shader.uniforms.uFallsNight = night;
+    shader.vertexShader = "varying vec3 vFalls;\n" + shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\n vFalls = transformed;");
+    shader.fragmentShader = "varying vec3 vFalls; uniform float uFallsTime, uFallsNight;\n" +
+      shader.fragmentShader.replace("#include <emissivemap_fragment>", `
+        #include <emissivemap_fragment>
+        float striation=.5+.5*sin(dot(vFalls.xz,vec2(12.03,-5.44))+.42*vFalls.y);
+        float wave=.5+.5*sin(vFalls.y*3.15+uFallsTime*5.4+striation*3.6);
+        diffuseColor.a*=.33+.59*wave;
+        diffuseColor.rgb*=.86+.16*wave;
+        totalEmissiveRadiance+=vec3(.19,.26,.24)*(.32+.68*wave)*mix(.42,.85,uFallsNight);
+      `);
+  };
+  return material;
+}
+
+// Weathered bedding, damp runnels and moss use the cliff's own metre coordinates.
+function hongyaRockMaterial(night, shadowNormal) {
+  const material = new THREE.MeshStandardMaterial({vertexColors:true, flatShading:true, side:THREE.DoubleSide, roughness:.88});
+  material.onBeforeCompile = function(shader) {
+    shadowNormal(shader);
+    shader.uniforms.uRavineNight = night;
+    shader.vertexShader = "varying vec3 vRock;\n"+shader.vertexShader.replace("#include <begin_vertex>",
+      "#include <begin_vertex>\n vRock=transformed;");
+    shader.fragmentShader = `varying vec3 vRock;
+      uniform float uRavineNight;
+      float ravineHash(vec2 p) {
+        vec3 s=fract(p.xyx*vec3(.1031,.11369,.13787));
+        s+=dot(s,s.yzx+19.19); return fract((s.x+s.y)*s.z);
+      }
+      float rockNoise(vec2 p) {
+        vec2 a=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+        return mix(mix(ravineHash(a),ravineHash(a+vec2(1.,0.)),f.x),
+                   mix(ravineHash(a+vec2(0.,1.)),ravineHash(a+1.),f.x),f.y);
+      }\n` + shader.fragmentShader.replace("#include <color_fragment>",`
+        #include <color_fragment>
+        vec2 origin=vRock.xz-vec2(-469.49,-399.38);
+        vec2 rockUV=vec2(dot(origin,vec2(.94021185,-.34059020)),vRock.y-219.);
+        float deep=dot(origin,vec2(-.34059020,-.94021185));
+        vec2 q=rockUV+vec2(deep*.22,deep*.26);
+        float coarse=rockNoise(q*vec2(.64,1.13)), mid=rockNoise(q*vec2(2.8,5.4)), grit=rockNoise(q*18.);
+        float bed=q.y*1.83+.13*q.x+2.1*rockNoise(q*.54)+.93*mid;
+        float parting=1.-smoothstep(.03,.17+fwidth(bed),abs(fract(bed)-.5));
+        float fissure=1.-smoothstep(.025,.11,abs(rockNoise(q*vec2(3.9,1.21))-.54));
+        float damp=exp(-pow((rockUV.x-1.1*sin(deep*.15))*.30,2.));
+        float moss=smoothstep(.48,.75,.61*coarse+.27*mid+.12*grit);
+        float sand=.68+.55*coarse+.27*mid+.19*grit;
+        diffuseColor.rgb*=sand*(1.-.27*parting*(.42+.58*mid))*(1.-.16*fissure);
+        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.48,.70,.40),moss*.79);
+        diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.39,.53,.48),damp*.63);
+      `).replace("#include <emissivemap_fragment>",`
+        #include <emissivemap_fragment>
+        if(uRavineNight>.5) {
+          vec2 a=(rockUV-vec2(-6.,12.4))/vec2(4.6,5.8);
+          vec2 b=(rockUV-vec2(6.,4.))/vec2(4.,4.8);
+          float lamp=.075+exp(-dot(a,a))*.75+exp(-dot(b,b))*.63;
+          totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.44,1.21,.73)*lamp*(.48+.7*coarse);
+        }`);
+  };
+  return material;
+}

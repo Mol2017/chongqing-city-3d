@@ -128,6 +128,7 @@ class Profile:
     openings: list = field(default_factory=list)
     anchors: dict = field(default_factory=dict)
     ceilings: dict = field(default_factory=dict)
+    deck_grades: dict = field(default_factory=dict)
 
     @property
     def motor(self):
@@ -284,6 +285,21 @@ class RoadGraph:
                     tunnel_cover(p)
                 bridges.fit(p)
         self.join()
+        # Mark the common Jiabin viaduct grade separately from geometry supplied by authored bridges.
+        from .skills.hongya_frontage import constrain_viaduct
+        for p in self.profiles:
+            constrain_viaduct(p)
+            for k, z in p.deck_grades.items():
+                p.z[k] = z
+        for members in self.members.values():
+            fixed = [p.deck_grades[k] for p, k in members if k in p.deck_grades]
+            if fixed:
+                # At the same OSM node a walkway drops its curb to the carriageway.
+                level = min(fixed)
+                for p, k in members:
+                    p.z[k] = level
+                    if k in p.deck_grades:
+                        p.deck_grades[k] = level
         self.fair_grades()
         self.separate_levels()
         errors = [
@@ -334,6 +350,8 @@ class RoadGraph:
         for p, a, b in zip(self.profiles, offset, offset[1:]):
             ix = inverse[a:b]
             locked[ix[p.built]] = True
+            if p.deck_grades:
+                locked[ix[list(p.deck_grades)]] = True
             if held and p in held:
                 locked[ix[list(held[p])]] = True
             slope = grade_limit(p) * scale
@@ -440,6 +458,7 @@ class RoadGraph:
                 not p.motor
                 and not p.built.any()
                 and not p.ceilings
+                and not p.deck_grades
                 and not any(
                     len(self.members[n]) > 1 for n, k in p.refs if n is not None
                 )
@@ -452,6 +471,7 @@ class RoadGraph:
                 {0, len(p.xy) - 1}
                 | controls[p]
                 | p.ceilings.keys()
+                | p.deck_grades.keys()
                 | shared.keys()
                 | set(np.flatnonzero(p.built))
             )
@@ -466,7 +486,7 @@ class RoadGraph:
                 vertices[p, k] = i
                 if k in p.ceilings:
                     ceilings[i] = min(ceilings.get(i, np.inf), p.ceilings[k])
-                if p.built[k]:
+                if p.built[k] or k in p.deck_grades:
                     locks[i] = p.z[k]
                 importance = (
                     0.35

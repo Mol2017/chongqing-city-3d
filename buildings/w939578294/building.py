@@ -5,6 +5,7 @@ The roof kit and the timber gallery kit below are written to be lifted into the 
 skill library unchanged (they depend only on the SDK).
 """
 from cityagent.sdk import *
+from cityagent.skills.hongya_frontage import street_height as street_z
 import math
 import numpy as np
 
@@ -353,88 +354,11 @@ def place(mesh, x, y, z=0.0, angle=0.0):
     return translate(rotate_z(mesh, angle), x, y, z)
 
 
-def bag_put(bag, parts, transform=None):
-    """Collect a {material: mesh} dict into a bag {material: [meshes]}, optionally transformed."""
-    for k, m in parts.items():
-        bag.setdefault(k, []).append(transform(m) if transform else m)
-
-
-def bag_flush(b, bag, styles, prefix=""):
-    """Add one part per material in the bag. styles: {material: (part_name, colour, semantic)}."""
-    for k, meshes in bag.items():
-        name, color, sem = styles[k]
-        b.add(prefix + name, merge(meshes), color, sem)
-
-# ============================================================================
-# Timber gallery kit (stilted / old-town buildings). All in the place_on_wall frame:
-# x along the wall (centred on 0), wall plane y=0, outside is -y, z=0 at floor level.
-# ============================================================================
-
 def bay_positions(length, bay, margin=0.0):
     """Post positions along a wall of `length`, centred on 0, at about `bay` spacing."""
     n = max(1, int(round((length - 2 * margin) / bay)))
     step = (length - 2 * margin) / n
     return [-length / 2 + margin + k * step for k in range(n + 1)]
-
-
-def shape_timber_gallery(length, height, depth, bay=3.6, post=0.3, rail_height=1.1, beam_depth=0.45,
-                         slab=0.3, frieze=0.0, lantern_every=0, lantern_size=0.32):
-    """One storey of open timber balcony in front of a wall: floor slab, posts on the outer
-    edge every `bay` metres, a top beam, bracket plates under the beam, and a railing
-    (top rail + solid lattice panel). `frieze` > 0 adds a carved lattice band of that height under
-    the beam. lantern_every=n hangs a lantern in every n-th bay.
-    Returns {"posts", "rails", "slabs"[, "lanterns"]}."""
-    xs = bay_positions(length, bay, post / 2)
-    yf = -depth + post / 2
-    posts = [box(post, post, height, (x, yf, height / 2)) for x in xs]
-    posts.append(box(length, post * 0.8, beam_depth, (0, yf, height - beam_depth / 2)))
-    zb = height - beam_depth
-    for x in xs:   # bracket plates (queti): flat triangles under the beam either side of a post
-        for sx in (1, -1):
-            if abs(x + sx * 0.9) < length / 2:
-                posts.append(raw_mesh(vertices=[(x, yf, zb), (x + sx * 0.9, yf, zb), (x, yf, zb - 0.7)],
-                                             faces=[[0, 1, 2]]))
-    rails = [box(length, 0.12, 0.12, (0, yf, rail_height)),
-             box(length, 0.06, rail_height - 0.3, (0, yf, 0.15 + (rail_height - 0.3) / 2))]
-    if frieze > 0:
-        rails.append(box(length, 0.06, frieze, (0, yf, height - beam_depth - frieze / 2)))
-    slabs = [box(length, depth, slab, (0, -depth / 2, -slab / 2))]
-    out = {"posts": merge(posts), "rails": merge(rails), "slabs": merge(slabs)}
-    if lantern_every:
-        lan = []
-        for k in range(len(xs) - 1):
-            if k % lantern_every == 0:
-                lan.append(cylinder(lantern_size, lantern_size * 2.2, 5, ((xs[k] + xs[k + 1]) / 2, yf, zb - frieze - lantern_size * 2.2)))
-        if lan:
-            out["lanterns"] = merge(lan)
-    return out
-
-
-def shape_lattice_windows(length, height, bay=3.6, sill=0.2, head=0.6, frame=0.3, bars=2, proud=0.06):
-    """Lit window wall for one storey: a warm panel per bay with dark vertical lattice bars
-    and a transom, all flat quads standing `proud` off the wall plane (y=0, outside -y).
-    Returns {"lit", "lattice"}."""
-    xs = bay_positions(length, bay)
-    lit, lat = [], []
-
-    def quad(x0, x1, z0, z1, y):
-        return raw_mesh(vertices=[(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], faces=[[0, 1, 2], [0, 2, 3]])
-
-    for a, c in zip(xs[:-1], xs[1:]):
-        x0, x1, z0, z1 = a + frame / 2, c - frame / 2, sill, height - head
-        if x1 - x0 < 0.4 or z1 - z0 < 0.4:
-            continue
-        lit.append(quad(x0, x1, z0, z1, -proud))
-        for k in range(1, bars + 1):
-            xb = x0 + (x1 - x0) * k / (bars + 1)
-            lat.append(quad(xb - 0.05, xb + 0.05, z0, z1, -proud - 0.03))
-        zt = z0 + (z1 - z0) * 0.72
-        lat.append(quad(x0, x1, zt - 0.05, zt + 0.05, -proud - 0.03))
-    out = {}
-    if lit:
-        out["lit"] = merge(lit)
-        out["lattice"] = merge(lat)
-    return out
 
 
 def shape_stilts(length, height, depth, bay=3.6, post=0.4, rows=2, tie_levels=1, brace=1.6):
@@ -455,57 +379,6 @@ def shape_stilts(length, height, depth, bay=3.6, post=0.4, rows=2, tie_levels=1,
         ms.append(beam((x, yf, height - post - brace), (x, yf + brace, height - post / 2), post * 0.55))   # brace back to the floor
         ms.append(box(post * 0.6, depth, post * 0.6, (x, -depth / 2, height * 0.5)))                      # cross tie to the wall
     return {"stilts": merge(ms)}
-
-
-def shape_pavilion_storey(size_x, size_y, height, bay=3.2, post=0.28, rail_height=0.0):
-    """One storey of a free-standing pavilion / tower: a core box with posts round the outside
-    at `bay` spacing, a head beam, lit lattice panels between the posts and (optionally) a
-    railing. Centred on the origin, z from 0 to height.
-    Returns {"walls", "posts", "lit", "lattice"[, "rails"]}."""
-    out = {"walls": [box(size_x, size_y, height, (0, 0, height / 2))], "posts": [], "lit": [], "lattice": [], "rails": []}
-    for L, off, ang in ((size_x, size_y / 2, 180), (size_x, size_y / 2, 0), (size_y, size_x / 2, 90), (size_y, size_x / 2, 270)):
-        side = {"posts": [box(post, post, height, (x, -post / 4, height / 2)) for x in bay_positions(L, bay, post / 2)]}
-        side["posts"].append(box(L, post * 0.7, 0.35, (0, -post / 4, height - 0.175)))
-        side.update({k: [m] for k, m in shape_lattice_windows(L, height, bay, sill=0.9 if rail_height else 0.25, head=0.55).items()})
-        if rail_height:
-            side["rails"] = [box(L, 0.1, rail_height, (0, -post / 2, rail_height / 2))]
-        for k, ms in side.items():
-            # a side modelled on the wall plane y=0 (outside -y) is pushed out to the face and turned
-            out[k] += [rotate_z(translate(m, 0, -off, 0), ang + 180) for m in ms]
-    return {k: merge(v) for k, v in out.items() if v}
-
-# ============================================================================
-# Hongyadong
-# ============================================================================
-
-TIMBER, TIMBER_LIGHT = hex_color("#432a1f"), hex_color("#5c3b28")
-WALL, STONE = hex_color("#7a5236"), hex_color("#7d776d")
-LIT, LATTICE = hex_color("#eeb652"), hex_color("#4f3222")
-TILE, RIB, RIDGE, GABLE = hex_color("#555b60"), hex_color("#42474b"), hex_color("#9a9c98"), hex_color("#d8c8a2")
-LANTERN, GOLD, DOOR = hex_color("#c9342a"), hex_color("#e0b040"), hex_color("#6b2a1e")
-
-STYLES = {
-    "mass": ("terrace_walls", WALL, "wall"), "stone": ("base_stone", STONE, "wall"),
-    "tiles": ("roof_tiles", TILE, "roof"), "ribs": ("roof_ribs", RIB, "roof"), "ridges": ("roof_ridges", RIDGE, "roof"),
-    "eaves": ("roof_eaves", TIMBER, "roof"), "gables": ("roof_gables", GABLE, "wall"),
-    "posts": ("gallery_posts", TIMBER, "column"), "rails": ("gallery_rails", TIMBER_LIGHT, "balcony"),
-    "slabs": ("gallery_slabs", TIMBER, "floor"), "lanterns": ("lanterns", LANTERN, "sign"),
-    "lit": ("lit_windows", LIT, "window"), "lattice": ("window_lattice", LATTICE, "structure"),
-    "stilts": ("stilts", TIMBER, "column"), "walls": ("tower_walls", WALL, "wall"),
-}
-
-# Bays along the river face, west to east. u in metres along the face from the footprint centre.
-# setbacks: metres back from the river face of terraces T1..T4 and of the rear street row.
-# tops: top storey of T1..T4 and of the rear row. tower: storey heights of a pavilion tower on T4.
-LAYOUT = [
-    {"u": (-102, -64), "setbacks": (0, 9, 19, 30, 46), "tops": (3, 5, 8, 9, 10), "cross": (2,)},
-    {"u": (-64, -36), "setbacks": (2, 12, 23, 34, 50), "tops": (4, 7, 9, 11, 10), "cross": (1,)},
-    {"u": (-36, -10), "setbacks": (0, 8, 20, 32, 48), "tops": (3, 6, 9, 11, 10), "tower": (4.5, 4.0), "cross": (0, 2)},
-    {"u": (-10, 22), "setbacks": (0, 11, 24, 36, 52), "tops": (4, 7, 10, 11, 11), "tower": (4.5, 4.0, 3.5), "cross": (1,)},
-    {"u": (22, 48), "setbacks": (3, 9, 21, 33, 49), "tops": (3, 6, 9, 11, 10), "cross": (0, 2)},
-    {"u": (48, 76), "setbacks": (0, 12, 22, 31, 47), "tops": (4, 7, 9, 11, 10), "tower": (4.5, 4.0), "cross": (1,)},
-    {"u": (76, 102), "setbacks": (2, 9, 20, 29, 45), "tops": (3, 5, 8, 10, 10), "cross": (2,)},
-]
 
 
 class PlanFrame:
@@ -544,160 +417,6 @@ def face_frame(b, zone_name="main", toward=("N", "NW", "NE")):
     return PlanFrame(centre, -e.direction)
 
 
-def biggest(poly):
-    """Largest polygon of a (multi)polygon result."""
-    polys = [p for p in getattr(poly, "geoms", [poly]) if p.geom_type == "Polygon" and p.area > 1.0]
-    return max(polys, key=lambda p: p.area) if polys else None
-
-
-def edges_facing(zone, direction, tol=0.9, min_length=3.0):
-    """Walls of a zone whose outward normal points along `direction` (unit xy)."""
-    return [e for e in zone.edges(min_length=min_length, simplify=0.2) if float(np.dot(e.normal, direction)) > tol]
-
-
-def on_boundary(edge, outline, tol=0.8):
-    """True if a wall lies on the outline of `outline` (i.e. it is an outside wall of the site)."""
-    p = edge.point(edge.length / 2)[:2]
-    ring = np.asarray(outline.exterior.coords)[:, :2]
-    a, d = ring[:-1], ring[1:] - ring[:-1]
-    t = np.clip(((p - a) * d).sum(axis=1) / np.maximum((d * d).sum(axis=1), 1e-9), 0, 1)
-    return float(np.linalg.norm(a + d * t[:, None] - p, axis=1).min()) < tol
-
-
-def add_gallery_face(bag, edge, storeys, depth, bay=3.6, eave_depth=1.3, eave_rise=0.7, eave_upturn=0.5,
-                     eaves_between=True, lantern_every=2):
-    """Dress one wall with a timber gallery on each of `storeys`: posts, rails, slab, lit lattice
-    wall behind, lanterns, and a pent eave at each floor line between storeys."""
-    mid = edge.length / 2
-    for i, s in enumerate(storeys):
-        bag_put(bag, shape_timber_gallery(edge.length, s.height, depth, bay, post=0.45, rail_height=1.3, beam_depth=0.6,
-                                                 slab=0.45, frieze=0.9, lantern_every=lantern_every),
-                lambda m: place_on_wall(m, edge, mid, s.z0))
-        bag_put(bag, shape_lattice_windows(edge.length, s.height, bay, sill=0.25, head=0.7),
-                lambda m: place_on_wall(m, edge, mid, s.z0))
-        if eaves_between and i < len(storeys) - 1:
-            bag_put(bag, shape_wall_eave(edge.length, eave_depth, eave_rise, eave_upturn, hip_ends=False),
-                    lambda m: place_on_wall(m, edge, mid, s.z1 - 0.4, depth))
-
-
-def add_roof_over(bag, frame, u0, u1, v0, v1, z, pitch=0.3, upturn=1.0, rib_spacing=1.4, **roof_args):
-    """Hip-and-gable roof whose eave rectangle is (u0..u1, v0..v1) in a PlanFrame, eave line at z.
-    Ridge height is `pitch` x the shorter side."""
-    L, W = u1 - u0, v1 - v0
-    roof = shape_chinese_roof(L, W, pitch * min(L, W), upturn=upturn, rib_spacing=rib_spacing, **roof_args)
-    bag_put(bag, roof, lambda m: frame.put(m, (u0 + u1) / 2, (v0 + v1) / 2, z))
-    return z + pitch * min(L, W)
-
-
-def add_pavilion_tower(bag, frame, u, v, z0, size_u, size_v, storey_heights, shrink=1.4, overhang=1.5,
-                       roof_pitch=0.34, upturn=1.1, rib_spacing=1.2):
-    """Multi-storey pavilion (louge): storeys shrinking by `shrink` per side, a hipped skirt roof
-    between storeys and a hip-and-gable roof on top. Returns the ridge height."""
-    z, sx, sy = z0, size_u, size_v
-    for j, h in enumerate(storey_heights):
-        bag_put(bag, shape_pavilion_storey(sx, sy, h, rail_height=1.0 if j else 0.0), lambda m: frame.put(m, u, v, z))
-        z += h
-        ex, ey = sx + 2 * overhang, sy + 2 * overhang
-        if j < len(storey_heights) - 1:
-            skirt = shape_skirt_roof(ex, ey, overhang + shrink, 0.5 * (overhang + shrink), upturn=upturn,
-                                     rib_spacing=rib_spacing, n_up=2)
-            bag_put(bag, skirt, lambda m: frame.put(m, u, v, z))
-            sx, sy = sx - 2 * shrink, sy - 2 * shrink
-        else:
-            top = shape_chinese_roof(ex, ey, roof_pitch * min(ex, ey), upturn=upturn, rib_spacing=rib_spacing)
-            bag_put(bag, top, lambda m: frame.put(m, u, v, z))
-            z += roof_pitch * min(ex, ey)
-    return z
-
-
-def add_cliff_terraces(b, bag, frame, layout, zone_name="main", gallery_depth=1.6, stilt_depth=3.6, stilt_levels=2,
-                       roof_depth=8.5, overhang=1.6, side_overhang=0.9, uphill_level=10,
-                       cross_width=9.0, cross_projection=1.4):
-    """Refine one mapped zone into bays x terraces stepping back and up from the frame's face.
-
-    For every bay of `layout`: terraces T1..T4 and a rear street row are registered as zones
-    (`bay<i>_T<k>`, `bay<i>_rear`), given a solid mass back to the cliff, timber galleries on every
-    storey that shows above the terrace in front, and a hip-and-gable roof over the exposed strip.
-    T1 stands on stilts for its first `stilt_levels` storeys. Storeys below `uphill_level` are
-    buried on the uphill side. A terrace index listed in a bay's "cross" gets an extra
-    gable-fronted cross roof `cross_width` wide, projecting `cross_projection` past the eave."""
-    main = b.zone(zone_name)
-    fp = main.polygon
-    st = main.storeys
-    zs = [main.base] + [s.z1 for s in st]
-    _, _, v_back, v_face = frame.extent(fp)
-    v_face -= 0.2
-    zones = []
-    for i, bay in enumerate(layout):
-        u0, u1 = bay["u"]
-        sb, tops = bay["setbacks"], bay["tops"]
-        fronts = [v_face - s for s in sb]            # T1..T4 fronts, then the T4 / rear split line
-        for k in range(4):
-            v_front, top = fronts[k], tops[k]
-            lo = tops[k - 1] if k else 0
-            back = fronts[4] if k == 3 else v_back - 1
-            poly = biggest(frame.rect(u0, u1, back, v_front - gallery_depth).intersection(fp))
-            if poly is None:
-                continue
-            zone = b.add_zone(f"bay{i}_T{k + 1}", poly, main.base, zs[top], levels=top)
-            zone.storeys = st[:top]
-            zones.append((zone, lo, top))
-            if k == 0:   # stone base recessed behind the stilts, timber storeys above
-                base = biggest(frame.rect(u0, u1, back, v_front - stilt_depth).intersection(fp))
-                bag.setdefault("stone", []).append(extrude(base, zs[stilt_levels] - main.base, main.base))
-                bag.setdefault("mass", []).append(extrude(poly, zs[top] - zs[stilt_levels], zs[stilt_levels]))
-                base_zone = Zone("base", base, main.base, zs[stilt_levels], st[:stilt_levels])
-                for e in edges_facing(base_zone, frame.v):
-                    bag_put(bag, shape_stilts(e.length, zs[stilt_levels] - main.base, stilt_depth, post=0.55, brace=2.4),
-                            lambda m: place_on_wall(m, e, e.length / 2, main.base))
-                    for s in st[:1]:
-                        bag_put(bag, shape_lattice_windows(e.length, s.height, sill=0.6, head=1.2, frame=1.4, bars=1),
-                                lambda m: place_on_wall(m, e, e.length / 2, s.z0))
-                lo = stilt_levels
-            else:
-                bag.setdefault("mass", []).append(extrude(poly, zs[top] - main.base, main.base))
-            # galleries on the face
-            for e in edges_facing(zone, frame.v):
-                add_gallery_face(bag, e, st[lo:top], gallery_depth)
-            # roof over the strip that shows in front of the next terrace
-            a0, a1, _, _ = frame.extent(biggest(frame.rect(u0, u1, v_front - roof_depth, v_front).intersection(fp.buffer(2.0))))
-            a0, a1 = max(a0, u0), min(a1, u1)
-            r_back = fronts[4] if k == 3 else v_front - roof_depth
-            add_roof_over(bag, frame, a0 - side_overhang, a1 + side_overhang, r_back, v_front + overhang, zs[top])
-            if k in bay.get("cross", ()):   # gable-fronted cross roof breaking the long eave
-                c = (a0 + a1) / 2
-                add_roof_over(bag, frame, c - cross_width / 2, c + cross_width / 2, v_front - roof_depth + 1.0,
-                              v_front + overhang + cross_projection, zs[top] + 0.25, pitch=0.42, upturn=1.2, rib_spacing=1.2)
-        # rear row on the upper street
-        poly = biggest(frame.rect(u0, u1, v_back - 1, fronts[4]).intersection(fp))
-        if poly is not None:
-            top = tops[4]
-            zone = b.add_zone(f"bay{i}_rear", poly, main.base, zs[top], levels=top)
-            zone.storeys = st[:top]
-            zones.append((zone, uphill_level - 1, top))
-            bag.setdefault("mass", []).append(extrude(poly, zs[top] - main.base, main.base))
-            a0, a1, b0, _ = frame.extent(poly)
-            add_roof_over(bag, frame, a0 - side_overhang, a1 + side_overhang, b0 - overhang, fronts[4], zs[top])
-    return zones
-
-
-def add_boundary_windows(bag, zones, outline, face_dir, uphill_level, bay=3.6):
-    """Flat lit windows on the outside walls that are not gallery faces (ends, uphill street):
-    only the storeys that show above the terrace in front and above the buried part. The buried
-    part of the uphill wall is faced in stone (it reads as a retaining wall if terrain is absent)."""
-    for zone, lo, top in zones:
-        for e in zone.edges(min_length=4.0, simplify=0.2):
-            if float(np.dot(e.normal, face_dir)) > 0.9 or not on_boundary(e, outline):
-                continue
-            uphill = float(np.dot(e.normal, face_dir)) < -0.5
-            first = max(lo, uphill_level - 1) if uphill else lo
-            if uphill and lo >= uphill_level - 1 and first > 0:   # retaining wall below the upper street
-                bag.setdefault("stone", []).append(wall_panel(e, 0, e.length, zone.base, zone.storeys[first].z0, 0.08))
-            for s in zone.storeys[first:top]:
-                bag_put(bag, shape_lattice_windows(e.length, s.height, bay, sill=0.9, head=0.9, frame=1.2, bars=1),
-                        lambda m: place_on_wall(m, e, e.length / 2, s.z0))
-
-
 def add_double_door(b, name, edge, u, width, height, color, z=0.0, proud=0.1, swing=1.4):
     """Two door leaves on a wall centred at `u`, each hinged on its outer edge
     (revolute joints about the vertical, limits in radians)."""
@@ -709,57 +428,751 @@ def add_double_door(b, name, edge, u, width, height, color, z=0.0, proud=0.1, sw
                 0.0 if sgn > 0 else -swing, swing if sgn > 0 else 0.0)
 
 
+MATERIALS = {
+    "terrace_walls": ("#625244", "wall"),
+    "tower_walls": ("#51443c", "wall"),
+    "base_stone": ("#817e77", "wall"),
+    "street_portal": ("#777d7c", "wall"),
+    "arch_stones": ("#a19f92", "structure"),
+    "portal_reveals": ("#504e49", "wall"),
+    "terrace_paving": ("#989086", "floor"),
+    "stone_coping": ("#a5a092", "structure"),
+    "roof_tiles": ("#5e5c58", "roof"),
+    "roof_ribs": ("#686861", "roof"),
+    "roof_ridges": ("#727268", "roof"),
+    "roof_eaves": ("#443b33", "roof"),
+    "roof_gables": ("#c9c5b4", "wall"),
+    "eave_lights": ("#b99153", "equipment"),
+    "gallery_posts": ("#4d3831", "column"),
+    "gallery_rails": ("#574036", "balcony"),
+    "gallery_slabs": ("#655748", "floor"),
+    "timber_frames": ("#523c35", "structure"),
+    "window_lattice": ("#675245", "structure"),
+    "lime_plaster": ("#d5cfc0", "wall"),
+    "spandrel_panels": ("#d2cbb9", "ornament"),
+    "roundel_rims": ("#6b4e3b", "ornament"),
+    "roundel_centres": ("#977b55", "ornament"),
+    "lit_windows": ("#66746e", "window"),
+    "screen_windows": ("#574f46", "window"),
+    "shop_windows": ("#b3c6c5", "window"),
+    "shop_amber": ("#baa077", "window"),
+    "shop_recess": ("#4d4540", "wall"),
+    "shop_transoms": ("#9e8661", "ornament"),
+    "shop_awnings": ("#74443c", "roof"),
+    "brass_fittings": ("#b89554", "ornament"),
+    "column_wash": ("#796143", "structure"),
+    "lanterns": ("#a72a27", "ornament"),
+    "lantern_tassels": ("#a55233", "ornament"),
+    "stilts": ("#554035", "column"),
+    "lift_glass": ("#708784", "glass"),
+    "lift_mullions": ("#999d95", "structure"),
+    "sign_board": ("#502623", "wall"),
+    "sign_corner": ("#292e28", "wall"),
+    "sign_red": ("#e13325", "sign"),
+    "sign_gold": ("#e9b04b", "sign"),
+    "marker_bulbs": ("#83ab86", "equipment"),
+    "planters": ("#797065", "ornament"),
+    "leaf_light": ("#647454", "ornament"),
+    "leaf_dark": ("#4f674d", "ornament"),
+    "visitors": ("#3e4650", "ornament"),
+    "visitors_coats": ("#ae8473", "ornament"),
+    "visitors_heads": ("#b4997e", "ornament"),
+}
+
+
+class Assembly:
+    """Collect like surfaces locally so a facade has one transform and few render batches."""
+
+    def __init__(self):
+        self.groups = {}
+
+    def add(self, key, mesh):
+        self.groups.setdefault(key, []).append(mesh)
+
+    def block(self, key, x, y, z, width, depth, height):
+        self.add(key, box(width, depth, height, (x, y, z + height / 2)))
+
+    def absorb(self, other, x, y, z=0, turn=0):
+        for key, pieces in other.groups.items():
+            self.add(key, place(merge(pieces), x, y, z, turn))
+
+
+def face_panel(x0, x1, z0, z1, y):
+    return raw_mesh([(x1, y, z0), (x0, y, z0), (x0, y, z1), (x1, y, z1)], [(0, 1, 2), (0, 2, 3)])
+
+
+def rail(out, width, y, z, x=0):
+    out.block("gallery_rails", x, y, z + 0.21, width, 0.11, 0.09)
+    out.block("gallery_rails", x, y, z + 1.05, width, 0.16, 0.11)
+    # Open timber palings; alternate short stiles run only between the two rails.
+    xs = np.linspace(x - width / 2 + 0.15, x + width / 2 - 0.15, max(2, round(width / 0.52)))
+    for i, t in enumerate(xs):
+        w = 0.12 if i % 4 == 0 else 0.068
+        out.add("gallery_rails", face_panel(t - w / 2, t + w / 2, z + 0.24, z + 1.10, y + 0.069))
+
+
+def medallion(out, x, y, z, r, carved=False):
+    a = np.arange(13) * 2 * np.pi / 12
+
+    def ring_xz(scale, dy):
+        return np.column_stack([x + scale * r * np.cos(a), np.full(len(a), y + dy), z + scale * r * np.sin(a)])
+
+    out.add("roundel_rims", grid_mesh([ring_xz(1.0, 0), ring_xz(0.72, 0.032)]))
+    if carved:
+        # A pressed bronze disk with four petals sits inside the darker rim of the street oriels.
+        rim = ring_xz(0.73, 0.030)[:-1].tolist()
+        out.add("roundel_rims", raw_mesh(rim + [(x, y + 0.033, z)], [(i, (i + 1) % 12, 12) for i in range(12)]))
+        for t in (0, np.pi / 2, np.pi, 3 * np.pi / 2):
+            plane = np.array([[0.08, 0], [0.38, -0.18], [0.64, 0], [0.38, 0.18]]) * r
+            dx = plane[:, 0] * np.cos(t) - plane[:, 1] * np.sin(t)
+            dz = plane[:, 0] * np.sin(t) + plane[:, 1] * np.cos(t)
+            out.add(
+                "roundel_centres",
+                raw_mesh(np.column_stack([x + dx, np.full(4, y + 0.045), z + dz]), [(0, 1, 2), (0, 2, 3)]),
+            )
+        return
+    out.add(
+        "roundel_centres",
+        raw_mesh(
+            [
+                (x - r * 0.29, y + 0.04, z),
+                (x, y + 0.05, z + r * 0.26),
+                (x + r * 0.29, y + 0.04, z),
+                (x, y + 0.05, z - r * 0.26),
+            ],
+            [(0, 1, 2), (0, 2, 3)],
+        ),
+    )
+
+
+def lantern(out, x, y, ceiling, r=0.24):
+    """Suspended silk lantern with fluted body, upper and lower collar, cord and tassel."""
+    z = ceiling - 1.9 * r
+    out.block("brass_fittings", x, y, z + 1.50 * r, 0.038, 0.038, ceiling - z - 1.5 * r)
+    profile = [(0.35 * r, -1.35 * r), (0.82 * r, -r), (r, 0), (0.82 * r, r), (0.35 * r, 1.36 * r)]
+    out.add("lanterns", revolve(profile, sections=8, base=(x, y, z)))
+    for dz in (-1.49 * r, 1.32 * r):
+        out.add("brass_fittings", cylinder(0.43 * r, 0.18 * r, 8, (x, y, z + dz)))
+    out.block("lantern_tassels", x, y, z - 2.22 * r, 0.06, 0.055, 0.75 * r)
+
+
+def facade(width, height, floors, kind, side=0):
+    """A front seen from the river. Bays behind an open gallery and plastered oriels use different sections."""
+    out = Assembly()
+    count = max(2, round(width / 3.35))
+    pitch = width / count
+    storey = height / floors
+    open_gallery = kind in ("gallery", "balcony")
+    depth = 1.65 if open_gallery else 0.43
+    for level in range(floors):
+        z = level * storey
+        crown = z + storey
+        shops = level == 0 and kind in ("street", "gable", "gallery_shop")
+        out.block("gallery_slabs", 0, depth * 0.45, z - 0.14, width + 0.14, depth + 0.20, 0.24)
+        out.block("timber_frames", 0, 0.11, crown - 0.33, width, 0.25, 0.31)
+        if open_gallery:
+            rail(out, width, depth - 0.08, z)
+            out.block("gallery_posts", 0, depth - 0.08, crown - 0.26, width, 0.18, 0.24)
+        for j in range(count):
+            x = -width / 2 + pitch * (j + 0.5)
+            i = j + level * 3 + side
+            if shops:
+                y = 0.065
+                out.add(
+                    "shop_amber" if i % 4 == 1 else "shop_windows",
+                    face_panel(x - pitch * 0.43, x + pitch * 0.43, z + 0.20, crown - 1.02, y),
+                )
+                out.add(
+                    "shop_transoms",
+                    face_panel(x - pitch * 0.44, x + pitch * 0.44, crown - 0.95, crown - 0.48, y + 0.02),
+                )
+                for shift in (-0.29, 0.02, 0.30):
+                    out.add(
+                        "window_lattice",
+                        face_panel(
+                            x + pitch * shift - 0.035,
+                            x + pitch * shift + 0.035,
+                            z + 0.20,
+                            crown - 1.02,
+                            y + 0.04,
+                        ),
+                    )
+                # Shallow merchandise displays behind the shop mullions. Some bays open directly onto the walk.
+                if i % 3 != 0:
+                    for row in range(2):
+                        shelf = z + 1.15 + 0.49 * row
+                        out.add(
+                            "timber_frames",
+                            face_panel(x - pitch * 0.38, x + pitch * 0.38, shelf, shelf + 0.07, y + 0.05),
+                        )
+                        for item in range(3):
+                            xx = x + pitch * (item - 1) * 0.245
+                            key = ("shop_amber", "shop_recess", "shop_awnings", "shop_transoms")[
+                                (i + row * 3 + item) % 4
+                            ]
+                            out.add(
+                                key,
+                                face_panel(
+                                    xx - 0.16,
+                                    xx + 0.16,
+                                    shelf + 0.08,
+                                    shelf + 0.29 + 0.10 * ((item + i) % 2),
+                                    y + 0.06,
+                                ),
+                            )
+                if i % 3 != 1:
+                    out.block("shop_recess", x, 0.45, z + 0.06, pitch * 0.52, 0.63, 0.73)
+                    out.add(
+                        "brass_fittings",
+                        face_panel(x - pitch * 0.22, x + pitch * 0.22, z + 0.67, z + 0.72, 0.78),
+                    )
+            else:
+                band = 0.26 if open_gallery else 0.99
+                out.add(
+                    "lime_plaster",
+                    face_panel(x - pitch * 0.47, x + pitch * 0.47, z + 0.11, crown - 0.34, 0.027),
+                )
+                wk = pitch * (0.37 if open_gallery else 0.35)
+                out.add(
+                    "screen_windows" if i % 5 in (0, 3) else "lit_windows",
+                    face_panel(x - wk, x + wk, z + band + 0.29, crown - 0.56, 0.061),
+                )
+                for shift in (-0.52, 0, 0.52):
+                    out.add(
+                        "window_lattice",
+                        face_panel(
+                            x + shift * wk - 0.042, x + shift * wk + 0.042, z + band + 0.27, crown - 0.52, 0.106
+                        ),
+                    )
+                out.add("window_lattice", face_panel(x - wk, x + wk, crown - 0.99, crown - 0.89, 0.107))
+                if not open_gallery:
+                    out.add(
+                        "spandrel_panels",
+                        face_panel(x - pitch * 0.43, x + pitch * 0.43, z + 0.20, z + band + 0.05, 0.085),
+                    )
+                    for dz in (0.21, band + 0.04):
+                        out.add(
+                            "timber_frames",
+                            face_panel(
+                                x - pitch * 0.47, x + pitch * 0.47, z + dz - 0.057, z + dz + 0.057, 0.112
+                            ),
+                        )
+                    if kind in ("gable", "oriel", "street"):
+                        medallion(out, x, 0.124, z + 0.63, 0.39, True)
+                if open_gallery and (j + 2 * level + side) % 4 == 0:
+                    lantern(out, x, depth - 0.10, crown - 0.22, 0.255)
+        for j in range(count + 1):
+            x = -width / 2 + pitch * j
+            out.block("gallery_posts", x, depth - 0.08, z, 0.20, 0.20, storey)
+            if open_gallery:
+                a = (x, depth - 0.06, crown - 0.81)
+                b = (x, depth - 0.76, crown - 0.30)
+                out.add("timber_frames", beam(a, b, 0.13))
+            # A narrow fillet in front of selected posts receives the light at its base.
+            if (j + side) % 2 == 0:
+                out.add("column_wash", face_panel(x - 0.085, x + 0.085, z + 0.16, crown - 0.31, depth + 0.031))
+        if shops:
+            out.add(
+                "shop_awnings",
+                grid_mesh(
+                    [
+                        [(-width / 2, 0.14, crown - 0.37), (width / 2, 0.14, crown - 0.37)],
+                        [(-width / 2, 1.75, crown - 0.76), (width / 2, 1.75, crown - 0.76)],
+                    ]
+                ),
+            )
+            out.block("shop_awnings", 0, 1.72, crown - 0.92, width, 0.10, 0.16)
+    return out
+
+
+ROOF_KEYS = {
+    "tiles": "roof_tiles",
+    "ribs": "roof_ribs",
+    "eaves": "roof_eaves",
+    "ridges": "roof_ridges",
+    "gables": "roof_gables",
+}
+
+
+def tiled_roof(out, x, y, z, width, depth, pitch=0.27, hip=False):
+    """Muted clay pantiles and a small separately modelled LED lip on the outward timber fascia."""
+    w, d = width + 2.0, depth + 2.0
+    parts = shape_chinese_roof(
+        w,
+        d,
+        pitch * min(w, d),
+        gable_inset=min(w, d) * (0.34 if hip else 0.09),
+        upturn=0.58 if hip else 0.36,
+        curve=1.23,
+        rib_spacing=0.85,
+        rib_width=0.09,
+        eave_thickness=0.22,
+        ridge_size=0.15,
+        n_up=3,
+        n_mid=3,
+        n_corner=2,
+    )
+    for k, m in parts.items():
+        out.add(ROOF_KEYS[k], translate(m, x, y, z))
+    if hip or round(x) % 3 == 1:
+        ridge = max(w, d) - 2 * min(w, d) * (0.34 if hip else 0.09)
+        along, across = (ridge, .11) if w >= d else (.11, ridge)
+        out.block("eave_lights", x, y, z + pitch * min(w, d) + .18, along, across, .11)
+    # Follow the sampled fascia itself, including its upward sweep at the corners.
+    eave = parts["eaves"].vertices
+    for axis in (0, 1):
+        for sign in (-1, 1):
+            bound = sign * ([w, d][axis]) * 0.5
+            side = eave[np.abs(eave[:, axis] - bound) < 0.001]
+            if len(side) < 2:
+                continue
+            by = {}
+            for pt in side:
+                key = round(pt[1 - axis], 3)
+                if key not in by or by[key][2] < pt[2]:
+                    by[key] = pt.copy()
+            path = np.array([by[k] for k in sorted(by)])
+            path[:, axis] += sign * 0.032
+            path += np.array([x, y, z - 0.045])
+            if len(path) > 1:
+                out.add("eave_lights", tube(path, 0.13, 4))
+
+
+def gable_roof(out, x, y, z, w, d):
+    """The narrow end facing Jiabin Road has a real trussed gable and a ridge running back into the house."""
+    h = w * 0.28
+    half = w / 2 + 1.0
+    length = d + 2.0
+
+    def profile(t):
+        return h * abs(1.0 - abs(t)) ** 1.12 + 0.17 * abs(t) ** 6
+
+    for sign in (-1, 1):
+
+        def sheet(s, offset=0):
+            return [(x + sign * t * half, y + s, z + profile(t) + offset) for t in np.linspace(0, 1, 5)]
+
+        out.add("roof_tiles", grid_mesh([sheet(-length / 2), sheet(length / 2)]))
+        for s in np.arange(-length / 2 + 0.2, length / 2, 0.49):
+            out.add("roof_ribs", grid_mesh([sheet(s - 0.045, 0.035), sheet(s + 0.045, 0.035)]))
+        verges = [(x + sign * t * half, y + length / 2, z + profile(t)) for t in np.linspace(0, 1, 5)]
+        out.add("roof_ridges", tube(verges, 0.115, 5))
+        out.add("eave_lights", tube(np.asarray(verges) + [0, 0.055, 0.083], 0.105, 4))
+        out.block("roof_eaves", x + sign * half, y, z - 0.10, 0.18, length, 0.25)
+        out.block("eave_lights", x + sign * (half + 0.07), y, z + 0.12, 0.125, length, 0.14)
+    out.block("roof_ridges", x, y, z + h, 0.21, length + 0.28, 0.21)
+    if round(x) % 3:
+        out.block("eave_lights", x, y, z + h + 0.18, 0.12, length + 0.24, 0.10)
+    for sign in (-1, 1):
+        front = y + sign * (d / 2 + 0.12)
+        out.add(
+            "roof_gables",
+            raw_mesh([(x - w / 2, front, z), (x + w / 2, front, z), (x, front, z + h)], [(0, 1, 2)]),
+        )
+        out.block("timber_frames", x, front + sign * 0.03, z, w, 0.17, 0.26)
+        for t in (-0.58, 0, 0.58):
+            out.block("timber_frames", x + w * 0.5 * t, front + sign * 0.05, z, 0.21, 0.18, h * (1 - abs(t)))
+        for side in (-1, 1):
+            out.add(
+                "timber_frames",
+                beam((x + side * w / 2, front + sign * 0.06, z), (x, front + sign * 0.06, z + h), 0.19),
+            )
+
+
+def side_wall(width, height, floors, ornate):
+    """Close timber-framed returns along the alleys. Continuous uprights carry several floors."""
+    s = Assembly()
+    bays = max(2, round(width / 3.6))
+    pitch = width / bays
+    h = height / floors
+    s.add("lime_plaster", face_panel(-width / 2, width / 2, 0, height, 0.033))
+    for j in range(bays + 1):
+        x = -width / 2 + j * pitch
+        s.add("timber_frames", face_panel(x - 0.115, x + 0.115, 0, height, 0.15))
+    for k in range(floors):
+        z = k * h
+        for dz, th in ((0.08, 0.21), (1.11, 0.14), (h - 0.22, 0.25)):
+            s.add("timber_frames", face_panel(-width / 2, width / 2, z + dz, z + dz + th, 0.13))
+        for j in range(bays):
+            x = -width / 2 + (j + 0.5) * pitch
+            w = pitch * 0.37
+            s.add(
+                "lit_windows" if (j + k) % 3 == 1 else "screen_windows",
+                face_panel(x - w, x + w, z + 1.35, z + h - 0.50, 0.072),
+            )
+            s.add("window_lattice", face_panel(x - 0.05, x + 0.05, z + 1.3, z + h - 0.47, 0.097))
+            if ornate and (j + k) % 2 == 0:
+                medallion(s, x, 0.085, z + 0.65, 0.29)
+    return s
+
+
+def house(site, x, y_front, width, depth, base, height, floors, kind, gable=False, side_faces=True, hip=False):
+    """A single street house or terrace wing with explicit front, side returns and roof."""
+    wall = "tower_walls" if kind == "balcony" else "terrace_walls"
+    site.block(wall, x, y_front - depth / 2, base, width, depth, height)
+    face = facade(width, height, floors, kind, round(x))
+    site.absorb(face, x, y_front, base)
+    if side_faces:
+        side = side_wall(depth, height, floors, gable)
+        site.absorb(side, x + width / 2, y_front - depth / 2, base, -90)
+        left = facade(depth, height, floors, "gallery", round(y_front)) if kind == "balcony" else side
+        site.absorb(left, x - width / 2, y_front - depth / 2, base, 90)
+    if floors >= 3 and (kind == "balcony" or gable or kind == "gallery" and round(x) % 2):
+        # Narrow tiled brows shelter projecting galleries on the public side. The centre bay stays recessed.
+        level = 2 if floors > 3 else 1
+        for sign in (-1, 1):
+            brow = width * 0.35
+            xx = x + sign * width * 0.307
+            lip = y_front + (2.46 if kind in ("balcony", "gallery") else 1.48)
+            back = y_front + 0.06
+            high = base + height * level / floors + 0.41
+            xx_steps = np.array([xx - brow / 2, xx - brow * 0.34, xx + brow * 0.34, xx + brow / 2])
+            tip = [0.18, 0, 0, 0.18]
+            top = [(q, back, high + 0.14) for q in xx_steps]
+            edge = [(q, lip, high - 0.39 + dz) for q, dz in zip(xx_steps, tip)]
+            site.add("roof_tiles", grid_mesh([top, edge]))
+            site.add("roof_eaves", grid_mesh([edge, [(a, b, c - 0.16) for a, b, c in edge]]))
+            site.add("eave_lights", tube(np.asarray(edge) + [0, 0.035, 0.024], 0.085, 4))
+    if gable:
+        gable_roof(site, x, y_front - depth / 2, base + height, width, depth)
+    else:
+        tiled_roof(site, x, y_front - depth / 2, base + height, width, depth, 0.245, hip)
+
+
+def arch(out, x, front, base, span, spring, depth, height, wall="street_portal"):
+    """Open barrel vault with radial stone voussoirs. Front and soffit follow the same intrados."""
+    r = span / 2
+    outer = r + 0.60
+    ang = np.linspace(0, np.pi, 19)
+
+    def arc(a, rad, y):
+        return (x + rad * np.cos(a), y, base + spring + rad * np.sin(a))
+
+    low = [arc(a, r, front) for a in ang]
+    back = [arc(a, r, front - depth) for a in ang]
+    out.add("portal_reveals", grid_mesh([low, back]))
+    top = [(p[0], front, base + height) for p in low]
+    topback = [(p[0], front - depth, base + height) for p in low]
+    out.add(wall, grid_mesh([low, top]))
+    out.add(wall, grid_mesh([back, topback]))
+    out.add(wall, grid_mesh([top, topback]))
+    for a, b in zip(ang[:-1], ang[1:]):
+        out.add(
+            "arch_stones",
+            grid_mesh(
+                [
+                    [arc(a + 0.006, r - 0.035, front + 0.07), arc(b - 0.006, r - 0.035, front + 0.07)],
+                    [arc(a + 0.005, outer, front + 0.18), arc(b - 0.005, outer, front + 0.18)],
+                ]
+            ),
+        )
+    for sign in (-1, 1):
+        out.block(wall, x + sign * (r + 0.68), front - depth / 2, base, 1.36, depth, height)
+        for z in np.arange(0, spring - 0.01, 0.72):
+            h = min(0.68, spring - z)
+            out.block("arch_stones", x + sign * (r + 0.25), front + 0.06, base + z, 0.48, 0.23, h)
+
+
+def make_letters(spec):
+    """Triangulate the supplied sign artwork once; the browser and the standalone exports share it."""
+    caps = {}
+    for char, rows in spec["sign_glyphs"]["outlines"].items():
+        fill = Polygon()
+        for row in rows:
+            points = [tuple(int(n) * 0.01 for n in p.split(",")) for p in row.split()]
+            ring = Polygon(points)
+            if ring.is_valid:
+                fill = fill.symmetric_difference(ring)
+        faces = []
+        for poly in getattr(fill, "geoms", [fill]):
+            if poly.area < 0.0001:
+                continue
+            vs, fs = trimesh.creation.triangulate_polygon(poly, engine="earcut")
+            faces.append(raw_mesh(np.column_stack([vs[:, 0] - 0.5, np.zeros(len(vs)), vs[:, 1] - 0.38]), fs))
+        caps[char] = merge(faces)
+    return caps
+
+
+def legend(out, letters, text, key, x, y, z, size, vertical=False, turn=0):
+    """Raised strokes in Chinese reading order when viewed from the street or around the corner."""
+    for i, ch in enumerate(text):
+        delta = (i - (len(text) - 1) / 2) * size
+        glyph = scale(letters[ch], size, size, size)
+        # A viewer looking at the north face sees geographic west on their right.
+        glyph = rotate_z(glyph, 180)
+        glyph = translate(glyph, 0 if vertical else -delta, 0, -delta if vertical else 0)
+        out.add(key, place(glyph, x, y, z, turn))
+
+
+def screen_shop(out, x, y, z, width, depth):
+    out.block("terrace_paving", x, y - depth / 2, z - 0.40, width, depth, 0.40)
+    rail(out, width, y + 0.02, z, x)
+    for dx in (-width * 0.44, width * 0.44):
+        out.block("planters", x + dx, y - 1.0, z, 0.97, 0.91, 0.62)
+        for i in range(3):
+            bush = scale(sphere(1, subdivisions=1), 0.64, 0.56, 0.55 + i * 0.13)
+            out.add(
+                "leaf_light" if i == 2 else "leaf_dark",
+                translate(
+                    bush, x + dx + 0.24 * np.sin(i * 2.5), y - 1 + 0.21 * np.cos(i * 2.1), z + 0.65 + 0.17 * i
+                ),
+            )
+
+
+def sign_tower(site, letters):
+    """Asymmetric stepped west restaurant frontage and its double-faced illuminated corner finial."""
+    x = -73.0
+    street = street_z(x)
+    for center, front, w, d, base, h, floors, kind in [
+        (x, 27, 33, 18, street, 12, 3, "street"),
+        (x - 1, 17, 29, 18, street + 12, 12.8, 3, "gallery"),
+        (x - 2, 8, 26, 21, street + 24.8, 12.7, 3, "balcony"),
+        (x - 3, 1, 21, 17, street + 37.5, 10.5, 2, "balcony"),
+    ]:
+        house(site, center, front, w, d, base, h, floors, kind, hip=True)
+    head = street + 48.0
+    cx = x - 4.8
+    front = -0.8
+    w = 17.0
+    d = 12.6
+    site.block("tower_walls", cx, front - d / 2, head, w, d, 7.0)
+    for key, m in [
+        ("sign_board", box(w - 0.8, 0.39, 4.6, (cx, front + 0.18, head + 4.3))),
+        ("sign_board", box(0.39, d - 0.6, 4.6, (cx - w / 2 - 0.13, front - d / 2, head + 4.3))),
+    ]:
+        site.add(key, m)
+    legend(site, letters, "洪崖洞", "sign_red", cx, front + 0.405, head + 4.28, 4.05)
+    legend(site, letters, "洪崖洞", "sign_red", cx - w / 2 - 0.35, front - d / 2, head + 4.3, 3.45, turn=90)
+    # The lantern-like sign wraps the west/front corner and rises above the two red fascias.
+    tx = cx - w / 2 - 0.53
+    ty = front + 0.52
+    low = head - 4.9
+    top = 71.6
+    site.block("sign_corner", tx, ty, low, 2.95, 2.85, top - low)
+    for side in (-1, 1):
+        site.block("marker_bulbs", tx + side * 1.38, ty + 1.45, low + 0.15, 0.068, 0.048, top - low - 0.36)
+        site.block("marker_bulbs", tx - 1.50, ty + side * 1.32, low + 0.15, 0.05, 0.069, top - low - 0.36)
+    legend(site, letters, "重庆小天鹅", "sign_gold", tx, ty + 1.46, (low + top) / 2, 2.10, True)
+    legend(site, letters, "重庆小天鹅", "sign_gold", tx - 1.505, ty, (low + top) / 2, 2.10, True, 90)
+    tiled_roof(site, cx, front - d / 2, head + 7.04, w, d, 0.15, True)
+    roof = shape_pavilion_roof(
+        [(-2.35, -2.35), (2.35, -2.35), (2.35, 2.35), (-2.35, 2.35)], 2.15, upturn=0.75, finial=0.48
+    )
+    for k, m in roof.items():
+        site.add(ROOF_KEYS[k], translate(m, tx, ty, top))
+    for q in (-1, 1):
+        site.block("eave_lights", tx, ty + q * 2.35, top - 0.005, 4.45, 0.084, 0.09)
+
+
+def passage_stair(site, x, street, upper):
+    """Two flights turn on a stone landing behind the open gate and meet the upper street on its roof."""
+    depth = 10.5
+    run = 0.35
+    steps = 30
+    rise = (upper - street) / (2 * steps)
+    y_north = 17.45
+    y_south = y_north - depth
+    site.block("terrace_paving", x, 11.8, street - 0.28, 8.1, 13.8, 0.28)
+    for k in range(steps):
+        for xx, yy, level in [
+            (x - 2.00, y_north - (k + 0.5) * run, k + 1),
+            (x + 2.00, y_south + (k + 0.5) * run, steps + k + 1),
+        ]:
+            site.block("street_portal", xx, yy, street - 0.05, 3.88, run + 0.006, 0.05 + level * rise)
+    site.block("street_portal", x, y_south - 0.8, street - 0.1, 8.08, 1.65, steps * rise + 0.10)
+    for side in (-1, 1):
+        xx = x + side * 4.01
+        for yy, zz in [(y_south, street + steps * rise), (y_north, street if side < 0 else upper)]:
+            site.block("gallery_rails", xx, yy, zz, 0.09, 0.09, 0.94)
+        site.add(
+            "gallery_rails",
+            beam(
+                (xx, y_south, street + steps * rise + 0.93),
+                (xx, y_north, (street if side < 0 else upper) + 0.93),
+                0.095,
+            ),
+        )
+    site.block("stone_coping", x + 2, y_north + 0.3, upper - 0.22, 4, 0.64, 0.22)
+
+
+def gallery_people(out, sites):
+    for i, (x, y, z) in enumerate(sites):
+        for j in range(1 + i % 3):
+            xx = x + j * 0.79
+            yy = y + 0.22 * np.sin(i * 3 + j)
+            height = 1.54 + 0.14 * np.cos(i + j)
+            for side in (-1, 1):
+                step = 0.11 * np.cos(i * 1.3 + j) * side
+                out.add(
+                    "visitors",
+                    beam(
+                        (xx + 0.11 * side, yy + step, z + 0.06),
+                        (xx + 0.075 * side, yy, z + height * 0.51),
+                        0.115,
+                        0.15,
+                    ),
+                )
+            out.add(
+                "visitors_coats" if (i + j) % 3 else "visitors",
+                translate(scale(sphere(1, subdivisions=1), 0.23, 0.145, 0.38), xx, yy, z + height * 0.64),
+            )
+            out.add(
+                "visitors_heads",
+                translate(scale(sphere(1, subdivisions=1), 0.14, 0.13, 0.16), xx, yy, z + height - 0.14),
+            )
+
+
 def build_building(spec):
     b = Building(spec)
-    frame = face_frame(b, "main", toward=("N", "NW", "NE"))
-    main = b.zone("main")
-    st = main.storeys
-    bag = {}
-    zones = add_cliff_terraces(b, bag, frame, LAYOUT)
-    drop = spec["site"]["terrain_range"][1] - spec["site"]["terrain_range"][0]
-    uphill_level = next(i + 1 for i, s in enumerate(st) if s.z0 >= drop - 1.0)
-    add_boundary_windows(bag, zones, main.polygon, frame.v, uphill_level)
-
-    # pavilion towers on the top terrace
-    _, _, _, v_face = frame.extent(main.polygon)
-    tower_tops = []
-    for bay in LAYOUT:
-        if "tower" in bay:
-            u = sum(bay["u"]) / 2
-            v = v_face - (bay["setbacks"][3] + bay["setbacks"][4]) / 2
-            big = len(bay["tower"]) > 2
-            tower_tops.append(add_pavilion_tower(bag, frame, u, v, st[bay["tops"][3] - 1].z1, 17.0 if big else 13.0,
-                                                 14.0 if big else 11.0, bay["tower"], shrink=1.7 if big else 1.5))
-    b.add("terrace_walls", merge(bag.pop("mass")), WALL, "wall")
-    bag_flush(b, bag, STYLES)
-
-    # sign board on the central bay, second terrace
-    mid = LAYOUT[len(LAYOUT) // 2]
-    zone = b.zone(f"bay{len(LAYOUT) // 2}_T2")
-    e = edges_facing(zone, frame.v)[0]
-    s = zone.storeys[mid["tops"][1] - 1]
-    b.add("sign_board", wall_slab(e, e.length / 2 - 5.0, e.length / 2 + 5.0, s.z0 + 1.6, s.z0 + 4.4, 1.6 + 0.35), TIMBER, "sign")
-    b.add("sign_gold", wall_panel(e, e.length / 2 - 4.4, e.length / 2 + 4.4, s.z0 + 2.0, s.z0 + 4.0, 1.6 + 0.4), GOLD, "sign")
-
-    # main entrance on the riverside road: double door in the stone base of the central bay
-    base = biggest(frame.rect(mid["u"][0], mid["u"][1], -200, v_face - 0.2 - mid["setbacks"][0] - 3.6).intersection(main.polygon))
-    e = edges_facing(Zone("b", base, 0, 1), frame.v)[0]
-    add_double_door(b, "door_main", e, e.length / 2, 3.4, 3.6, DOOR)
-    b.add("door_frame", merge([wall_slab(e, e.length / 2 - 2.2, e.length / 2 + 2.2, 3.6, 4.2, 0.25),
-                               wall_slab(e, e.length / 2 - 2.2, e.length / 2 - 1.7, 0, 3.6, 0.25),
-                               wall_slab(e, e.length / 2 + 1.7, e.length / 2 + 2.2, 0, 3.6, 0.25)]), TIMBER, "structure")
-    b.tower_tops = tower_tops
+    frame = face_frame(b)
+    site = Assembly()
+    letters = make_letters(spec)
+    # Transform the cadastral outline just once. It clips the foundations of the two high terraces.
+    boundary = (np.asarray(b.footprint.exterior.coords) - frame.o) @ np.column_stack([frame.u, frame.v])
+    outline = Polygon(boundary)
+    for x0, x1, y0, y1, z in [
+        (-98, 98, -39, -13, 46.7),
+        (-98, 95, -16, 3, 32.0),
+        (-96, 20, 2, 16, 20.2),
+        (34, 95, 2, 16, 18.6),
+    ]:
+        area = outline.intersection(Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]))
+        site.add("base_stone", extrude(area, z + 0.5, -0.50))
+        site.add("terrace_paving", extrude(area, 0.22, z - 0.04))
+    # The forecourt follows the existing sloping road. The two storey datums meet at each doorstep.
+    us = np.linspace(-94, 98, 33)
+    ys = (15.0, 38.6)
+    for y in ys:
+        top = [(t, y, street_z(t) + 0.18) for t in us]
+        base = [(t, y, -2.1) for t in us]
+        site.add("base_stone", grid_mesh([top, base]))
+    site.add("terrace_paving", grid_mesh([[(t, y, street_z(t) + 0.18) for t in us] for y in ys]))
+    site.add("stone_coping", grid_mesh([[(t, y, street_z(t) + 0.21) for t in us] for y in (38.28, 38.59)]))
+    for t in np.arange(-90, 98, 5.0):
+        site.add(
+            "base_stone", grid_mesh([[(t + dx, y, street_z(t + dx) + 0.19) for y in ys] for dx in (0, 0.035)])
+        )
+    # Jiabin Road houses: an open arcade between projecting closed gables, including a true gap at the portal.
+    front = [
+        (-46, 26, 16.0, 14, 4, True),
+        (-31.8, 29, 11, 14, 5, True),
+        (-15, 27.6, 20.9, 13.8, 3, False),
+        (3.25, 28, 15.1, 14, 4, True),
+        (16.5, 29, 10.2, 13, 4, True),
+        (39.5, 29, 14.3, 12, 5, True),
+        (56.7, 25.7, 19.2, 14.3, 4, False),
+        (73.1, 28, 12.6, 14, 4, True),
+        (88, 26.6, 14.8, 13, 3, False),
+    ]
+    for i, (x, y, w, d, n, gable) in enumerate(front):
+        base = street_z(x) + 0.32
+        site.block("base_stone", x, y - d / 2, -1.6, w, d, base + 1.6)
+        house(site, x, y, w, d, base, n * (3.75 if i % 3 else 4.10), n, "gable" if gable else "street", gable)
+        if i in (1, 4, 6):
+            for xx in (x - w * 0.37, x + w * 0.37):
+                lantern(site, xx, y + 0.43, base + 3.4, 0.29)
+    sign_tower(site, letters)
+    # Middle galleries and pavilions break the silhouette at different setbacks. The paths between them remain open.
+    middle = [
+        (-45, 11.5, 22, 14, 21.7, 3, "gallery", False),
+        (-23, 9.0, 18, 13, 21.8, 4, "oriel", True),
+        (-1, 12.5, 22.5, 17, 20.3, 3, "gallery", False),
+        (16, 9.1, 12.2, 13, 21.0, 4, "oriel", True),
+        (42.6, 12, 22.8, 15, 19.5, 3, "gallery", False),
+        (67.3, 9.2, 23.6, 16, 19.1, 4, "gallery", False),
+        (89, 8.3, 16.5, 16, 18.95, 4, "oriel", True),
+        (-40, -6.5, 22, 12.8, 33.9, 4, "gallery", False),
+        (-14, -5.0, 25.4, 15.6, 33.0, 3, "gallery", False),
+        (11, -3.5, 18.2, 13.5, 32.8, 4, "oriel", True),
+        (38, -5.5, 28.0, 14, 32.25, 4, "gallery", False),
+        (68, -3.8, 24, 15.8, 32.25, 4, "oriel", True),
+        (89, -6.5, 15.8, 15, 32.3, 3, "gallery", False),
+    ]
+    for x, y, w, d, z, n, kind, peak in middle:
+        site.block("base_stone", x, y - d / 2, 0, w, d, z)
+        house(site, x, y, w, d, z, n * 3.72, n, kind, peak)
+    # Real through-arch and the raised street above it. Preserve a clear framed view through the passage.
+    px = 26.5
+    floor = street_z(px) + 0.2
+    front_v = 29.2
+    soffit = 10.35
+    arch(site, px, front_v, floor, 8.0, 3.75, 11.45, soffit)
+    site.block("stone_coping", px, front_v - 5.725, floor + soffit, 10.7, 11.45, 0.27)
+    rail(site, 10.64, front_v - 0.22, floor + soffit + 0.27, px)
+    passage_stair(site, px, floor, floor + soffit + 0.27)
+    for y in (18.2, 21.7, 27.4):
+        site.block("brass_fittings", px + 3.91, y, floor + 3.17, 0.15, 0.62, 0.21)
+    # Top street in back: balustrades, arcaded masonry and the bridge-end lookout.
+    for x, w in [(-30, 28), (0.5, 30), (33, 28), (66, 33)]:
+        screen_shop(site, x, -14, 47.1, w, 6.9)
+    for x in (46, 51.8, 57.6, 63.4, 69.2, 75.0, 80.8, 86.6):
+        arch(site, x, -16.7, 46.7, 4.47, 2.35, 5.6, 5.52)
+    site.block("stone_coping", 66.3, -19.5, 52.22, 47.45, 5.9, 0.40)
+    house(site, 83.9, -18.3, 8.8, 8.9, 52.62, 4.85, 1, "balcony", hip=True)
+    # Glass observation lift. Its centre is the OSM lift node, projected in this frontage frame.
+    lx, ly = -59.32, -5.62
+    lbase = 19.7
+    ltop = 54.40
+    site.block("lift_glass", lx, ly, lbase, 6.9, 5.05, ltop - lbase)
+    for side in (-1, 1):
+        for dy in (-2.49, 0, 2.49):
+            site.block("lift_mullions", lx + side * 3.51, ly + dy, lbase, 0.26, 0.21, ltop - lbase)
+        for dz in np.arange(lbase + 0.15, ltop, 3.85):
+            site.block("lift_mullions", lx + side * 3.52, ly, dz, 0.28, 5.17, 0.22)
+    for dx in (-3.54, -1.19, 1.19, 3.54):
+        site.block("lift_mullions", lx + dx, ly + 2.62, lbase, 0.31, 0.36, ltop - lbase)
+    for dz in np.arange(lbase + 0.15, ltop, 3.85):
+        site.block("lift_mullions", lx, ly + 2.62, dz, 7.4, 0.34, 0.23)
+    site.block("arch_stones", lx, ly, ltop, 8.45, 6.0, 3.15)
+    legend(site, letters, "重庆洪崖洞", "sign_red", lx, ly + 3.065, ltop + 1.60, 1.45)
+    for end in (-1, 1):
+        site.block("eave_lights", lx + end * 3.56, ly + 2.82, lbase, 0.065, 0.058, ltop - lbase)
+    # Small shops and stone terraces at the lower west wing; grade up to the adjoining west gorge.
+    for x in (-89.0, -55.7, -7.0, 51.0):
+        z = street_z(x) + 0.23
+        site.block("planters", x, 35.4, z, 1.56, 0.78, 0.62)
+        site.add("leaf_dark", translate(scale(sphere(1, subdivisions=1), 0.87, 0.49, 0.65), x, 35.4, z + 0.77))
+    gallery_people(
+        site,
+        [(x, 34.1, street_z(x) + 0.19) for x in (-78, -55, -41, -18, 3, 16, 31, 54, 74, 90)]
+        + [(-29, -15.2, 47.13), (33, -15.1, 47.13), (px - 1, 27.2, floor + soffit + 0.29)],
+    )
+    # A stilt-supported awning at the foot of the long middle gallery.
+    site.absorb(facade(19.1, 3.68, 1, "gallery_shop"), -15, 32.05, street_z(-15) + 0.23)
+    stilt = shape_stilts(19.2, 3.85, 1.8, bay=3.6, post=0.22, rows=2, tie_levels=0, brace=1.1)["stilts"]
+    site.add("stilts", place(stilt, -15, 32.02, street_z(-15) + 0.17, 180))
+    site.block("gallery_slabs", -15, 31.37, street_z(-15) + 3.87, 19.4, 5.3, 0.26)
+    # One transform per material preserves the model frame in all export paths.
+    for key, pieces in site.groups.items():
+        colour, semantic = MATERIALS[key]
+        b.add(key, frame.put(merge(pieces), 0, 0), hex_color(colour), semantic)
+    # Clip just the DEM terrain that is covered by new paving, including the stairwell.
+    b.terrain_openings = [
+        list(frame.rect(-93.85, 97.85, 15.10, 38.48).exterior.coords),
+        list(frame.rect(px - 3.93, px + 3.93, 5.22, 17.90).exterior.coords),
+    ]
+    # Original two movable leaves sit in a shop bay under the arcade, away from the open stone arch.
+    corner = frame.xy(-16.8, 32.18)
+    edge = Edge(corner, frame.u, frame.v, 3.6, 0)
+    add_double_door(b, "door_main", edge, 1.8, 2.25, 2.76, hex_color("#614338"), z=street_z(-15) + 0.26)
     return b
 
 
 def run_tests(b):
-    assert b.storey_count == 11, b.storey_count
-    for name in ("roof_tiles", "roof_ridges", "gallery_posts", "stilts", "lit_windows", "tower_walls", "door_main_left"):
+    assert b.storey_count == 11 and len(b.joints) == 2
+    for name in (
+        "street_portal",
+        "arch_stones",
+        "roundel_rims",
+        "roof_tiles",
+        "lift_glass",
+        "sign_red",
+        "sign_gold",
+        "lanterns",
+        "gallery_posts",
+        "stilts",
+        "door_main_left",
+    ):
         assert name in b.parts, name
-    lo, hi = b.bounds()
-    assert 70 < hi[2] < 80, f"top {hi[2]:.1f}"
-    assert max(b.tower_tops) > b.height + 10, "towers must stand above the top terrace"
-    # terraces step back: every bay's T4 front is behind its T1 front
-    assert all(b.zone(f"bay{i}_T4").polygon.area < b.zone(f"bay{i}_T1").polygon.area for i in range(len(LAYOUT)))
+    assert 72 < b.bounds()[1][2] < 78
     assert b.triangle_count() < 120000, b.triangle_count()
-    assert len(b.joints) == 2
