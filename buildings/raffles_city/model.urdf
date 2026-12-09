@@ -407,46 +407,16 @@
       <material name="tower_roof_t6_mat"><color rgba="0.706 0.733 0.741 1"/></material>
     </visual>
   </link>
-  <link name="crystal_hull">
+  <link name="crystal_crown_track">
     <visual>
-      <geometry><mesh filename="meshes/crystal_hull.obj"/></geometry>
-      <material name="crystal_hull_mat"><color rgba="0.855 0.867 0.863 1"/></material>
+      <geometry><mesh filename="meshes/crystal_crown_track.obj"/></geometry>
+      <material name="crystal_crown_track_mat"><color rgba="0.706 0.733 0.741 1"/></material>
     </visual>
   </link>
-  <link name="crystal_deck">
+  <link name="crystal_end_bracing">
     <visual>
-      <geometry><mesh filename="meshes/crystal_deck.obj"/></geometry>
-      <material name="crystal_deck_mat"><color rgba="0.769 0.737 0.667 1"/></material>
-    </visual>
-  </link>
-  <link name="crystal_garden_mullions">
-    <visual>
-      <geometry><mesh filename="meshes/crystal_garden_mullions.obj"/></geometry>
-      <material name="crystal_garden_mullions_mat"><color rgba="0.635 0.667 0.671 1"/></material>
-    </visual>
-  </link>
-  <link name="crystal_clear_canopy">
-    <visual>
-      <geometry><mesh filename="meshes/crystal_clear_canopy.obj"/></geometry>
-      <material name="crystal_clear_canopy_mat"><color rgba="0.663 0.824 0.859 0.23"/></material>
-    </visual>
-  </link>
-  <link name="crystal_glass">
-    <visual>
-      <geometry><mesh filename="meshes/crystal_glass.obj"/></geometry>
-      <material name="crystal_glass_mat"><color rgba="0.702 0.839 0.863 1"/></material>
-    </visual>
-  </link>
-  <link name="crystal_outer_glazing">
-    <visual>
-      <geometry><mesh filename="meshes/crystal_outer_glazing.obj"/></geometry>
-      <material name="crystal_outer_glazing_mat"><color rgba="0.702 0.839 0.863 1"/></material>
-    </visual>
-  </link>
-  <link name="crystal_folded_returns">
-    <visual>
-      <geometry><mesh filename="meshes/crystal_folded_returns.obj"/></geometry>
-      <material name="crystal_folded_returns_mat"><color rgba="0.784 0.812 0.824 1"/></material>
+      <geometry><mesh filename="meshes/crystal_end_bracing.obj"/></geometry>
+      <material name="crystal_end_bracing_mat"><color rgba="0.855 0.867 0.863 1"/></material>
     </visual>
   </link>
   <link name="crystal_ribs">
@@ -455,10 +425,52 @@
       <material name="crystal_ribs_mat"><color rgba="0.965 0.969 0.953 1"/></material>
     </visual>
   </link>
+  <link name="crystal_hull">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_hull.obj"/></geometry>
+      <material name="crystal_hull_mat"><color rgba="0.855 0.867 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_glass.obj"/></geometry>
+      <material name="crystal_glass_mat"><color rgba="0.702 0.839 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_folded_returns">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_folded_returns.obj"/></geometry>
+      <material name="crystal_folded_returns_mat"><color rgba="0.784 0.812 0.824 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_clear_canopy">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_clear_canopy.obj"/></geometry>
+      <material name="crystal_clear_canopy_mat"><color rgba="0.663 0.824 0.859 0.23"/></material>
+    </visual>
+  </link>
+  <link name="crystal_garden_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_garden_mullions.obj"/></geometry>
+      <material name="crystal_garden_mullions_mat"><color rgba="0.635 0.667 0.671 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_deck">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_deck.obj"/></geometry>
+      <material name="crystal_deck_mat"><color rgba="0.769 0.737 0.667 1"/></material>
+    </visual>
+  </link>
   <link name="crystal_rim_light">
     <visual>
       <geometry><mesh filename="meshes/crystal_rim_light.obj"/></geometry>
       <material name="crystal_rim_light_mat"><color rgba="1.000 0.941 0.800 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_bearing_saddles">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_bearing_saddles.obj"/></geometry>
+      <material name="crystal_bearing_saddles_mat"><color rgba="0.855 0.867 0.863 1"/></material>
     </visual>
   </link>
   <link name="crystal_viewing_deck">
@@ -483,6 +495,30 @@
     <visual>
       <geometry><mesh filename="meshes/crystal_viewing_nosing.obj"/></geometry>
       <material name="crystal_viewing_nosing_mat"><color rgba="0.643 0.682 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_viewing_deck_east">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_viewing_deck_east.obj"/></geometry>
+      <material name="crystal_viewing_deck_east_mat"><color rgba="0.663 0.824 0.859 0.23"/></material>
+    </visual>
+  </link>
+  <link name="crystal_viewing_windscreen_east">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_viewing_windscreen_east.obj"/></geometry>
+      <material name="crystal_viewing_windscreen_east_mat"><color rgba="0.663 0.824 0.859 0.23"/></material>
+    </visual>
+  </link>
+  <link name="crystal_viewing_rail_east">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_viewing_rail_east.obj"/></geometry>
+      <material name="crystal_viewing_rail_east_mat"><color rgba="0.439 0.494 0.510 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_viewing_nosing_east">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_viewing_nosing_east.obj"/></geometry>
+      <material name="crystal_viewing_nosing_east_mat"><color rgba="0.643 0.682 0.690 1"/></material>
     </visual>
   </link>
   <link name="crystal_garden_planters">
@@ -772,19 +808,25 @@
   <joint name="fix_sail_screen_t6" type="fixed"><parent link="podium_wall"/><child link="sail_screen_t6"/></joint>
   <joint name="fix_sail_light_t6" type="fixed"><parent link="podium_wall"/><child link="sail_light_t6"/></joint>
   <joint name="fix_tower_roof_t6" type="fixed"><parent link="podium_wall"/><child link="tower_roof_t6"/></joint>
-  <joint name="fix_crystal_hull" type="fixed"><parent link="podium_wall"/><child link="crystal_hull"/></joint>
-  <joint name="fix_crystal_deck" type="fixed"><parent link="podium_wall"/><child link="crystal_deck"/></joint>
-  <joint name="fix_crystal_garden_mullions" type="fixed"><parent link="podium_wall"/><child link="crystal_garden_mullions"/></joint>
-  <joint name="fix_crystal_clear_canopy" type="fixed"><parent link="podium_wall"/><child link="crystal_clear_canopy"/></joint>
-  <joint name="fix_crystal_glass" type="fixed"><parent link="podium_wall"/><child link="crystal_glass"/></joint>
-  <joint name="fix_crystal_outer_glazing" type="fixed"><parent link="podium_wall"/><child link="crystal_outer_glazing"/></joint>
-  <joint name="fix_crystal_folded_returns" type="fixed"><parent link="podium_wall"/><child link="crystal_folded_returns"/></joint>
+  <joint name="fix_crystal_crown_track" type="fixed"><parent link="podium_wall"/><child link="crystal_crown_track"/></joint>
+  <joint name="fix_crystal_end_bracing" type="fixed"><parent link="podium_wall"/><child link="crystal_end_bracing"/></joint>
   <joint name="fix_crystal_ribs" type="fixed"><parent link="podium_wall"/><child link="crystal_ribs"/></joint>
+  <joint name="fix_crystal_hull" type="fixed"><parent link="podium_wall"/><child link="crystal_hull"/></joint>
+  <joint name="fix_crystal_glass" type="fixed"><parent link="podium_wall"/><child link="crystal_glass"/></joint>
+  <joint name="fix_crystal_folded_returns" type="fixed"><parent link="podium_wall"/><child link="crystal_folded_returns"/></joint>
+  <joint name="fix_crystal_clear_canopy" type="fixed"><parent link="podium_wall"/><child link="crystal_clear_canopy"/></joint>
+  <joint name="fix_crystal_garden_mullions" type="fixed"><parent link="podium_wall"/><child link="crystal_garden_mullions"/></joint>
+  <joint name="fix_crystal_deck" type="fixed"><parent link="podium_wall"/><child link="crystal_deck"/></joint>
   <joint name="fix_crystal_rim_light" type="fixed"><parent link="podium_wall"/><child link="crystal_rim_light"/></joint>
+  <joint name="fix_crystal_bearing_saddles" type="fixed"><parent link="podium_wall"/><child link="crystal_bearing_saddles"/></joint>
   <joint name="fix_crystal_viewing_deck" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_deck"/></joint>
   <joint name="fix_crystal_viewing_windscreen" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_windscreen"/></joint>
   <joint name="fix_crystal_viewing_rail" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_rail"/></joint>
   <joint name="fix_crystal_viewing_nosing" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_nosing"/></joint>
+  <joint name="fix_crystal_viewing_deck_east" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_deck_east"/></joint>
+  <joint name="fix_crystal_viewing_windscreen_east" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_windscreen_east"/></joint>
+  <joint name="fix_crystal_viewing_rail_east" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_rail_east"/></joint>
+  <joint name="fix_crystal_viewing_nosing_east" type="fixed"><parent link="podium_wall"/><child link="crystal_viewing_nosing_east"/></joint>
   <joint name="fix_crystal_garden_planters" type="fixed"><parent link="podium_wall"/><child link="crystal_garden_planters"/></joint>
   <joint name="fix_crystal_garden_branches" type="fixed"><parent link="podium_wall"/><child link="crystal_garden_branches"/></joint>
   <joint name="fix_crystal_garden_foliage_0" type="fixed"><parent link="podium_wall"/><child link="crystal_garden_foliage_0"/></joint>

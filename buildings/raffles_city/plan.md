@@ -9,7 +9,7 @@ Podium lowest terrace 26 m / 5 storeys (estimate, after ground_z was corrected t
 What the polygons say:
 - Six 250 m class towers are 54-58 x 31 m slabs. T3N and T4N are 39 m squares aligned with T3S / T4S.
 - Sail bearings fan from 8 degrees (T1, T2) through 17 (T3) and 26 (T4) to 35 (T5, T6).
-- The Crystal polygon is a 31 m wide, 284 m long arc. It covers T2, T3S, T4S, T5 from 13 m south
+- The two mapped rims lie about 31 m apart, with roughly 280 m of arc between the mapped end faces. It covers T2, T3S, T4S, T5 from 13 m south
   to 18 m north of each tower centre. T1 and T6 are 48-52 m clear of it.
 
 Tower form (one function, `add_sail_tower`, called per zone), after the visual review:
@@ -26,11 +26,20 @@ Podium (`add_podium_terraces`): rounded corners (6 m), terraces stepping up towa
 26 m (whole footprint), 40 m (inset 10 m, west of the T4S/T5 line, south of the tall towers),
 54 m (inset 20 m, the south-west lobe). Terrain is not modelled.
 
-Crystal (`add_sky_tube`): centre line fitted to the mapped polygon (quadratic), egg section
-31 m wide, 250 to 276.5 m: pale metal hull below the deck line at 259.5 m, glass gridshell above.
-East end is a rounded nose 23 m past T5; the west end is a full steel arch with a cantilevered glass floor, splayed windscreen and garden.
-The 50 m pool is in the enclosed club beyond the trees (CTBUH 2020, figures 7–9). Two small enclosed
-links (6 m wide) run from the north side to T3N and T4N at deck level.
+The Crystal follows an arc through T2, T3S, T4S and T5. The two long edges of its mapped footprint
+are fitted as concentric arcs. Their mean radius is about 491 m. The public overall dimensions are
+300 m along the axis including observation platforms, 32.5 m wide and 26.5 m high. The elevation
+stays level while the plan bows towards the rivers. The floor cuts a continuous elliptical section
+about two fifths of the way up. Local elevations follow the existing building datum.
+
+The outer arch keeps its full width and depth at both ends. A half-round glass floor projects beyond
+each open arch. Recessed partitions separate the terraces from the interior. The section shows a
+garden followed by the west clubhouse and its 50 m pool. Two enclosed walkways link the north
+towers to this floor. Four tower-head saddles meet the underside while leaving the three spans clear.
+The terrace radius, individual folds, exposed bays and saddle profiles are estimates from photographs
+and sections. [Safdie Architects photographs and section](https://www.safdiearchitects.com/projects/raffles-city-chongqing)
+· [Design team, figures 6–9](https://s3.amazonaws.com/safdie-staging/57819988-e2c3-4c10-91eb-2080d79b915e/Journal2020_IssueIII.pdf#page=16)
+· [CapitaLand dimensions](https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2020/jun/CapitaLand-opens-250-metre-high-glass-bottom-Exploration-Deck-at-RCCQ.html)
 
 ## L3 facade
 
@@ -38,12 +47,12 @@ links (6 m wide) run from the north side to T3N and T4N at deck level.
 |---|---|
 | tower east / west / south | pale silvery glass shell, fine pale band at every floor line |
 | tower north | sail screen 1.5 m in front of the glass, wrapping 4.5 m round both corners: light veil, one white fin per floor, slim ribs, rising past the roof into a tip |
-| Crystal | light glass canopy with a diagrid of white ribs, end arches |
+| Crystal | transverse elliptical hoops, recessed folds between hoops and triangulated steelwork at the open ends |
 | podium | pale stone, solid: a fine joint line per floor, parapet band, shopfront glazing only on the first storey of each terrace, four large glazed atrium fronts |
 
-The daytime Crystal has an outer glazed skin over the diagrid. Folded aluminium returns follow
-the curved centreline and taper with the shell. Their approximate spacing and depth are based
-on the design architect's exterior photographs. [Safdie Architects project gallery](https://www.safdiearchitects.com/projects/raffles-city-chongqing)
+In each enclosed bay the metal and glass panels meet along an inset valley. The same roof geometry is
+visible under both lighting conditions. A narrow access track follows the crown between the glazed
+end partitions. [Arup shell detail, figure 14](https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2021-issue-1.pdf#page=6)
 
 ## L4 elements
 

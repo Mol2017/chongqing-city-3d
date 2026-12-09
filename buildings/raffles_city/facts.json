@@ -1,22 +1,23 @@
 {
   "sources": [
+    "https://www.safdiearchitects.com/projects/raffles-city-chongqing",
+    "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2020/jun/CapitaLand-opens-250-metre-high-glass-bottom-Exploration-Deck-at-RCCQ.html",
+    "https://www.arup.com/globalassets/downloads/arup-journal/the-arup-journal-2021-issue-1.pdf#page=5",
     "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2020/jun/rccq-explorationdeck-assets.html",
     "https://s3.amazonaws.com/safdie-staging/57819988-e2c3-4c10-91eb-2080d79b915e/Journal2020_IssueIII.pdf",
-    "https://www.safdiearchitects.com/projects/raffles-city-chongqing",
     "https://en.wikipedia.org/wiki/Raffles_City_Chongqing",
     "https://www.dezeen.com/2020/06/25/safdie-architects-the-crystal-raffles-city-chongqing-architecturre/",
     "https://www.skyscrapercenter.com/complex/398",
-    "web search summary quoting World-Architects / Cathay Pacific (Crystal 32.5 m wide, 26.5 m high)",
     "spec.json zone polygons (OpenStreetMap) and data/terrain.npz sampled under the footprint"
   ],
   "facts": [
-    "水晶连廊西端悬挑玻璃观景台，游客透过脚下的玻璃看江。开放钢拱覆盖观景端部，内侧设有种树的花园。面板分格、栏板角度和种植布局按凯德的实景照片估算。",
+    "凯德公布连廊总长约 300 米、宽 32.5 米、高 26.5 米。模型沿地图两侧边线拟合水平弧线，采用萨夫迪剖面中的椭圆截面，两端以完整拱口悬挑。",
+    "两端拱口各有半圆形悬挑观景台，玻璃隔墙退在拱口内侧。平台半径、开敞进深和横肋间距依据实拍估算。",
     "项目团队发表的剖面图显示，花园之后是含 50 米无边泳池的室内会所，另有空中连桥连向北侧高塔。",
-    "萨夫迪建筑事务所的日景照片和项目说明显示，水晶连廊采用折叠式玻璃与铝板外壳。模型依据照片估算铝板间距和折边深度。",
+    "设计方剖面和奥雅纳构造图显示，外壳沿横向拱架形成连续折面。四座塔顶承托连廊，悬挑端和塔间跨度在高处仍然清晰可见。",
     "重庆来福士由摩西·萨夫迪设计，位于朝天门长江与嘉陵江交汇处，2019年建成，共八座塔楼加裙楼商场（维基百科）",
     "北侧两座高塔 T3N、T4N 高 354.5 米，分别为 79 层和 74 层；模型中玻璃塔身到 347 米，帆形幕架尖顶到 354.5 米（CTBUH、维基百科）",
     "T2、T3S、T4S、T5 四座塔楼顶在 250 米处托起“水晶连廊”，层数分别为 57、48、51、58 层；T1、T6 独立，高 228 米、52 层（CTBUH）",
-    "水晶连廊长约 300 米、宽 32.5 米、高 26.5 米，椭圆形断面的玻璃钢管，平面略呈弧形；另有两座连桥通向北侧两座高塔（Dezeen、网络检索摘要）",
     "所有塔楼北立面外挂弧形“风帆”遮阳幕架，设计意象为江上帆船（Dezeen）",
     "裙楼为五层商场，顺山势在多个标高设入口，屋顶是带大型采光天窗的公园（Dezeen）",
     "地图轮廓显示：六座 250 米级塔楼平面约 54×31 米，长轴大致南北向，帆面朝向从西侧 T1 的北偏东 8° 逐步转到东侧 T5、T6 的 35°，呈扇形指向江口（由 spec 多边形量得）",
