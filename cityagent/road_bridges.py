@@ -5,6 +5,7 @@ import shapely
 from shapely.geometry import LineString, Point, Polygon
 
 from .road_graph import MAJOR, frame, lines, stations, unit
+from .skills import qiansimen_landing
 
 # The third entry is the lower, road/metro level of Chaotianmen.
 BRIDGES = {
@@ -59,6 +60,20 @@ class Crossing:
             "shibanpo_bridge": 2,
             "chaotianmen_bridge": 2,
         }[self.key]
+
+    def fit_entry_lane(self, p):
+        """Keep the separately mapped Yuzhong slip lane on the widened east side until it merges."""
+        station, offset = qiansimen_landing.local(p.xy).T
+        take = (station >= -.01) & (station <= 78)
+        for i in np.flatnonzero(take):
+            t = np.clip(station[i] / 73., 0., 1.)
+            lateral = -4.0 - 6.45*(1-t)**2*(1+2*t)
+            p.xy[i] += (lateral-offset[i])*qiansimen_landing.WEST
+            p.z[i] = self.upper.height(p.xy[i])
+            p.built[i] = True
+        if np.any(take):
+            p.way["deck_model"] = self.key
+            p.right, p.along = frame(p.xy), stations(p.xy)
 
     def fit(self, p):
         lower = self.lower and ("下层" in p.way["zh"] or p.way["layer"] == 1)
@@ -116,6 +131,9 @@ class Crossing:
                         source_offset - (center[0] + center[1]) * 0.5
                     ),
                 )
+            elif self.key == "qiansimen_bridge" and s < 73.0:
+                # The flare on the east is reserved for the separately mapped entry lane.
+                a, b = 0.0, 8.0
             elif len(merged) > 1:
                 a, b = max(merged, key=lambda ab: (ab[0] + ab[1]) * 0.5)
             else:
@@ -149,11 +167,14 @@ class Bridges:
 
     def fit(self, p):
         if p.way["tunnel"] or (
-            p.way["class"] not in MAJOR and not (p.way["bridge"] and not p.motor)
+            p.way["class"] not in MAJOR and p.way["id"] != qiansimen_landing.ENTRY_RAMP
+            and not (p.way["bridge"] and not p.motor)
         ):
             return
         for bridge in self.items:
-            if bridge.name in p.way["zh"]:
+            if p.way["id"] == qiansimen_landing.ENTRY_RAMP and bridge.key == "qiansimen_bridge":
+                bridge.fit_entry_lane(p)
+            elif bridge.name in p.way["zh"]:
                 bridge.fit(p)
             elif not p.motor and p.way["bridge"] and 0 < p.way["layer"] < bridge.layer:
                 # Public stairs and pedestrian ramps wind beneath the upper carriageway

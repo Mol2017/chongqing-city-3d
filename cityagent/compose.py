@@ -17,7 +17,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, dongshuimen_head, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
-from .skills import hongya_frontage as hongya, hongya_hillside
+from .skills import hongya_frontage as hongya, hongya_hillside, qiansimen_landing
 from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
@@ -597,6 +597,9 @@ def main():
     gate_layers, stats["dongshuimen_head"], gate_signs, gate_cuts, park_terrain = dongshuimen_head.build(
         g, terrain_data, network, obstacle_index)
     building_openings.extend(gate_cuts)
+    bridgehead, screens, work_cut, stats["qiansimen_landing"], portal_signs, landing_lamps = qiansimen_landing.build(g, terrain_data, network)
+    building_openings.append(work_cut)
+    traffic.signs.extend(portal_signs)
     hongya_grounds = {}
     cliff_access = next(p for p in network.profiles if p.way["id"] == 809713506)
     cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data, hongya_grounds, cliff_access)
@@ -623,8 +626,11 @@ def main():
     shopping_grounds = pack_mesh(store, *weld(shopping_parts))
     quay_walks = pack_mesh(store, *weld(walks))
     gate = {key: pack_mesh(store, *weld(parts)) for key, parts in gate_layers.items()}
+    landing = pack_mesh(store, *weld(bridgehead))
+    landing_glass = pack_mesh(store, *weld(screens))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay, "quayWalks": quay_walks,
+             "qiansimenLanding": landing, "qiansimenScreens": landing_glass, "qiansimenLamps": landing_lamps,
              "dongshuimenHead": gate, "dongshuimenSigns": gate_signs,
              "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,
              "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,

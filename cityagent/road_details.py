@@ -266,9 +266,13 @@ def portals(graph, ground, batch, signs):
     """
     cuts = []
     ends = defaultdict(int)
+    from .skills.qiansimen_landing import replaces_portal
+
     for n, p, k in graph.portals:
         ends[p] += 1
     for n, p, k in graph.portals:
+        if replaces_portal(p.way["id"], p.xy[k]):
+            continue
         height = 4.95 if p.way["class"] in MAJOR else 4.3
         distance = abs(p.along - p.along[k])
         buried = (ground_height(ground, p.xy) > p.z + height + 0.7) & (distance > 12.0)
@@ -339,32 +343,35 @@ def portals(graph, ground, batch, signs):
         batch.band(outer_l, outer_r, CONCRETE)
         # The concrete collar stays visible at the mouth. Soil over the buried
         # part blends back into the unmodified DEM on both sides of the cut.
-        clearance = z - ground_height(ground, xy)
-        fade = np.clip((ds - 1.3) / 7.0, 0, 1) * np.clip((2.0 - clearance) / 2.0, 0, 1)
-        crown = z + height + 0.65
-        shoulder_width = np.minimum(6.0, half * 0.73) * fade
-        for side in (-1, 1):
-            rim = xy + right * (side * (half + 0.78))
-            soil = np.maximum(
-                crown + 0.04 + 0.30 * fade, ground_height(ground, rim) + 0.03
-            )
-            batch.band(xyz(rim, z - 0.24), xyz(rim, soil), CONCRETE)
-            outer = rim + right * (side * shoulder_width[:, None])
-            batch.band(
-                xyz(rim, soil),
-                xyz(outer, ground_height(ground, outer) - 0.04),
-                (0.44, 0.46, 0.38),
-                keep=(fade[1:] + fade[:-1]) > 0.05,
-            )
-            top_center = np.maximum(
-                crown + 0.08 + 0.48 * fade, ground_height(ground, xy) + 0.04
-            )
-            batch.band(
-                xyz(rim, soil),
-                xyz(xy, top_center),
-                (0.46, 0.48, 0.40),
-                keep=ds[:-1] >= 1.3,
-            )
+        # At the inland end of the Cangbai ramp the existing upper street passes close
+        # above the collar. A generic earth mound pokes through its pedestrian approach.
+        if p.way["id"] != 672164472:
+            clearance = z - ground_height(ground, xy)
+            fade = np.clip((ds - 1.3) / 7.0, 0, 1) * np.clip((2.0 - clearance) / 2.0, 0, 1)
+            crown = z + height + 0.65
+            shoulder_width = np.minimum(6.0, half * 0.73) * fade
+            for side in (-1, 1):
+                rim = xy + right * (side * (half + 0.78))
+                soil = np.maximum(
+                    crown + 0.04 + 0.30 * fade, ground_height(ground, rim) + 0.03
+                )
+                batch.band(xyz(rim, z - 0.24), xyz(rim, soil), CONCRETE)
+                outer = rim + right * (side * shoulder_width[:, None])
+                batch.band(
+                    xyz(rim, soil),
+                    xyz(outer, ground_height(ground, outer) - 0.04),
+                    (0.44, 0.46, 0.38),
+                    keep=(fade[1:] + fade[:-1]) > 0.05,
+                )
+                top_center = np.maximum(
+                    crown + 0.08 + 0.48 * fade, ground_height(ground, xy) + 0.04
+                )
+                batch.band(
+                    xyz(rim, soil),
+                    xyz(xy, top_center),
+                    (0.46, 0.48, 0.40),
+                    keep=ds[:-1] >= 1.3,
+                )
         # Reflective bands on each jamb keep the width legible after dark.
         outward = unit(xy[0] - xy[1])
         for side in (-1, 1):

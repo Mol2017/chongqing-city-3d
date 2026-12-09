@@ -229,6 +229,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="chaotianmen">朝天门大桥·下游望主拱</option>
         <option value="roadJiangbei">千厮门大桥·江北桥头</option>
         <option value="roadHongya">洪崖洞·渝中桥头</option>
+        <option value="qianGate">千厮门·渝中桥头俯瞰</option>
+        <option value="qianBalcony">千厮门·城市阳台与钢梯</option>
         <option value="dongshuiGate">东水门·渝中桥头俯瞰</option>
         <option value="dongshuiWalk">东水门·十九道弯与扶梯</option>
         <option value="xiaoshiziExit">陕西路·小什字站 8 号口</option>
@@ -453,7 +455,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
   var islandMaterials = {reef:citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum),
                          alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
-  var matJiefangbei;
+  var matJiefangbei, matLanding;
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
   var gateRailLights, gatePanels, gateCanopyNight;
   var matSquare = citySurfaceMaterial(night, shadowNormal, "square");
@@ -599,11 +601,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
     const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
     matJiefangbei = citySurfaceMaterial(night, shadowNormal, "jiefangbei", litDisplays);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.lizibaTerrain,matBank],[sc.lizibaStreets,matGround]].forEach(function (layer) {
+    matLanding = citySurfaceMaterial(night,shadowNormal,"qiansimen",sc.qiansimenLamps);
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.qiansimenLanding,matLanding],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.lizibaTerrain,matBank],[sc.lizibaStreets,matGround]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
+    if (sc.qiansimenScreens) scene.add(new THREE.Mesh(geometry(sc.qiansimenScreens,chunks),crystalGlass));
     if (sc.dongshuimenHead) {
       const layer = sc.dongshuimenHead;
       const park = new THREE.Mesh(geometry(layer.grounds,chunks),matTheatre);
@@ -746,6 +750,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     matGround.color.set(d ? 0x8897ab : 0xffffff);
     matRoad.color.copy(matGround.color);
     matTheatre.color.copy(matGround.color);
+    if (matLanding) matLanding.color.copy(matGround.color);
     if (matJiefangbei) matJiefangbei.color.copy(matGround.color);
     matBank.color.copy(matGround.color);
     matQuayWalk.color.copy(matGround.color);
@@ -797,6 +802,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     },
     nananHillside: {eye:[1510,1860,421], at:[1199,1537,242], fitAspect:1.15},
     nananBlocks: {eye:[2574.444,3367.482,719.151], at:[1620.877,2201.066,540.298], fitAspect:1.44},
+    qianGate: {eye:[-185.738,570.837,553.499], at:[-229.657,505.894,230.0], fitAspect:1.44},
+    qianBalcony: {eye:[-207.526,582.945,268.0], at:[-241.23,468.8,237.0], fitAspect:1.44},
     dongshuiGate: {eye:[333.917,477.105,1136.055], at:[53.366,301.541,235.629], fitAspect:1.44},
     dongshuiWalk: {eye:[348,198.5,342], at:[339,150,235], fitAspect:1.40},
     xiaoshiziExit: {eye:[277,183.5,259.8], at:[265.3,195,250.3], fitAspect:1.35, pedestrian:true},

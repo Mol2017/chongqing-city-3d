@@ -133,12 +133,14 @@
   </link>
   <link name="metro_train">
     <visual>
+      <origin xyz="9.45418707293 -31.0628430568 -59.1366303254"/>
       <geometry><mesh filename="meshes/metro_train.obj"/></geometry>
       <material name="metro_train_mat"><color rgba="0.875 0.882 0.890 1"/></material>
     </visual>
   </link>
   <link name="metro_train_windows">
     <visual>
+      <origin xyz="9.45418707293 -31.0628430568 -59.1366303254"/>
       <geometry><mesh filename="meshes/metro_train_windows.obj"/></geometry>
       <material name="metro_train_windows_mat"><color rgba="0.224 0.278 0.353 1"/></material>
     </visual>
@@ -166,7 +168,7 @@
   <joint name="fix_lamps" type="fixed"><parent link="deck_road"/><child link="lamps"/></joint>
   <joint name="metro_run" type="prismatic">
     <parent link="deck_road"/><child link="metro_train"/>
-    <origin xyz="-9.454187072928057 31.062843056847836 59.118478139351225"/><axis xyz="-0.36295041822921154 0.9317566841673314 0.009822190017518797"/><limit lower="-400.0" upper="180.0" effort="1" velocity="1"/>
+    <origin xyz="-9.45418707293 31.0628430568 59.1366303254"/><axis xyz="-0.36295824289778894 0.9317767714489055 0.007304936741950161"/><limit lower="-400.0" upper="180.0" effort="1" velocity="1"/>
   </joint>
   <joint name="fix_metro_train_windows" type="fixed"><parent link="metro_train"/><child link="metro_train_windows"/></joint>
 </robot>

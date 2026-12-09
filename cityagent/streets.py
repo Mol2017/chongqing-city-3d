@@ -7,6 +7,7 @@ from shapely.geometry import LineString, Polygon
 
 from . import chaotianmen, dongshuimen_head, jiefangbei, peoples_square, river_islands, theatre, waterfront
 from . import road_details as detail
+from .skills import qiansimen_landing
 
 WALK_COLORS = {
     "pedestrian": (0.72, 0.69, 0.62),
@@ -119,6 +120,8 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
         w, kind = p.way, p.way["class"]
         if w["id"] in river_islands.SERVICE:
             continue  # The floodable access track is part of the island surface.
+        if w["id"] in (qiansimen_landing.WEST_STAIR, qiansimen_landing.EAST_STAIR):
+            continue  # The bridgehead stair treads replace the sloped path ribbons.
         if w["id"] in dongshuimen_head.WALKS:
             continue  # These six pedestrian ways share the park's walk decks, stairs and landings.
         if p.motor:
@@ -139,6 +142,11 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
         keep = ~(p.built[:-1] & p.built[1:])
         if not p.motor:
             keep &= mapped_walks(p, banks, obstacles, lights)
+            if w["id"] == qiansimen_landing.UPPER_WALK:
+                keep &= qiansimen_landing.original_pavement(p)
+            if w["id"] == 1416554081:
+                # The east stair has a level return to the open end of the bridge.
+                keep &= qiansimen_landing.local((p.xy[:-1]+p.xy[1:])*.5)[:,0] > 0
         free = keep & p.free((p.along[:-1] + p.along[1:]) / 2)
         if p.motor:
             detail.drains(batch, p, free)

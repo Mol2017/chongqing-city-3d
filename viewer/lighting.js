@@ -30,10 +30,12 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
   });
   const plaza = ground === "jiefangbei";
   const quayWalk = ground === "quayWalk";
-  const pavedSite = plaza || ground === "theatre" || ground === "square" || quayWalk;
+  const landing = ground === "qiansimen";
+  const landingLamps = landing ? (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3])) : [];
+  const pavedSite = landing || plaza || ground === "theatre" || ground === "square" || quayWalk;
   const screens = plaza ? (fixtures || []) : [];
   var lights = (ground ? [] : fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") + (plaza ? "-"+screens.length : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : "") + (windowBays ? "-window-bays" : ""); };
+  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") + (plaza ? "-"+screens.length : "") + (landing ? "-"+landingLamps.length : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : "") + (windowBays ? "-window-bays" : ""); };
   let inscription;
   if (carving) {
     const canvas=document.createElement("canvas"); canvas.width=640; canvas.height=144;
@@ -215,6 +217,25 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
           }
 `;
       }
+      if (landing && landingLamps.length) {
+        shader.uniforms.uLandingLamps = {value: landingLamps};
+        common += `uniform vec4 uLandingLamps[${landingLamps.length}];
+          vec3 landingLight() {
+            vec3 response = (.014+.42*vGlow)*vec3(.68,.77,.90);
+            vec3 face = normalize(cross(dFdx(vModel),dFdy(vModel)));
+            for (int i=0;i<${landingLamps.length};i++) {
+              vec4 lamp=uLandingLamps[i];
+              vec3 toLight=lamp.xyz-vModel;
+              float d=length(toLight), reach=abs(lamp.w);
+              float falloff=pow(max(0.,1.-d/reach),2.)/(1.+.035*d*d);
+              float incidence=.20+.80*abs(dot(face,toLight/max(.01,d)));
+              vec3 tint=lamp.w>0. ? vec3(1.,.63,.31) : vec3(.75,.87,1.);
+              response+=tint*falloff*incidence;
+            }
+            return response;
+          }
+`;
+      }
       if (pavedSite) {
         if (quayWalk) {
           common += "uniform float uRiverDatum;\n";
@@ -265,8 +286,8 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
       shader.fragmentShader = common + shader.fragmentShader.replace("#include <emissivemap_fragment>", `
         #include <emissivemap_fragment>
         if (uNight > .5) {
-          if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * ${island ? "vec3(.30,.85,.22)" : "vec3(2.4,1.45,.62)"};
-          else totalEmissiveRadiance += ${island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : (plaza || quayWalk) ?
+          if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * ${island ? "vec3(.30,.85,.22)" : landing ? "mix(vec3(2.0,2.25,2.6),vec3(2.65,1.70,.88),smoothstep(.05,.25,vColor.r-vColor.b))" : "vec3(2.4,1.45,.62)"};
+          else totalEmissiveRadiance += ${landing && landingLamps.length ? "slabTexture*vColor.rgb*landingLight()" : island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : (plaza || quayWalk) ?
             "slabTexture * (vGlow * vec3(.71,.51,.34) * (.08+1.72*vColor.rgb) + .021*vColor.rgb)" : pavedSite ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
             (ground === true || ground === "road") ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :

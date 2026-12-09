@@ -303,6 +303,8 @@ class RoadGraph:
                     if k in p.deck_grades:
                         p.deck_grades[k] = level
         self.fair_grades()
+        from .skills.qiansimen_landing import limit_tunnels
+        limit_tunnels(self.profiles)
         self.separate_levels()
         grade_dicui_walk(self.profiles, self.members)
         errors = [

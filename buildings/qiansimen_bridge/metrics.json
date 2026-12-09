@@ -4,26 +4,26 @@
  "stage": null,
  "errors": [],
  "warnings": [
-  "model top 169.5 m is far from the spec height 66.8 m"
+  "model top 172.4 m is far from the spec height 66.8 m"
  ],
  "metrics": {
-  "triangles": 18796,
+  "triangles": 18820,
   "parts": 24,
   "joints": 1,
-  "height_m": 169.54,
+  "height_m": 172.42,
   "spec_height_m": 66.8,
   "storeys": 1,
-  "footprint_iou": 0.654,
+  "footprint_iou": 0.659,
   "bounds": [
    [
     -173.28,
-    -412.78,
+    -412.13,
     -8.0
    ],
    [
-    171.6,
+    175.61,
     411.59,
-    169.54
+    172.42
    ]
   ]
  }

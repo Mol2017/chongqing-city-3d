@@ -43,3 +43,9 @@ limits in metres so the train stays on the truss).
 - asphalt `#4b4e53`, sidewalk `#a6a59f`, railing `#d6d3c8`
 - cables `#ebe6d6`
 - train body `#dfe1e3`, windows `#39475a`, track bed `#6f6c66`
+
+### Yuzhong landing at Cangbai Road
+
+The approach flares on the east for the merging slip lane. Its sidewalk follows the outside of that flare. On the Hongyadong side the 2024 steel stair enters the west sidewalk beside station 1.65 m. Its 2.92 m tread and the opening in the guard share the same transverse alignment. The abutment carries the upper deck on jambs either side of the two metro tracks.
+
+The earlier longitudinal profile joined two DEM samples and placed the road well below the balcony seen in the opening photographs. The revised southern profile fits the pedestrian stair and tunnel clearance and blends into the original by station 480 m. Road vehicles, the lower tracks and moving Line 6 trains all use this shared profile. The local heights are a photographic reconstruction. [2023 balcony photographs](https://www.cqnews.net/1/detail/1156348754877140992/web/content_1156348754877140992.html) · [2024 stair photograph and dimensions](https://www.cqyz.gov.cn/bm_229/qzfcsjw/zwxx_97154/dt/202407/t20240724_13397637.html)

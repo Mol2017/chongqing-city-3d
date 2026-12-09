@@ -5,6 +5,7 @@ A structure, not a building: everything is laid out along site.path by arc lengt
 (s = 0 at the Yuzhong end, z = 0 at the river surface).
 """
 from cityagent.sdk import *
+from cityagent.skills.qiansimen_landing import apron_width
 import math
 import numpy as np
 
@@ -274,7 +275,7 @@ def shape_lamp_posts(line, s0, s1, spacing, u, height=9.0, arm=2.2):
         for side in (-1, 1):
             out.append(place_on_line(merge(box(0.25, 0.25, height, (0, 0, height / 2)),
                                            box(arm, 0.18, 0.18, (-side * arm / 2, 0, height - 0.1))),
-                                     line, s, line.z(s), side * u))
+                                     line, s, line.z(s), side * u - (apron_width(s) if side < 0 else 0)))
     return merge(out)
 
 
@@ -311,17 +312,24 @@ def build_building(spec):
 
     # --- upper (road) deck of the main bridge, root part
     main_at = stations(0.0, MAIN_LENGTH, 8.0)
-    wing = [(-W, 0), (-W, -0.4), (-TW - 0.7, -1.2), (TW + 0.7, -1.2), (W, -0.4), (W, 0)]
+    def wing(s):
+        east = -W - apron_width(s)
+        return [(east, 0), (east, -0.4), (-TW - 0.7, -1.2), (TW + 0.7, -1.2), (W, -0.4), (W, 0)]
     b.add("deck_road", shape_sweep(line, main_at, wing), STEEL, "floor")
     full_at = stations(0.0, L, 8.0)
-    b.add("road_surface", shape_sweep(line, full_at, rect_ring(-8.0, 8.0, -0.02, 0.08)), ASPHALT, "floor")
-    b.add("sidewalks", merge([shape_sweep(line, full_at, rect_ring(sd * 8.6, sd * 11.7, -0.02, 0.25) if sd > 0
-                                          else rect_ring(-11.7, -8.6, -0.02, 0.25)) for sd in (-1, 1)]), WALK, "floor")
+    b.add("road_surface", shape_sweep(line, full_at, lambda s: rect_ring(-8.0 - apron_width(s), 8.0, -0.02, 0.08)), ASPHALT, "floor")
+    west_walk = shape_sweep(line, full_at, rect_ring(8.6, 11.7, -.02, .25))
+    east_walk = shape_sweep(line, full_at, lambda s: rect_ring(-11.7-apron_width(s), -8.6-apron_width(s), -.02, .25))
+    b.add("sidewalks", merge(west_walk,east_walk), WALK, "floor")
     b.add("median", shape_sweep(line, main_at, rect_ring(-0.7, 0.7, -0.02, 0.45)), WALK, "floor")
-    b.add("railings", merge([shape_sweep(line, full_at, rect_ring(u - 0.08, u + 0.08, 0.0, 1.25))
-                             for u in (-11.85, 11.85)]
-                            + [shape_sweep(line, full_at, rect_ring(u - 0.15, u + 0.15, 0.0, 0.85))
-                               for u in (-8.3, 8.3)]), RAILING, "structure")
+    # The Hongyadong public stair boards through the outside guard at the Yuzhong end.
+    rails = [shape_sweep(line, stations(3.30, L, 8.0), rect_ring(11.77, 11.93, 0.0, 1.25))]
+    for u, half, height in ((-11.85,.08,1.25),(-8.3,.15,.85),(8.3,.15,.85)):
+        def rail(s):
+            offset = u - (apron_width(s) if u < 0 else 0)
+            return rect_ring(offset-half, offset+half, 0, height)
+        rails.append(shape_sweep(line, full_at, rail))
+    b.add("railings", merge(rails), RAILING, "structure")
 
     # --- truss and lower (metro) deck
     b.add("truss", shape_warren_truss(line, 4.0, MAIN_LENGTH, PANEL, TW, -1.7, v_bot + 0.5), STEEL, "structure")
@@ -381,8 +389,12 @@ def build_building(spec):
                                place_on_line(box(14.2, 5.0, 1.6, (0, 0, 7.5)), line, s_portal, z_r)), CONCRETE, "structure")
 
     # --- abutments at both ends (they sit in the hillside)
-    b.add("abutments", merge(place_on_line(box(2 * W + 2, 6.0, TRUSS_DEPTH + 3.0), line, 2.5, line.z(2.5) - 1.3 - (TRUSS_DEPTH + 3.0) / 2),
-                             place_on_line(box(2 * W + 2, 5.0, 6.0), line, L - 2.5, line.z(L - 2.5) - 3.2)), CONCRETE, "structure")
+    # Paired jambs and a lintel leave the lower-deck rail envelope open at the city end.
+    portal = [place_on_line(box(4.2, 6.0, 14.0), line, 2.5, line.z(2.5)-8.4, u)
+              for u in (-9.1, 9.1)]
+    portal.append(place_on_line(box(22.4, 6.0, 1.4), line, 2.5, line.z(2.5)-1.9))
+    portal.append(place_on_line(box(2*W+2, 5.0, 6.0), line, L-2.5, line.z(L-2.5)-3.2))
+    b.add("abutments", merge(portal), CONCRETE, "structure")
 
     # --- lamps
     b.add("lamps", shape_lamp_posts(line, 20.0, L - 20.0, 40.0, 11.3), LAMP, "equipment")

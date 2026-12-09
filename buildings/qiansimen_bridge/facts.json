@@ -20,9 +20,9 @@
  ],
  "confidence": "medium",
  "declared": {
-  "height_m": 169.5,
+  "height_m": 172.42,
   "has_parts": ["tower", "cables", "truss", "deck_road", "deck_rail", "pier", "approach_deck", "metro_train"],
   "has_joints": ["metro_run"]
  },
- "notes": "height_m 为规格坐标系中的塔顶高度（z=0 为江面）：桥塔处桥面 69.5 米 + 100 米。未声明 storeys：规格中唯一的 deck 区只是占位。"
+ "notes": "height_m 使用模型江面基准。桥塔处桥面约 72.42 米，塔顶在桥面以上约 100 米。渝中侧桥面标高依据桥头影像和梯道关系拟合，deck 区为原始草模占位。"
 }
