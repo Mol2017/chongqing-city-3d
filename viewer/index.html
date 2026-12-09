@@ -265,7 +265,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="riverCruises">朝天门游轮航线</option>
         <option value="jialingShore">嘉陵江滩与步道</option>
       </optgroup>
+      <optgroup label="长江 · 渝中">
+        <option value="guildCourts">东水门·湖广会馆三院</option>
+      </optgroup>
       <optgroup label="嘉陵江 · 江北嘴">
+        <option value="swSecurities">西南证券总部·临江柱廊</option>
+        <option value="ruilingHall">中央公园·明玉珍睿陵陈列馆</option>
         <option value="jiangbeiBank">黄花园大桥与江北嘴街区</option>
         <option value="wangjiangHomes">望江阁·住宅街区</option>
         <option value="yongpingStreet">江北嘴·永平门街人行道</option>
@@ -280,6 +285,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="theatreLanding">剧院江边浮码头</option>
       </optgroup>
       <optgroup label="长江 · 南岸">
+        <option value="nanshanPavilion">南山一棵树·观景阁</option>
         <option value="changjiang">长江国际双塔</option>
         <option value="baoen">觉林寺报恩塔</option>
         <option value="barracks">弹子石法国水师兵营旧址</option>
@@ -831,6 +837,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    guildCourts: {eye:[518,-153,308], at:[376,-47,218.8], fitAspect:1.42, landmark:"huguang_guild"},
+    ruilingHall: {eye:[-707.8,1643.5,271.8], at:[-670.7,1626.6,268.7], fitAspect:1.42, landmark:"w1379109699"},
+    swSecurities: {eye:[-1091,1129,361], at:[-831,1310,328], fitAspect:1.42, landmark:"w1453572943", zoom:0.89},
+    nanshanPavilion: {eye:[1861,-1418,454], at:[1922,-1443,447.3], fitAspect:1.42, landmark:"w249650423", zoom:0.98},
     jiangbeiBank: {eye:[-2017,-713,1469], at:[-1280,1475,217], fitAspect:1.45,
                    landmarks:["huanghuayuan_bridge","jiangbeizui_financial_city_3","w1278988189","guohua_center","w486221629"]},
     wangjiangHomes: {eye:[-1450,2006,450], at:[-1690,2263,282], fitAspect:1.43},
@@ -1058,7 +1068,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var h = '<div class="stage-tag"><span class="sw" style="background:var(--' + b.stage + ')"></span>' + STAGE[b.stage] + "</div>";
     h += "<h2>" + esc(zh || b.name || b.quarter || "未命名建筑") + "</h2>";
     h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(b.quarter === "慈云寺" ? "寺院建筑" : (ARCH[b.arch] || b.arch)) : "") + "</p>";
-    h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.ship ? "甲板层数" : b.spanCount ? "主桥跨数" : b.structure ? "跨度段" : "层数") + "</dt><dd>" + (b.spanCount || b.lv) + "</dd></div><div><dt>" + (b.ship || b.spanCount ? "水面高程" : "地面高程") + "</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
+    h += '<dl class="kv"><div><dt>' + (b.tallestHall ? "最高单体（估）" : "高度") + '</dt><dd>' + (b.tallestHall || b.h).toFixed(1) + " m</dd></div><div><dt>" + (b.ship ? "甲板层数" : b.spanCount ? "主桥跨数" : b.structure ? "跨度段" : "层数") + "</dt><dd>" + (b.spanCount || b.lv) + "</dd></div><div><dt>" + (b.ship || b.spanCount ? "水面高程" : "地面高程") + "</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
       "<div><dt>部件</dt><dd>" + b.parts + "</dd></div><div><dt>三角面</dt><dd>" + b.tris.toLocaleString("zh-CN") + "</dd></div><div><dt>活动关节</dt><dd>" + (b.moving ? b.moving.length : 0) + "</dd></div></dl>";
     if (b.quarter && (zh || b.name)) h += '<p class="note">' + esc(b.quarter) + '</p>';
     if (b.ship) {

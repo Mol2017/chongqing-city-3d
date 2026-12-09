@@ -1,0 +1,28 @@
+{
+ "id": "huguang_guild",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 48942,
+  "parts": 28,
+  "joints": 0,
+  "height_m": 44.2,
+  "spec_height_m": 43.96,
+  "storeys": 2,
+  "footprint_iou": 1.0,
+  "bounds": [
+   [
+    -102.13,
+    -110.98,
+    0.18
+   ],
+   [
+    84.63,
+    82.08,
+    44.2
+   ]
+  ]
+ }
+}

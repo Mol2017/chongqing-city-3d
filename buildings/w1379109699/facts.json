@@ -1,0 +1,21 @@
+{
+ "facts": [
+  "陈列馆位于江北城中央公园，展示明玉珍睿陵出土文物。",
+  "入口照片可见朱墙、青绿色瓦面、门前石阶和“明玉珍皇帝陵”匾额。模型按公园西侧入馆步道确定门楼朝向。",
+  "陈列馆在陵址上方。屋脊、侧翼、彩画和照明依照片估算。"
+ ],
+ "sources": [
+  "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
+  "https://www.ichongqing.info/2019/05/23/fantastic-museums-in-chongqing/",
+  "https://epaper.cqcb.com/html/202301/09/content_398451.html",
+  "https://www.openstreetmap.org/way/1379109699"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "has_parts": [
+   "main_roof_tiles",
+   "gate_tablet",
+   "entry_steps"
+  ]
+ }
+}

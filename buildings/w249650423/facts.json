@@ -1,0 +1,22 @@
+{
+ "facts": [
+  "南岸区公布观景阁高28.8米，共六层，外形取自倒置的雷达。",
+  "观景窗随楼层向外展开，屋顶设露天观景平台。南山景区在2025年更新了观景设施。",
+  "地图记录了观景阁与东南侧附属空间的轮廓。模型按照片估算收分、窗高、栏杆和夜间灯带。"
+ ],
+ "sources": [
+  "https://www.cqna.gov.cn/zjna/ns/hlns/nsjd/202601/t20260129_15363050.html",
+  "https://cgj.cq.gov.cn/zwxx_173/bmdt/csgldt/js/202509/t20250929_15055434.html",
+  "https://www.openstreetmap.org/way/249650423"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 28.8,
+  "storeys": 6,
+  "has_parts": [
+   "panorama_windows",
+   "roof_rail",
+   "lift_head"
+  ]
+ }
+}

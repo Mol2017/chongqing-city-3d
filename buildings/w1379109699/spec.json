@@ -1,8 +1,8 @@
 {
  "id": "w1379109699",
- "name": "明玉珍睿陵",
- "name_zh": "明玉珍睿陵",
- "tier": "base",
+ "name": "Ming Yuzhen Ruiling Exhibition Hall",
+ "name_zh": "明玉珍睿陵陈列馆",
+ "tier": "landmark",
  "osm": [
   {
    "id": "w1379109699",
@@ -74,19 +74,18 @@
    -662.7,
    1625.41
   ],
-  "ground_z": 258.93,
+  "ground_z": 263.28,
   "terrain_range": [
    258.9,
    263.0
   ],
-  "area_m2": 829.0
+  "area_m2": 829.0,
+  "ground_reference": "公园西侧步道接至门前石阶处"
  },
  "massing": [
   {
    "name": "main",
    "kind": "mass",
-   "certain": false,
-   "height_source": "revised",
    "polygon": {
     "outer": [
      [
@@ -144,16 +143,23 @@
     ],
     "inners": []
    },
-   "base": 0.0,
-   "top": 8.0,
+   "base": 0,
+   "top": 12.2,
    "storeys": [
     {
      "name": "L1",
-     "z0": 0.0,
-     "z1": 8.0
+     "z0": 0,
+     "z1": 4.5
+    },
+    {
+     "name": "L2",
+     "z0": 4.5,
+     "z1": 12.2
     }
    ],
-   "revision": "按名称推断：明玉珍睿陵为墓葬遗址陈列馆，单层展厅约8 m；默认值16层不合理"
+   "certain": false,
+   "height_source": "estimated",
+   "revision": "依据入口、侧翼照片与地图估算展厅屋脊高度。"
   }
  ]
 }

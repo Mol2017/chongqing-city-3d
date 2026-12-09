@@ -1,0 +1,78 @@
+<robot name="w249650423">
+  <link name="hillside_base">
+    <visual>
+      <geometry><mesh filename="meshes/hillside_base.obj"/></geometry>
+      <material name="hillside_base_mat"><color rgba="0.737 0.718 0.671 1"/></material>
+    </visual>
+  </link>
+  <link name="panorama_windows">
+    <visual>
+      <geometry><mesh filename="meshes/panorama_windows.obj"/></geometry>
+      <material name="panorama_windows_mat"><color rgba="0.439 0.573 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="silver_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/silver_spandrels.obj"/></geometry>
+      <material name="silver_spandrels_mat"><color rgba="0.710 0.737 0.718 1"/></material>
+    </visual>
+  </link>
+  <link name="shadow_reveals">
+    <visual>
+      <geometry><mesh filename="meshes/shadow_reveals.obj"/></geometry>
+      <material name="shadow_reveals_mat"><color rgba="0.282 0.322 0.318 1"/></material>
+    </visual>
+  </link>
+  <link name="window_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/window_mullions.obj"/></geometry>
+      <material name="window_mullions_mat"><color rgba="0.263 0.310 0.306 1"/></material>
+    </visual>
+  </link>
+  <link name="panorama_light">
+    <visual>
+      <geometry><mesh filename="meshes/panorama_light.obj"/></geometry>
+      <material name="panorama_light_mat"><color rgba="0.902 0.886 0.820 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_deck">
+    <visual>
+      <geometry><mesh filename="meshes/roof_deck.obj"/></geometry>
+      <material name="roof_deck_mat"><color rgba="0.667 0.671 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_rail">
+    <visual>
+      <geometry><mesh filename="meshes/roof_rail.obj"/></geometry>
+      <material name="roof_rail_mat"><color rgba="0.557 0.580 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="lift_shaft">
+    <visual>
+      <geometry><mesh filename="meshes/lift_shaft.obj"/></geometry>
+      <material name="lift_shaft_mat"><color rgba="0.604 0.620 0.580 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_link">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_link.obj"/></geometry>
+      <material name="gallery_link_mat"><color rgba="0.498 0.553 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="lift_head">
+    <visual>
+      <geometry><mesh filename="meshes/lift_head.obj"/></geometry>
+      <material name="lift_head_mat"><color rgba="0.675 0.694 0.663 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_panorama_windows" type="fixed"><parent link="hillside_base"/><child link="panorama_windows"/></joint>
+  <joint name="fix_silver_spandrels" type="fixed"><parent link="hillside_base"/><child link="silver_spandrels"/></joint>
+  <joint name="fix_shadow_reveals" type="fixed"><parent link="hillside_base"/><child link="shadow_reveals"/></joint>
+  <joint name="fix_window_mullions" type="fixed"><parent link="hillside_base"/><child link="window_mullions"/></joint>
+  <joint name="fix_panorama_light" type="fixed"><parent link="hillside_base"/><child link="panorama_light"/></joint>
+  <joint name="fix_roof_deck" type="fixed"><parent link="hillside_base"/><child link="roof_deck"/></joint>
+  <joint name="fix_roof_rail" type="fixed"><parent link="hillside_base"/><child link="roof_rail"/></joint>
+  <joint name="fix_lift_shaft" type="fixed"><parent link="hillside_base"/><child link="lift_shaft"/></joint>
+  <joint name="fix_gallery_link" type="fixed"><parent link="hillside_base"/><child link="gallery_link"/></joint>
+  <joint name="fix_lift_head" type="fixed"><parent link="hillside_base"/><child link="lift_head"/></joint>
+</robot>

@@ -1,0 +1,21 @@
+{
+ "facts": [
+  "会馆在渝中东水门长江岸边，主要院落有禹王宫、齐安公所和广东公所。重庆市设计院发布了院落测绘与立体复原图，厦门大学建筑测绘资料记录了三组院落的平面、封火墙与戏台。",
+  "模型使用36个地图建筑轮廓。带内环的五处院屋保留采光井，前后院由石阶相接。灰瓦、封火山墙和朝向庭院的木廊依测绘图布置。",
+  "从低处到最高屋脊的高差含地势。每幢的檐高、题额位置与晚间檐廊灯光依照片和测绘图比例估算。"
+ ],
+ "sources": [
+  "https://www.cqadi.com.cn/page/news-center/newsdongtai/20201208/524009.html",
+  "https://arch.xmu.edu.cn/info/1161/19704.htm",
+  "https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240507_13182428.html",
+  "https://www.openstreetmap.org/way/866088553"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "has_parts": [
+   "court_paving",
+   "fire_gables",
+   "stage_columns"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "facts": [
+  "总部位于江北嘴。中建装饰公布建筑高度198.6米，西南证券募集说明书载地上39层（含LG层）。",
+  "面向嘉陵江的裙楼与主塔各有地图轮廓。实拍可见浅色竖向石材、退进窗列、柱廊和楼顶红色“西南证券”字标。",
+  "模型按外观估算壁柱宽度、裙楼高度与设备层尺寸，窗灯疏密和亮度为夜景模拟。"
+ ],
+ "sources": [
+  "https://deco.cscec.com/xwzx/jyjb/201507/2721036.html",
+  "https://qxb-pdf-osscache.qixin.com/AnBaseinfo/00cdde97461b7623c163152b1f55c9d1.pdf#page=92",
+  "https://www.cqsdzx.com.cn/Portal/Home/Show/13/5104",
+  "https://epaper.cqrb.cn/cqrb/2025-12/10/005/content_rb_354059.htm",
+  "https://www.openstreetmap.org/way/1453572943",
+  "https://www.openstreetmap.org/way/1453572944"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "height_m": 198.6,
+  "storeys": 39,
+  "has_parts": [
+   "river_colonnade",
+   "tower_window_bays",
+   "recessed_roof"
+  ]
+ }
+}

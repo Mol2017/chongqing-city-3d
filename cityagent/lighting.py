@@ -25,6 +25,7 @@ BRIDGE_PIER = 136
 JADE_GLASS = 162
 SAIL_FINS = 166
 SAIL_SCREEN = 170
+OBSERVATION_GLASS = 171
 CRYSTAL_GLASS = 174
 SHOP_WINDOW = 178
 CEREMONIAL_WINDOW = 186
@@ -81,6 +82,29 @@ RETAIL = (
 )
 
 LANDMARKS = {
+    "huguang_guild": (
+        (("ochre_walls", "fire_gables", "court_screens"), MUSEUM_STONE), (("terrace_stone", "court_stairs", "gate_stone_posts"), WEATHERED_STONE),
+        (("stage_columns", "arcade_beams", "timber_eaves"), HALL_TIMBER), (("court_lanterns",), FIXTURE),
+        (("yuwang_grey_tiles", "qian_grey_tiles", "guangdong_grey_tiles"), GLAZED_TILE),
+        (("lattice_windows",), 0), (("gate_tablet",), AMBER_WASH),
+    ),
+    "w1379109699": (
+        (("main_vermilion", "west_vermilion", "east_vermilion"), MUSEUM_STONE),
+        (("gate_roof_tiles", "main_roof_tiles", "west_roof_tiles", "east_roof_tiles"), GLAZED_TILE),
+        (("painted_beams", "teal_lattice"), ENAMEL_PAINT), (("screen_windows",), HALL_WINDOW),
+        (("stone_balustrade", "entry_steps"), STONE_GRAZE), (("gate_tablet",), HALL_TIMBER),
+        (("gate_lanterns",), FIXTURE),
+    ),
+    "w1453572943": (
+        (("tower_window_bays", "blue_glass_channels"), SECONDARY_OFFICE),
+        (("stone_pilasters", "river_colonnade", "pediment_coping"), STONE_GRAZE),
+        (("podium_ashlar", "portico_pediment", "crown_attic"), MUSEUM_STONE), (("portico_glass",), SHOP_WINDOW),
+        (("podium_windows",), HALL_WINDOW), (("crown_cornices",), AMBER_WASH),
+    ),
+    "w249650423": (
+        (("panorama_windows",), OBSERVATION_GLASS), (("panorama_light",), CHAMPAGNE_EDGE),
+        (("silver_spandrels",), SILVER_GRAZE), (("hillside_base",), MUSEUM_STONE),
+    ),
     "w809713509": (
         (("sash_glass_0",), 209), (("sash_glass_1",), 219), (("sash_glass_2",), 216),
         (("fired_tiles", "gallery_pent_roofs"), 207), (("porch_lanterns",), 213),

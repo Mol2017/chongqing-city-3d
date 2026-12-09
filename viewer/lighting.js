@@ -634,7 +634,7 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
       dayFacade(code,n,story,col,seed,type,diffuse,spec,rough,metal);
       return;
     }
-    if (glass || shopfront || code==162. || code==174.) {
+    if (glass || shopfront || code==162. || code==171. || code==174.) {
       vec3 ray = normalize(cameraPosition-vModel);
       vec3 skyRay = reflect(-ray,n);
       float fresnel = pow(1.-clamp(abs(dot(ray,n)),0.,1.),2.);
@@ -748,6 +748,11 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     diffuse *= .48;
     float fins = aperture(story,.87,.995,fh);
     light += vec3(.007,.010,.016) + tint*fade*side*(sweep*(code==166.?.48:.205+.075*fins)+.12*flutes);
+  } else if (code == 171.) {
+    // The Nanshan viewing galleries are single rooms behind continuous curved glass.
+    float direction = dot(n, normalize(vec3(-.73,.12,.61)));
+    float interior = .5 + .5*cos(dot(vModel.xz,vec2(.17,.11)) + floor(vModel.y/3.64)*.75);
+    light += vec3(.89,.83,.68) * (.28+.27*interior+.09*direction) * face;
   } else if (code == 174.) {
     float bayLight = .4+.6*pow(.5+.5*cos((vModel.x*.85+vModel.z*.53)*.098),2.);
     vec3 glassTint = mix(vec3(.28,.43,.55),vec3(.76,.52,.31),bayLight);

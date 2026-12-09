@@ -1,0 +1,211 @@
+<robot name="w1379109699">
+  <link name="stone_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/stone_plinth.obj"/></geometry>
+      <material name="stone_plinth_mat"><color rgba="0.592 0.569 0.506 1"/></material>
+    </visual>
+  </link>
+  <link name="main_vermilion">
+    <visual>
+      <geometry><mesh filename="meshes/main_vermilion.obj"/></geometry>
+      <material name="main_vermilion_mat"><color rgba="0.690 0.318 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="main_roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/main_roof_tiles.obj"/></geometry>
+      <material name="main_roof_tiles_mat"><color rgba="0.134 0.272 0.255 1"/></material>
+    </visual>
+  </link>
+  <link name="main_roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/main_roof_ridges.obj"/></geometry>
+      <material name="main_roof_ridges_mat"><color rgba="0.224 0.378 0.308 1"/></material>
+    </visual>
+  </link>
+  <link name="main_roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/main_roof_eaves.obj"/></geometry>
+      <material name="main_roof_eaves_mat"><color rgba="0.255 0.144 0.105 1"/></material>
+    </visual>
+  </link>
+  <link name="main_roof_gables">
+    <visual>
+      <geometry><mesh filename="meshes/main_roof_gables.obj"/></geometry>
+      <material name="main_roof_gables_mat"><color rgba="0.847 0.784 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="west_vermilion">
+    <visual>
+      <geometry><mesh filename="meshes/west_vermilion.obj"/></geometry>
+      <material name="west_vermilion_mat"><color rgba="0.690 0.318 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="west_roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/west_roof_tiles.obj"/></geometry>
+      <material name="west_roof_tiles_mat"><color rgba="0.134 0.272 0.255 1"/></material>
+    </visual>
+  </link>
+  <link name="west_roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/west_roof_ridges.obj"/></geometry>
+      <material name="west_roof_ridges_mat"><color rgba="0.224 0.378 0.308 1"/></material>
+    </visual>
+  </link>
+  <link name="west_roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/west_roof_eaves.obj"/></geometry>
+      <material name="west_roof_eaves_mat"><color rgba="0.255 0.144 0.105 1"/></material>
+    </visual>
+  </link>
+  <link name="west_roof_gables">
+    <visual>
+      <geometry><mesh filename="meshes/west_roof_gables.obj"/></geometry>
+      <material name="west_roof_gables_mat"><color rgba="0.847 0.784 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="east_vermilion">
+    <visual>
+      <geometry><mesh filename="meshes/east_vermilion.obj"/></geometry>
+      <material name="east_vermilion_mat"><color rgba="0.690 0.318 0.212 1"/></material>
+    </visual>
+  </link>
+  <link name="east_roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/east_roof_tiles.obj"/></geometry>
+      <material name="east_roof_tiles_mat"><color rgba="0.134 0.272 0.255 1"/></material>
+    </visual>
+  </link>
+  <link name="east_roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/east_roof_ridges.obj"/></geometry>
+      <material name="east_roof_ridges_mat"><color rgba="0.224 0.378 0.308 1"/></material>
+    </visual>
+  </link>
+  <link name="east_roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/east_roof_eaves.obj"/></geometry>
+      <material name="east_roof_eaves_mat"><color rgba="0.255 0.144 0.105 1"/></material>
+    </visual>
+  </link>
+  <link name="east_roof_gables">
+    <visual>
+      <geometry><mesh filename="meshes/east_roof_gables.obj"/></geometry>
+      <material name="east_roof_gables_mat"><color rgba="0.847 0.784 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_windows">
+    <visual>
+      <geometry><mesh filename="meshes/screen_windows.obj"/></geometry>
+      <material name="screen_windows_mat"><color rgba="0.161 0.290 0.267 1"/></material>
+    </visual>
+  </link>
+  <link name="teal_lattice">
+    <visual>
+      <geometry><mesh filename="meshes/teal_lattice.obj"/></geometry>
+      <material name="teal_lattice_mat"><color rgba="0.243 0.439 0.384 1"/></material>
+    </visual>
+  </link>
+  <link name="painted_beams">
+    <visual>
+      <geometry><mesh filename="meshes/painted_beams.obj"/></geometry>
+      <material name="painted_beams_mat"><color rgba="0.176 0.412 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="entry_steps">
+    <visual>
+      <geometry><mesh filename="meshes/entry_steps.obj"/></geometry>
+      <material name="entry_steps_mat"><color rgba="0.725 0.710 0.643 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_balustrade">
+    <visual>
+      <geometry><mesh filename="meshes/stone_balustrade.obj"/></geometry>
+      <material name="stone_balustrade_mat"><color rgba="0.839 0.820 0.729 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_roof_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/gate_roof_tiles.obj"/></geometry>
+      <material name="gate_roof_tiles_mat"><color rgba="0.134 0.272 0.255 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_roof_ridges">
+    <visual>
+      <geometry><mesh filename="meshes/gate_roof_ridges.obj"/></geometry>
+      <material name="gate_roof_ridges_mat"><color rgba="0.224 0.378 0.308 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_roof_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/gate_roof_eaves.obj"/></geometry>
+      <material name="gate_roof_eaves_mat"><color rgba="0.280 0.440 0.380 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_roof_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/gate_roof_ribs.obj"/></geometry>
+      <material name="gate_roof_ribs_mat"><color rgba="0.107 0.218 0.204 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_roof_gables">
+    <visual>
+      <geometry><mesh filename="meshes/gate_roof_gables.obj"/></geometry>
+      <material name="gate_roof_gables_mat"><color rgba="0.847 0.784 0.635 1"/></material>
+    </visual>
+  </link>
+  <link name="red_gate_columns">
+    <visual>
+      <geometry><mesh filename="meshes/red_gate_columns.obj"/></geometry>
+      <material name="red_gate_columns_mat"><color rgba="0.400 0.204 0.157 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_opening">
+    <visual>
+      <geometry><mesh filename="meshes/gate_opening.obj"/></geometry>
+      <material name="gate_opening_mat"><color rgba="0.196 0.192 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_tablet">
+    <visual>
+      <geometry><mesh filename="meshes/gate_tablet.obj"/></geometry>
+      <material name="gate_tablet_mat"><color rgba="0.153 0.220 0.200 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_lanterns">
+    <visual>
+      <geometry><mesh filename="meshes/gate_lanterns.obj"/></geometry>
+      <material name="gate_lanterns_mat"><color rgba="0.925 0.773 0.514 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_main_vermilion" type="fixed"><parent link="stone_plinth"/><child link="main_vermilion"/></joint>
+  <joint name="fix_main_roof_tiles" type="fixed"><parent link="stone_plinth"/><child link="main_roof_tiles"/></joint>
+  <joint name="fix_main_roof_ridges" type="fixed"><parent link="stone_plinth"/><child link="main_roof_ridges"/></joint>
+  <joint name="fix_main_roof_eaves" type="fixed"><parent link="stone_plinth"/><child link="main_roof_eaves"/></joint>
+  <joint name="fix_main_roof_gables" type="fixed"><parent link="stone_plinth"/><child link="main_roof_gables"/></joint>
+  <joint name="fix_west_vermilion" type="fixed"><parent link="stone_plinth"/><child link="west_vermilion"/></joint>
+  <joint name="fix_west_roof_tiles" type="fixed"><parent link="stone_plinth"/><child link="west_roof_tiles"/></joint>
+  <joint name="fix_west_roof_ridges" type="fixed"><parent link="stone_plinth"/><child link="west_roof_ridges"/></joint>
+  <joint name="fix_west_roof_eaves" type="fixed"><parent link="stone_plinth"/><child link="west_roof_eaves"/></joint>
+  <joint name="fix_west_roof_gables" type="fixed"><parent link="stone_plinth"/><child link="west_roof_gables"/></joint>
+  <joint name="fix_east_vermilion" type="fixed"><parent link="stone_plinth"/><child link="east_vermilion"/></joint>
+  <joint name="fix_east_roof_tiles" type="fixed"><parent link="stone_plinth"/><child link="east_roof_tiles"/></joint>
+  <joint name="fix_east_roof_ridges" type="fixed"><parent link="stone_plinth"/><child link="east_roof_ridges"/></joint>
+  <joint name="fix_east_roof_eaves" type="fixed"><parent link="stone_plinth"/><child link="east_roof_eaves"/></joint>
+  <joint name="fix_east_roof_gables" type="fixed"><parent link="stone_plinth"/><child link="east_roof_gables"/></joint>
+  <joint name="fix_screen_windows" type="fixed"><parent link="stone_plinth"/><child link="screen_windows"/></joint>
+  <joint name="fix_teal_lattice" type="fixed"><parent link="stone_plinth"/><child link="teal_lattice"/></joint>
+  <joint name="fix_painted_beams" type="fixed"><parent link="stone_plinth"/><child link="painted_beams"/></joint>
+  <joint name="fix_entry_steps" type="fixed"><parent link="stone_plinth"/><child link="entry_steps"/></joint>
+  <joint name="fix_stone_balustrade" type="fixed"><parent link="stone_plinth"/><child link="stone_balustrade"/></joint>
+  <joint name="fix_gate_roof_tiles" type="fixed"><parent link="stone_plinth"/><child link="gate_roof_tiles"/></joint>
+  <joint name="fix_gate_roof_ridges" type="fixed"><parent link="stone_plinth"/><child link="gate_roof_ridges"/></joint>
+  <joint name="fix_gate_roof_eaves" type="fixed"><parent link="stone_plinth"/><child link="gate_roof_eaves"/></joint>
+  <joint name="fix_gate_roof_ribs" type="fixed"><parent link="stone_plinth"/><child link="gate_roof_ribs"/></joint>
+  <joint name="fix_gate_roof_gables" type="fixed"><parent link="stone_plinth"/><child link="gate_roof_gables"/></joint>
+  <joint name="fix_red_gate_columns" type="fixed"><parent link="stone_plinth"/><child link="red_gate_columns"/></joint>
+  <joint name="fix_gate_opening" type="fixed"><parent link="stone_plinth"/><child link="gate_opening"/></joint>
+  <joint name="fix_gate_tablet" type="fixed"><parent link="stone_plinth"/><child link="gate_tablet"/></joint>
+  <joint name="fix_gate_lanterns" type="fixed"><parent link="stone_plinth"/><child link="gate_lanterns"/></joint>
+</robot>

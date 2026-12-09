@@ -1,0 +1,197 @@
+<robot name="huguang_guild">
+  <link name="court_paving">
+    <visual>
+      <geometry><mesh filename="meshes/court_paving.obj"/></geometry>
+      <material name="court_paving_mat"><color rgba="0.616 0.588 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="upper_gardens">
+    <visual>
+      <geometry><mesh filename="meshes/upper_gardens.obj"/></geometry>
+      <material name="upper_gardens_mat"><color rgba="0.447 0.475 0.365 1"/></material>
+    </visual>
+  </link>
+  <link name="court_stairs">
+    <visual>
+      <geometry><mesh filename="meshes/court_stairs.obj"/></geometry>
+      <material name="court_stairs_mat"><color rgba="0.671 0.639 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="stair_posts">
+    <visual>
+      <geometry><mesh filename="meshes/stair_posts.obj"/></geometry>
+      <material name="stair_posts_mat"><color rgba="0.561 0.537 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="court_screens">
+    <visual>
+      <geometry><mesh filename="meshes/court_screens.obj"/></geometry>
+      <material name="court_screens_mat"><color rgba="0.827 0.600 0.255 1"/></material>
+    </visual>
+  </link>
+  <link name="screen_coping">
+    <visual>
+      <geometry><mesh filename="meshes/screen_coping.obj"/></geometry>
+      <material name="screen_coping_mat"><color rgba="0.369 0.369 0.325 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_stairs">
+    <visual>
+      <geometry><mesh filename="meshes/gate_stairs.obj"/></geometry>
+      <material name="gate_stairs_mat"><color rgba="0.624 0.608 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_stone_posts">
+    <visual>
+      <geometry><mesh filename="meshes/gate_stone_posts.obj"/></geometry>
+      <material name="gate_stone_posts_mat"><color rgba="0.424 0.412 0.373 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_door">
+    <visual>
+      <geometry><mesh filename="meshes/gate_door.obj"/></geometry>
+      <material name="gate_door_mat"><color rgba="0.267 0.196 0.165 1"/></material>
+    </visual>
+  </link>
+  <link name="gate_tablet">
+    <visual>
+      <geometry><mesh filename="meshes/gate_tablet.obj"/></geometry>
+      <material name="gate_tablet_mat"><color rgba="0.263 0.263 0.227 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_stone">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_stone.obj"/></geometry>
+      <material name="terrace_stone_mat"><color rgba="0.541 0.514 0.451 1"/></material>
+    </visual>
+  </link>
+  <link name="brick_socles">
+    <visual>
+      <geometry><mesh filename="meshes/brick_socles.obj"/></geometry>
+      <material name="brick_socles_mat"><color rgba="0.420 0.388 0.329 1"/></material>
+    </visual>
+  </link>
+  <link name="ochre_walls">
+    <visual>
+      <geometry><mesh filename="meshes/ochre_walls.obj"/></geometry>
+      <material name="ochre_walls_mat"><color rgba="0.843 0.616 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="service_walls">
+    <visual>
+      <geometry><mesh filename="meshes/service_walls.obj"/></geometry>
+      <material name="service_walls_mat"><color rgba="0.737 0.647 0.478 1"/></material>
+    </visual>
+  </link>
+  <link name="qian_grey_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/qian_grey_tiles.obj"/></geometry>
+      <material name="qian_grey_tiles_mat"><color rgba="0.267 0.278 0.278 1"/></material>
+    </visual>
+  </link>
+  <link name="yuwang_grey_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/yuwang_grey_tiles.obj"/></geometry>
+      <material name="yuwang_grey_tiles_mat"><color rgba="0.282 0.298 0.302 1"/></material>
+    </visual>
+  </link>
+  <link name="guangdong_grey_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/guangdong_grey_tiles.obj"/></geometry>
+      <material name="guangdong_grey_tiles_mat"><color rgba="0.314 0.314 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="service_grey_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/service_grey_tiles.obj"/></geometry>
+      <material name="service_grey_tiles_mat"><color rgba="0.345 0.353 0.325 1"/></material>
+    </visual>
+  </link>
+  <link name="ridge_tiles">
+    <visual>
+      <geometry><mesh filename="meshes/ridge_tiles.obj"/></geometry>
+      <material name="ridge_tiles_mat"><color rgba="0.424 0.416 0.369 1"/></material>
+    </visual>
+  </link>
+  <link name="timber_eaves">
+    <visual>
+      <geometry><mesh filename="meshes/timber_eaves.obj"/></geometry>
+      <material name="timber_eaves_mat"><color rgba="0.353 0.259 0.176 1"/></material>
+    </visual>
+  </link>
+  <link name="fire_gables">
+    <visual>
+      <geometry><mesh filename="meshes/fire_gables.obj"/></geometry>
+      <material name="fire_gables_mat"><color rgba="0.882 0.667 0.314 1"/></material>
+    </visual>
+  </link>
+  <link name="firewall_coping">
+    <visual>
+      <geometry><mesh filename="meshes/firewall_coping.obj"/></geometry>
+      <material name="firewall_coping_mat"><color rgba="0.361 0.361 0.329 1"/></material>
+    </visual>
+  </link>
+  <link name="stage_columns">
+    <visual>
+      <geometry><mesh filename="meshes/stage_columns.obj"/></geometry>
+      <material name="stage_columns_mat"><color rgba="0.435 0.212 0.149 1"/></material>
+    </visual>
+  </link>
+  <link name="arcade_beams">
+    <visual>
+      <geometry><mesh filename="meshes/arcade_beams.obj"/></geometry>
+      <material name="arcade_beams_mat"><color rgba="0.404 0.227 0.153 1"/></material>
+    </visual>
+  </link>
+  <link name="court_doors">
+    <visual>
+      <geometry><mesh filename="meshes/court_doors.obj"/></geometry>
+      <material name="court_doors_mat"><color rgba="0.259 0.173 0.122 1"/></material>
+    </visual>
+  </link>
+  <link name="lattice_windows">
+    <visual>
+      <geometry><mesh filename="meshes/lattice_windows.obj"/></geometry>
+      <material name="lattice_windows_mat"><color rgba="0.247 0.224 0.173 1"/></material>
+    </visual>
+  </link>
+  <link name="window_sills">
+    <visual>
+      <geometry><mesh filename="meshes/window_sills.obj"/></geometry>
+      <material name="window_sills_mat"><color rgba="0.608 0.518 0.376 1"/></material>
+    </visual>
+  </link>
+  <link name="court_lanterns">
+    <visual>
+      <geometry><mesh filename="meshes/court_lanterns.obj"/></geometry>
+      <material name="court_lanterns_mat"><color rgba="0.890 0.667 0.384 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_upper_gardens" type="fixed"><parent link="court_paving"/><child link="upper_gardens"/></joint>
+  <joint name="fix_court_stairs" type="fixed"><parent link="court_paving"/><child link="court_stairs"/></joint>
+  <joint name="fix_stair_posts" type="fixed"><parent link="court_paving"/><child link="stair_posts"/></joint>
+  <joint name="fix_court_screens" type="fixed"><parent link="court_paving"/><child link="court_screens"/></joint>
+  <joint name="fix_screen_coping" type="fixed"><parent link="court_paving"/><child link="screen_coping"/></joint>
+  <joint name="fix_gate_stairs" type="fixed"><parent link="court_paving"/><child link="gate_stairs"/></joint>
+  <joint name="fix_gate_stone_posts" type="fixed"><parent link="court_paving"/><child link="gate_stone_posts"/></joint>
+  <joint name="fix_gate_door" type="fixed"><parent link="court_paving"/><child link="gate_door"/></joint>
+  <joint name="fix_gate_tablet" type="fixed"><parent link="court_paving"/><child link="gate_tablet"/></joint>
+  <joint name="fix_terrace_stone" type="fixed"><parent link="court_paving"/><child link="terrace_stone"/></joint>
+  <joint name="fix_brick_socles" type="fixed"><parent link="court_paving"/><child link="brick_socles"/></joint>
+  <joint name="fix_ochre_walls" type="fixed"><parent link="court_paving"/><child link="ochre_walls"/></joint>
+  <joint name="fix_service_walls" type="fixed"><parent link="court_paving"/><child link="service_walls"/></joint>
+  <joint name="fix_qian_grey_tiles" type="fixed"><parent link="court_paving"/><child link="qian_grey_tiles"/></joint>
+  <joint name="fix_yuwang_grey_tiles" type="fixed"><parent link="court_paving"/><child link="yuwang_grey_tiles"/></joint>
+  <joint name="fix_guangdong_grey_tiles" type="fixed"><parent link="court_paving"/><child link="guangdong_grey_tiles"/></joint>
+  <joint name="fix_service_grey_tiles" type="fixed"><parent link="court_paving"/><child link="service_grey_tiles"/></joint>
+  <joint name="fix_ridge_tiles" type="fixed"><parent link="court_paving"/><child link="ridge_tiles"/></joint>
+  <joint name="fix_timber_eaves" type="fixed"><parent link="court_paving"/><child link="timber_eaves"/></joint>
+  <joint name="fix_fire_gables" type="fixed"><parent link="court_paving"/><child link="fire_gables"/></joint>
+  <joint name="fix_firewall_coping" type="fixed"><parent link="court_paving"/><child link="firewall_coping"/></joint>
+  <joint name="fix_stage_columns" type="fixed"><parent link="court_paving"/><child link="stage_columns"/></joint>
+  <joint name="fix_arcade_beams" type="fixed"><parent link="court_paving"/><child link="arcade_beams"/></joint>
+  <joint name="fix_court_doors" type="fixed"><parent link="court_paving"/><child link="court_doors"/></joint>
+  <joint name="fix_lattice_windows" type="fixed"><parent link="court_paving"/><child link="lattice_windows"/></joint>
+  <joint name="fix_window_sills" type="fixed"><parent link="court_paving"/><child link="window_sills"/></joint>
+  <joint name="fix_court_lanterns" type="fixed"><parent link="court_paving"/><child link="court_lanterns"/></joint>
+</robot>

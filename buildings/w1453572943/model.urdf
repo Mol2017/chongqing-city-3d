@@ -1,0 +1,148 @@
+<robot name="w1453572943">
+  <link name="tower_ashlar">
+    <visual>
+      <geometry><mesh filename="meshes/tower_ashlar.obj"/></geometry>
+      <material name="tower_ashlar_mat"><color rgba="0.725 0.667 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_ashlar">
+    <visual>
+      <geometry><mesh filename="meshes/podium_ashlar.obj"/></geometry>
+      <material name="podium_ashlar_mat"><color rgba="0.722 0.663 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="tower_window_bays">
+    <visual>
+      <geometry><mesh filename="meshes/tower_window_bays.obj"/></geometry>
+      <material name="tower_window_bays_mat"><color rgba="0.298 0.404 0.424 1"/></material>
+    </visual>
+  </link>
+  <link name="blue_glass_channels">
+    <visual>
+      <geometry><mesh filename="meshes/blue_glass_channels.obj"/></geometry>
+      <material name="blue_glass_channels_mat"><color rgba="0.314 0.459 0.541 1"/></material>
+    </visual>
+  </link>
+  <link name="stone_pilasters">
+    <visual>
+      <geometry><mesh filename="meshes/stone_pilasters.obj"/></geometry>
+      <material name="stone_pilasters_mat"><color rgba="0.776 0.718 0.608 1"/></material>
+    </visual>
+  </link>
+  <link name="glass_mullions">
+    <visual>
+      <geometry><mesh filename="meshes/glass_mullions.obj"/></geometry>
+      <material name="glass_mullions_mat"><color rgba="0.467 0.533 0.553 1"/></material>
+    </visual>
+  </link>
+  <link name="floor_lintels">
+    <visual>
+      <geometry><mesh filename="meshes/floor_lintels.obj"/></geometry>
+      <material name="floor_lintels_mat"><color rgba="0.627 0.616 0.561 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_stringcourses">
+    <visual>
+      <geometry><mesh filename="meshes/podium_stringcourses.obj"/></geometry>
+      <material name="podium_stringcourses_mat"><color rgba="0.827 0.773 0.671 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_windows">
+    <visual>
+      <geometry><mesh filename="meshes/podium_windows.obj"/></geometry>
+      <material name="podium_windows_mat"><color rgba="0.337 0.400 0.388 1"/></material>
+    </visual>
+  </link>
+  <link name="portico_steps">
+    <visual>
+      <geometry><mesh filename="meshes/portico_steps.obj"/></geometry>
+      <material name="portico_steps_mat"><color rgba="0.639 0.616 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="river_colonnade">
+    <visual>
+      <geometry><mesh filename="meshes/river_colonnade.obj"/></geometry>
+      <material name="river_colonnade_mat"><color rgba="0.812 0.761 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="portico_entablature">
+    <visual>
+      <geometry><mesh filename="meshes/portico_entablature.obj"/></geometry>
+      <material name="portico_entablature_mat"><color rgba="0.753 0.694 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="portico_pediment">
+    <visual>
+      <geometry><mesh filename="meshes/portico_pediment.obj"/></geometry>
+      <material name="portico_pediment_mat"><color rgba="0.733 0.682 0.588 1"/></material>
+    </visual>
+  </link>
+  <link name="pediment_field">
+    <visual>
+      <geometry><mesh filename="meshes/pediment_field.obj"/></geometry>
+      <material name="pediment_field_mat"><color rgba="0.635 0.596 0.518 1"/></material>
+    </visual>
+  </link>
+  <link name="pediment_coping">
+    <visual>
+      <geometry><mesh filename="meshes/pediment_coping.obj"/></geometry>
+      <material name="pediment_coping_mat"><color rgba="0.863 0.796 0.675 1"/></material>
+    </visual>
+  </link>
+  <link name="portico_glass">
+    <visual>
+      <geometry><mesh filename="meshes/portico_glass.obj"/></geometry>
+      <material name="portico_glass_mat"><color rgba="0.247 0.322 0.302 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_attic">
+    <visual>
+      <geometry><mesh filename="meshes/crown_attic.obj"/></geometry>
+      <material name="crown_attic_mat"><color rgba="0.663 0.624 0.557 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_cornices">
+    <visual>
+      <geometry><mesh filename="meshes/crown_cornices.obj"/></geometry>
+      <material name="crown_cornices_mat"><color rgba="0.816 0.773 0.698 1"/></material>
+    </visual>
+  </link>
+  <link name="recessed_roof">
+    <visual>
+      <geometry><mesh filename="meshes/recessed_roof.obj"/></geometry>
+      <material name="recessed_roof_mat"><color rgba="0.718 0.706 0.651 1"/></material>
+    </visual>
+  </link>
+  <link name="equipment_screen">
+    <visual>
+      <geometry><mesh filename="meshes/equipment_screen.obj"/></geometry>
+      <material name="equipment_screen_mat"><color rgba="0.494 0.518 0.502 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_vents">
+    <visual>
+      <geometry><mesh filename="meshes/crown_vents.obj"/></geometry>
+      <material name="crown_vents_mat"><color rgba="0.294 0.310 0.298 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_ashlar" type="fixed"><parent link="tower_ashlar"/><child link="podium_ashlar"/></joint>
+  <joint name="fix_tower_window_bays" type="fixed"><parent link="tower_ashlar"/><child link="tower_window_bays"/></joint>
+  <joint name="fix_blue_glass_channels" type="fixed"><parent link="tower_ashlar"/><child link="blue_glass_channels"/></joint>
+  <joint name="fix_stone_pilasters" type="fixed"><parent link="tower_ashlar"/><child link="stone_pilasters"/></joint>
+  <joint name="fix_glass_mullions" type="fixed"><parent link="tower_ashlar"/><child link="glass_mullions"/></joint>
+  <joint name="fix_floor_lintels" type="fixed"><parent link="tower_ashlar"/><child link="floor_lintels"/></joint>
+  <joint name="fix_podium_stringcourses" type="fixed"><parent link="tower_ashlar"/><child link="podium_stringcourses"/></joint>
+  <joint name="fix_podium_windows" type="fixed"><parent link="tower_ashlar"/><child link="podium_windows"/></joint>
+  <joint name="fix_portico_steps" type="fixed"><parent link="tower_ashlar"/><child link="portico_steps"/></joint>
+  <joint name="fix_river_colonnade" type="fixed"><parent link="tower_ashlar"/><child link="river_colonnade"/></joint>
+  <joint name="fix_portico_entablature" type="fixed"><parent link="tower_ashlar"/><child link="portico_entablature"/></joint>
+  <joint name="fix_portico_pediment" type="fixed"><parent link="tower_ashlar"/><child link="portico_pediment"/></joint>
+  <joint name="fix_pediment_field" type="fixed"><parent link="tower_ashlar"/><child link="pediment_field"/></joint>
+  <joint name="fix_pediment_coping" type="fixed"><parent link="tower_ashlar"/><child link="pediment_coping"/></joint>
+  <joint name="fix_portico_glass" type="fixed"><parent link="tower_ashlar"/><child link="portico_glass"/></joint>
+  <joint name="fix_crown_attic" type="fixed"><parent link="tower_ashlar"/><child link="crown_attic"/></joint>
+  <joint name="fix_crown_cornices" type="fixed"><parent link="tower_ashlar"/><child link="crown_cornices"/></joint>
+  <joint name="fix_recessed_roof" type="fixed"><parent link="tower_ashlar"/><child link="recessed_roof"/></joint>
+  <joint name="fix_equipment_screen" type="fixed"><parent link="tower_ashlar"/><child link="equipment_screen"/></joint>
+  <joint name="fix_crown_vents" type="fixed"><parent link="tower_ashlar"/><child link="crown_vents"/></joint>
+</robot>

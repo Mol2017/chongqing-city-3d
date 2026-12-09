@@ -25,6 +25,12 @@ def planted_land():
 
 
 @lru_cache(maxsize=1)
+def nanshan_grove():
+    patches = quarters.extract().get("nanshan_grove", {}).get("wood", [])
+    return unary_union([Polygon(p["outer"], p["inners"]) for p in patches])
+
+
+@lru_cache(maxsize=1)
 def bare_hillside():
     cover = quarters.extract().get("hillside_cover", {})
     return unary_union([Polygon(p["outer"], p["inners"]) for p in cover.get("bare", [])])
@@ -33,7 +39,8 @@ def bare_hillside():
 def tint(x, y, color):
     # Use actual park outlines and the open courts between mapped housing blocks.
     gardens, housing = planted_land()
-    green = shapely.contains_xy(gardens, x, y) | shapely.contains_xy(jiangbei.park_outlines(), x, y)
+    green = (shapely.contains_xy(gardens, x, y) | shapely.contains_xy(jiangbei.park_outlines(), x, y)
+             | shapely.contains_xy(nanshan_grove(), x, y))
     courts = shapely.contains_xy(housing, x, y)
     bare = shapely.contains_xy(bare_hillside(), x, y)
     color = np.where(bare[..., None], color * 0.24 + np.array([0.53, 0.445, 0.345]) * 0.76, color)
@@ -47,7 +54,7 @@ def tint(x, y, color):
 def build(g, ways, obstacles, specs, widths):
     gardens, housing = planted_land()
     tile = unary_union(
-        [gardens, housing, WAREHOUSE_YARD] + [p for p, _, _ in quarters.areas()]
+        [gardens, housing, WAREHOUSE_YARD, nanshan_grove()] + [p for p, _, _ in quarters.areas()]
     )
     near_tile = tile.buffer(6)
     market = WAREHOUSE_YARD.buffer(50).union(
@@ -73,7 +80,7 @@ def build(g, ways, obstacles, specs, widths):
     excluded = STRtree([Polygon(r).buffer(0) for r in quarters.extract()["reserved"]])
     floor_tints = ("#aba18c", "#b1aa96", "#999482")
     parts = []
-    stats = {"courtyard_trees": 0, "terraces": 0, "hillside_stairs": 0}
+    stats = {"nanshan_trees": 0, "courtyard_trees": 0, "terraces": 0, "hillside_stairs": 0}
     rng = np.random.default_rng(1225419204)
     for polygon, gz, style in specs:
         # A narrow apron follows the outside of the true footprint. Courtyards
@@ -133,18 +140,20 @@ def build(g, ways, obstacles, specs, widths):
         sdk.hex_color(s)
         for s in ("#4c664b", "#526f50", "#668056", "#738260", "#4e705b")
     ]
-    for zone in sdk._as_polys(plant):
+    zones = [(p, False) for p in sdk._as_polys(plant)] + [(p, True) for p in sdk._as_polys(nanshan_grove())]
+    for zone, on_ridge in zones:
+        spacing = 9.8 if on_ridge else 12.8
         x, y, X, Y = zone.bounds
-        for ix in np.arange(x + 5, X, 12.8):
-            for iy in np.arange(y + 5, Y, 12.8):
+        for ix in np.arange(x + 5, X, spacing):
+            for iy in np.arange(y + 5, Y, spacing):
                 p = np.array([ix, iy]) + rng.uniform(-4.5, 4.5, 2)
                 q = Point(p)
                 if not zone.contains(q):
                     continue
-                in_garden = gardens.covers(q)
+                in_garden = on_ridge or gardens.covers(q)
                 if not in_garden and rng.random() > 0.68:
                     continue
-                r = rng.uniform(2.1, 4.0) * (1.16 if in_garden else 1.0)
+                r = rng.uniform(2.1, 4.0) * (1.48 if on_ridge else 1.16 if in_garden else 1.0)
                 shade = q.buffer(r + 0.4)
                 if any(
                     len(tree.query(shade, predicate="intersects"))
@@ -185,5 +194,5 @@ def build(g, ways, obstacles, specs, widths):
                             0,
                         )
                     )
-                stats["courtyard_trees"] += 1
+                stats["nanshan_trees" if on_ridge else "courtyard_trees"] += 1
     return parts, stats

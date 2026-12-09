@@ -447,6 +447,8 @@ def main():
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
         if b.id in moorings:
             entry["facts"] = ["靠泊在朝天门浮动码头，船型、尺度和停靠位置为场景布置。"]
+        if "courtyard_grade" in spec["site"]:
+            entry["tallestHall"] = round(max(z.height for z in b.zones.values()), 1)
         if hasattr(b, "span_count"):
             entry["spanCount"] = b.span_count
             path = spec["site"]["path"]
@@ -526,16 +528,20 @@ def main():
                 path = np.asarray(spec["site"]["path"])[:,:2] + [ox,oy]
                 structures.append(LineString(path).buffer(16.,cap_style="flat"))
         else:
-            fp = Polygon(spec["site"]["footprint"]["outer"])
+            # The guild's surveyed precinct includes public paths and open courtyards.
+            footprints = ([z.polygon for z in b.zones.values()] if "courtyard_grade" in spec["site"]
+                          else [Polygon(spec["site"]["footprint"]["outer"])])
             from shapely import affinity
-            obstacles.append(affinity.translate(fp, ox, oy))
             u, v = hongya_hillside.local(np.array([ox, oy]))
-            if -335 < u < -73 and -42 < v < 51:
-                bluff_footings.append((obstacles[-1], gz))
-            if quarter and style in ("oldstreet","retail","warehouse","temple"):
-                terraced.append((obstacles[-1],gz,style))
-            for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
-                cents.append((x + ox, y + oy))
+            for fp in footprints:
+                world_fp = affinity.translate(fp, ox, oy)
+                obstacles.append(world_fp)
+                if -335 < u < -73 and -42 < v < 51:
+                    bluff_footings.append((world_fp, gz))
+                if quarter and style in ("oldstreet","retail","warehouse","temple"):
+                    terraced.append((world_fp, gz, style))
+                for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
+                    cents.append((x + ox, y + oy))
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
     river_lamps = []
     access = []
