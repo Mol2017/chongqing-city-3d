@@ -82,6 +82,10 @@ RETAIL = (
 )
 
 LANDMARKS = {
+    "w412612156": (
+        (("bars_red","bar_ends_red"), ENAMEL_PAINT),
+        (("lobby_mullions",), SILVER_GRAZE),
+    ),
     "jiangbeizui_financial_city_9": (
         (("t1_glass", "t2_glass", "t3_glass", "hotel_glass", "terrace_lounge"), SECONDARY_OFFICE),
         (("diamond_roof", "crown_lantern_glass"), OBSERVATION_GLASS),

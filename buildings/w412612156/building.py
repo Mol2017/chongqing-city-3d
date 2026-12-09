@@ -93,28 +93,49 @@ def end_stagger(line, layer, end, t, short=-2.5, long=4.5, burst=4.0, burst_abov
 
 
 def shape_tube(length, section, mouth=0.72):
-    """Square tube lying along x, centred on the origin. Returns (tube, mouths): the mouths are
-    two flat panels just proud of the ends, `mouth` x the section wide (the dark open ends)."""
-    tube = box(length, section, section)
-    h, x = section * mouth / 2, length / 2 + 0.03
-    caps = raw_mesh([(x, -h, -h), (x, h, -h), (x, h, h), (x, -h, h), (-x, -h, -h), (-x, h, -h), (-x, h, h), (-x, -h, h)],
-                    [[0, 1, 2], [0, 2, 3], [4, 6, 5], [4, 7, 6]])
-    return tube, caps
+    """Return the shell, folded lip and recessed inner face of a square duct."""
+    half = section / 2
+    corners = np.array([[-1, -1], [1, -1], [1, 1], [-1, 1]])
+    x = length / 2
+    verts = []
+    for station, width in (
+        (-x + section * 0.48, half * mouth),
+        (-x, half * mouth),
+        (-x, half),
+        (x, half),
+        (x, half * mouth),
+        (x - section * 0.48, half * mouth),
+    ):
+        verts.extend([[station, y, z] for y, z in corners * width])
+    faces = []
+    for ring in range(5):
+        for j in range(4):
+            a, b = 4 * ring + j, 4 * ring + (j + 1) % 4
+            faces.extend([[a, b, b + 4], [a, b + 4, a + 4]])
+    shell = raw_mesh(verts, faces)
+    caps = raw_mesh(verts, [[0, 2, 1], [0, 3, 2], [20, 21, 22], [20, 22, 23]])
+    return shell, caps
+
+
+def roof_court(frame, outline):
+    # The aerial view shows a central technical courtyard within the red crown.
+    u0, u1, v0, v1 = frame.extent(outline)
+    return frame.rect(u0*.37, u1*.40, v0*.42, v1*.38)
 
 
 def add_bar_stack(b, frame, outline, z0, z1, section=1.4, pitch=3.0, inset_fn=envelope_inset, gap_chance=0.12,
-                  top_layers=3, top_gap_chance=0.5, top_stub=13.0,
+                  top_layers=4, top_gap_chance=0.06,
                   colors=(RED, BLACK), mouth_colors=(RED_MOUTH, BLACK_MOUTH), names=("red", "black")):
     """Log-pile ("ticou") of square tubes between z0 and z1.
 
     Layers are `section` thick and lie directly on each other; even layers run along the
     frame's v axis (colour 0), odd layers along u (colour 1). In each layer, lines every `pitch`
     metres are clipped to the outline shrunk by inset_fn(t) and each piece becomes one tube with
-    staggered ends. `gap_chance` of the lines are left out (`top_gap_chance` in the last
-    `top_layers`, where each tube is also cut to two `top_stub`-long ends so the roof stays
-    open in the middle). Adds bars_<name> and bar_ends_<name>.
+    staggered ends. The upper layers span the crown around a central roof court.
+    Each duct has a folded rim, inner return and recessed end face.
     Returns per-layer plan areas of the envelope (for tests)."""
     n_layers = int((z1 - z0) / section + 1e-6)
+    court_bounds = frame.extent(roof_court(frame, outline))
     tubes, mouths, areas = ([], []), ([], []), []
     for k in range(n_layers):
         z = z0 + k * section
@@ -142,8 +163,14 @@ def add_bar_stack(b, frame, outline, z0, z1, section=1.4, pitch=3.0, inset_fn=en
                 if a1 - a0 < 3 * section:
                     continue
                 spans = [(a0, a1)]
-                if k >= n_layers - top_layers and a1 - a0 > 2.5 * top_stub:
-                    spans = [(a0, a0 + top_stub), (a1 - top_stub, a1)]
+                if k >= n_layers - top_layers:
+                    u_min, u_max, v_min, v_max = court_bounds
+                    across0, across1, well0, well1 = (
+                        (u_min, u_max, v_min, v_max) if which == 0 else (v_min, v_max, u_min, u_max)
+                    )
+                    if across0 <= c <= across1:
+                        spans = [(a0, min(a1, well0)), (max(a0, well1), a1)]
+                        spans = [(lo, hi) for lo, hi in spans if hi-lo > section]
                 for s0, s1 in spans:
                     tube, caps = shape_tube(s1 - s0, section)
                     mid = (s0 + s1) / 2
@@ -187,7 +214,21 @@ def build_building(spec):
     H = main.top
     section, lobby = 1.4, 3.0   # 25 layers: the top one is red
     frame = PlanFrame(main.polygon.centroid.coords[0], dominant_axis(main.polygon))
-    add_stepped_core(b, main.polygon, [0.0, H / 3, 2 * H / 3, H - section], envelope_inset)
+    # Set the occupied roof below the four exposed layers so the beams and
+    # their shadows read across the whole crown from above.
+    top = H - 4.3 * section
+    add_stepped_core(b, main.polygon, [0.0, H / 3, 2 * H / 3, top], envelope_inset)
+    court = roof_court(frame, main.polygon)
+    u0, u1, v0, v1 = frame.extent(court)
+    deck = top + 0.4
+    b.add("court_paving", extrude(court.buffer(-0.2), 0.12, deck), hex_color("#a39d90"), "roof")
+    curbs, louvers = [], []
+    for u, v, w, d, rise in ((u0 + 5, v0 + 5, 6.5, 4.5, 2.8), (u1 - 6, v1 - 4, 8, 3.6, 2.2)):
+        curbs.append(frame.put(box(w, d, rise), u, v, deck + rise / 2))
+        for along in np.arange(-w / 2 + 0.24, w / 2, 0.54):
+            louvers.append(frame.put(box(0.24, d - 0.36, 0.19), u + along, v, deck + rise + 0.1))
+    b.add("roof_monitors", merge(curbs), hex_color("#626769"), "structure")
+    b.add("roof_louvers", merge(louvers), hex_color("#9ca5a4"), "ornament")
     b.mullions("core_low", MULLION, spacing=3.0, depth=0.3, width=0.16, name="lobby_mullions", z0=0.0, z1=lobby)
     b.envelope_areas = add_bar_stack(b, frame, main.polygon, lobby, H, section=section, pitch=3.0)
     south = max((e for e in b.zone("core_low").edges(min_length=6.0) if e.facing in ("S", "SE", "SW")), key=lambda e: e.length)
@@ -204,6 +245,8 @@ def run_tests(b):
     # the pile widens upward
     assert b.envelope_areas[-1] > 1.5 * b.envelope_areas[0]
     # both directions really cross: red and black tubes each number in the hundreds
-    assert len(b.parts["bars_red"].mesh.faces) // 12 > 200 and len(b.parts["bars_black"].mesh.faces) // 12 > 200
+    for name in ("bars_red", "bars_black"):
+        # Five four-sided strips each contain eight triangles per duct.
+        assert len(b.parts[name].mesh.faces) // 40 > 200
     assert b.triangle_count() < 60000
     assert len(b.joints) == 2

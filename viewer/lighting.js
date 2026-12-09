@@ -814,6 +814,68 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
   }
 }`;
 
+// Keep the seasonal palette local to the planted ravine. The existing rock,
+// paving and architecture retain their authored vertex colours.
+function dicuiGardenMaterial(night, shadowNormal, season, fixtures) {
+  const material = citySurfaceMaterial(night, shadowNormal, true);
+  const vector = ([x,y,z]) => new THREE.Vector3(x,z,-y);
+  const origins = fixtures.map(f => vector(f.at));
+  const axes = fixtures.map((f,i) => vector(f.aim).sub(origins[i]).normalize());
+  const compileGround = material.onBeforeCompile;
+  material.customProgramCacheKey = () => "dicui-garden-" + fixtures.length;
+  material.onBeforeCompile = function(shader) {
+    compileGround.call(material,shader);
+    shader.uniforms.uGardenSeason = season;
+    shader.uniforms.uGardenLens = {value:origins};
+    shader.uniforms.uGardenAxis = {value:axes};
+    shader.fragmentShader = `uniform int uGardenSeason;
+      uniform vec3 uGardenLens[${fixtures.length}], uGardenAxis[${fixtures.length}];
+      float leafHash(vec2 cell) {
+        vec3 p = fract(cell.xyx*vec3(.1031,.1137,.0973));
+        p += dot(p,p.yzx+31.7);
+        return fract((p.x+p.y)*p.z);
+      }
+      float crownNoise(vec2 uv) {
+        vec2 cell = floor(uv), t = fract(uv);
+        t *= t*(3.-2.*t);
+        return mix(mix(leafHash(cell),leafHash(cell+vec2(1.,0.)),t.x),
+                   mix(leafHash(cell+vec2(0.,1.)),leafHash(cell+1.),t.x),t.y);
+      }
+    ` + shader.fragmentShader.replace("#include <color_fragment>", `
+      #include <color_fragment>
+      float nearFalls = 1.-smoothstep(26.,52.,length(vModel.xz-uGardenLens[0].xz));
+      float leaf = nearFalls * smoothstep(.012,.035,vColor.g-max(vColor.r,vColor.b));
+      float leafTone = .5+.5*sin(vModel.x*.63+vModel.z*.47+.44*sin(vModel.y*.71));
+      float green = max(vColor.g,.055);
+      vec3 pigment = vColor.rgb;
+      if (uGardenSeason == 0) pigment = green*mix(vec3(.47,1.28,.26),vec3(1.36,1.60,.50),leafTone);
+      if (uGardenSeason == 2) pigment = green*mix(vec3(1.58,.48,.13),vec3(2.28,1.36,.20),leafTone);
+      if (uGardenSeason == 3) pigment = green*mix(vec3(.47,.68,.53),vec3(.93,.81,.56),leafTone);
+      // Fine leaf clusters fade into larger clumps as the camera pulls away.
+      vec2 crownUV = vModel.xz+vModel.y*vec2(.48,-.68);
+      vec2 fineUV = crownUV*5.7;
+      float resolved = 1.-smoothstep(.23,.86,max(fwidth(fineUV.x),fwidth(fineUV.y)));
+      float clump = crownNoise(crownUV*1.56);
+      float fleck = crownNoise(fineUV+clump);
+      pigment *= .63+.72*clump+.51*resolved*(fleck-.5);
+      diffuseColor.rgb = mix(diffuseColor.rgb,pigment,leaf);
+    `).replace("#include <emissivemap_fragment>", `
+      #include <emissivemap_fragment>
+      if (uNight>.5 && nearFalls>0.) {
+        float lux = 0.;
+        for (int i=0; i<${fixtures.length}; ++i) {
+          vec3 delta = vModel-uGardenLens[i];
+          float d = max(.05,length(delta));
+          float beam = smoothstep(.64,.92,dot(delta/d,uGardenAxis[i]));
+          lux += (beam*1.65+.09)/(1.+.075*d*d);
+        }
+        totalEmissiveRadiance += diffuseColor.rgb*vec3(1.32,1.08,.66)*(lux+leaf*.16)*nearFalls;
+      }
+    `);
+  };
+  return material;
+}
+
 // Thin streams on the stepped Hongya Dicui rock face. The shot clock and the live clock share one uniform.
 function hongyaWaterMaterial(night, clock, square) {
   const material = new THREE.MeshStandardMaterial({vertexColors:true, flatShading:true, side:THREE.DoubleSide,

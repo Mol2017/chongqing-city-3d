@@ -18,10 +18,9 @@ stop at different lengths and the pile widens upward (dougong / bonfire). Everyt
   clipped to the layer's envelope polygon and becomes one tube whose two ends are pushed out or pulled
   in by a deterministic stagger (-2.5 .. +4.5 m, occasionally +4 m more above 40 % height). Even layers red along
   the grid's "north" axis, odd layers black along its "east" axis. Some lines are left out for porosity.
-- Tube ends get a recessed-looking darker cap panel (open tube mouth).
+- Square tubes have a folded rim, internal return and darker panel recessed behind the lip.
 - Lobby glass with mullions below the first layer (3.0 m).
-- Top three layers: half the lines left out and tubes cut to 13 m end stubs, over a grey roof deck, so the
-  roof is an open grille rather than a lid.
+- The upper four layers span the roof outside a central court. A lower service deck, paving and louvred monitors are visible through the roof opening. The proportions follow the [architect’s aerial photograph](https://cuikaistudio.cadg.com.cn/pro/177/).
 
 ## Elements (L4)
 - Double glass entrance door (two revolute joints) on the longest south-facing wall of the lobby core
@@ -33,10 +32,10 @@ glass #33424d, mullions #5b6064, door glass #4a6475, roof deck #4a4c4e.
 
 ## Parts
 core_glass (root), roof_deck, lobby_mullions, bars_red, bars_black, bar_ends_red, bar_ends_black,
-door_main_left, door_main_right.
+door_main_left, door_main_right, court_paving, roof_monitors, roof_louvers.
 
 ## Budget
-~1000 tubes x 12 + caps: under 25 000 triangles.
+The compiled landmark contains 35,484 triangles.
 
 ## Critique log
 1. Round 1: top layer was a solid black lid; outline a smooth bowl; red too weak. -> stepped envelope,

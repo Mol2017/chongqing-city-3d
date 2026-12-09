@@ -84,6 +84,42 @@ def waterfall(surface, pool):
     return vertices, faces, colors
 
 
+def garden_lights(decor, surface):
+    """Aim recessed luminaires at three broadleaf trees on the ravine shoulders."""
+    lamps = []
+    for k, (u, v, height) in enumerate([(-111.8, 1.4, 4.6), (-109.9, 10.2, 3.7), (-131.7, -1.8, 4.3)]):
+        z = float(surface(site.xy(u, v))[0])
+        foot = point(u, v, z - 0.12)
+        fork = foot + [0, 0, height * 0.53]
+        decor.append((sdk.tube([foot, fork], 0.115, 9), sdk.hex_color("#776551"), 0.12))
+        for j in range(5):
+            angle = j * 2.40 + k * 0.78
+            tip = fork + [1.18 * np.cos(angle), 1.18 * np.sin(angle), height * (0.38 + 0.11 * np.sin(angle))]
+            decor.append((sdk.tube([fork, tip], 0.067, 7), sdk.hex_color("#79664e"), 0.14))
+            crown = sdk.sphere(1, subdivisions=2)
+            crown.vertices *= (1 + 0.10 * np.sin(crown.vertices @ [17, 8, 11] + j))[:, None]
+            crown.apply_scale([1.31, 1.24, 1.06])
+            decor.append(
+                (sdk.translate(crown, *tip), sdk.hex_color(("#597948", "#678653", "#507148")[j % 3]), 0.16)
+            )
+        lamp_xy = site.xy(u + 0.20, v + 1.42)
+        centre = np.r_[lamp_xy, surface(lamp_xy)[0] + 0.10]
+        target = fork + [0, 0, 1.2]
+        direction = target - centre
+        direction /= np.linalg.norm(direction)
+        decor.append(
+            (
+                sdk.tube([centre - 0.10 * direction, centre + 0.14 * direction], 0.17, 12),
+                sdk.hex_color("#574f41"),
+                0.15,
+            )
+        )
+        lens = centre + 0.16 * direction
+        decor.append((sdk.tube([lens, lens + 0.018 * direction], 0.125, 12), sdk.hex_color("#ffe4b4"), 0.88))
+        lamps.append({"at": lens.round(3).tolist(), "aim": target.round(3).tolist()})
+    return lamps
+
+
 def cliff_garden(decor, surface):
     """Clinging foliage descends the shoulders; the stream and the stone steps stay open."""
     rng = np.random.default_rng(1042)
@@ -624,6 +660,9 @@ def landmarks(decor, rock, surface, court, metadata):
             add(sdk.mesh_from(ring, [(0, 1, 2), (0, 2, 3), (2, 1, 0), (3, 2, 0)]), "#b44432", 0.41)
 
     cliff_garden(decor, surface)
+    uplights = garden_lights(decor, surface)
+    if metadata is not None:
+        metadata["gardenLights"] = uplights
     # The foreground figure has a raised arm and a narrow standard. The separate
     # public pipa sculpture is catalogued by the operator on the first-floor plaza.
     # Use the photographed silhouette of the rock-shelf display here.

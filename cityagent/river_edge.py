@@ -134,7 +134,7 @@ def shingle(banks, west, obstacles, dock_lines, road_profiles):
         shapely.LineString(w["pts"]).buffer(w["width"] / 2 + 1.2, quad_segs=2)
         for w in west.data["streets"]
     )
-    rights.extend([dock_lines.buffer(1.6), banks.protected])
+    rights.extend([dock_lines.buffer(1.6), banks.protected, *banks.revetments])
     rights = shapely.STRtree([*rights, *obstacles.geometries])
 
     def dry_sites(p, level, low, high):

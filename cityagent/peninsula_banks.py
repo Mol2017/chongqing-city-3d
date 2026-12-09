@@ -331,6 +331,30 @@ def make_reach(g, r, roads, side, site):
                 theatre.oriented_box((4.54, 0.57, 0.10), q + r.t[i] * 3.15, low[i] + 0.77, r.t[i]),
                 "pavement",
             )
+    if side == "xinyi":
+        # Rings and flood-height graduations on the river face, clear of the stairs.
+        for j, station in enumerate(np.arange(18, s[-1] - 6, 21)):
+            i = np.searchsorted(s, station)
+            if wet_stairs[min(i, len(wet_stairs) - 1)]:
+                continue
+            anchor = r.xy[i] + r.n[i] * (edge[i] - 0.16)
+            z = low[i] - 0.64
+            theta = np.linspace(0, 2 * np.pi, 17)
+            ring = np.c_[anchor + 0.25 * np.cos(theta)[:, None] * r.t[i], z + 0.31 * np.sin(theta)]
+            site.add(METAL, sdk.tube(ring, 0.056, 7))
+            if j % 3 == 0:
+                for tick in range(6):
+                    pos = anchor + r.t[i] * 1.12
+                    site.add(
+                        CAP,
+                        theatre.oriented_box(
+                            (0.40 if tick % 2 else 0.66, 0.065, 0.085),
+                            pos,
+                            low[i] - 0.34 - 0.22 * tick,
+                            r.t[i],
+                        ),
+                        "pavement",
+                    )
     # Match the actual stepped surfaces on both sides of each terminal.
     for i in (0, -1):
         offsets, heights = [], []

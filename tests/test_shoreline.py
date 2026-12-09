@@ -5,6 +5,7 @@ import unittest
 
 import numpy as np
 import shapely
+from scipy.spatial import cKDTree
 
 from cityagent import chaotianmen, harbour
 from cityagent.compose import Ground, terrain_mesh
@@ -82,3 +83,23 @@ class ShorelineTest(unittest.TestCase):
             for t in np.linspace(0, 1, 9):
                 along = np.array([axis == 0, axis == 1]) * t * (self.g.gx[1] - self.g.gx[0])
                 np.testing.assert_array_equal(b.curve.offset(edge + along), 0.)
+
+    def test_bank_lighting_meets_coarse_terrain_on_each_shared_edge(self):
+        class Lamps:
+            def sample(self, points):
+                return 0.12 + 0.05 * np.cos(points[:, 0] / 11)
+
+        original = terrain_mesh(self.g, [], [])
+        n = len(original[0])
+        vertices, faces, _, light = self.banks.terrain(Lamps(), *original)
+        coarse = faces[faces[:, 0] < n]
+        edges = np.concatenate([coarse[:, [0, 1]], coarse[:, [1, 2]], coarse[:, [2, 0]]])
+        edges, count = np.unique(np.sort(edges, axis=1), axis=0, return_counts=True)
+        a, b = edges[count == 1].T
+        fine = cKDTree(vertices[n:, :2])
+        for fraction in (0.25, 0.5, 0.75):
+            distance, j = fine.query((1 - fraction) * vertices[a, :2] + fraction * vertices[b, :2])
+            shared = distance < 0.001
+            self.assertGreater(shared.sum(), 100)
+            expected = (1 - fraction) * light[a] + fraction * light[b]
+            np.testing.assert_allclose(light[n + j[shared]], expected[shared], atol=1.e-6)

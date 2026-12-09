@@ -234,6 +234,73 @@ def build(batch, paths, surface):
     start = np.maximum(drive, spur_edge)
     land_z = np.where(spur_edge > drive, spur_z, z0)
     paving(us, start + 0.14, f - 0.12, land_z + 0.09, z1 + 0.10)
+    # The taper between the service lane and main road is a small paved island.
+    # Use the actual road heights on both sides for the sloping inlaid setts.
+    rear, front = start + 0.14, f - 0.12
+    inside, outside = land_z + 0.09, z1 + 0.10
+
+    def stone_edge(fraction):
+        return xyz(us, rear + fraction * (front - rear), inside + fraction * (outside - inside) + 0.028)
+
+    for row in range(6):
+        left = 0.12 + row * 0.125
+        right = left + 0.121
+        left_edge, right_edge = stone_edge(left), stone_edge(right)
+        for j in range(row % 2, len(us) - 2, 2):
+            a, b = left_edge[j : j + 3].copy(), right_edge[j : j + 3].copy()
+            # Inset the ends so the original joint bed shows through.
+            for edge in (a, b):
+                edge[0] += 0.022 * (edge[1] - edge[0])
+                edge[-1] += 0.022 * (edge[-2] - edge[-1])
+            color = ("#a39e90", "#b5ad99", "#a6a394", "#aea58e")[(row + j // 2) % 4]
+            batch.band(b, a, sdk.hex_color(color), 0.25)
+    # Between the turnout and its short service spur, the central triangle
+    # used to expose ungraded hillside. Border both lanes at their own levels.
+    us = np.linspace(-134.5, -105.5, 65)
+    back, z_back = path_edge(outer, us)
+    front, z_front = path_edge(kerb(by_id[1416968843], -1), us)
+    valid = front - back > 1.25
+    us, back, front = us[valid], back[valid] + 0.17, front[valid] - 0.17
+    z_back, z_front = z_back[valid] + 0.12, z_front[valid] + 0.12
+    paving(us, back, front, z_back, z_front)
+    width = front - back
+    walk = np.minimum(1.35, 0.28 * width)
+    fractions = walk / width
+    # A low stone rim retains a planted strip while the two paths continue to
+    # either end of the island. Interpolate the crossfall to each kerb.
+    bed_rear = xyz(us, back + walk, z_back + fractions * (z_front - z_back))
+    bed_front = xyz(us, front - walk, z_front + fractions * (z_back - z_front))
+    for row in (bed_rear, bed_front):
+        batch.band(row, row + [0, 0, 0.24], sdk.hex_color("#8d887b"), 0.23)
+    batch.band(bed_front + [0, 0, 0.24], bed_rear + [0, 0, 0.24], sdk.hex_color("#77745a"), 0.20)
+    rng = np.random.default_rng(809713506)
+    for j in range(2, len(us) - 2, 2):
+        t = rng.uniform(0.25, 0.75)
+        center = (1 - t) * bed_front[j] + t * bed_rear[j]
+        radius = min(0.60, (width[j] - 2 * walk[j]) * 0.27)
+        clump = sdk.sphere(1, subdivisions=1)
+        clump.apply_scale([radius, radius * 0.84, radius * 0.58])
+        add(
+            sdk.translate(clump, *(center + [0, 0, 0.28])),
+            ("#899459", "#707d54", "#a4a576")[j // 2 % 3],
+            0.29,
+        )
+    for j in range(5, len(us) - 4, 10):
+        v = back[j] + walk[j] - 0.09
+        z = bed_rear[j, 2] + 0.17
+        block(us[j], v, z, 0.49, 0.13, 0.055, "#efda9e", 0.82)
+        lights.append(xyz(us[j], v, z + 0.055).tolist())
+    # Slot drain just inside the driveway edge along the foot of the steps.
+    us = np.linspace(-132.8, -107.2, 48)
+    curb, z = path_edge(inner, us)
+    lip = xyz(us, curb + 0.20, z + 0.023)
+    batch.band(lip, xyz(us, curb + 0.46, z + 0.023), sdk.hex_color("#545c58"), 0.21)
+    for i in range(len(us) - 1):
+        for t in (0.15, 0.47, 0.79):
+            a = lip[i] * (1 - t) + lip[i + 1] * t + [0, 0, 0.018]
+            b = a + [*(site.V * 0.24), 0]
+            bar = np.array([a, b])
+            batch.band(bar,bar+[*(site.U*.042),0],sdk.hex_color("#9a9c8e"),.24)
     # The upper and lower Jiabin lanes continue at different elevations. Close the
     # cut between them, including the span below the entrance junction at the top.
     lower = kerb(by_id[672167671], -1)

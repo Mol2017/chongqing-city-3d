@@ -332,6 +332,13 @@ class DicuiSquare:
             z1 = (1 - tt) * (floor + 0.042) + tt * road_z
             band(front_row(t, z0), front_row(tt, z0), "#a29e90")
             band(front_row(tt, z0), front_row(tt, z1), "#918c7c")
+            # A narrow pale nosing and staggered joints distinguish individual
+            # sandstone treads from the darker wet approach below the falls.
+            band(front_row(tt - 0.017, z0 + 0.012), front_row(tt - 0.004, z0 + 0.012), "#c2bba5")
+            tread_back, tread_front = front_row(t, z0 + 0.013), front_row(tt, z0 + 0.013)
+            for i in range(1 + (j % 2), len(us) - 1, 2):
+                edge = np.vstack([tread_back[i], tread_front[i]])
+                band(edge, edge + [*(U*.030),0], "#827e70")
         # A flush stone drain traces the last tread and leaves the street-level entrance clear.
         lower_tread = 0.1 * (floor + 0.042) + 0.9 * road_z + 0.016
         band(front_row(0.924, lower_tread), front_row(0.962, lower_tread), "#666b65")

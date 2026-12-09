@@ -113,6 +113,7 @@ class Banks:
         self.protected = unary_union([self.graded, *promenades])
         self.lights = []
         self.landing_ways = set()
+        self.revetments = []
         self.groups = defaultdict(list)
         self.stats = {
             "bank_m": defaultdict(int),
@@ -198,7 +199,10 @@ class Banks:
     def theatre_foreshore(self, xy, inland, clear, instances, paths, buildings):
         """Bedded sandstone and seasonal shingle exposed below Jiangbeizui's park promenade."""
         rng = np.random.default_rng(964676427)
-        reach = ((xy[:, 0] - 145) / 112) ** 2 + ((xy[:, 1] - 1307) / 165) ** 2
+        # Follow the exposed eastern bend past the theatre towards the park.
+        bend = ((xy[:, 0] - 120) / 140) ** 2 + ((xy[:, 1] - 1340) / 205) ** 2
+        park = ((xy[:, 0] + 85) / 225) ** 2 + ((xy[:, 1] - 1785) / 285) ** 2
+        reach = np.minimum(bend, park)
         for a, b in runs(clear & (reach < 1)):
             if b - a < 4:
                 continue
@@ -263,6 +267,29 @@ class Banks:
                         )
                     )
                     self.stats["theatre_shingle"] += 1
+                # On the northern shoulder, broken flood deposits reach upslope
+                # almost to the parallel park path. Leave its access stairs clear.
+                if np.linalg.norm(bank[i] - [-128, 1890]) < 160:
+                    for j in range(12):
+                        q = bank[i] + tangent * rng.normal(0, 3.0) + n * rng.uniform(8, 32)
+                        z = ground_height(self.g, q)[0]
+                        clearance = Point(q).buffer(1.6)
+                        if (
+                            z < self.g.level + 2
+                            or paths.query(clearance, predicate="intersects").size
+                            or buildings.query(clearance, predicate="intersects").size
+                        ):
+                            continue
+                        size = rng.uniform(0.72, 2.4)
+                        if j % 3 == 0:
+                            instances["rock", rng.choice(("#897b65", "#ac987d", "#998973"))].append(
+                                (*q, z - 0.12, direction + 0.22, size * 1.55, size * 0.78, size * 0.80)
+                            )
+                        else:
+                            instances["sedge", rng.choice(("#9c9969", "#a8a072", "#78814e"))].append(
+                                (*q, z - 0.05, direction + rng.uniform(-1, 1), size * 0.72, size * 0.72, size)
+                            )
+                        self.stats["theatre_upper_bank_groups"] += 1
                 # Narrow swathes of sedge settle above the frequently scoured rock.
                 if np.sin(i * 0.23) < -0.12:
                     continue
@@ -283,6 +310,95 @@ class Banks:
                         (*q, z - 0.06, direction + rng.uniform(-1, 1), size, size, size)
                     )
                     self.stats["theatre_sedges"] += 1
+
+    def jiabin_revetment(self, xy, normal, paths):
+        """Stone facing from the Xinyi landing west under Qiansimen, on the DEM waterline."""
+        level = self.g.level
+        # The mapped Xinyi ramp cuts diagonally across the bank at the east end.
+        # Use its bank-side terminal plane, shared with the adjacent stone quay.
+        end = np.array([18.657, 686.277])
+        along = (xy - end) @ [-0.844, -0.537]
+        zone = (along >= 0) & (xy[:, 0] > -390) & (xy[:, 1] > 455) & (xy[:, 1] < 715)
+        for a, b in runs(zone):
+            if b - a < 3:
+                continue
+            edge, inland = xy[a:b], normal[a:b]
+            dist = np.r_[0.0, np.linalg.norm(np.diff(edge, axis=0), axis=1).cumsum()]
+            # The submerged toe and dry lip meet the actual terrain at every
+            # transect. Finish in riprap at either end of the masonry works.
+            taper = np.clip(np.minimum(dist, dist[-1] - dist) / 12, 0, 1)
+            width = 2.2 + taper * (6.2 + 1.15 * np.sin(dist / 37))
+            outer = edge - 2.7 * inland
+            rear = edge + width[:, None] * inland
+            top = ground_height(self.g, rear) + 0.15 * taper
+            toe = np.minimum(ground_height(self.g, outer), level - 0.58)
+            for k in range(5):
+                f, h = k / 5, (k + 1) / 5
+                left, right = outer + f * (rear - outer), outer + h * (rear - outer)
+                lower = np.maximum(ground_height(self.g, left) + 0.04 * taper, toe + f * (top - toe))
+                upper = np.maximum.reduce(
+                    [
+                        lower + 0.045 * taper,
+                        ground_height(self.g, right) + 0.05 * taper,
+                        toe + h * (top - toe),
+                    ]
+                )
+                self.add(
+                    ("#796e60", "#8d806b", "#968976", "#a19783", "#ada38e")[k],
+                    chaotianmen.strip(xyz(left, upper), xyz(right, upper)),
+                )
+                self.add("#827867", chaotianmen.strip(xyz(left, lower - 0.32), xyz(left, upper)))
+                # Joints run across each course with alternate half-block offsets.
+                left_top, right_top = xyz(left, upper), xyz(right, upper)
+                for j in range(1 + k % 2, len(edge) - 1, 2):
+                    p, q = left_top[j], right_top[j]
+                    delta = (edge[j + 1] - edge[j - 1]) * 0.005
+                    ends = np.vstack([p, q]) + [0, 0, 0.012]
+                    self.add("#686456", chaotianmen.strip(ends, ends + [*delta, 0]))
+            # Terraced planting and a narrow dry maintenance walk above the flood
+            # shelves. Taper down to the ground wherever a mapped ramp crosses.
+            keep = np.ones(len(edge), dtype=bool)
+            for offset in (0, 3, 7, 10):
+                hit = paths.query(shapely.points(rear + offset * inland), predicate="intersects")[0]
+                keep[hit] = False
+            for start, stop in runs(keep):
+                if stop - start < 4:
+                    continue
+                sl = slice(start, stop)
+                pack = (
+                    np.clip(np.minimum(dist[sl] - dist[start], dist[stop - 1] - dist[sl]) / 9, 0, 1)
+                    * taper[sl]
+                )
+                base, n = rear[sl], inland[sl]
+                lip = base + (3.6 * pack)[:, None] * n
+                back = base + (7.2 * pack)[:, None] * n
+                high = ground_height(self.g, back) + 0.17 * pack
+                curb = base + (0.45 * pack)[:, None] * n
+                self.add(
+                    "#9a947e", chaotianmen.strip(xyz(base, top[sl] - 0.18), xyz(curb, high - 0.16 * pack))
+                )
+                self.add("#c5b79e", chaotianmen.strip(xyz(curb, high - 0.16 * pack), xyz(curb, high)))
+                self.add("#b4a38d", chaotianmen.strip(xyz(curb, high), xyz(lip, high)))
+                self.add("#93936d", chaotianmen.strip(xyz(lip, high), xyz(back, high)))
+                for j in range(3, len(base) - 2, 4):
+                    if pack[j] < 0.7:
+                        continue
+                    t = np.array([n[j, 1], -n[j, 0]])
+                    center = curb[j] + n[j] * 0.19
+                    self.add("#867864", oriented_box((1.65, 0.36, 0.74), center, high[j] + 0.37, t))
+                    self.add(
+                        LENS, oriented_box((1.32, 0.05, 0.12), center - n[j] * 0.184, high[j] + 0.57, t), 0.79
+                    )
+                    self.lights.append((*center, high[j] + 0.57, "low"))
+                    # Low clumps stay inside the wider planting bed behind the walk.
+                    for off in (-0.90, 0.46, 1.3):
+                        shrub = sdk.sphere(1, subdivisions=1)
+                        shrub.apply_scale([1.10, 0.80, 0.65])
+                        shrub.apply_translation([*(lip[j] + 1.25 * n[j] + off * t), high[j] + 0.31])
+                        self.add("#77815c" if off > 0 else "#657551", shrub)
+            self.stats["jiabin_revetment_m"] += round(dist[-1])
+            self.revetments.append(Polygon(np.vstack([outer, (rear + 7.2 * inland)[::-1]])).buffer(0))
+        return zone
 
     def wet_margin(self, district, obstacles):
         """Irregular sandstone bedding and moisture-loving vegetation at the actual waterline."""
@@ -330,11 +446,15 @@ class Banks:
             ]
         )
         self.stats.update(dict.fromkeys(("rock_ledges","shrub_groups","theatre_shelves","theatre_shingle","theatre_sedges"), 0))
+        self.stats["jiabin_revetment_m"] = 0
+        self.stats["theatre_upper_bank_groups"] = 0
         instances = defaultdict(list)
         for bank, xy, n, crossing in self.rows:
             if bank == "江心洲":
                 continue  # Individual island meshes supply terrain, cobbles and vegetation here.
             clear = ~shapely.intersects_xy(self.protected, *xy.T) & crossing
+            if bank == "渝中":
+                clear &= ~self.jiabin_revetment(xy, n, planted_clearance)
             if bank == "江北":
                 self.theatre_foreshore(xy, n, clear, instances, planted_clearance, obstacles)
             grade = (ground_height(self.g, xy + n * 11) - self.g.level) / 11
@@ -718,9 +838,19 @@ class Banks:
         tile = np.arange(side**2).reshape(side, side)[:-1, :-1].ravel()
         fine = np.stack([tile, tile + 1, tile + side + 1, tile, tile + side + 1, tile + side], axis=1).reshape(-1, 3)
         detail = keep.reshape(-1, side**2)[:, fine].reshape(-1, 3) + len(vertices)
+        # A fine edge shares its two endpoints with a coarse triangle. Match the
+        # coarse light interpolation all along that edge, then recover the local
+        # lamp samples toward the interior of the refined cells.
+        adjacent = np.bincount(corners.ravel(), minlength=len(vertices))
+        boundary = (adjacent > 0) & (adjacent < 4)
+        coarse_glow = glow.copy()
+        coarse_glow[boundary] = np.maximum(glow[boundary], 0.82 * bank_light.sample(vertices[boundary]))
+        edge_glow = interpolated(coarse_glow[:, None]).ravel()
+        local_glow = np.maximum(interpolated(glow[:, None]).ravel(), 0.82 * bank_light.sample(new))
+        interior = interpolated((adjacent == 4)[:, None]).ravel()
         return (
             np.vstack([vertices, new]),
             np.vstack([faces[~np.tile(use, 2)], detail]),
             np.vstack([colors, new_colors]),
-            np.r_[glow, np.maximum(interpolated(glow[:, None]).ravel(), bank_light.sample(new) * 0.82)],
+            np.r_[coarse_glow, edge_glow + interior * (local_glow - edge_glow)],
         )

@@ -11,6 +11,24 @@
       <material name="roof_deck_mat"><color rgba="0.290 0.298 0.306 1"/></material>
     </visual>
   </link>
+  <link name="court_paving">
+    <visual>
+      <geometry><mesh filename="meshes/court_paving.obj"/></geometry>
+      <material name="court_paving_mat"><color rgba="0.639 0.616 0.565 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_monitors">
+    <visual>
+      <geometry><mesh filename="meshes/roof_monitors.obj"/></geometry>
+      <material name="roof_monitors_mat"><color rgba="0.384 0.404 0.412 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_louvers">
+    <visual>
+      <geometry><mesh filename="meshes/roof_louvers.obj"/></geometry>
+      <material name="roof_louvers_mat"><color rgba="0.612 0.647 0.643 1"/></material>
+    </visual>
+  </link>
   <link name="lobby_mullions">
     <visual>
       <geometry><mesh filename="meshes/lobby_mullions.obj"/></geometry>
@@ -43,17 +61,22 @@
   </link>
   <link name="door_main_left">
     <visual>
+      <origin xyz="-27.1748374073 6.26020936078 -0"/>
       <geometry><mesh filename="meshes/door_main_left.obj"/></geometry>
       <material name="door_main_left_mat"><color rgba="0.290 0.392 0.459 1"/></material>
     </visual>
   </link>
   <link name="door_main_right">
     <visual>
+      <origin xyz="-28.6273455952 2.96624215328 -0"/>
       <geometry><mesh filename="meshes/door_main_right.obj"/></geometry>
       <material name="door_main_right_mat"><color rgba="0.290 0.392 0.459 1"/></material>
     </visual>
   </link>
   <joint name="fix_roof_deck" type="fixed"><parent link="core_glass"/><child link="roof_deck"/></joint>
+  <joint name="fix_court_paving" type="fixed"><parent link="core_glass"/><child link="court_paving"/></joint>
+  <joint name="fix_roof_monitors" type="fixed"><parent link="core_glass"/><child link="roof_monitors"/></joint>
+  <joint name="fix_roof_louvers" type="fixed"><parent link="core_glass"/><child link="roof_louvers"/></joint>
   <joint name="fix_lobby_mullions" type="fixed"><parent link="core_glass"/><child link="lobby_mullions"/></joint>
   <joint name="fix_bars_red" type="fixed"><parent link="core_glass"/><child link="bars_red"/></joint>
   <joint name="fix_bar_ends_red" type="fixed"><parent link="core_glass"/><child link="bar_ends_red"/></joint>
@@ -61,10 +84,10 @@
   <joint name="fix_bar_ends_black" type="fixed"><parent link="core_glass"/><child link="bar_ends_black"/></joint>
   <joint name="door_main_left_hinge" type="revolute">
     <parent link="core_glass"/><child link="door_main_left"/>
-    <origin xyz="27.174837407284315 -6.26020936077724 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+    <origin xyz="27.1748374073 -6.26020936078 0"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_right_hinge" type="revolute">
     <parent link="core_glass"/><child link="door_main_right"/>
-    <origin xyz="28.627345595183172 -2.9662421532770233 0.0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+    <origin xyz="28.6273455952 -2.96624215328 0"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
   </joint>
 </robot>

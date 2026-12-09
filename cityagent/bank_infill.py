@@ -46,7 +46,8 @@ def specs():
     for additions in (quarters.extract()["extra_buildings"],
                       json.loads((DATA / "danzishi_blocks.json").read_text())["buildings"],
                       jiangbei["buildings"],
-                      theatre_blocks["buildings"]):
+                      theatre_blocks["buildings"],
+                      json.loads((DATA / "nanan_confluence_buildings.json").read_text())["buildings"]):
         for extra in additions:
             rows.setdefault(extra["id"], extra)
     for bid in (*jiangbei["replaced_cbmf"], *theatre_blocks["replaced_cbmf"]):
