@@ -58,7 +58,17 @@ body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-si
 #city-info > summary:hover { color: var(--ink); border-color: var(--accent); }
 #city-info > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #city-info[open] .expand-info, #city-info:not([open]) .collapse-info { display: none; }
-#bottom { bottom: 14px; left: 0; right: 0; flex-direction: row; flex-wrap: wrap; gap: 6px; align-items: center; }
+#view-dock { bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0; display: grid;
+  grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px; }
+#bottom { grid-area: 1 / 1 / 2 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
+#bottom[hidden] { display: none; }
+#bottom > .view { pointer-events: auto; }
+#view-toggle { grid-area: 2 / 1; justify-self: start; display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 10px; color: var(--ink); font: 600 12px var(--ui); white-space: nowrap; cursor: pointer; }
+#view-toggle::before { content: ""; border-block: 4px solid transparent; border-left: 6px solid currentColor; }
+#view-toggle[aria-expanded="true"]::before { transform: rotate(90deg); }
+#view-toggle:hover { border-color: var(--accent); }
+#view-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 #title { padding: 12px 14px 12px; }
 #title h1 { margin: 0; padding-right: 6.1rem; font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: 0.04em; text-wrap: balance; }
@@ -80,11 +90,10 @@ body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-si
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .view { all: unset; cursor: pointer; padding: 6px 11px; font-family: var(--display); font-size: 14px; font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap; }
-.overlay > .view { pointer-events: auto; }
 #bank-view { appearance: auto; color: var(--ink); padding-right: 5px; max-width: 13em; }
 #bank-view option, #bank-view optgroup { background: var(--bg); color: var(--ink); }
 .view:hover { border-color: var(--accent); }
-#hint { margin-left: auto; color: var(--muted); font-size: 12px; background: var(--panel); padding: 5px 9px; border-radius: 3px; border: 1px solid var(--line); }
+#hint { grid-area: 2 / 2; justify-self: end; color: var(--muted); font-size: 12px; background: var(--panel); padding: 5px 9px; border-radius: 3px; border: 1px solid var(--line); }
 #hint a { color: inherit; }
 #card { position: absolute; top: 14px; right: max(16px, env(safe-area-inset-right, 0px)); width: min(340px, calc(100% - 32px)); max-height: calc(100% - 90px); overflow: auto; padding: 14px 16px 16px; }
 #card h2 { margin: 0 28px 2px 0; font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1.2; text-wrap: balance; }
@@ -107,10 +116,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   .lab small { display: none; } #legend > button { padding: 5px 8px; }
   #card { top: auto; bottom: 62px; right: 0; left: 0; width: auto; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); max-height: 46%; }
   #hint { display: none; }
-  #bottom { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #bottom::-webkit-scrollbar { display: none; } .view { flex: none; }
+  #view-toggle { grid-area: 1 / 1; }
+  #bottom { grid-area: 1 / 2; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+  #bottom::-webkit-scrollbar { display: none; } .view { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-@media (pointer: coarse) { #city-info > summary { padding-block: 13px; } }
+@media (pointer: coarse) { #city-info > summary, #view-toggle { min-height: 44px; box-sizing: border-box; } #city-info > summary { padding-block: 13px; } }
 </style>
 
 <div id="stage">
@@ -138,7 +149,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <div id="card-body"></div>
   </aside>
 
-  <div class="overlay" id="bottom">
+  <div class="overlay" id="view-dock">
+    <button type="button" class="panel" id="view-toggle" aria-controls="bottom" aria-expanded="true">收起视角</button>
+    <nav id="bottom" aria-label="城市视角">
     <select id="bank-view" class="view" aria-label="两江沿岸视角">
       <option value="" disabled selected>两江沿岸视角</option>
       <optgroup label="重庆来福士">
@@ -254,6 +267,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     </select>
     <button type="button" class="view" data-view="confluence">两江交汇</button>
     <button type="button" class="view" data-view="riverApproach">江上望朝天门</button>
+    <button type="button" class="view" data-view="eastwardConfluence">东水门望朝天门</button>
     <button type="button" class="view" data-view="jiefangbei">解放碑</button>
     <button type="button" class="view" data-view="hongyaCliff">洪崖洞</button>
     <button type="button" class="view" data-view="jiangbeizui">江北嘴</button>
@@ -267,8 +281,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="railLiziba">李子坝穿楼</button>
     <button type="button" class="view" data-view="cableway">长江索道</button>
     <button type="button" class="view" data-view="hall">人民大礼堂</button>
-    <button type="button" class="view" data-view="islandSanhu">江中小岛</button>
     <button type="button" class="view" data-view="over">全景</button>
+    </nav>
     <span id="hint">拖动旋转 · 滚轮缩放<br><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </div>
 
@@ -303,6 +317,17 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     try { localStorage.setItem(infoKey, infoPreference); } catch {}
   });
   frameCityInfo(false);
+  const viewTabs = $("bottom"), viewToggle = $("view-toggle"), viewTabsKey = "chongqing.viewTabsCollapsed";
+  function setViewTabsCollapsed(collapsed) {
+    viewTabs.hidden = collapsed;
+    viewToggle.setAttribute("aria-expanded", String(!collapsed));
+    viewToggle.textContent = collapsed ? "展开视角" : "收起视角";
+  }
+  try { setViewTabsCollapsed(localStorage.getItem(viewTabsKey) === "true"); } catch {}
+  viewToggle.addEventListener("click", () => {
+    setViewTabsCollapsed(!viewTabs.hidden);
+    try { localStorage.setItem(viewTabsKey, String(viewTabs.hidden)); } catch {}
+  });
   var status = $("status");
   if (!window.THREE) { status.textContent = "三维库没有加载成功，请检查网络后刷新。"; return; }
 
