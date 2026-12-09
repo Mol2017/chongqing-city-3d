@@ -77,6 +77,14 @@ function cablewayService(route) {
 
 // Six photographed directions from the model at midspan, ordered +X,-X,+Z,-Z,+Y,-Y.
 // Keeping them in two small atlases avoids rendering the city again for every pane.
+const citySkyAtlasUV = `vec2 citySkyAtlasUV(vec3 r) {
+        vec3 a=abs(r); float face; vec2 p;
+        if(a.x>=a.y && a.x>=a.z) {face=r.x>0.?0.:1.;p=vec2(sign(r.x)*r.z,r.y)/a.x;}
+        else if(a.z>=a.y) {face=r.z>0.?2.:3.;p=vec2(-sign(r.z)*r.x,r.y)/a.z;}
+        else {face=r.y>0.?4.:5.;p=vec2(-r.x,-sign(r.y)*r.z)/a.y;}
+        p=clamp(.5+.5*p,vec2(.002),vec2(.998));return vec2((face+p.x)/6.,p.y);
+      }`;
+
 function cableGlass(night, maps) {
   const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
   material.userData.openSpan = { value: 1 };
@@ -95,20 +103,14 @@ function cableGlass(night, maps) {
       `uniform float uCableNight; uniform float uOpenSpan;
       uniform sampler2D uSpanDay; uniform sampler2D uSpanNight;
       varying vec3 vPaneWorld; varying vec3 vPaneN;
-      vec2 cableAtlas(vec3 r) {
-        vec3 a=abs(r); float face; vec2 p;
-        if(a.x>=a.y && a.x>=a.z) {face=r.x>0.?0.:1.;p=vec2(sign(r.x)*r.z,r.y)/a.x;}
-        else if(a.z>=a.y) {face=r.z>0.?2.:3.;p=vec2(-sign(r.z)*r.x,r.y)/a.z;}
-        else {face=r.y>0.?4.:5.;p=vec2(-r.x,-sign(r.y)*r.z)/a.y;}
-        p=clamp(.5+.5*p,vec2(.002),vec2(.998));return vec2((face+p.x)/6.,p.y);
-      }\n` +
+      ${citySkyAtlasUV}\n` +
       shader.fragmentShader.replace(
         "#include <color_fragment>",
         `
         #include <color_fragment>
         vec3 n=normalize(vPaneN), eye=normalize(cameraPosition-vPaneWorld);
         float fresnel=pow(1.-clamp(abs(dot(n,eye)),0.,1.),2.0);
-        vec2 uv=cableAtlas(reflect(-eye,n));
+        vec2 uv=citySkyAtlasUV(reflect(-eye,n));
         vec3 image=uCableNight>.5?texture2D(uSpanNight,uv).rgb:texture2D(uSpanDay,uv).rgb;
         vec3 neutral=mix(vec3(.16,.26,.28),vec3(.045,.071,.083),uCableNight);
         diffuseColor.rgb=mix(neutral,pow(image,vec3(2.2))*vec3(.84,.98,1.02),.89*uOpenSpan);

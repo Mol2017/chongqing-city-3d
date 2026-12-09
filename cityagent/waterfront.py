@@ -32,7 +32,7 @@ def _strip(left, right):
     return sdk.mesh_from(np.vstack((left, right)), faces)
 
 
-def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps):
+def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps, fixture_ceiling=None):
     """Finish the mapped waterfront carriageway on its shared road-graph profile."""
     parts = []
     way, xy, z = profile.way, profile.xy, profile.z
@@ -85,9 +85,14 @@ def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps):
                 continue
             # The pole stands on the pavement, its arm and luminaire project over the road.
             head = at(dist, side*(half - .35))
-            head[2] = pos[2] + 8.2
-            pole = sdk.cylinder(.17, 7.7, 6, base=pos)
-            arm = sdk.beam(pos+[0, 0, 7.55], head, .19, .19)
+            height = 8.2
+            if fixture_ceiling:
+                height = min(height, min(fixture_ceiling(head, .8), fixture_ceiling(pos, .28)) - pos[2] - .20)
+                if height < 3.0:
+                    continue
+            head[2] = pos[2] + height
+            pole = sdk.cylinder(.17, height-.5, 6, base=pos)
+            arm = sdk.beam(pos+[0, 0, height-.65], head, .19, .19)
             parts.append((sdk.merge([pole, arm]), METAL, 0))
             parts.append((sdk.box(1.15, .78, .35, head), LIGHT, .8))
             if river_lamps is not None:
@@ -112,6 +117,10 @@ def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps):
             if p[2] < g.level + 1. or len(obstacles.query(Point(p[:2]).buffer(3.1), predicate="intersects")):
                 continue
             height = rng.uniform(4.8, 6.5)
+            if fixture_ceiling:
+                height = min(height, (fixture_ceiling(p, 2.85) - p[2] - .20)/1.02)
+                if height < 2.6:
+                    continue
             trunk = sdk.cylinder(.17, height*.63, 6, base=p)
             if 480 < p[0] < 1350 and 470 < p[1] < 2040:
                 # The close views along Nanbin Road show the forks and irregular

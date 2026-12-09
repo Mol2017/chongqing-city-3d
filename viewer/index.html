@@ -154,6 +154,16 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="hallGardens">广场树荫与花园</option>
         <option value="hallOver">礼堂与博物馆全景</option>
       </optgroup>
+      <optgroup label="轨道交通">
+        <option value="railRide">2号线 · 跟随滨江单轨</option>
+        <option value="railHuang">2号线 · 黄花园站</option>
+        <option value="railDaxi">2号线 · 大溪沟站台</option>
+        <option value="railBoard">2号线 · 站台候车</option>
+        <option value="railBank">2号线 · 沿江观车</option>
+        <option value="railZeng">2号线 · 曾家岩沿江段</option>
+        <option value="railQian">6号线 · 千厮门大桥下层</option>
+        <option value="railDong">6号线 · 东水门大桥下层</option>
+      </optgroup>
       <optgroup label="长江索道">
         <option value="cableway">随轿厢过江</option>
         <option value="cableSpan">两岸索线全景</option>
@@ -210,6 +220,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="chaotianmenPlaza">朝天门广场</button>
     <button type="button" class="view" data-view="chaotianmenQuay">朝天门码头</button>
     <button type="button" class="view" data-view="chaotianmen">朝天门大桥</button>
+    <button type="button" class="view" data-view="railRide">滨江轻轨</button>
     <button type="button" class="view" data-view="cableway">长江索道</button>
     <button type="button" class="view" data-view="hall">人民大礼堂</button>
     <button type="button" class="view" data-view="islandSanhu">江中小岛</button>
@@ -226,6 +237,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="navigation.js"></script>
 <script src="cableway.js"></script>
 <script src="traffic.js"></script>
+<script src="rail.js"></script>
 <script src="river.js"></script>
 <script src="district.js"></script>
 <script src="lighting.js"></script>
@@ -274,6 +286,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   scene.add(sun, sun.target);
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
+  var railClose=false, railFocus=null, autoRail=false;
   var shadowSite = "", cableClose = false, islandBounds = [];
   function updateLocalShadows(radius) {
     var target = controls.target;
@@ -281,17 +294,18 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     const auditorium = Math.abs(target.x+2965) < 248 && Math.abs(target.z+410) < 165;
     const hongya = Math.abs(target.x+367)<142 && Math.abs(target.z+449)<95;
     const island = radius < 680 && islandBounds.find(b => Math.abs(target.x-b.x) < b.w && Math.abs(target.z-b.z) < b.h);
-    const site = radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : hongya ? "hongya" : island ? island.id : "" : "";
+    const site = radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : hongya ? "hongya" : island ? island.id : railClose ? "rail" : "" : "";
     const close = Boolean(site);
     controls.minDistance = close || cableClose ? 5 : 40;
     var near = close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
     if (Math.abs(camera.near-near) > Math.max(.015,near*.06)) {
       camera.near = near; camera.updateProjectionMatrix();
     }
-    if (site === shadowSite) return;
+    if (site === shadowSite && (site !== "rail" || sun.target.position.distanceToSquared(target)<160*160)) return;
     shadowSite = site;
     var extent = island ? island.extent : site === "hongya" ? 168 : close ? 340 : 3900;
     if (island) sun.target.position.set(island.x,waterLevel+4,island.z);
+    else if (site === "rail") sun.target.position.copy(target);
     else if (site === "hongya") sun.target.position.set(-357,230,-445);
     else if (site === "auditorium") sun.target.position.set(-2965,230,-410);
     else sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
@@ -305,7 +319,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   var night = { value: 0 }, waterTime = { value: 0 };
-  var traffic = riverTraffic(), roadFleet = null, cableService = null;
+  var traffic = riverTraffic(), roadFleet = null, railService = null, cableService = null;
   var glazing;
   scene.add(citySky(night));
   var drawWithBloom = nightBloom(renderer);
@@ -365,11 +379,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var loader = new THREE.TextureLoader(), light = sc.riverLight;
       var lightMap = light ? Promise.all([loader.loadAsync(light.file), light.heads ? loader.loadAsync(light.heads) : null])
                            : Promise.resolve([]);
-      var paneMaps = sc.buildings.some(b=>b.cableway) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
+      var paneMaps = (sc.railTransit || sc.buildings.some(b=>b.cableway)) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
       var shallows = sc.islandWater && loader.loadAsync(sc.islandWater.file);
       return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows]).then(function (data) {
         data[2].forEach(map=>{map.minFilter=THREE.LinearFilter; map.generateMipmaps=false;});
-        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3]);
+        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3],data[2]);
       });
     }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
   }
@@ -400,7 +414,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   var tiles = [], selectionMesh = null;
-  function build(sc, chunks, lightMap, shallowMap) {
+  function build(sc, chunks, lightMap, shallowMap, paneMaps) {
     riverDatum.value = waterLevel = sc.water_level;
     var land = new THREE.Mesh(geometry(sc.terrain, chunks), matBank);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
@@ -420,6 +434,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         mesh.receiveShadow = true;
         scene.add(mesh);
       }
+    }
+    if (sc.railTransit) {
+      const surface = railStationMaterial(sc.railTransit,night,shadowNormal);
+      for (const descriptor of sc.railTransit.meshes || [sc.railTransit.mesh]) {
+        const mesh = new THREE.Mesh(geometry(descriptor,chunks),surface);
+        mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+      }
+      railService=cityRailTransit(scene,sc.railTransit,night,paneMaps);
     }
     roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matRoad);
@@ -549,6 +571,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    railRide: {rail:true, follow:true, eye:[-1832,640,207], at:[-1802,603,200]},
+    railHuang: {rail:true, eye:[-1640,572,211], at:[-1723,566,197.2]},
+    railDaxi: {rail:true, eye:[-2397,890,202.4], at:[-2350,875,201.55]},
+    railBoard: {rail:true, eye:[-2346,877,201.75], at:[-2366,876,201.55]},
+    railBank: {rail:true, eye:[-2242,825,218], at:[-2280,869,203]},
+    railZeng: {rail:true, eye:[-3184,917,212.8], at:[-3132,911,211.3]},
+    railQian: {rail:true, eye:[-456,817,228], at:[-390,857,223]},
+    railDong: {rail:true, eye:[925,-9,242], at:[849,-50,235]},
     roadJiangbei: { eye:[-614,1367,274], at:[-536,1244,231] },
     roadHongya: { eye:[-322,531,269], at:[-238,469,231] },
     roadChaotianmen: { eye:[676,601,257], at:[615,525,205] },
@@ -612,6 +642,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     over: { eye: [900, -5200, 3600], at: [-100, 500, 200] }
   };
   var flight = null, rideFocus = null, cableOverview = false, rideAngle = 0, autoRide = false;
+  function railFocusAt(time) {
+    const pose=railService.focus(time);
+    pose.offset.multiplyScalar(THREE.MathUtils.clamp(1/camera.aspect,1,1.85));
+    return pose;
+  }
   function fly(name, instant) {
     var v = VIEWS[name]; if (!v) return;
     $("bank-view").value = Array.from($("bank-view").options).some(o => o.value === name) ? name : "";
@@ -619,6 +654,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     cableClose = !!(v.ride || v.station);
     cableOverview = !!v.span;
     const atTime = Number.isFinite(T0) ? T0 : waterTime.value;
+    railClose=!!v.rail;
+    const focus=v.follow && railService ? railFocusAt(atTime) : null;
+    railFocus=focus ? focus.at : null; autoRail=!!focus;
+    if(focus){a.copy(focus.at); e.copy(a).add(focus.offset);}
     rideFocus = v.ride && cableService ? cableService.focus(atTime) : null;
     autoRide = !!rideFocus;
     if (rideFocus) {
@@ -714,7 +753,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (!pendingFrame) { pendingFrame = true; requestAnimationFrame(frame); }
   }
   controls.addEventListener("change", scheduleFrame);
-  controls.addEventListener("start", function () { autoRide=false; });
+  controls.addEventListener("start", function () { autoRide=false; autoRail=false; });
   function frame() {
     pendingFrame = false;
     if (!loaded) return;
@@ -722,6 +761,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var dt = Math.min(clock.getDelta(), 0.1), t = clock.elapsedTime;
     waterTime.value = T0 == null ? t : T0;
     if (cableService) glazing.userData.openSpan.value=cableService.update(waterTime.value);
+    if (railService) railService.update(waterTime.value);
+    if (railFocus) {
+      const now=railFocusAt(waterTime.value), delta=now.at.clone().sub(railFocus);
+      const eye=flight ? flight.e1 : camera.position, target=flight ? flight.a1 : controls.target;
+      eye.add(delta); target.add(delta);
+      if (autoRail) eye.copy(target).add(now.offset);
+      railFocus.copy(now.at);
+    }
     if (rideFocus) {
       const now=cableService.focus(waterTime.value), delta=now.clone().sub(rideFocus);
       const eye=flight ? flight.e1 : camera.position, target=flight ? flight.a1 : controls.target;
@@ -760,7 +807,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       }
       tmp.copy(L.p).project(camera);
       // At plaza scale, distant skyline tags otherwise project onto the auditorium itself.
-      var localLabel = (shadowSite !== "auditorium" && shadowSite !== "hongya" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
+      var localLabel = (shadowSite !== "auditorium" && shadowSite !== "hongya" && shadowSite !== "rail" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
       var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);

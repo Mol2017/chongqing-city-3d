@@ -208,7 +208,7 @@ def profile(ground, way, width, coords, refs, important):
 
 
 class RoadGraph:
-    def __init__(self, ground, bridges, source=None, port_access=(), tunnel_cover=None):
+    def __init__(self, ground, bridges, source=None, port_access=(), tunnel_cover=None, profile_limit=None):
         data = (
             source
             if source is not None
@@ -283,6 +283,8 @@ class RoadGraph:
                                 p.z[k] = np.interp(line.project(point), axis, level)
                 if tunnel_cover and p.motor and way["tunnel"]:
                     tunnel_cover(p)
+                if profile_limit:
+                    profile_limit(p)
                 bridges.fit(p)
         self.join()
         # Mark the common Jiabin viaduct grade separately from geometry supplied by authored bridges.

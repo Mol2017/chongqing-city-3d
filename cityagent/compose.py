@@ -18,7 +18,7 @@ from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya
-from . import peoples_square, river_islands, road_bridges, road_details, road_graph, streets
+from . import peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -236,7 +236,7 @@ def railway_parts(g, ways, rail_decks):
     bounds = box(g.gx[0],g.gy[0],g.gx[-1],g.gy[-1])
     parts = []
     for w in ways:
-        if w["kind"] != "rail" or w["class"] not in ("monorail","light_rail") or w["tunnel"]:
+        if w["id"] in rail_transit.MONORAIL_IDS or w["kind"] != "rail" or w["class"] not in ("monorail","light_rail") or w["tunnel"]:
             continue
         path = LineString(w["pts"]).intersection(bounds)
         if w["bridge"]:
@@ -350,6 +350,8 @@ def main():
     g = Ground()
     store = Bin()
     district = json.loads((DATA / "district.json").read_text())
+    railways = {w["id"]: w for w in district["ways"] if w["kind"] == "rail"}
+    monorail = rail_transit.LineTwo(railways,g.gx[0])
     arche = {}
     for name in ("archetypes.json", "archetypes_banks.json"):
         if (DATA / name).exists():
@@ -405,7 +407,14 @@ def main():
         cable = getattr(b, "cableway", None)
         assemblies, cable_parts = cable_assemblies(b) if cable else ({}, {})
         movable = {} if cruise or cable else {j.child: j for j in b.joints.values()}
-        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in movable and p.name not in cable_parts]
+        # Bridge-local preview trains are replaced by the connected Line 6 service.
+        # On other bridges the windows and livery travel with the original joint.
+        train_parts = [p for p in b.parts.values() if p.parent == "metro_train"]
+        moving_parts = {p.name for p in train_parts}
+        if b.id in rail_transit.BRIDGES:
+            movable.pop("metro_train", None)
+            moving_parts.add("metro_train")
+        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in movable and p.name not in cable_parts and p.name not in moving_parts]
         entry = {"id": spec["id"], "name": spec.get("name"), "zh": spec.get("name_zh"), "stage": stage,
                  "o": [round(ox, 2), round(oy, 2), round(gz, 2)], "h": round(float(b.bounds()[1][2]), 1),
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
@@ -451,14 +460,18 @@ def main():
             fleet.append((b.id, np.linalg.norm(V[:,:2], axis=1).max(), route["points"]))
         elif static:
             V, F, C, G = weld(static)
-            entry["mesh"] = pack_mesh(store, V + off, F, C, G)
+            V = V + off
+            if b.id in rail_transit.PASSAGES:
+                V,F,C,G = monorail.open_passage(spec["site"],V,F,C,G)
+            entry["mesh"] = pack_mesh(store, V, F, C, G)
             if spec.get("ship"):
-                fleet.append((b.id, np.linalg.norm(V[:,:2], axis=1).max(), [[ox,oy]]))
+                fleet.append((b.id, np.linalg.norm(V[:,:2] - off[:2], axis=1).max(), [[ox,oy]]))
         if cable:
             pack_cableway(b, entry, assemblies, store, off)
         for name, j in movable.items():
             p = b.parts[name]
-            V, F, C, G = weld([(p.mesh, p.color, lighting.surface_code(b, p))])
+            pieces = [p] + (train_parts if name == "metro_train" else [])
+            V, F, C, G = weld([(part.mesh, part.color, lighting.surface_code(b, part)) for part in pieces])
             entry["moving"].append({"name": name, "kind": j.kind, "origin": [round(float(a + o), 3) for a, o in zip(j.origin, off)],
                                     "axis": list(j.axis), "lo": j.lower, "hi": j.upper, "mesh": pack_mesh(store, V + off, F, C, G)})
         blds.append(entry)
@@ -498,11 +511,11 @@ def main():
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
     civic_layout = peoples_square.Layout()
     civic_layout.grade(g)
-    network = road_graph.RoadGraph(g,bridges,port_access=access,tunnel_cover=civic_layout.limit_tunnels)
+    network = road_graph.RoadGraph(g,bridges,port_access=access,tunnel_cover=civic_layout.limit_tunnels,profile_limit=monorail.limit_roads)
     civic, stats["peoples_square"], civic_lamps, civic_signs = peoples_square.build(g,civic_layout,network,obstacle_index)
     civic_grounds = pack_mesh(store,*weld(civic))
     ground_lights.extend(civic_lamps)
-    parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic)
+    parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling)
     parts.extend(hongya.viaduct_supports(g))
     parts.extend(hongya.lookout_walk(network))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
@@ -521,6 +534,7 @@ def main():
     stats["shoreline"] = banks.stats
     terrain_data = banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights))
     terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
+    terrain_data = monorail.cut_ground(terrain_data)
     terrain_data = river_islands.cover_old_dem(terrain_data, islets, banks.channel)
     cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data)
     hongya_grounds = {"cliff": pack_mesh(store,*cliff), "details": pack_mesh(store,*weld(cliff_detail)),
@@ -531,9 +545,10 @@ def main():
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
     shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
     shallows["beacon"] = beacon
+    rail = rail_transit.build(monorail,rail_transit.line_six(railways),g,network.profiles,lambda parts: pack_mesh(store,*weld(parts)))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
-             "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
+             "railTransit": rail, "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "shoreline": margins, "riverLight": spill,
              "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,

@@ -84,7 +84,7 @@ def walk_surface(batch, left, right, cut, color):
                 )
 
 
-def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traffic):
+def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traffic, fixture_ceiling=None):
     parts = []
     batch = detail.Batch()
     cuts = []
@@ -124,7 +124,7 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
                 stats["carriageway_m"].get(name, 0.0) + p.along[-1], 2
             )
             parts.extend(
-                waterfront.road_parts(ground, p, obstacles, stats, lights, river_lamps)
+                waterfront.road_parts(ground, p, obstacles, stats, lights, river_lamps, fixture_ceiling)
             )
             continue
         keep = ~(p.built[:-1] & p.built[1:])
