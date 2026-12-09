@@ -1,0 +1,134 @@
+<robot name="jiangbeizui_financial_city_3">
+  <link name="stone_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/stone_plinth.obj"/></geometry>
+      <material name="stone_plinth_mat"><color rgba="0.588 0.549 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_storefront">
+    <visual>
+      <geometry><mesh filename="meshes/podium_storefront.obj"/></geometry>
+      <material name="podium_storefront_mat"><color rgba="0.396 0.478 0.459 1"/></material>
+    </visual>
+  </link>
+  <link name="podium_pilasters">
+    <visual>
+      <geometry><mesh filename="meshes/podium_pilasters.obj"/></geometry>
+      <material name="podium_pilasters_mat"><color rgba="0.737 0.686 0.592 1"/></material>
+    </visual>
+  </link>
+  <link name="entry_canopies">
+    <visual>
+      <geometry><mesh filename="meshes/entry_canopies.obj"/></geometry>
+      <material name="entry_canopies_mat"><color rgba="0.510 0.494 0.447 1"/></material>
+    </visual>
+  </link>
+  <link name="northwest_glass">
+    <visual>
+      <geometry><mesh filename="meshes/northwest_glass.obj"/></geometry>
+      <material name="northwest_glass_mat"><color rgba="0.322 0.431 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="northwest_sunshades">
+    <visual>
+      <geometry><mesh filename="meshes/northwest_sunshades.obj"/></geometry>
+      <material name="northwest_sunshades_mat"><color rgba="0.671 0.718 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="northwest_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/northwest_spandrels.obj"/></geometry>
+      <material name="northwest_spandrels_mat"><color rgba="0.471 0.541 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="northwest_roof_screen">
+    <visual>
+      <geometry><mesh filename="meshes/northwest_roof_screen.obj"/></geometry>
+      <material name="northwest_roof_screen_mat"><color rgba="0.600 0.655 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="northwest_penthouse">
+    <visual>
+      <geometry><mesh filename="meshes/northwest_penthouse.obj"/></geometry>
+      <material name="northwest_penthouse_mat"><color rgba="0.459 0.518 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="northeast_glass">
+    <visual>
+      <geometry><mesh filename="meshes/northeast_glass.obj"/></geometry>
+      <material name="northeast_glass_mat"><color rgba="0.322 0.431 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="northeast_sunshades">
+    <visual>
+      <geometry><mesh filename="meshes/northeast_sunshades.obj"/></geometry>
+      <material name="northeast_sunshades_mat"><color rgba="0.671 0.718 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="northeast_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/northeast_spandrels.obj"/></geometry>
+      <material name="northeast_spandrels_mat"><color rgba="0.471 0.541 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="northeast_roof_screen">
+    <visual>
+      <geometry><mesh filename="meshes/northeast_roof_screen.obj"/></geometry>
+      <material name="northeast_roof_screen_mat"><color rgba="0.600 0.655 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="northeast_penthouse">
+    <visual>
+      <geometry><mesh filename="meshes/northeast_penthouse.obj"/></geometry>
+      <material name="northeast_penthouse_mat"><color rgba="0.459 0.518 0.522 1"/></material>
+    </visual>
+  </link>
+  <link name="south_glass">
+    <visual>
+      <geometry><mesh filename="meshes/south_glass.obj"/></geometry>
+      <material name="south_glass_mat"><color rgba="0.322 0.431 0.494 1"/></material>
+    </visual>
+  </link>
+  <link name="south_sunshades">
+    <visual>
+      <geometry><mesh filename="meshes/south_sunshades.obj"/></geometry>
+      <material name="south_sunshades_mat"><color rgba="0.671 0.718 0.725 1"/></material>
+    </visual>
+  </link>
+  <link name="south_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/south_spandrels.obj"/></geometry>
+      <material name="south_spandrels_mat"><color rgba="0.471 0.541 0.569 1"/></material>
+    </visual>
+  </link>
+  <link name="south_roof_screen">
+    <visual>
+      <geometry><mesh filename="meshes/south_roof_screen.obj"/></geometry>
+      <material name="south_roof_screen_mat"><color rgba="0.600 0.655 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="south_penthouse">
+    <visual>
+      <geometry><mesh filename="meshes/south_penthouse.obj"/></geometry>
+      <material name="south_penthouse_mat"><color rgba="0.459 0.518 0.522 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_podium_storefront" type="fixed"><parent link="stone_plinth"/><child link="podium_storefront"/></joint>
+  <joint name="fix_podium_pilasters" type="fixed"><parent link="stone_plinth"/><child link="podium_pilasters"/></joint>
+  <joint name="fix_entry_canopies" type="fixed"><parent link="stone_plinth"/><child link="entry_canopies"/></joint>
+  <joint name="fix_northwest_glass" type="fixed"><parent link="stone_plinth"/><child link="northwest_glass"/></joint>
+  <joint name="fix_northwest_sunshades" type="fixed"><parent link="stone_plinth"/><child link="northwest_sunshades"/></joint>
+  <joint name="fix_northwest_spandrels" type="fixed"><parent link="stone_plinth"/><child link="northwest_spandrels"/></joint>
+  <joint name="fix_northwest_roof_screen" type="fixed"><parent link="stone_plinth"/><child link="northwest_roof_screen"/></joint>
+  <joint name="fix_northwest_penthouse" type="fixed"><parent link="stone_plinth"/><child link="northwest_penthouse"/></joint>
+  <joint name="fix_northeast_glass" type="fixed"><parent link="stone_plinth"/><child link="northeast_glass"/></joint>
+  <joint name="fix_northeast_sunshades" type="fixed"><parent link="stone_plinth"/><child link="northeast_sunshades"/></joint>
+  <joint name="fix_northeast_spandrels" type="fixed"><parent link="stone_plinth"/><child link="northeast_spandrels"/></joint>
+  <joint name="fix_northeast_roof_screen" type="fixed"><parent link="stone_plinth"/><child link="northeast_roof_screen"/></joint>
+  <joint name="fix_northeast_penthouse" type="fixed"><parent link="stone_plinth"/><child link="northeast_penthouse"/></joint>
+  <joint name="fix_south_glass" type="fixed"><parent link="stone_plinth"/><child link="south_glass"/></joint>
+  <joint name="fix_south_sunshades" type="fixed"><parent link="stone_plinth"/><child link="south_sunshades"/></joint>
+  <joint name="fix_south_spandrels" type="fixed"><parent link="stone_plinth"/><child link="south_spandrels"/></joint>
+  <joint name="fix_south_roof_screen" type="fixed"><parent link="stone_plinth"/><child link="south_roof_screen"/></joint>
+  <joint name="fix_south_penthouse" type="fixed"><parent link="stone_plinth"/><child link="south_penthouse"/></joint>
+</robot>

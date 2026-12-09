@@ -1,0 +1,28 @@
+{
+ "id": "jiangbeizui_financial_city_3",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [],
+ "metrics": {
+  "triangles": 8688,
+  "parts": 19,
+  "joints": 0,
+  "height_m": 188.0,
+  "spec_height_m": 188,
+  "storeys": 42,
+  "footprint_iou": 0.937,
+  "bounds": [
+   [
+    -64.55,
+    -57.55,
+    -4.0
+   ],
+   [
+    68.55,
+    57.55,
+    188.0
+   ]
+  ]
+ }
+}

@@ -177,8 +177,12 @@ def shape_deck_furniture(length, width, walk_width, walk_side, lanes=3, kerb=(0.
                          box(length, 0.3, 0.6, center=(length / 2, walk_side * (half - walk_width - 0.15), 0.3)))
     out["railing"] = translate(shape_railing(length, rail_height, post_spacing), 0, walk_side * (half - 0.12), 0.3)
     lane = road_w / lanes
-    out["lines"] = merge([box(length, 0.15, 0.03, center=(length / 2, road_c - road_w / 2 + k * lane, 0.115))
-                          for k in range(1, lanes)])
+    paint = [box(length, .16, .03, center=(length / 2, road_c + side * (road_w / 2 - .28), .115))
+             for side in (-1, 1)]
+    for s in np.arange(1.5, length - 6, 15):
+        for k in range(1, lanes):
+            paint.append(box(6, .15, .03, center=(s + 3, road_c - road_w / 2 + k * lane, .115)))
+    out["lines"] = merge(paint)
     return out
 
 
@@ -262,6 +266,15 @@ def add_deck_surfaces(b, axis, s0, s1, deck_offsets):
     b.add("sidewalks", merge(acc["walk"]), WALK, "floor")
     b.add("barriers", merge(acc["kerbs"]), KERB, "structure")
     b.add("railings", merge(acc["railing"]), RAILING, "structure")
+    lenses = []
+    for side in (-1, 1):
+        edge = side * (DECK_OFFSET + DECK_WIDTH / 2 - .10)
+        # Short breaks match the joints between parapet lighting modules.
+        for s in np.arange(s0, s1 - .20, 12):
+            length = min(11.65, s1 - s - .12)
+            lenses.append(axis.place(box(length, .16, .25), s=s + length / 2,
+                                     t=edge, z=1.27, on_deck=True))
+    b.add("parapet_lights", merge(lenses), hex_color("#e2cfb2"), "sign")
     b.add("lane_lines", merge(acc["lines"]), LINE, "ornament")
     lamps = []
     n = int((s1 - s0 - 20.0) // LAMP_SPACING)
@@ -280,6 +293,7 @@ def build_building(spec):
     b = Building(spec)
     axis = BridgeAxis(spec["site"]["path"], skew=AXIS_SKEW)
     stations = pier_stations(S_START, SPANS)
+    b.span_count = len(SPANS)
     stations[-1] = min(stations[-1], axis.length)
     offsets = (-DECK_OFFSET, DECK_OFFSET)
     add_main_piers(b, axis, stations, offsets)        # first part = root: the piers standing in the river

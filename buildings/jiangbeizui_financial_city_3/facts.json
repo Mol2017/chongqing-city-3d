@@ -1,0 +1,22 @@
+{
+ "facts": [
+  "金融城3号由三座办公塔楼及低层商业裙房组成。",
+  "高层建筑数据库收录的建筑高度为 T1 147 米、T2 188 米、T3 134 米。",
+  "塔楼位置、平面尺寸和裙房退让结合 A02 地块边界与航拍屋顶推算。楼层划分、遮阳板间距和夜间窗灯按场景尺度绘制。"
+ ],
+ "confidence": "medium",
+ "sources": [
+  "https://www.skyscrapercenter.com/complex/1474",
+  "https://www.openstreetmap.org/way/1378918765",
+  "https://www.jbzjrc3.cn/"
+ ],
+ "declared": {
+  "height_m": 188,
+  "has_parts": [
+   "stone_plinth",
+   "northwest_glass",
+   "northeast_glass",
+   "south_glass"
+  ]
+ }
+}

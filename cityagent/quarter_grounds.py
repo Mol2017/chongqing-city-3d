@@ -8,7 +8,7 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
-from . import quarters, sdk, waterfront
+from . import jiangbei, quarters, sdk, waterfront
 
 WAREHOUSE_YARD = box(1158, 791, 1239, 893)
 
@@ -33,7 +33,7 @@ def bare_hillside():
 def tint(x, y, color):
     # Use actual park outlines and the open courts between mapped housing blocks.
     gardens, housing = planted_land()
-    green = shapely.contains_xy(gardens, x, y)
+    green = shapely.contains_xy(gardens, x, y) | shapely.contains_xy(jiangbei.park_outlines(), x, y)
     courts = shapely.contains_xy(housing, x, y)
     bare = shapely.contains_xy(bare_hillside(), x, y)
     color = np.where(bare[..., None], color * 0.24 + np.array([0.53, 0.445, 0.345]) * 0.76, color)

@@ -644,7 +644,11 @@ def road_bank(crossing, end, network, nearby, ground, street_lights, terrain):
     z = crossing.upper.height(o + (bands[0][0] + bands[0][1]) * 0.5 * n)
     # Use the surveyed meshes for both the night lighting and its height above the road.
     # The adjacent tower faces, river, tracks and lower-level streets receive no duplicate light.
-    positions = np.arange(1.0, 131.0, 3.5)
+    # On Huanghuayuan the lamp rows continue across the full box-girder span.
+    # Both approaches end at the same centre section so the light grids meet.
+    full_span = crossing.key == "huanghuayuan_bridge"
+    reach = crossing.axis.length / 2 if full_span else 130.
+    positions = np.r_[np.arange(1., reach, 3.5), reach] if full_span else np.arange(1., 131., 3.5)
     rows = [at(s, crossing.upper) for s in positions]
     for index in range(len(bands)):
         # The flare at a particular abutment may change the number of separate strips.
@@ -659,8 +663,10 @@ def road_bank(crossing, end, network, nearby, ground, street_lights, terrain):
             strips = np.asarray(strips)
             site.pavement.add_strip(strips[:, 0], strips[:, 1])
     for pos in crossing.lamp_heads:
-        if np.linalg.norm(pos[:2] - origin) < 155.0:
-            site.beacon(pos[:2], pos[2] - 0.10, inward, (0.86, 0.40, 0.075), 8.0)
+        if np.linalg.norm(pos[:2] - origin) < reach + 25:
+            # Neighbouring bulbs contribute to both end grids at the centre joint.
+            if not full_span or (crossing.axis.project(Point(pos[:2])) <= reach) == (end == 0):
+                site.beacon(pos[:2], pos[2] - 0.10, inward, (0.86, 0.40, 0.075), 8.0)
             site.pavement.lights.append((pos, 24.0))
     for pos in street_lights:
         if np.linalg.norm(pos[:2] - origin) < 128:

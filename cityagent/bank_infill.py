@@ -41,10 +41,14 @@ def specs():
     parking = Polygon(json.loads((DATA / "theatre_grounds.json").read_text())["features"]["parking"]["outer"])
     near_parking = parking.envelope.buffer(50)
     rows = {r["id"]: r for r in json.loads(CACHE.read_text())["buildings"]}
+    jiangbei = json.loads((DATA / "jiangbeizui_blocks.json").read_text())
     for additions in (quarters.extract()["extra_buildings"],
-                      json.loads((DATA / "danzishi_blocks.json").read_text())["buildings"]):
+                      json.loads((DATA / "danzishi_blocks.json").read_text())["buildings"],
+                      jiangbei["buildings"]):
         for extra in additions:
             rows.setdefault(extra["id"], extra)
+    for bid in jiangbei["replaced_cbmf"]:
+        rows.pop(bid, None)
     for bid, outline in dongshuimen_head.survey()["outlines"].items():
         if bid in rows:
             if outline is None:

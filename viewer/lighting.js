@@ -1,6 +1,6 @@
 // Compact per-building coordinates survive district batching. One draw can contain
 // many different floor heights, occupancies and facade types.
-function facadeCoordinates(building, positions) {
+function facadeCoordinates(building, positions, surfaces) {
   var use = building.arch || "";
   var housing = /residential|tenement|slab_block/.test(use);
   var hotel = use === "hotel_tower" || building.id === "w412742035";
@@ -20,6 +20,18 @@ function facadeCoordinates(building, positions) {
     var floor = relative <= levels[1] ? relative/levels[1] : 1 + (relative-levels[1])/pitch;
     data[i] = seed; data[i+1] = 256*(type + (building.structure ? 8 : 0)) + floors;
     data[i+2] = Math.min(65535, Math.round(floor*256));
+  }
+  if (building.deckLine && surfaces) {
+    // On the concrete faces the third coordinate measures metres below the graded deck.
+    const [a,b] = building.deckLine;
+    const dx = b[0]-a[0], dy = b[1]-a[1], slope = (b[2]-a[2])/(dx*dx+dy*dy);
+    for (let v=0; v<surfaces.length; v++) {
+      const code = Math.round(surfaces[v]*255);
+      if (code!==135 && code!==136) continue;
+      const i=v*3, along=(positions[i]-a[0])*dx+(-positions[i+2]-a[1])*dy;
+      const depth=a[2]+along*slope-positions[i+1];
+      data[i+2]=Math.round(256*Math.min(255,Math.max(0,depth)));
+    }
   }
   return new THREE.BufferAttribute(data, 3);
 }
@@ -696,6 +708,16 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     float along = (vModel.x*.91+vModel.z*.41)/22.;
     float cones = pow(.5+.5*cos(6.28318*along),mix(1.15,3.6,ht));
     light += face*side*(.018+.20*cones)*vec3(1.,.56,.26)*(.55+.45*ht);
+  } else if (code == 135.) {
+    // The parapet grazes the upper edge of the haunch; its deep root and soffit stay in shade.
+    float sideWall = 1. - smoothstep(.30,.93,abs(n.y));
+    float beam = .80+.20*cos(6.28318*facadeAxis/12.);
+    light += diffuse*vec3(.58,.43,.29)*(.014+(.06+.52*exp2(-story*.30))*sideWall*beam);
+  } else if (code == 136.) {
+    // Downlighting starts where the twin leaves meet the haunch, 13.7 m below deck.
+    float incidence = .18+.82*abs(n.x*.82+n.z*.57);
+    float wash = .035+.355*exp2(-max(story-13.7,0.)*.061);
+    light += diffuse*vec3(.77,.54,.33)*face*incidence*wash;
   } else if (code == 138.) {
     light += vec3(1.48,.53,.105)*(.78+.22*side);
   } else if (code == 142.) {

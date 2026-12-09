@@ -266,6 +266,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="jialingShore">嘉陵江滩与步道</option>
       </optgroup>
       <optgroup label="嘉陵江 · 江北嘴">
+        <option value="jiangbeiBank">黄花园大桥与江北嘴街区</option>
+        <option value="wangjiangHomes">望江阁·住宅街区</option>
+        <option value="yongpingStreet">江北嘴·永平门街人行道</option>
+        <option value="huanghuayuanSpan">黄花园大桥·侧看主跨</option>
         <option value="guohua">国华金融中心</option>
         <option value="teresa">德肋撒堂</option>
       </optgroup>
@@ -485,7 +489,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     g.setAttribute("position", new THREE.BufferAttribute(P, 3));
     g.setAttribute("color", new THREE.BufferAttribute(C, 3));
     g.setAttribute("glow", new THREE.BufferAttribute(G, 1));
-    if (building) g.setAttribute("parcel", facadeCoordinates(building, P));
+    if (building) g.setAttribute("parcel", facadeCoordinates(building, P, G));
     if (building && building.windowBays && m === building.mesh) {
       const [chunk, offset, count] = building.windowBays;
       g.setAttribute("windowBay", new THREE.BufferAttribute(new Uint16Array(chunks[chunk],offset,count),3));
@@ -807,7 +811,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       stageMat[k].onBeforeCompile = shadowNormal;
       stageMat[k].color.set(stageHex[k]); stageMat[k].emissive.set(d ? stageHex[k] : "#000000"); stageMat[k].emissiveIntensity = d ? 0.35 : 0;
     });
-    if (selMat) selMat.emissive.set(css("--accent"));
+    if (selMat) styleSelection();
   }
   new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", applyTheme) : mq.addListener(applyTheme)); }
@@ -827,6 +831,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
+    jiangbeiBank: {eye:[-2017,-713,1469], at:[-1280,1475,217], fitAspect:1.45,
+                   landmarks:["huanghuayuan_bridge","jiangbeizui_financial_city_3","w1278988189","guohua_center","w486221629"]},
+    wangjiangHomes: {eye:[-1450,2006,450], at:[-1690,2263,282], fitAspect:1.43},
+    yongpingStreet: {eye:[-1385.01,1869.60,295.38], at:[-1380.75,1776.61,268.26], fitAspect:1.4},
+    huanghuayuanSpan: {eye:[-1053,1263,337], at:[-1552,1050,211], fitAspect:1.4, landmark:"huanghuayuan_bridge"},
     eastwardConfluence: {
       eye:[-590,-1450,2440], at:[250.7,1026.8,235], fitAspect:1.448, zoom:.974,
       portrait:{eye:[1440,-1080,1650], at:[557.7,420.6,235], fitAspect:.55, zoom:.568},
@@ -1025,9 +1034,15 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var CONF = { high: "高", medium: "中", low: "低" };
   var SRC = { "cbmf": "CBMF 所收录的 3D-GloBFP 估算楼高", "tag:height": "地图上的高度标注", "tag:levels": "地图上的层数标注", "default": "按占地面积估计", "revised": "由智能体修订", "researched": "按建筑公开资料建模", "estimated": "按照片和地形估算" };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function styleSelection() {
+    const bridge = selected && selected.structure && selected.id.endsWith("_bridge");
+    selMat.emissive.set(css("--accent"));
+    selMat.emissiveIntensity = bridge ? (night.value ? .036 : .15) : .32;
+  }
   function select(b) {
     selected = b;
-    if (!selMat) { selMat = citySurfaceMaterial(night, shadowNormal, false); selMat.emissive.set(css("--accent")); selMat.emissiveIntensity = 0.32; }
+    if (!selMat) selMat = citySurfaceMaterial(night, shadowNormal, false);
+    styleSelection();
     if (selectionMesh) {
       scene.remove(selectionMesh); selectionMesh.geometry.dispose(); selectionMesh = null;
     }
@@ -1043,7 +1058,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var h = '<div class="stage-tag"><span class="sw" style="background:var(--' + b.stage + ')"></span>' + STAGE[b.stage] + "</div>";
     h += "<h2>" + esc(zh || b.name || b.quarter || "未命名建筑") + "</h2>";
     h += '<p class="en">' + esc(zh ? (b.name || "") : "") + (b.arch ? (zh && b.name ? " · " : "") + esc(b.quarter === "慈云寺" ? "寺院建筑" : (ARCH[b.arch] || b.arch)) : "") + "</p>";
-    h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.ship ? "甲板层数" : b.structure ? "跨度段" : "层数") + "</dt><dd>" + b.lv + "</dd></div><div><dt>" + (b.ship ? "水面高程" : "地面高程") + "</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
+    h += '<dl class="kv"><div><dt>高度</dt><dd>' + b.h.toFixed(1) + " m</dd></div><div><dt>" + (b.ship ? "甲板层数" : b.spanCount ? "主桥跨数" : b.structure ? "跨度段" : "层数") + "</dt><dd>" + (b.spanCount || b.lv) + "</dd></div><div><dt>" + (b.ship || b.spanCount ? "水面高程" : "地面高程") + "</dt><dd>" + b.o[2].toFixed(0) + " m</dd></div>" +
       "<div><dt>部件</dt><dd>" + b.parts + "</dd></div><div><dt>三角面</dt><dd>" + b.tris.toLocaleString("zh-CN") + "</dd></div><div><dt>活动关节</dt><dd>" + (b.moving ? b.moving.length : 0) + "</dd></div></dl>";
     if (b.quarter && (zh || b.name)) h += '<p class="note">' + esc(b.quarter) + '</p>';
     if (b.ship) {

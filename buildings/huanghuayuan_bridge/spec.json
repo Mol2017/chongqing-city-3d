@@ -17,20 +17,20 @@
   "footprint": {
    "outer": [
     [
-     35.75,
-     529.49
+     37.77,
+     529.12
     ],
     [
-     91.83,
-     522.69
+     68.58,
+     525.66
     ],
     [
-     -35.75,
-     -529.49
+     -49.59,
+     -527.68
     ],
     [
-     -91.83,
-     -522.69
+     -80.39,
+     -524.23
     ]
    ],
    "inners": []
@@ -41,7 +41,7 @@
   ],
   "ground_z": 161.14,
   "length_m": 1059.9,
-  "deck_width_m": 56.5,
+  "deck_width_m": 31.0,
   "path_note": "path = [x, y, z_line, z_terrain] every ~20 m; z=0 is the river surface; z_line is a straight line between the two ends (a first guess for the deck / cable), z_terrain is the ground or river bed under that point (<=0 means over water)",
   "path": [
    [
@@ -369,37 +369,38 @@
    "name": "deck",
    "kind": "mass",
    "certain": false,
-   "height_source": "default",
+   "height_source": "estimated",
    "polygon": {
     "outer": [
      [
-      35.75,
-      529.49
+      37.77,
+      529.12
      ],
      [
-      91.83,
-      522.69
+      68.58,
+      525.66
      ],
      [
-      -35.75,
-      -529.49
+      -49.59,
+      -527.68
      ],
      [
-      -91.83,
-      -522.69
+      -80.39,
+      -524.23
      ]
     ],
     "inners": []
    },
    "base": 37.9,
-   "top": 40.9,
+   "top": 68.4,
    "storeys": [
     {
      "name": "L1",
-     "z0": 37.86,
-     "z1": 40.86
+     "z0": 37.9,
+     "z1": 68.4
     }
-   ]
+   ],
+   "revision": "采用双幅实宽 31 米及桥面纵坡的两端标高，桥墩和路灯另行建模。"
   }
  ]
 }

@@ -1,6 +1,7 @@
 {
  "sources": [
   "https://zh.wikipedia.org/zh-cn/黄花园嘉陵江大桥",
+  "https://cgj.cq.gov.cn/zwxx_173/bmdt/csgldt/js/202003/t20200327_6263059.html",
   "spec.json site.path 与 data/district.json 中的桥梁轮廓、两幅车行道中线和地形（OpenStreetMap + 地形瓦片）",
   "model knowledge"
  ],
@@ -8,6 +9,7 @@
   "黄花园嘉陵江大桥连接渝中区与江北区，1999年12月26日通车，双向六车道（中文维基百科）",
   "主桥为预应力混凝土连续刚构，跨径组合 137.16 + 3×250 + 137.16 米，最大跨度250米，主桥长约1024米；条目写“主桥长1208米”，与跨径之和不符，本模型以跨径组合为准（中文维基百科）",
   "桥宽31米，桥下净空20米（中文维基百科）",
+  "桥体设有景观照明，重庆市照明中心有灯饰更新记录。模型把护栏灯、桥侧投光与车道照明分别处理，色温和亮度为夜景模拟。",
   "上下行分为左右两幅独立的单箱单室变高度箱梁，每幅宽约15米，中间留缝；地图上两条车行道中线相距约14–16米，与此一致（模型自身知识 + 地图）",
   "主墩为双薄壁墩（每幅桥下两片薄壁，顺桥向前后排列），四个主墩中两个在江中、一个在江北岸边、一个在岸上（墩型为模型自身知识；位置由跨径和地形推出）",
   "【估计】箱梁根部梁高13.7米、跨中梁高4.3米（按250米级连续刚构常用的 L/18、L/58 取值，未查到本桥实际梁高）",
@@ -20,7 +22,17 @@
  "confidence": "medium",
  "declared": {
   "height_m": 78.4,
-  "has_parts": ["girder", "pier_legs", "pile_caps", "deck_asphalt", "sidewalks", "barriers", "railings", "lamps", "abutments"],
+  "has_parts": [
+   "girder",
+   "pier_legs",
+   "pile_caps",
+   "deck_asphalt",
+   "sidewalks",
+   "barriers",
+   "railings",
+   "lamps",
+   "abutments"
+  ],
   "has_joints": []
  },
  "notes": "height_m 为规格坐标系中的最高点（z=0 为江面）：北端桥面 68.4 米 + 10 米路灯。连续刚构桥没有可动部件，故无关节。未声明 storeys：规格里唯一的 deck 区只是占位。"

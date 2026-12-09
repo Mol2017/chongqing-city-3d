@@ -20,6 +20,8 @@ CHAMPAGNE_EDGE = 142
 ICE_EDGE = 146
 SILVER_GRAZE = 150
 BRIDGE_TRUSS = 154
+BRIDGE_GIRDER = 135
+BRIDGE_PIER = 136
 JADE_GLASS = 162
 SAIL_FINS = 166
 SAIL_SCREEN = 170
@@ -196,6 +198,9 @@ LANDMARKS = {
     ),
 }
 BRIDGES = {
+    "huanghuayuan_bridge": ((("girder", "approach_girder"), BRIDGE_GIRDER),
+                            (("pier_legs", "pier_transition"), BRIDGE_PIER),
+                            (("parapet_lights",), CHAMPAGNE_EDGE)),
     "qiansimen_bridge": ((("truss", "railings"), BRIDGE_TRUSS), (("tower",), AMBER_WASH), (("cables",), AMBER_EDGE)),
     "dongshuimen_bridge": ((("truss", "railings"), BRIDGE_TRUSS), (("tower",), AMBER_WASH), (("cables",), AMBER_EDGE)),
     "chaotianmen_bridge": ((("arch_chords", "tie_girders", "arch_webs"), BRIDGE_TRUSS), (("hangers",), AMBER_WASH)),

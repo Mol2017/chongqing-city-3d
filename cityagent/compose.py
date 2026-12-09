@@ -16,7 +16,7 @@ from scipy.ndimage import binary_dilation, distance_transform_edt, gaussian_filt
 from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
-from . import bank_infill, bridge_approaches, chaotianmen, dongshuimen_head, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
+from . import bank_infill, bridge_approaches, chaotianmen, dongshuimen_head, harbour, jiangbei, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya, hongya_hillside, qiansimen_landing
 from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
@@ -447,6 +447,11 @@ def main():
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
         if b.id in moorings:
             entry["facts"] = ["靠泊在朝天门浮动码头，船型、尺度和停靠位置为场景布置。"]
+        if hasattr(b, "span_count"):
+            entry["spanCount"] = b.span_count
+            path = spec["site"]["path"]
+            entry["deckLine"] = [(np.asarray(point[:3]) + off).round(3).tolist()
+                                 for point in (path[0], path[-1])]
         if hasattr(b, 'facade_levels'):
             entry['facadeLevels'] = list(b.facade_levels)
         for key, names in (("daylightMesh", daylight_parts), ("transparentMesh", clear_parts)):
@@ -575,6 +580,9 @@ def main():
     ground_lights.extend(walk_lamps)
     building_openings.extend(quay_cuts)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling,shopping_square)
+    north_streets, north_lamps, stats["jiangbei_streets"] = jiangbei.build(g, network, obstacle_index, river_lamps)
+    parts.extend(north_streets)
+    ground_lights.extend(north_lamps)
     paving_tiles = traffic.crossings(obstacle_index, river_lamps, monorail.fixture_ceiling)
     parts.extend(hongya.viaduct_supports(g))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
