@@ -150,7 +150,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="haikeCrown">海客瀛洲 C 栋·空中花园与楼顶</option>
       </optgroup>
       <optgroup label="解放碑步行街">
-        <option value="jiefangbei">民族路望解放碑</option>
+        <option value="jiefangbei">广场北侧·碑名与钟楼</option>
+        <option value="jieMinzu">民族路·街面望碑</option>
         <option value="jieSquare">解放碑广场俯看</option>
         <option value="jieMinquan">民权路街口</option>
         <option value="jieZourong">邹容路步行街</option>
@@ -201,6 +202,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="cableShangxin">上新街站·南站台</option>
       </optgroup>
       <optgroup label="四岸道路与桥隧">
+        <option value="chaotianmen">朝天门大桥·下游望主拱</option>
         <option value="roadJiangbei">千厮门大桥·江北桥头</option>
         <option value="roadHongya">洪崖洞·渝中桥头</option>
         <option value="roadChaotianmen">朝天门·长江滨江路</option>
@@ -260,16 +262,6 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="panel" id="status">正在加载两江四岸…</div>
 </div>
 
-<script>
-(() => {
-  const info = document.getElementById("city-info");
-  const key = "chongqing.cityInfoCollapsed";
-  try { info.open = localStorage.getItem(key) !== "true"; } catch {}
-  info.addEventListener("toggle", () => {
-    try { localStorage.setItem(key, String(!info.open)); } catch {}
-  });
-})();
-</script>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/Reflector.js"></script>
@@ -286,6 +278,18 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  const cityInfo = $("city-info"), infoKey = "chongqing.cityInfoCollapsed";
+  let infoPreference = null;
+  try { infoPreference = localStorage.getItem(infoKey); } catch {}
+  function frameCityInfo(focused) {
+    cityInfo.open = infoPreference === null ? !focused : infoPreference !== "true";
+  }
+  cityInfo.querySelector("summary").addEventListener("click", () => {
+    // The native disclosure toggles after the click. Only save a visitor's own choice.
+    infoPreference = String(cityInfo.open);
+    try { localStorage.setItem(infoKey, infoPreference); } catch {}
+  });
+  frameCityInfo(false);
   var status = $("status");
   if (!window.THREE) { status.textContent = "三维库没有加载成功，请检查网络后刷新。"; return; }
 
@@ -702,7 +706,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     barracks: { eye: [108, 2339, 211], at: [170, 2366, 194.3], landmark: "french_naval_barracks" },
     riverApproach: { eye: [660, 1700, 186], at: [355, 736, 297] },
     confluence: { eye: [1750, 2350, 560], at: [330, 620, 300] },
-    jiefangbei: { eye: [-514,-54.2,275.3], at: [-546.42,-99.37,282.0], landmark: "w589752618" },
+    jiefangbei: { eye: [-543.12,-41.57,287.6], at: [-545.32,-100.17,283.4], fitAspect: 0.74, landmark: "w589752618" },
+    jieMinzu: { eye: [-514,-54.2,275.3], at: [-546.42,-99.37,282.0], landmark: "w589752618" },
     jieSquare: { eye: [-593,-65,307], at: [-546.42,-99.37,279], landmark: "w589752618" },
     jieMinquan: { eye: [-566,-135.2,275.5], at: [-546.42,-99.37,283], landmark: "w589752618" },
     jieZourong: { eye: [-607.7,-68.2,270.3], at: [-546.42,-99.37,278.5], landmark: "w589752618" },
@@ -721,7 +726,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     nanbinStreet: { eye: [670, -1100, 274], at: [280, -1590, 225] },
     chaotianmenPlaza: { eye: [652, 1264, 339], at: [510, 1004, 193] },
     chaotianmenQuay: { eye: [841, 815, 203], at: [543, 1001, 195] },
-    chaotianmen: { eye: [1150, 2250, 330], at: [-210, 3020, 235] },
+    chaotianmen: {
+      eye: [-450, 3865, 250], at: [-234, 3025, 235], fitAspect: 1.65, landmark: "chaotianmen_bridge",
+      portrait: { eye: [-1097.37, 3290.33, 383], at: [-399.51, 3011.88, 248], fitAspect: 0.64 }
+    },
     cableway: { ride: true, offset: [13.2,1.8,.55], eye:[544,-316,244], at:[530,-320,242] },
     cableSpan: { eye:[1002,582,481], at:[530,-320,251], span:true },
     cableXinhua: { eye:[58,-72,295], at:[24,-46,290], station:true, landmark:'w584370214' },
@@ -743,6 +751,15 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     over: { eye: [900, -5200, 3600], at: [-100, 500, 200] }
   };
   var flight = null, rideFocus = null, cableOverview = false, rideAngle = 0, autoRide = false;
+  var framedView = null;
+  function viewPose(view) {
+    return view.portrait && camera.aspect < 1 ? view.portrait : view;
+  }
+  function fitView(pose) {
+    // Widen the lens on narrow screens without moving the eye behind a building.
+    camera.zoom = pose.fitAspect ? Math.min(1, camera.aspect / pose.fitAspect) : 1;
+    camera.updateProjectionMatrix();
+  }
   function railFocusAt(time) {
     const pose=railService.focus(time);
     pose.offset.multiplyScalar(THREE.MathUtils.clamp(1/camera.aspect,1,1.85));
@@ -751,7 +768,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   function fly(name, instant) {
     var v = VIEWS[name]; if (!v) return;
     $("bank-view").value = Array.from($("bank-view").options).some(o => o.value === name) ? name : "";
-    var e = v3(v.eye), a = v3(v.at);
+    var pose = viewPose(v);
+    framedView = v.fitAspect ? name : null;
+    frameCityInfo(!!framedView);
+    fitView(pose);
+    var e = v3(pose.eye), a = v3(pose.at);
     cableClose = !!(v.ride || v.station);
     cableOverview = !!v.span;
     const atTime = Number.isFinite(T0) ? T0 : waterTime.value;
@@ -839,7 +860,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   function resize() {
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    var view = VIEWS[framedView], previousPose = view && viewPose(view);
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    if (view && previousPose !== viewPose(view)) fly(framedView, true);
+    else if (view) fitView(viewPose(view));
+    else camera.updateProjectionMatrix();
     scheduleFrame();
   }
   window.addEventListener("resize", resize);
@@ -854,7 +879,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (!pendingFrame) { pendingFrame = true; requestAnimationFrame(frame); }
   }
   controls.addEventListener("change", scheduleFrame);
-  controls.addEventListener("start", function () { autoRide=false; autoRail=false; });
+  controls.addEventListener("start", function () { autoRide=false; autoRail=false; framedView=null; });
   function frame() {
     pendingFrame = false;
     if (!loaded) return;
@@ -900,8 +925,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (Q.shot) { document.title = "ready"; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
     var placed = [];
+    const focusLabel = framedView && VIEWS[framedView].landmark;
     for (var j = 0; j < labels.length; j++) {          // tallest first; a label that would cover another is dropped
       var L = labels[j];
+      if (focusLabel && L.b.id !== focusLabel) { L.el.hidden = true; continue; }
       if (L.b.shipPivot) {
         L.p.x = L.b.shipPivot.position.x;
         L.p.z = L.b.shipPivot.position.z;

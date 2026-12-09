@@ -78,9 +78,15 @@
 
 ## 解放碑与步行街
 
-点页面底部「解放碑」可以从民族路看碑名、钟面和街角橱窗。「解放碑步行街」菜单另有民权路、邹容路、广场俯看、碑身近景和商圈天际线。同机位日夜截图使用 `?shot=jiefangbei&time=day&t=30` 或 `?shot=jiefangbei&time=night&t=30`。[步行街日景](renders/解放碑步行街_日景.png) · [步行街夜景](renders/解放碑步行街_夜景.png) · [广场俯看](renders/解放碑广场_俯看.png) · [民权路望时代广场](renders/解放碑民权路_夜景.png) · [同机位更新前后](renders/解放碑广场_同机位对比.jpg)
+点页面底部「解放碑」从广场北侧稍高处望碑，能同时看清竖排碑名、两面钟和环绕碑座的花坛。日夜截图使用 `?shot=jiefangbei&time=day&t=30` 或 `?shot=jiefangbei&time=night&t=30`。[广场北侧日景](renders/解放碑_广场北侧_日景.png) · [广场北侧夜景](renders/解放碑_广场北侧_夜景.png)
+
+在「解放碑步行街」菜单选「民族路·街面望碑」（`jieMinzu`）可以回到街面看橱窗。菜单中也有民权路、邹容路、广场俯看、碑身近景和商圈天际线。[民族路日景](renders/解放碑步行街_日景.png) · [民族路夜景](renders/解放碑步行街_夜景.png) · [广场俯看](renders/解放碑广场_俯看.png) · [民权路望时代广场](renders/解放碑民权路_夜景.png) · [广场细化前后](renders/解放碑广场_同机位对比.jpg)
 
 四个街口沿地图中的民族路、民权路与邹容路两端接入广场。重庆时代广场两块媒体屏分别朝向广场和民族路。碑座八级台阶、四面钟和朝北偏东的七字碑名按文物资料处理。花坛、庭灯和三栋临街商场的橱窗参考现场照片，店面陈列、屏幕海报和灯光为场景设计，碑名采用衬线字体近似。[重庆市文旅委文物资料](https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240514_13203460.html) · [重庆市地方志资料](https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html) · [渝中区政府实景照片](https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202501/t20250106_14048621.html) · [重庆市政府昼夜照片](https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html) · [广场地图](https://www.openstreetmap.org/way/1358370847)
+
+## 朝天门大桥
+
+点页面底部「朝天门大桥」从下游回望。横屏可见钢拱、两座主桥墩和江面倒影，竖屏沿桥身斜看，近处的桥墩与远端拱脚前后错开。互动入口为 `?view=chaotianmen&time=night`，固定夜景为 `?shot=chaotianmen&time=night&t=30`。[下游日景](renders/朝天门大桥_下游望主拱_日景.png) · [亮灯后的钢拱](renders/朝天门大桥_下游望主拱_夜景.png)
 
 ## 人民大礼堂与人民广场
 
