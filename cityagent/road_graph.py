@@ -288,7 +288,7 @@ class RoadGraph:
                 bridges.fit(p)
         self.join()
         # Mark the common Jiabin viaduct grade separately from geometry supplied by authored bridges.
-        from .skills.hongya_frontage import constrain_viaduct
+        from .skills.hongya_frontage import constrain_viaduct, grade_dicui_walk
         for p in self.profiles:
             constrain_viaduct(p)
             for k, z in p.deck_grades.items():
@@ -304,6 +304,7 @@ class RoadGraph:
                         p.deck_grades[k] = level
         self.fair_grades()
         self.separate_levels()
+        grade_dicui_walk(self.profiles, self.members)
         errors = [
             np.ptp([p.z[k] for p, k in items])
             for items in self.members.values()

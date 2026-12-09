@@ -6,14 +6,17 @@ from unittest.mock import Mock
 
 import numpy as np
 import trimesh
-from shapely.geometry import Point
+from shapely.geometry import LineString, Point
 
+from cityagent import sdk
 from cityagent.compile import compile_building
 from cityagent.compose import Ground
 from cityagent.ground import ROOT
 from cityagent.lighting import surface_code
 from cityagent.road_bridges import Bridges
 from cityagent.road_graph import RoadGraph
+from cityagent.road_details import Batch
+from cityagent.skills import hongya_street
 from cityagent.skills import hongya_frontage as site
 
 
@@ -138,6 +141,89 @@ class HongyaTest(unittest.TestCase):
         mid_fall = (z.mean(axis=1) > square["floor"] + 4) & (z.mean(axis=1) < square["upperLanding"])
         self.assertTrue(mid_fall.any())
         self.assertLess(np.ptp(z[mid_fall], axis=1).max(), 7.0)
+
+    def test_pavilion_crossing_meets_both_decks_above_the_cascade(self):
+        meta = {}
+        _, _, details, water = site.ravine(Ground(), metadata=meta)
+        square = meta["square"]
+        a, b = np.asarray(square["crossing"]["decks"])
+        planks = [mesh for mesh, color, _ in details if np.allclose(color, sdk.hex_color("#765746"))]
+        centers = np.array([mesh.bounds.mean(axis=0) for mesh in planks])
+        extent = np.vstack([mesh.vertices for mesh in planks])[:, :2] @ site.U
+        np.testing.assert_allclose([extent.min(), extent.max()], [a[:2] @ site.U, b[:2] @ site.U], atol=0.012)
+        order = np.argsort(centers[:, :2] @ site.U)
+        self.assertAlmostEqual(float(square["upperLanding"]), a[2])
+        self.assertLess(abs(centers[order[0], 2] - a[2]), 0.2)
+        self.assertLess(abs(centers[order[-1], 2] - b[2]), 0.2)
+        mid = np.mean(centers[order[len(order) // 2 - 1 : len(order) // 2 + 1], 2]) + 0.08
+        self.assertAlmostEqual((a[2] + b[2]) / 2 - mid, square["crossing"]["sag"], places=2)
+        self.assertLess(square["sculpture"][2] + 4.4, mid)
+        sign = meta["lettering"][0]
+        self.assertTrue(sign["vertical"])
+        self.assertLess((np.array(sign["at"][:2]) - square["sculpture"][:2]) @ site.U, -3)
+        local_water = (water[0][:, :2] - site.ORIGIN) @ np.column_stack([site.U, site.V])
+        upper = local_water[(local_water[:, 1] > -3) & (local_water[:, 1] < -2.3)]
+        lower = local_water[(local_water[:, 1] > 10.6) & (local_water[:, 1] < 11.1)]
+        self.assertGreater(np.ptp(lower[:, 0]), 2 * np.ptp(upper[:, 0]))
+
+    def test_street_paving_and_tree_pits_clear_both_live_carriageways(self):
+        g = Ground()
+        paths = RoadGraph(g, Bridges()).profiles
+        batch = Batch()
+        cuts, _, frontage = hongya_street.build(batch, paths, lambda q: g.z(*q.T))
+        self.assertTrue(all(cut.is_valid and cut.area > 25 for cut in cuts))
+        self.assertEqual(len(frontage["shops"]), 6)
+        self.assertEqual(len(frontage["trees"]), 5)
+        for way in (frontage["mainRoad"], frontage["squareAccess"], frontage["serviceSpur"]):
+            profile = next(p for p in paths if p.way["id"] == way)
+            path = LineString(profile.xy)
+            lane = path.buffer(profile.width / 2 - 0.05)
+            self.assertTrue(all(cut.intersection(lane).area < 0.01 for cut in cuts))
+            for x, y, _ in frontage["trees"]:
+                self.assertGreater(path.distance(Point(x, y)), profile.width / 2 + 1.02)
+            for x, y, _, _ in frontage["shops"]:
+                self.assertGreater(path.distance(Point(x, y)), profile.width / 2 + 2.8)
+
+        # The corner was open to the sky below the stepped houses. The rear face
+        # must extend all the way from the turnout pavement up to its rock edge.
+        u = (-142.1 - 133.75) / 2
+        corner = site.xy(u, (27.1 + 22.62) / 2)
+        walls = np.vstack([v for v, _ in batch.groups[sdk.hex_color("#8c8374"), 0.13]])
+        at_corner = walls[np.linalg.norm(walls[:, :2] - corner, axis=1) < 0.015, 2]
+        self.assertGreater(np.ptp(at_corner), 1.0)
+        self.assertGreaterEqual(at_corner.max() + 0.02, g.z(*corner)[0])
+
+        # The former DEM-following promenade cut across the opening at head height.
+        main = next(p for p in paths if p.way["id"] == frontage["mainRoad"])
+        sidewalk = next(p for p in paths if p.way["id"] == 1416968844)
+        u = (sidewalk.xy - site.ORIGIN) @ site.U
+        station = (main.xy - site.ORIGIN) @ site.U
+        order = np.argsort(station)
+        near_shops = (u > -206) & (u < -149)
+        road_z = np.interp(u[near_shops], station[order], main.z[order])
+        np.testing.assert_allclose(sidewalk.z[near_shops] - road_z, 0.175, atol=0.025)
+        driveway = next(p for p in paths if p.way["id"] == frontage["squareAccess"])
+        junctions = {node: driveway.z[k] for node, k in driveway.refs if node is not None}
+        common = [(sidewalk.z[k], junctions[node]) for node, k in sidewalk.refs if node in junctions]
+        self.assertTrue(common)
+        for walk_z, drive_z in common:
+            self.assertAlmostEqual(walk_z, drive_z, places=3)
+
+    def test_dicui_mapped_buildings_have_gables_and_a_recessed_window_wall(self):
+        for bid in ("w809713509", "w809713507"):
+            result, building = compile_building(ROOT / "buildings" / bid, write=False)
+            self.assertEqual(result["status"], "ok", result["errors"])
+            self.assertLessEqual(building.triangle_count(), 6000)
+            self.assertGreater(result["metrics"]["footprint_iou"], 0.86)
+            if bid == "w809713509":
+                roof = building.parts["ridge_caps"].mesh
+                self.assertGreater(roof.extents[2], 12)
+                self.assertGreater(building.parts["red_stair_rail"].mesh.extents[2], 8)
+            else:
+                columns = building.parts["pale_pilasters"].mesh
+                v = columns.vertices[:, :2] @ site.V
+                self.assertGreater(np.ptp(v), 4.1)
+                self.assertGreater(columns.extents[2], 22)
 
     def test_cutting_beside_the_waterfall_remains_sealed_after_road_grading(self):
         g = Ground()

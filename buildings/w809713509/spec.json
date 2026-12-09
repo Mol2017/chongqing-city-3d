@@ -1,7 +1,7 @@
 {
  "id": "w809713509",
  "name": null,
- "name_zh": null,
+ "name_zh": "戴家巷崖侧坡屋",
  "tier": "base",
  "osm": [
   {
@@ -71,8 +71,8 @@
    239.9
   ],
   "area_m2": 788.1,
-  "height_note": "依戴家巷侧面实景估算崖侧体量。开放街图记录轮廓，未标注高度。",
-  "height_reference": "https://www.cq.gov.cn/ywdt/jrcq/202204/t20220428_10666608.html"
+  "height_note": "地图提供建筑轮廓。立面、分栋和楼层高度按临江实拍估算。",
+  "height_reference": "https://huabinoliver.substack.com/p/aerial-views-of-chengdu-and-chongqing"
  },
  "massing": [
   {
@@ -130,27 +130,37 @@
     "inners": []
    },
    "base": 0.0,
-   "top": 13.8,
+   "top": 29.3,
    "storeys": [
     {
      "name": "L1",
-     "z0": 0.0,
+     "z0": 0,
      "z1": 4.5
     },
     {
      "name": "L2",
      "z0": 4.5,
-     "z1": 7.6
+     "z1": 9.46
     },
     {
      "name": "L3",
-     "z0": 7.6,
-     "z1": 10.7
+     "z0": 9.46,
+     "z1": 14.42
     },
     {
      "name": "L4",
-     "z0": 10.7,
-     "z1": 13.8
+     "z0": 14.42,
+     "z1": 19.38
+    },
+    {
+     "name": "L5",
+     "z0": 19.38,
+     "z1": 24.34
+    },
+    {
+     "name": "L6",
+     "z0": 24.34,
+     "z1": 29.3
     }
    ]
   }

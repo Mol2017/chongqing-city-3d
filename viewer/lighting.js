@@ -721,19 +721,41 @@ function hongyaWaterMaterial(night, clock, square) {
     shader.uniforms.uFallsNight = night;
     shader.vertexShader = "varying vec3 vFalls;\n" + shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\n vFalls = transformed;");
-    shader.fragmentShader = "varying vec3 vFalls; uniform vec3 uPlungePool; uniform float uFallsTime, uFallsNight;\n" +
-      shader.fragmentShader.replace("#include <emissivemap_fragment>", `
+    shader.fragmentShader = `
+      varying vec3 vFalls;
+      uniform vec3 uPlungePool;
+      uniform float uFallsTime, uFallsNight;
+      float streamHash(vec2 p) {
+        vec3 v=fract(p.xyx*vec3(.1031,.1030,.0973));
+        v+=dot(v,v.yzx+33.33);
+        return fract((v.x+v.y)*v.z);
+      }
+      float streamNoise(vec2 p) {
+        vec2 i=floor(p), f=fract(p);
+        f=f*f*(3.-2.*f);
+        return mix(mix(streamHash(i),streamHash(i+vec2(1,0)),f.x),
+                   mix(streamHash(i+vec2(0,1)),streamHash(i+vec2(1,1)),f.x),f.y);
+      }
+    ` + shader.fragmentShader.replace("#include <emissivemap_fragment>", `
         #include <emissivemap_fragment>
-        float striation=.5+.5*sin(dot(vFalls.xz,vec2(12.03,-5.44))+.42*vFalls.y);
-        float wave=.5+.5*sin(vFalls.y*3.15+uFallsTime*5.4+striation*3.6);
-        float basin = 1.-smoothstep(.015,.095,abs(vFalls.y-uPlungePool.y));
-        float radius = length(vFalls.xz-uPlungePool.xz);
-        float ripple = .5+.5*sin(radius*5.8-uFallsTime*3.2+.23*sin(vFalls.z*3.2));
-        wave=mix(wave,.45+.3*ripple*exp(-radius*.29),basin);
-        diffuseColor.rgb+=basin*exp(-radius*1.1)*vec3(.15,.16,.13)*ripple;
-        diffuseColor.a*=mix(.33+.59*wave,.73,basin);
-        diffuseColor.rgb*=.86+.16*wave;
-        totalEmissiveRadiance+=vec3(.19,.26,.24)*(.32+.68*wave)*mix(.42,.85,uFallsNight);
+        vec2 offset=vFalls.xz-uPlungePool.xz;
+        float u=dot(offset,vec2(.94021185,-.34059020));
+        float y=vFalls.y-uPlungePool.y;
+        float drift=streamNoise(vec2(u*1.12,y*.093+uFallsTime*.15))-.5;
+        float fiber=streamNoise(vec2(u*8.7+drift*.92,y*.065+uFallsTime*.24));
+        float thin=streamNoise(vec2(u*20.+drift*2.2,y*.15+uFallsTime*.48));
+        float beads=streamNoise(vec2(u*5.8+drift,(y+uFallsTime*4.9)*1.75));
+        float spray=smoothstep(.49,.86,beads)*(.27+.73*fiber);
+        float flow=.62*fiber+.38*thin;
+        float density=mix(.17,.96,smoothstep(.12,.81,flow))+.30*spray;
+        float basin=1.-smoothstep(.07,.17,abs(y));
+        float r=length(offset);
+        float ripple=.5+.5*sin(r*6.2-uFallsTime*3.8+1.7*streamNoise(offset*2.));
+        vec3 froth=mix(vec3(.39,.45,.42),vec3(.94,.96,.91),.78*flow+.22*spray);
+        diffuseColor.rgb=mix(froth,diffuseColor.rgb*1.13+exp(-r*.8)*ripple*vec3(.13,.17,.15),basin);
+        diffuseColor.a*=mix(density,.72,basin);
+        totalEmissiveRadiance+=mix(vec3(.12,.145,.14)*(.35+.68*flow+.49*spray),
+                                  vec3(.036,.051,.05)*(.65+.35*ripple),basin)*mix(.65,.96,uFallsNight);
       `);
   };
   return material;

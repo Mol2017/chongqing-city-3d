@@ -186,15 +186,21 @@ function cableGlass(night, maps) {
 
 function modelLettering(sign) {
   const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = Math.max(64, Math.round((1024 * sign.height) / sign.width));
+  canvas.width = sign.vertical ? Math.round(1024 * sign.width / sign.height) : 1024;
+  canvas.height = sign.vertical ? 1024 : Math.max(64, Math.round(1024 * sign.height / sign.width));
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = sign.ink;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const family = sign.typeface === "serif" ? '"Noto Serif CJK SC","SimSun",serif' : '"Noto Sans CJK SC","Microsoft YaHei",sans-serif';
-  ctx.font = "600 " + Math.floor(canvas.height * .9) + "px " + family;
-  ctx.fillText(sign.text, canvas.width / 2, canvas.height * 0.49, canvas.width * 0.97);
+  const glyphs = Array.from(sign.text);
+  const cell = sign.vertical ? canvas.height / glyphs.length : canvas.height;
+  ctx.font = "600 " + Math.floor(cell * .9) + "px " + family;
+  if (sign.vertical) {
+    glyphs.forEach((glyph, i) => ctx.fillText(glyph, canvas.width / 2, cell * (i + .49), canvas.width * .95));
+  } else {
+    ctx.fillText(sign.text, canvas.width / 2, canvas.height * .49, canvas.width * .97);
+  }
   const map = new THREE.CanvasTexture(canvas);
   map.encoding = THREE.sRGBEncoding;
   map.anisotropy = 4;

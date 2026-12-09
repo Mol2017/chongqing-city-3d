@@ -1,0 +1,50 @@
+<robot name="w809713507">
+  <link name="rear_masonry">
+    <visual>
+      <geometry><mesh filename="meshes/rear_masonry.obj"/></geometry>
+      <material name="rear_masonry_mat"><color rgba="0.824 0.780 0.710 1"/></material>
+    </visual>
+  </link>
+  <link name="pale_pilasters">
+    <visual>
+      <geometry><mesh filename="meshes/pale_pilasters.obj"/></geometry>
+      <material name="pale_pilasters_mat"><color rgba="0.922 0.898 0.847 1"/></material>
+    </visual>
+  </link>
+  <link name="floor_spandrels">
+    <visual>
+      <geometry><mesh filename="meshes/floor_spandrels.obj"/></geometry>
+      <material name="floor_spandrels_mat"><color rgba="0.843 0.816 0.761 1"/></material>
+    </visual>
+  </link>
+  <link name="reflecting_windows">
+    <visual>
+      <geometry><mesh filename="meshes/reflecting_windows.obj"/></geometry>
+      <material name="reflecting_windows_mat"><color rgba="0.588 0.678 0.718 1"/></material>
+    </visual>
+  </link>
+  <link name="sash_grid">
+    <visual>
+      <geometry><mesh filename="meshes/sash_grid.obj"/></geometry>
+      <material name="sash_grid_mat"><color rgba="0.659 0.616 0.537 1"/></material>
+    </visual>
+  </link>
+  <link name="opening_lights">
+    <visual>
+      <geometry><mesh filename="meshes/opening_lights.obj"/></geometry>
+      <material name="opening_lights_mat"><color rgba="0.384 0.490 0.545 1"/></material>
+    </visual>
+  </link>
+  <link name="parapet_lid">
+    <visual>
+      <geometry><mesh filename="meshes/parapet_lid.obj"/></geometry>
+      <material name="parapet_lid_mat"><color rgba="0.847 0.827 0.780 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_pale_pilasters" type="fixed"><parent link="rear_masonry"/><child link="pale_pilasters"/></joint>
+  <joint name="fix_floor_spandrels" type="fixed"><parent link="rear_masonry"/><child link="floor_spandrels"/></joint>
+  <joint name="fix_reflecting_windows" type="fixed"><parent link="rear_masonry"/><child link="reflecting_windows"/></joint>
+  <joint name="fix_sash_grid" type="fixed"><parent link="rear_masonry"/><child link="sash_grid"/></joint>
+  <joint name="fix_opening_lights" type="fixed"><parent link="rear_masonry"/><child link="opening_lights"/></joint>
+  <joint name="fix_parapet_lid" type="fixed"><parent link="rear_masonry"/><child link="parapet_lid"/></joint>
+</robot>

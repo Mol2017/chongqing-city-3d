@@ -181,6 +181,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="hongyaFront">江上·临江立面</option>
         <option value="hongyaArcade">嘉滨路·山墙与门廊</option>
         <option value="hongyaTerrace">上层露台·瓦顶与客廊</option>
+        <option value="dicuiFrontage">洪崖洞西端·瀑布到嘉滨路</option>
         <option value="dicuiSquare">洪崖滴翠·一层广场</option>
         <option value="hongyaFalls">洪崖滴翠·崖壁双亭</option>
         <option value="hongyaRiver">江北岸·楼群全景</option>
@@ -738,6 +739,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     nanbinWalk: {eye:[1050,690,201], at:[1124,558,174], fitAspect:1.10},
     portBerths: {eye:[979,1075,283], at:[695,863,172], fitAspect:1.32},
     theatreShallows: {eye:[256,1422,194], at:[104,1288,170], fitAspect:1.2},
+    dicuiFrontage: {eye:[-549.295,540.084,251], at:[-488.723,399.297,237], fitAspect:1.44, pedestrian:true},
     dicuiSquare: {eye:[-479.32,476.09,235], at:[-475.89,416.71,225.25], fitAspect:1.15, pedestrian:true},
     haike: {eye:[860,432,251], at:[533,367,282]},
     haikeCrown: {eye:[632,403,376], at:[537,438,345]},
@@ -935,6 +937,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       h += '<p class="note">' + (passage ? '模拟航行中，直线巡航约 ' + (passage.route.speed*3.6).toFixed(1) + ' 公里/小时，转弯自动减速。' : '停靠码头。') + '</p>';
     }
     if (b.stage === "base" && !b.ship && !(b.facts && b.facts.length)) h += '<p class="note">立面、屋顶和夜间窗灯按建筑类型生成。</p>';
+    if (["w939578294","w809713509","w809713507"].includes(b.id)) {
+      h += '<p><a href="hongya-west-photos.html" target="_blank" rel="noopener">对照洪崖洞西端六张实拍</a></p>';
+    }
     if (b.arch === "moored_vessel") h += '<p class="note">船型、尺寸与泊位按场景布置。</p>';
     if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。数据集估高 ' + b.source_height.toFixed(1) + ' 米，层数由高度推算。轮廓、楼高和用途来自 Zheng 等人的 CBMF 数据集（CC BY 4.0）。</p>';
     if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }

@@ -7,7 +7,7 @@ from shapely.geometry import Polygon
 
 from .. import sdk
 from ..road_details import Batch, cut_terrain
-from . import hongya_frontage as site
+from . import hongya_frontage as site, hongya_street
 
 # Surveyed branches of the switchback west of the main building, including its upper rim path.
 DAIJIA_PATHS = set(range(1418261450, 1418261471)) | {809713511}
@@ -614,7 +614,7 @@ def plants(batch, surface, corridors, obstacles, ravine, domain):
             )
 
 
-def build(g, terrain, network, obstacles, footings, ravine, openings):
+def build(g, terrain, network, obstacles, footings, ravine, openings, metadata=None):
     # Retain only roads and walks in this part of the riverbank; buried routes have their own geometry.
     paths = []
     for p in network.profiles:
@@ -638,5 +638,23 @@ def build(g, terrain, network, obstacles, footings, ravine, openings):
         [shapely.LineString(p.xy).buffer(p.width / 2 + 0.45) for p in paths]
     )
     mesh = rock_ledges(mesh, surface, domain, ravine, obstacles, corridors)
-    plants(details, surface, corridors, obstacles, ravine, domain)
+    planting_domain = domain
+    if {831047039, 809713506, 1416968843, 672167671}.issubset(p.way["id"] for p in paths):
+        grading = site.graded_rim(g, terrain, domain.bounds)
+
+        def street_surface(q):
+            z = grading(q)
+            inside = shapely.intersects_xy(domain, *q.T)
+            if inside.any():
+                z[inside] = surface(q[inside])
+            return z
+
+        street_cuts, entrance_lamps, frontage = hongya_street.build(details, paths, street_surface)
+        if metadata is not None:
+            metadata["streetFrontage"] = frontage
+        mesh = cut_terrain(mesh, street_cuts)
+        openings.extend(street_cuts)
+        lamps.extend(entrance_lamps)
+        planting_domain = domain.difference(shapely.union_all(street_cuts))
+    plants(details, surface, corridors, obstacles, ravine, planting_domain)
     return domain, mesh, details.parts(), lamps

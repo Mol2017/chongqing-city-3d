@@ -1,7 +1,7 @@
 {
  "id": "w809713507",
  "name": null,
- "name_zh": null,
+ "name_zh": "滴翠瀑布上方临崖楼",
  "tier": "base",
  "osm": [
   {
@@ -71,8 +71,8 @@
    258.9
   ],
   "area_m2": 751.6,
-  "height_note": "依戴家巷侧面实景估算崖侧体量。开放街图记录轮廓，未标注高度。",
-  "height_reference": "https://www.cq.gov.cn/ywdt/jrcq/202204/t20220428_10666608.html"
+  "height_note": "地图提供建筑轮廓。立面、分栋和楼层高度按临江实拍估算。",
+  "height_reference": "https://huabinoliver.substack.com/p/aerial-views-of-chengdu-and-chongqing"
  },
  "massing": [
   {

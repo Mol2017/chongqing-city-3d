@@ -35,7 +35,14 @@ def mapped_walks(p, banks, obstacles, lights):
         keep &= ~shapely.intersects_xy(banks.channel, *mids.T)
     if way["tunnel"]:
         return keep
-    for cut in p.sections(keep):
+    waterfront_walk = keep.copy()
+    if way["id"] == 1416968844:
+        from .skills import hongya_frontage as site
+        station = (mids-site.ORIGIN) @ site.U
+        # At Dicui the footway shares a street-grade entrance. Keep the solved
+        # pavement here, including the dropped kerb where the service road crosses.
+        waterfront_walk &= (station < -225) | (station > -113)
+    for cut in p.sections(waterfront_walk):
         walks, _ = banks.split_walk(way, LineString(p.xy[cut]))
         for walk in walks:
             banks.walk(way, walk, p.width, obstacles, lights)

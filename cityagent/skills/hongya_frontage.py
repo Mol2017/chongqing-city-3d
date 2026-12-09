@@ -6,6 +6,7 @@ from shapely import STRtree, points, polygons
 from shapely.geometry import Polygon
 
 from .. import sdk
+from . import hongya_dicui
 
 # The long axis follows the OSM footprint towards Qiansimen Bridge. v increases riverwards.
 ORIGIN = np.array([-357.35232, 444.75831])
@@ -67,6 +68,25 @@ def bearing_height(u, v):
         + toe
         + 0.30 * np.sin(u * 0.23 + v * 0.07)
     )
+
+
+def grade_dicui_walk(profiles, members):
+    """Lay the access sidewalk on Jiabin Road's solved grade through the courtyard entrance."""
+    main = next((p for p in profiles if p.way["id"] == 831047039), None)
+    walk = next((p for p in profiles if p.way["id"] == 1416968844), None)
+    if main is None or walk is None:
+        return
+    u = (walk.xy - ORIGIN) @ U
+    station = (main.xy - ORIGIN) @ U
+    order = np.argsort(station)
+    kerb = np.interp(u, station[order], main.z[order]) + 0.175
+    blend = np.clip(np.minimum((u + 225) / 18, (-113 - u) / 7), 0, 1)
+    level = walk.z * (1 - blend) + kerb * blend
+    for node, i in walk.refs:
+        others = [p.z[j] for p, j in members.get(node, ()) if p is not walk]
+        if others:
+            level[i] = min(others)
+    walk.z[blend > 0] = level[blend > 0]
 
 
 def constrain_viaduct(p):
@@ -215,7 +235,7 @@ class DicuiSquare:
             rough = 0.10 * np.sin(u * 2.6 + v * 0.37)
             height[:] += bearing * (level - 0.38 + rough - height)
 
-    def build(self, decor, rock, water, metadata):
+    def build(self, decor, water, metadata):
         floor, pool = self.floor, self.pool
         neutral = ("#9d9e97", "#939892", "#a4a69d", "#91948d", "#9b9c94")
         angle = np.degrees(np.arctan2(U[1], U[0]))
@@ -399,45 +419,7 @@ class DicuiSquare:
         for point, z in zip(self.turns, self.levels):
             block(*point, 2.03, 1.84, z - 0.72, z, "#9b9789", 0.16)
             block(*point, 0.27, 0.23, z + 0.012, z + 0.044, "#e3bf85", 0.76)
-        # A small face of weathered rock carries the red cliff inscription beside the water.
-        ins_u, ins_v = -116.64, 13.35
-        z = floor + 3.12
-        points = [
-            (-2.9, -1.7),
-            (-2.15, -0.28),
-            (-1.72, 0.12),
-            (1.60, 0.12),
-            (2.45, -0.41),
-            (2.91, -1.37),
-            (2.27, -4.8),
-            (-1.46, -5.2),
-        ]
-        rings = []
-        for dz, scale, shift in [(pool - z - 0.48, 1.39, 0.34), (1.06, 1.0, 0.0), (1.87, 0.86, -0.76)]:
-            row = np.array([xy(ins_u + a * scale, ins_v + b * scale + shift) for a, b in points])
-            rings.append((row, z + dz))
-        slab = sdk.loft(rings)
-        crest = slab.vertices[:, 2] > z + 1.5
-        slab.vertices[crest, 2] += 0.51 * np.sin(slab.vertices[crest, 0] * 0.97)
-        # Use the same sediment, crevices and moss shader as the adjoining ravine.
-        count = len(slab.vertices)
-        rock[1] = np.vstack([rock[1], slab.faces + len(rock[0])])
-        rock[0] = np.vstack([rock[0], slab.vertices])
-        rock[2] = np.vstack([rock[2], np.tile([0.51, 0.449, 0.369], (count, 1))])
-        rock[3] = np.r_[rock[3], np.full(count, 0.12)]
         if metadata is not None:
-            metadata["lettering"] = [
-                {
-                    "text": "洪崖滴翠",
-                    "ink": "#a53524",
-                    "typeface": "serif",
-                    "inkGlow": 0.32,
-                    "at": [*xy(ins_u, ins_v + 0.23), z + 0.05],
-                    "normal": V.tolist(),
-                    "width": 3.43,
-                    "height": 1.13,
-                }
-            ]
             metadata["courtLamps"] = [[*xy(u, v), floor + 0.17] for u, v in light_uv]
             metadata["square"] = {
                 "name": "滴翠广场",
@@ -528,11 +510,13 @@ def ravine(g, terrain=None, metadata=None, road=None):
     old_lookout = np.interp(-130.6, u, rows[8, :, 2]) + 0.59
     court = DicuiSquare(rim, old_lookout, road)
     # Refine between the existing ledges so the thin diagonal treads bear on continuous sandstone.
-    t = np.arange(4) / 4.
-    subdivided = rows[:-1,None] + t[None,:,None,None]*(rows[1:,None]-rows[:-1,None])
-    stone_rows = np.concatenate([subdivided.reshape(-1,len(u),3),rows[-1:]])
+    divisions = 8
+    t = np.arange(divisions) / divisions
+    slices = rows[:-1, None] + t[None, :, None, None] * (rows[1:, None] - rows[:-1, None])
+    stone_rows = np.concatenate([slices.reshape(-1, len(u), 3), rows[-1:]])
     court.grade(stone_rows)
-    rows = stone_rows[::4]
+    hongya_dicui.stone_profile(stone_rows, crest, court)
+    rows = stone_rows[::divisions]
     boundary = np.vstack([rows[0, :, :2], rows[1:, -1, :2], rows[-1, -2::-1, :2], rows[-2:0:-1, 0, :2]])
     surface = []
     colors = []
@@ -541,8 +525,8 @@ def ravine(g, terrain=None, metadata=None, road=None):
             a,b,c,d=stone_rows[i,j],stone_rows[i,j+1],stone_rows[i+1,j+1],stone_rows[i+1,j]
             steep = abs(d[2]-a[2])/max(.10,np.linalg.norm(d[:2]-a[:2])) > 1.5
             damp = np.exp(-((u[j]-lip[0]-1.3*np.sin(i*.12))/4.1)**2)
-            sandstone = np.array([0.455, 0.408, 0.346]) if steep else np.array([0.414, 0.43, 0.341])
-            base = sandstone * (1 - 0.32 * damp)
+            sandstone = np.array([0.57, 0.54, 0.485]) if steep else np.array([0.440, 0.446, 0.364])
+            base = sandstone * (1 - 0.19 * damp)
             for tri in ((a, b, c), (a, c, d)):
                 surface.extend(tri)
                 colors.extend([base * rng.uniform(0.87, 1.095)] * 3)
@@ -571,7 +555,7 @@ def ravine(g, terrain=None, metadata=None, road=None):
             x = rng.uniform(u[1] + 0.4, u[-2] - 0.4)
             if k >= 10 or (k >= 6 and x < -126.5):
                 continue
-            if abs(x - lip[0]) < (1.5 if j % 3 else 2.7):
+            if abs(x - lip[0]) < (5.2 if k >= 6 else 3.0):
                 continue
             p = on_row(x, k)
             shrub = j % 3 != 0
@@ -588,7 +572,7 @@ def ravine(g, terrain=None, metadata=None, road=None):
     for k in (2, 4, 6, 8, 10, 12, 14):
         for j in range(12):
             x = rng.uniform(u[2], u[-3])
-            if k >= 10 or (k >= 6 and x < -126.5) or abs(x - lip[0]) < 2.1:
+            if k >= 10 or (k >= 6 and x < -126.5) or abs(x - lip[0]) < (5.2 if k >= 6 else 3.0):
                 continue
             base = on_row(x, k) + np.r_[V * 0.16, 0.10]
             for n in range(7):
@@ -608,82 +592,9 @@ def ravine(g, terrain=None, metadata=None, road=None):
     decor.append(
         (trimesh.Trimesh(vertices=leaves, faces=leaf_faces, process=False), (0.265, 0.375, 0.228), 0.17)
     )
-    # Two small timber lookouts bracket the water in the November street view.
-    for x, k, size in [(-130.6, 8, 4.55), (-110.4, 8, 3.85)]:
-        point = on_row(x, k)
-        base = old_lookout if x == -130.6 else point[2] + 0.59
-        h = 2.82
-
-        def pt(a, b, z, point=point):
-            return np.r_[point[:2] + a * U + b * V, z]
-
-        def block(a, b, z, w, d, ht):
-            mesh = sdk.rotate_z(sdk.box(w, d, ht), 19.91)
-            return sdk.translate(mesh, *pt(a, b, z + ht / 2))
-
-        decor.append((block(0, 0, base - 0.44, size + 0.20, size * 0.85, 0.44), (0.43, 0.38, 0.31), 0.08))
-        for a in (-1, 1):
-            for b in (-1, 1):
-                foot = pt(a * size * 0.35, b * size * 0.29, base)
-                decor.append((sdk.cylinder(0.12, h, 8, foot), (0.39, 0.255, 0.18), 0.245))
-                decor.append((sdk.cylinder(0.19, 2.8, 8, foot - [0, 0, 2.8]), (0.43, 0.40, 0.33), 0.1))
-        for side in (-1, 1):
-            decor.append(
-                (
-                    block(side * size * 0.36, 0, base + 0.91, 0.12, size * 0.61, 0.09),
-                    (0.46, 0.32, 0.21),
-                    0.15,
-                )
-            )
-        perimeter = np.array(
-            [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]]
-        )
-        eaves = [pt(a * size * 0.60, b * size * 0.52, base + h + 0.22 * abs(a * b)) for a, b in perimeter]
-        crown = [pt(a * size * 0.18, b * 0.12, base + h + 1.28) for a, b in perimeter]
-        for a, b, c, d in zip(eaves, eaves[1:], crown, crown[1:]):
-            decor.append(
-                (
-                    trimesh.Trimesh(vertices=[a, b, c, d], faces=[[0, 1, 3], [0, 3, 2]], process=False),
-                    (0.37, 0.36, 0.32),
-                    0.13,
-                )
-            )
-            decor.append((sdk.beam(a, b, 0.09, 0.105), (0.94, 0.69, 0.30), 0.86))
-        decor.append((sdk.beam(crown[0], crown[2], 0.15, 0.16), (0.73, 0.58, 0.35), 0.56))
-
-    # Narrow threads peel off the ledges; the rock is visible between streams.
-    water_pos, water_faces, water_col = [], [], []
-    for n in range(23):
-        offset = (n - 11) * 0.155 + 0.13 * np.sin(n * 1.8)
-        half = 0.019 + 0.045 * rng.uniform(0.56, 1.52)
-        start = 2 if n not in (0, 1, 12) else 5
-        end = 8 if n % 5 else 6
-        section = []
-        for row in range(start*4, end*4 + 1):
-            k = row / 4
-            f = (k - start) / max(1.0, end - start)
-            drift = (
-                0.78 * np.sin(k * 0.33 + n * 0.08)
-                + 0.31 * np.sin(k * 0.71 + n * 0.29)
-                + 0.38 * np.tanh(offset) * np.sin(k * 0.42)
-            )
-            centre = lip[0] + offset * (0.62 + 0.38 * f) + drift
-            # Trace the densely cut wall. Straight interpolation between old ledges
-            # would pass behind the convex shoulder halfway down the plunge.
-            for side in (-1,1):
-                x = centre + side*half*(.74+.45*f)
-                contact=np.array([np.interp(x,u,axis) for axis in stone_rows[row].T])
-                section.append(contact+np.r_[V*.36,.19])
-        if n % 5:
-            for sign in (-1,1):
-                section.append(np.r_[xy(centre + sign*half,14.38+.51*np.sin(n*1.32)),court.pool+.035])
-        old = len(water_pos)
-        water_pos.extend(section)
-        water_col.extend(
-            [[0.66 + 0.13 * (n % 3), 0.78 + 0.06 * (n % 2), 0.77 + 0.055 * (n % 3)]] * len(section)
-        )
-        for j in range(0, len(section) - 2, 2):
-            water_faces.extend([(old + j, old + j + 1, old + j + 3), (old + j, old + j + 3, old + j + 2)])
-    court.build(decor,rock,(water_pos,water_faces,water_col),metadata)
+    surface_at = graded_rim(g, rock)
+    water_pos, water_faces, water_col = hongya_dicui.waterfall(surface_at, court.pool)
+    court.build(decor, (water_pos, water_faces, water_col), metadata)
+    hongya_dicui.landmarks(decor, rock, surface_at, court, metadata)
     water = [np.array(water_pos), np.array(water_faces), np.array(water_col), np.zeros(len(water_pos))]
     return Polygon(boundary), rock, decor, water

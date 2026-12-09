@@ -79,6 +79,8 @@ RETAIL = (
 )
 
 LANDMARKS = {
+    "w809713509": ((("sash_glass_0",), BALCONY_DOOR), (("sash_glass_2",), 0)),
+    "w809713507": ((("reflecting_windows",), GUEST_GLASS), (("opening_lights",), 0)),
     "w412612153": RETAIL,
     "w412612145": RETAIL,
     "w923829979": RETAIL,

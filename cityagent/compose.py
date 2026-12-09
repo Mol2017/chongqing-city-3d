@@ -594,7 +594,7 @@ def main():
     cliff_access = next(p for p in network.profiles if p.way["id"] == 809713506)
     cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data, hongya_grounds, cliff_access)
     hillside_cut, hillside, hill_detail, walk_lamps = hongya_hillside.build(
-        g, terrain_data, network, obstacle_index, bluff_footings, cliff_cut, building_openings)
+        g, terrain_data, network, obstacle_index, bluff_footings, cliff_cut, building_openings, hongya_grounds)
     hongya_grounds.update({"cliff": pack_mesh(store,*cliff), "hillside": pack_mesh(store,*hillside),
                      "details": pack_mesh(store,*weld(cliff_detail + hill_detail)), "walkLamps": walk_lamps + hongya_grounds.pop("courtLamps"),
                      "water": pack_mesh(store,*falls)})
