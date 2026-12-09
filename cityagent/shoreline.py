@@ -4,18 +4,20 @@ from collections import defaultdict
 
 import numpy as np
 import shapely
-from scipy.ndimage import gaussian_filter1d
+from scipy.ndimage import gaussian_filter, gaussian_filter1d
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.geometry.polygon import orient
 from shapely.ops import linemerge, unary_union
 from shapely.strtree import STRtree
 
-from . import chaotianmen, sdk, theatre
+from . import chaotianmen, road_graph, sdk, theatre
+from .ground import CELL
 from .theatre import ground_height, linear_parts, oriented_box, xyz
 
 WALKS = {"footway", "pedestrian", "cycleway", "steps", "path"}
 STONE, COPING, STEEL, SEAT, LENS = "#8e8573", "#c1b6a0", "#565c56", "#967757", "#ffe2ae"
+SUBDIVISIONS = 4
 
 
 def runs(mask):
@@ -23,8 +25,85 @@ def runs(mask):
     return zip(bounds[::2], bounds[1::2])
 
 
+class BankCurve:
+    """A bounded horizontal adjustment of the mainland's terrain/water intersection."""
+
+    MAX_SHIFT = 3.0
+    REACH = 20.0
+
+    def __init__(self, g, rows, fixed):
+        self.origin = np.array([g.gx[0], g.gy[0]])
+        self.step = CELL / SUBDIVISIONS
+        nr, nc = np.array(g.Z.shape) - 1
+        self.field = np.zeros((nr * SUBDIVISIONS + 1, nc * SUBDIVISIONS + 1, 2), np.float32)
+        self.refine = np.zeros(nr * nc, bool)
+        stations, offsets = [], []
+        for bank, xy, normal, found in rows:
+            if bank == "江心洲":
+                continue
+            for a, b in runs(found):
+                if b - a < 5:
+                    continue
+                p, n = xy[a:b], normal[a:b]
+                # Samples are spaced 4 m along the mapped bank. Filter across roughly
+                # half a DEM cell, retaining only motion normal to the original bank.
+                target = gaussian_filter1d(p, 3.0, axis=0, mode="nearest")
+                shift = np.clip(((target - p) * n).sum(axis=1), -self.MAX_SHIFT, self.MAX_SHIFT)
+                ends = np.minimum(np.arange(len(p)), np.arange(len(p))[::-1])
+                stations.append(p)
+                offsets.append(n * (shift * np.minimum(ends / 3, 1))[:, None])
+        if not stations:
+            return
+
+        tree = cKDTree(np.vstack(stations))
+        x, y = np.meshgrid(g.gx[:-1] + CELL / 2, g.gy[:-1] + CELL / 2)
+        centres = np.column_stack([x.ravel(), y.ravel()])
+        cells = np.flatnonzero(tree.query(centres)[0] <= self.REACH + CELL / np.sqrt(2))
+        row, col = np.divmod(cells, nc)
+        stride = self.field.shape[1]
+        base = (row * stride + col) * SUBDIVISIONS
+        stencil = np.arange(SUBDIVISIONS + 1)
+        nodes = base[:, None] + (stencil[:, None] * stride + stencil).ravel()
+        ids = np.unique(nodes)
+        row, col = np.divmod(ids, stride)
+        points = self.origin + self.step * np.column_stack([col, row])
+        d, near = tree.query(points, k=5)
+        weights = (1 + (d / 2.5) ** 2) ** -2
+        shift = (weights[:, :, None] * np.vstack(offsets)[near]).sum(axis=1) / weights.sum(axis=1)[:, None]
+        strength = np.clip((self.REACH - d[:, 0]) / (self.REACH - self.step), 0, 1)
+        flat = self.field.reshape(-1, 2)
+        flat[ids] = shift
+        # Blend neighbouring estimates before pinning the margins. Abrupt reversals
+        # in single-cell gravel notches would otherwise pinch the intervening triangle.
+        smooth = gaussian_filter(self.field, (0.6, 0.6, 0), radius=1, mode="constant")
+
+        # One full fine-cell diagonal pins every triangle intersecting a quay,
+        # road, bridge landing, island or the crop boundary. Ease away from it.
+        pin = self.step * np.sqrt(2)
+        match, dist = STRtree(fixed).query_nearest(
+            shapely.points(points), max_distance=pin + 10, return_distance=True, all_matches=False
+        )
+        strength[match[0]] *= np.clip((dist - pin) / 10, 0, 1)
+        strength = strength**2 * (3 - 2 * strength)
+        flat[ids] = smooth.reshape(-1, 2)[ids] * strength[:, None]
+        # Refine *both* neighbours of a moving edge, including submerged cells.
+        self.refine[cells] = np.any(flat[nodes] != 0, axis=(1, 2))
+
+    def offset(self, xy):
+        """Barycentric transport on the same SW–NE triangles as the visible ground."""
+        nr, nc = self.field.shape[:2]
+        q = np.clip((xy - self.origin) / self.step, 0, [nc - 1, nr - 1])
+        ij = np.minimum(q.astype(int), [nc - 2, nr - 2])
+        j, i = ij.T
+        u, v = np.hsplit(q - ij, 2)
+        return (
+            (1 - np.maximum(u, v)) * self.field[i, j] + np.maximum(u - v, 0) * self.field[i, j + 1]
+            + np.minimum(u, v) * self.field[i + 1, j + 1] + np.maximum(v - u, 0) * self.field[i + 1, j]
+        )
+
+
 class Banks:
-    def __init__(self, g, district):
+    def __init__(self, g, district, footprints=()):
         self.g = g
         self.water = max((Polygon(p["outer"], p["inners"]) for p in district["water"]), key=lambda p: p.area)
         self.channel = Polygon(self.water.exterior)
@@ -83,6 +162,19 @@ class Banks:
         self.inland = np.vstack([row[2] for row in self.rows])
         self.names = np.concatenate([np.repeat(row[0], len(row[1])) for row in self.rows])
         self.tree = cKDTree(self.xy)
+        # The original island DEM extends into the collar under each modelled reef.
+        fixed = [
+            self.protected, domain.boundary, *(Polygon(r).buffer(CELL) for r in self.water.interiors), *footprints
+        ]
+        for w in district["ways"]:
+            if w["tunnel"] or w["kind"] not in ("road", "rail", "bridge_area"):
+                continue
+            if w["kind"] == "bridge_area" and len(w["pts"]) >= 3:
+                fixed.append(Polygon(w["pts"]).buffer(0))
+            else:
+                width = max(road_graph.WIDTH.get(w["class"], 4), 3.35 * (w.get("lanes") or 1))
+                fixed.append(LineString(w["pts"]).buffer(width / 2 + 1.5, quad_segs=2))
+        self.curve = BankCurve(g, self.rows, fixed)
         self.walk_zone = (
             unary_union(lines).buffer(82).difference(self.water.buffer(0.3)).difference(self.protected)
         )
@@ -376,6 +468,7 @@ class Banks:
         parts = []
         for (color, glow), group in self.groups.items():
             mesh = sdk.merge(group)
+            mesh.vertices[:, :2] += self.curve.offset(mesh.vertices[:, :2])
             if not glow:
                 mesh.merge_vertices(digits_vertex=3)
                 glow = bank_light.sample(mesh.vertices)
@@ -383,30 +476,33 @@ class Banks:
         return parts
 
     def terrain(self, bank_light, vertices, faces, colors, glow):
-        """Subdivide only near-shore DEM triangles; the original terrain planes and datum stay fixed."""
+        """Refine near-shore terrain and ease its wet edge at the existing water level."""
         g = self.g
         rows, cols = g.Z.shape
         sw = np.arange(rows * cols).reshape(rows, cols)[:-1, :-1].ravel()
-        d = self.tree.query(vertices[sw, :2] + 10)[0]
+        centres = vertices[sw, :2] + CELL / 2
+        d = self.tree.query(centres)[0]
         heights = vertices[sw[:, None] + [0, 1, cols, cols + 1], 2]
         use = (d < 64) & (heights.max(axis=1) > g.level - 0.5) & (heights.min(axis=1) < g.level + 19)
         # Distinct quays and theatre terraces already have a graded bank and materials.
-        use &= ~shapely.intersects_xy(self.protected, *(vertices[sw, :2] + 10).T)
-        u, v = np.meshgrid(np.linspace(0, 1, 5), np.linspace(0, 1, 5))
+        use &= ~shapely.intersects_xy(self.protected, *centres.T)
+        use |= self.curve.refine
+        side = SUBDIVISIONS + 1
+        u, v = np.meshgrid(np.linspace(0, 1, side), np.linspace(0, 1, side))
         u, v = u.ravel(), v.ravel()
         weights = np.stack(
             [1 - np.maximum(u, v), np.maximum(0, u - v), np.minimum(u, v), np.maximum(0, v - u)], axis=1
         )
         corners = sw[use, None] + [0, 1, cols + 1, cols]
         indices, keep = np.unique(
-            (vertices[corners[:, 0], :2][:, None, :] + 20 * np.column_stack([u, v])).reshape(-1, 2),
+            (vertices[corners[:, 0], :2][:, None, :] + CELL * np.column_stack([u, v])).reshape(-1, 2),
             axis=0,
             return_inverse=True,
         )
         _, first = np.unique(keep, return_index=True)
         interpolated = lambda a: (weights @ a[corners]).reshape(-1, a.shape[-1])[first]
-        z = ground_height(g, indices)
-        new = xyz(indices, z)
+        z = interpolated(vertices[:, 2:3]).ravel()
+        new = xyz(indices + self.curve.offset(indices), z)
         original = interpolated(colors)
         h = z - g.level
         distance, near = self.tree.query(indices)
@@ -426,9 +522,9 @@ class Banks:
             np.clip((15.0 - h) / 6.0, 0, 1) * np.clip((53.0 - distance) / 21.0, 0, 1) * np.clip(h + 1.5, 0, 1)
         )
         new_colors = original + (mottled - original) * fade[:, None]
-        tile = np.arange(25).reshape(5, 5)[:-1, :-1].ravel()
-        fine = np.stack([tile, tile + 1, tile + 6, tile, tile + 6, tile + 5], axis=1).reshape(-1, 3)
-        detail = keep.reshape(-1, 25)[:, fine].reshape(-1, 3) + len(vertices)
+        tile = np.arange(side**2).reshape(side, side)[:-1, :-1].ravel()
+        fine = np.stack([tile, tile + 1, tile + side + 1, tile, tile + side + 1, tile + side], axis=1).reshape(-1, 3)
+        detail = keep.reshape(-1, side**2)[:, fine].reshape(-1, 3) + len(vertices)
         return (
             np.vstack([vertices, new]),
             np.vstack([faces[~np.tile(use, 2)], detail]),

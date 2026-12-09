@@ -504,7 +504,7 @@ def main():
     V, F, C = water_mesh(g)
     water = pack_mesh(store, V, F, C)
     from shapely.ops import unary_union
-    banks = shoreline.Banks(g, district)
+    banks = shoreline.Banks(g, district, obstacles)
     islets, mark = river_islands.load(g, district)
     # Include the full mapped shorelines and the cobble toes in the swept-hull check.
     emerged = unary_union([isle.land.buffer(1.8) for isle in islets])
