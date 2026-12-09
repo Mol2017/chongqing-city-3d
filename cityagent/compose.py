@@ -328,6 +328,8 @@ def pack_cableway(b, entry, assemblies, store, offset):
     rig = b.cableway
     route = np.array(rig['path']); route[:, 1:] += offset
     entry['cableway'] = {k: rig[k] for k in ('direction', 'travel', 'dwell', 'ramp')}
+    if 'lighting' in rig:
+        entry['cableway']['lighting'] = dict(rig['lighting'], emission=lighting.CABIN_LAMP_RGB)
     entry['cableway']['path'] = route.round(5).tolist()
     for name, parts in assemblies.items():
         info = rig['cars'][name]

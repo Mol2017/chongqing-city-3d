@@ -75,6 +75,70 @@ function cablewayService(route) {
   };
 }
 
+// Light is evaluated in the moving cabin. The doors and pitching carriage use
+// their actual transforms; neither the light nor its spill stays behind on the rope.
+function cableBodyMaterial(night, shadowNormal, route, anchor) {
+  const rig = route.lighting;
+  const mat = new THREE.MeshStandardMaterial({
+    vertexColors: true, flatShading: true, side: THREE.DoubleSide, roughness: .78,
+  });
+  mat.onBeforeCompile = shader => {
+    shadowNormal(shader);
+    const vec2 = a => new THREE.Vector2(...a);
+    Object.assign(shader.uniforms, {
+      uCableNight: night, uCableAnchor: {value: anchor}, uFloorDrop: {value: rig.floorDrop},
+      uDirection: {value: vec2([route.direction[0], -route.direction[1]])},
+      uHalfSize: {value: vec2(rig.halfSize)}, uBelts: {value: vec2(rig.belts)},
+      uPosts: {value: vec2(rig.posts)}, uCeiling: {value: new THREE.Vector3(...rig.ceiling)},
+      uLens: {value: [197, 199, 201, 202].map(code => new THREE.Vector3(...rig.emission[code]))},
+    });
+    const varyings = "varying vec3 vCabin; varying float vFixture;\n";
+    shader.vertexShader = varyings + `attribute float glow; uniform vec2 uDirection;
+      uniform vec3 uCableAnchor; uniform float uFloorDrop;\n` + shader.vertexShader.replace(
+      "#include <begin_vertex>", `#include <begin_vertex>
+      vec3 delta=(modelMatrix*vec4(transformed,1.)).xyz-uCableAnchor;
+      vCabin=vec3(dot(delta.xz,uDirection),delta.y+uFloorDrop,dot(delta.xz,vec2(-uDirection.y,uDirection.x)));
+      vFixture=glow;`);
+    shader.fragmentShader = varyings + `
+      uniform float uCableNight;
+      uniform vec2 uHalfSize, uBelts, uPosts;
+      uniform vec3 uCeiling, uLens[4];
+      float ceilingLight(vec3 p, vec3 n, float side) {
+        vec3 ray=vec3(clamp(p.x,-uCeiling.x,uCeiling.x),uCeiling.z,side*uCeiling.y)-p;
+        float d2=max(.002,dot(ray,ray));
+        return (.14+.86*max(0.,dot(n,ray*inversesqrt(d2))))/(.62+.45*d2);
+      }
+      vec3 cabinLight(float code, vec3 base, vec3 p, vec3 n) {
+        if (code==197.) return 2.55*uLens[0]; // warm-white outlines
+        if (code==199.) return 1.20*uLens[1]; // amber top caps
+        if (code==201.) return .88*uLens[2];  // red skirt corners
+        if (code==202.) return 2.05*uLens[3]; // cabin ceiling and inner valance
+        if (code==204.) return 1.35*base;     // small end markers
+        if (code==200.) {
+          float direct=ceilingLight(p,n,-1.)+ceilingLight(p,n,1.);
+          float bounce=.24+.11*smoothstep(0.,uCeiling.z,p.y);
+          return base*uLens[3]*(1.25*direct+bounce);
+        }
+        vec2 edge=abs(p.xz)-uHalfSize;
+        float rim=abs(length(max(edge,0.))+min(max(edge.x,edge.y),0.));
+        float rail=length(vec2(rim,min(abs(p.y-uBelts.x),abs(p.y-uBelts.y))));
+        float post=min(length(vec2(abs(p.x)-uPosts.x,edge.y)),length(vec2(edge.x,abs(p.z)-uPosts.y)));
+        post=length(vec2(post,max(max(uBelts.x-p.y,p.y-uBelts.y),0.)));
+        float wash=.67*exp(-4.8*rail)+.42*exp(-6.*post);
+        float corner=length(vec3(max(vec2(0.),-edge-.16),p.y-uBelts.x));
+        vec3 spill=uLens[0]*wash+.24*uLens[2]*exp(-7.*corner);
+        return base*(vec3(.10,.094,.092)+spill)*(code==196. ? .76 : 1.);
+      }\n` + shader.fragmentShader.replace("#include <emissivemap_fragment>", `
+        #include <emissivemap_fragment>
+        if (uCableNight>.5) {
+          vec3 n=cross(dFdx(vCabin),dFdy(vCabin));
+          n*=inversesqrt(max(dot(n,n),1.e-16));
+          totalEmissiveRadiance+=cabinLight(floor(255.*vFixture+.5),diffuseColor.rgb,vCabin,n);
+        }`);
+  };
+  return mat;
+}
+
 // Six photographed directions from the model at midspan, ordered +X,-X,+Z,-Z,+Y,-Y.
 // Keeping them in two small atlases avoids rendering the city again for every pane.
 const citySkyAtlasUV = `vec2 citySkyAtlasUV(vec3 r) {
@@ -114,7 +178,7 @@ function cableGlass(night, maps) {
         vec3 image=uCableNight>.5?texture2D(uSpanNight,uv).rgb:texture2D(uSpanDay,uv).rgb;
         vec3 neutral=mix(vec3(.16,.26,.28),vec3(.045,.071,.083),uCableNight);
         diffuseColor.rgb=mix(neutral,pow(image,vec3(2.2))*vec3(.84,.98,1.02),.89*uOpenSpan);
-        diffuseColor.a=mix(.26,.18,uCableNight)+.47*fresnel;`,
+        diffuseColor.a=mix(.26+.47*fresnel,.13+.39*fresnel,uCableNight);`,
       );
   };
   return material;

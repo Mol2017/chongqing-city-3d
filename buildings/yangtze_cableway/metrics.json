@@ -8,8 +8,8 @@
   "model top 133.9 m is far from the spec height 57.3 m"
  ],
  "metrics": {
-  "triangles": 58440,
-  "parts": 81,
+  "triangles": 59880,
+  "parts": 95,
   "joints": 6,
   "height_m": 133.94,
   "spec_height_m": 57.3,

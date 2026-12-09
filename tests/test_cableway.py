@@ -6,7 +6,9 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import numpy as np
+import trimesh
 
+from cityagent import lighting
 from cityagent.compile import compile_building, load_module
 from cityagent.compose import Bin, cable_assemblies, pack_cableway
 
@@ -94,6 +96,39 @@ class CablewayAssemblyTest(unittest.TestCase):
                 [-0.77, 0.77],
             )
         self.assertEqual(count, self.b.triangle_count())
+
+    def test_cabin_lenses_travel_with_their_panels_and_clear_the_boarding_opening(self):
+        b, m = self.b, self.model
+        _, owners = cable_assemblies(b)
+        direction = np.array(b.cableway["direction"])
+        across = np.array([-direction[1], direction[0]])
+        glb = trimesh.load_scene(FOLDER / "model.glb")
+        for name, car in b.cableway["cars"].items():
+            origin = np.asarray(b.joints[name + "_run"].origin)
+            inside = -np.sign(car["lateral"])
+            for suffix, code in lighting.CABIN_LENSES.items():
+                part = b.parts[name + suffix]
+                self.assertEqual(owners[part.name], (name, name))
+                self.assertEqual(round(255 * lighting.surface_code(b, part)), code)
+                np.testing.assert_allclose(glb.geometry[part.name].visual.material.emissiveFactor,
+                                           lighting.CABIN_LAMP_RGB[code])
+
+            # Test the triangles, including their edges: no fixed sill light spans an open door.
+            triangles = b.parts[name + "_outline_lights"].mesh.triangles - origin
+            bottom = triangles[:, :, 2].max(axis=1) + m.ROPE_OVER_FLOOR < .25
+            door_side = (inside * (triangles[:, :, :2] @ across)).min(axis=1) > m.CAR_W/2
+            along = triangles[bottom & door_side, :, :2] @ direction
+            self.assertTrue(len(along))
+            self.assertTrue(np.all((along.max(axis=1) <= -m.DOOR_HALF + 1e-6) |
+                                   (along.min(axis=1) >= m.DOOR_HALF - 1e-6)))
+            for leaf in ("_door_left", "_door_right"):
+                group = name + leaf
+                part = b.parts[group + "_outline_lights"]
+                self.assertEqual(owners[part.name], (name, group))
+                self.assertEqual(round(255 * lighting.surface_code(b, part)), lighting.CABIN_OUTLINE)
+                x = (part.mesh.vertices[:, :2] - origin[:2]) @ direction
+                self.assertLessEqual(max(abs(x)), m.DOOR_HALF)
+                self.assertGreater(min(abs(x + car["groups"][group]["travel"])), m.DOOR_HALF)
 
     def test_exported_robot_visuals_reassemble_in_the_authored_frame(self):
         doc = ElementTree.parse(FOLDER / "model.urdf")

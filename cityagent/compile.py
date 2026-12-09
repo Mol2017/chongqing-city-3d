@@ -25,7 +25,7 @@ import trimesh
 from shapely.geometry import MultiPoint
 from shapely.ops import unary_union
 
-from . import sdk
+from . import lighting, sdk
 
 ALLOWED = {"math", "numpy", "cityagent", "cityagent.sdk", "cityagent.skills", "__future__"}
 TOUCH_TOL = 0.25
@@ -170,6 +170,7 @@ def facts_check(b, facts):
 def export(b: sdk.Building, out: Path):
     scene = trimesh.Scene()
     movable = {j.child: j for j in b.joints.values()}
+    cableway = bool(getattr(b, 'cableway', None))
 
     def link_origin(name):
         # SDK meshes share one modelling frame. In URDF each fixed accessory
@@ -187,7 +188,16 @@ def export(b: sdk.Building, out: Path):
 
     for p in b.parts.values():
         m = p.mesh.copy()
-        if getattr(b, 'cableway', None) and p.semantic == 'glass':
+        emission = None
+        if cableway and p.semantic == 'sign' and p.name.startswith('cabin_'):
+            code = round(255 * lighting.surface_code(b, p))
+            emission = lighting.CABIN_LAMP_RGB.get(code)
+        if emission is not None:
+            rgba = np.r_[np.array(p.color) * 255, 255].astype(np.uint8)
+            material = trimesh.visual.material.PBRMaterial(baseColorFactor=rgba, emissiveFactor=emission,
+                                                          metallicFactor=0., roughnessFactor=.40)
+            m.visual = trimesh.visual.TextureVisuals(material=material)
+        elif cableway and p.semantic == 'glass':
             rgba = np.r_[np.array(p.color)*255, 58].astype(np.uint8)
             material = trimesh.visual.material.PBRMaterial(baseColorFactor=rgba, alphaMode='BLEND',
                                                           metallicFactor=0., roughnessFactor=.23)
@@ -204,7 +214,7 @@ def export(b: sdk.Building, out: Path):
     for p in b.parts.values():
         p.mesh.export(mesh_dir / f"{p.name}.obj")
         r, g, bl = p.color
-        alpha = .23 if getattr(b, 'cableway', None) and p.semantic == 'glass' else 1
+        alpha = .23 if cableway and p.semantic == 'glass' else 1
         frame = link_origin(p.name)
         lines += [f'  <link name="{p.name}">', "    <visual>"]
         if np.any(frame):

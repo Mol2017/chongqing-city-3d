@@ -29,8 +29,12 @@ GLAZED_TILE = 182
 ENAMEL_PAINT = 184
 SIGN_ENAMEL = 188
 CABIN_METAL = 196
+CABIN_OUTLINE = 197
 CABIN_PAINT = 198
+CABIN_AMBER = 199
 CABIN_INTERIOR = 200
+CABIN_RED = 201
+CABIN_CEILING = 202
 FIXTURE = 204
 GUEST_GLASS = 231
 SECONDARY_OFFICE = 235
@@ -137,6 +141,16 @@ BRIDGES = {
 }
 DEFAULT = {"sign": FIXTURE, "glass": CURTAIN_WALL, "window": WINDOW}
 
+CABIN_LENSES = {
+    '_outline_lights': CABIN_OUTLINE, '_amber_corners': CABIN_AMBER, '_red_corners': CABIN_RED,
+    '_ceiling_light': CABIN_CEILING, '_valance_lights': CABIN_CEILING,
+}
+# Linear RGB shared by the interactive night material and the standalone GLB lenses.
+CABIN_LAMP_RGB = {
+    CABIN_OUTLINE: (1.0, 0.73, 0.34), CABIN_AMBER: (1.0, 0.32, 0.074),
+    CABIN_RED: (1.0, 0.012, 0.008), CABIN_CEILING: (1.0, 0.91, 0.77),
+}
+
 
 def surface_code(building, part):
     bid = building.id
@@ -144,11 +158,14 @@ def surface_code(building, part):
         return SIGN_ENAMEL / 255 if part.semantic == 'sign' else 0.0
     if bid == 'yangtze_cableway' and part.name.startswith(('cabin_a', 'cabin_b')):
         if part.semantic == 'sign':
+            for suffix, code in CABIN_LENSES.items():
+                if part.name.endswith(suffix):
+                    return code / 255
             return FIXTURE / 255
         interior = ('_coats_', '_trousers', '_skin', '_hair', '_interior', '_rails', '_straps')
         if any(k in part.name for k in interior):
             return CABIN_INTERIOR / 255
-        metal = ('_roof','_hub','_bogie','_ladder','_hanger','_underside','_maintenance','_seals','_sashes')
+        metal = ('_roof','_hub','_bogie','_ladder','_hanger','_underside','_maintenance','_seals','_sashes','_light_channels')
         return (CABIN_METAL if any(k in part.name for k in metal) else CABIN_PAINT) / 255
     for prefixes, code in LANDMARKS.get(bid, BRIDGES.get(bid, ())):
         if part.name.startswith(prefixes):

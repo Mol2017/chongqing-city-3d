@@ -285,6 +285,9 @@ def add_end_frame(
 
 CAR_L, CAR_W, CAR_H = 6.12, 2.94, 2.66
 DOOR_HALF = 0.69
+LIGHT_BELTS = (0.155, CAR_H - 0.060)  # centre heights of the skirt and cornice diffusers
+LIGHT_POSTS = (CAR_L / 2 - 0.38, 0.94)  # longitudinal side posts and transverse end posts
+CEILING_STRIP = (2.48, 0.84, CAR_H - 0.170)  # half-length, lateral offset, emitting face
 
 
 def shape_passengers():
@@ -364,6 +367,52 @@ def belt_panel(a, c, z0, z1, depth=0.048):
     )
 
 
+def add_cabin_lights(add, rim, inside):
+    """Fit warm-white rails to the body, with separate amber and ruby corner lenses."""
+    corners = np.asarray(rim)
+    directions = np.roll(corners, -1, axis=0) - corners
+    directions /= np.linalg.norm(directions, axis=1)[:, None]
+    normals = np.column_stack([directions[:, 1], -directions[:, 0]])
+    previous = np.roll(normals, 1, axis=0)
+    # Mitre the offset contour so the lenses meet around each bevel.
+    mitres = (previous + normals) / (1 + (previous * normals).sum(axis=1))[:, None]
+    points = corners + 0.076 * mitres
+    low, high = LIGHT_BELTS
+    rails, posts, amber, ruby, channels = [], [], [], [], []
+    for i, (a, c) in enumerate(zip(points, np.roll(points, -1, axis=0))):
+        d, n = directions[i], normals[i]
+        length = np.linalg.norm(c - a)
+        long_side = abs(d[0]) > 0.99
+        end_face = abs(d[1]) > 0.99
+        door_side = long_side and n[1] * inside > 0
+        for z in LIGHT_BELTS:
+            corner_lens = amber if z == high else ruby
+            if not (long_side or end_face):
+                corner_lens.append(belt_panel(a, c, z - 0.042, z + 0.042, 0.042))
+                continue
+            cap = 0.16
+            for p, q in ((a, a + cap * d), (c - cap * d, c)):
+                corner_lens.append(belt_panel(p, q, z - 0.042, z + 0.042, 0.042))
+            runs = [(cap, length - cap)]
+            if door_side and z == low:
+                runs = [(cap, length / 2 - DOOR_HALF), (length / 2 + DOOR_HALF, length - cap)]
+            for start, stop in runs:
+                p, q = a + start * d, a + stop * d
+                rails.append(belt_panel(p, q, z - 0.023, z + 0.023, 0.030))
+                channels.append(belt_panel(p - 0.035 * n, q - 0.035 * n, z - 0.036, z + 0.036, 0.074))
+        if long_side or end_face:
+            offset = LIGHT_POSTS[0 if long_side else 1]
+            for sign in (-1, 1):
+                p = (a + c) / 2 + sign * offset * d
+                posts.append(belt_panel(p - 0.020 * d, p + 0.020 * d, low, high, 0.032))
+                channels.append(belt_panel(p - 0.035 * d - 0.033 * n, p + 0.035 * d - 0.033 * n,
+                                           low, high, 0.077))
+    add("light_channels", channels, "#929592", "equipment")
+    add("outline_lights", rails + posts, "#efe8d4", "sign")
+    add("amber_corners", amber, "#f5ca98", "sign")
+    add("red_corners", ruby, "#ad463c", "sign")
+
+
 def add_body_shell(add, key, inside, trim, bright):
     """Form the skirt, separately glazed bays, roof and undercarriage around the boarding opening."""
     L, W, H = CAR_L / 2, CAR_W / 2, CAR_H
@@ -378,7 +427,8 @@ def add_body_shell(add, key, inside, trim, bright):
         (-L, W - corner),
         (-L, -W + corner),
     ]
-    structure = [extrude(rim, 0.11), extrude(rim, 0.125, H - 0.13)]
+    structure = [extrude(rim, 0.11)]
+    header = [extrude(rim, 0.125, H - 0.13)]
     panels = []
     glazing = []
     rubber = []
@@ -401,7 +451,7 @@ def add_body_shell(add, key, inside, trim, bright):
             if not door_edge
             else [(0, length / 2 - DOOR_HALF), (length / 2 + DOOR_HALF, length)]
         )
-        structure.append(belt_panel(a, c, H - 0.245, H - 0.11, 0.087))
+        header.append(belt_panel(a, c, H - 0.245, H - 0.11, 0.087))
         for low, high in spans:
             x = a + d * low
             y = a + d * high
@@ -496,6 +546,7 @@ def add_body_shell(add, key, inside, trim, bright):
                     ]
                     wave.append(mesh_from(verts, faces))
     add("", structure, bright, "vehicle")
+    add("header", header, "#e2d5ae" if key == "a" else bright, "vehicle")
     add("interior_liner", liner + valance, "#e6ddc6", "wall")
     add(
         "interior_floor",
@@ -510,12 +561,13 @@ def add_body_shell(add, key, inside, trim, bright):
         "wall",
     )
     add("valance_lights", courtesy, "#ffe8b5", "sign")
-    add("side_panels", panels, "#eee3c7" if key == "a" else "#e5e8de", "vehicle")
+    add("side_panels", panels, "#b44936" if key == "a" else "#e5e8de", "vehicle")
     add("waist_trim", waist, trim)
-    add("livery", wave, trim, "ornament")
+    add("livery", wave, "#e3b75a" if key == "a" else trim, "ornament")
     add("seals", rubber, "#273437")
     add("sashes", brightwork, "#9caaa7")
     add("glazing", glazing, "#829d9e", "glass")
+    add_cabin_lights(add, rim, inside)
     # A drained roof, inspection hatch, louvres and two soft rain lips.
     roof = loft(
         [
@@ -607,7 +659,8 @@ def add_cabin_interior(add, inside):
                     6,
                 )
             )
-        fixtures.append(box(4.96, 0.092, 0.038, (0, sy * 0.84, H - 0.151)))
+        half_length, offset, underside = CEILING_STRIP
+        fixtures.append(box(2 * half_length, 0.092, 0.038, (0, sy * offset, underside + 0.019)))
     add("interior", inner, "#b69a76", "equipment")
     add("rails", bars, "#b6c0b5", "equipment")
     add("straps", straps, "#4c5551", "equipment")
@@ -649,6 +702,13 @@ def add_sliding_doors(add, b, name, anchor, tangent, inside, bright, groups):
                 box(0.043, 0.058, 1.47, (x + sx * (DOOR_HALF / 2 - 0.025), y, 1.59))
             )
         group = add(tag, leaf, bright, "door")
+        add(
+            tag + "_outline_lights",
+            box(DOOR_HALF - 0.032, 0.024, 0.046, (x, y + inside * 0.033, LIGHT_BELTS[0])),
+            "#efe8d4",
+            "sign",
+            group,
+        )
         add(
             tag + "_pane",
             box(DOOR_HALF - 0.085, 0.014, 1.42, (x, y, 1.57)),
@@ -756,8 +816,8 @@ def add_cabin(b, key, line, rope, s, side, dock_a, dock_b):
     normal = line.normal(s)
     floor = -ROPE_OVER_FLOOR
     trim = "#c03b30" if key == "a" else "#607c86"
-    bright = "#eb4835" if key == "a" else "#b6c3c1"
-    ink = "#952b22" if key == "a" else "#274c60"
+    bright = "#c54835" if key == "a" else "#b6c3c1"
+    ink = "#f1dfc4" if key == "a" else "#274c60"
     groups = {}
 
     def add(part, meshes, color, sem="structure", parent=None):
@@ -787,7 +847,7 @@ def add_cabin(b, key, line, rope, s, side, dock_a, dock_b):
     groups[truck] = {"role": "bogie"}
     for sx in (-1, 1):
         lettering(
-            "长 江 索 道", sx * (CAR_L / 2 + 0.073), 0, 0.526, (sx, 0), 2.25, 0.445, ink
+            "长 江 索 道", sx * (CAR_L / 2 + 0.073), 0, 0.526, (sx, 0), 1.74, 0.39, ink
         )
     lettering(
         "01" if key == "a" else "02",
@@ -897,6 +957,8 @@ def build_building(spec):
     b.cableway = dict(
         path=path,
         direction=line.direction.tolist(),
+        lighting=dict(floorDrop=ROPE_OVER_FLOOR, halfSize=[CAR_L / 2, CAR_W / 2],
+                      belts=LIGHT_BELTS, posts=LIGHT_POSTS, ceiling=CEILING_STRIP),
         cars={},
         travel=252,
         dwell=18,

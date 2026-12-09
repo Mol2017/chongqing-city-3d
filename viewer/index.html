@@ -468,6 +468,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         pivot.add(m); group.add(pivot); b.meshes.push(m);
         if (j.kind === "cable_route") {
           const parts = [];
+          const body = b.cableway.lighting ? cableBodyMaterial(night,shadowNormal,b.cableway,pivot.position) : b.mat;
+          m.userData.surface = m.material = body;
           j.pieces.forEach(piece => {
             const mount = new THREE.Group();
             let g = geometry(piece.mesh,chunks,b);
@@ -475,7 +477,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
               // Each flat pane reflects one continuous skyline through all of its triangles.
               const flat = g.toNonIndexed(); g.dispose(); g=flat; g.computeVertexNormals();
             }
-            const part = new THREE.Mesh(g,piece.glass ? glazing : b.mat);
+            const part = new THREE.Mesh(g,piece.glass ? glazing : body);
             part.userData.b=b; part.userData.surface=part.material;
             part.position.copy(o).multiplyScalar(-1);
             mount.add(part); pivot.add(mount); b.meshes.push(part);

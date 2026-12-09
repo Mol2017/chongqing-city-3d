@@ -45,7 +45,14 @@
     <visual>
       <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
       <geometry><mesh filename="meshes/cabin_a.obj"/></geometry>
-      <material name="cabin_a_mat"><color rgba="0.922 0.282 0.208 1"/></material>
+      <material name="cabin_a_mat"><color rgba="0.773 0.282 0.208 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_header">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_header.obj"/></geometry>
+      <material name="cabin_a_header_mat"><color rgba="0.886 0.835 0.682 1"/></material>
     </visual>
   </link>
   <link name="cabin_a_interior_liner">
@@ -80,7 +87,7 @@
     <visual>
       <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
       <geometry><mesh filename="meshes/cabin_a_side_panels.obj"/></geometry>
-      <material name="cabin_a_side_panels_mat"><color rgba="0.933 0.890 0.780 1"/></material>
+      <material name="cabin_a_side_panels_mat"><color rgba="0.706 0.286 0.212 1"/></material>
     </visual>
   </link>
   <link name="cabin_a_waist_trim">
@@ -94,7 +101,7 @@
     <visual>
       <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
       <geometry><mesh filename="meshes/cabin_a_livery.obj"/></geometry>
-      <material name="cabin_a_livery_mat"><color rgba="0.753 0.231 0.188 1"/></material>
+      <material name="cabin_a_livery_mat"><color rgba="0.890 0.718 0.353 1"/></material>
     </visual>
   </link>
   <link name="cabin_a_seals">
@@ -116,6 +123,34 @@
       <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
       <geometry><mesh filename="meshes/cabin_a_glazing.obj"/></geometry>
       <material name="cabin_a_glazing_mat"><color rgba="0.510 0.616 0.620 0.23"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_light_channels">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_light_channels.obj"/></geometry>
+      <material name="cabin_a_light_channels_mat"><color rgba="0.573 0.584 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_outline_lights">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_outline_lights.obj"/></geometry>
+      <material name="cabin_a_outline_lights_mat"><color rgba="0.937 0.910 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_amber_corners">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_amber_corners.obj"/></geometry>
+      <material name="cabin_a_amber_corners_mat"><color rgba="0.961 0.792 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_red_corners">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_red_corners.obj"/></geometry>
+      <material name="cabin_a_red_corners_mat"><color rgba="0.678 0.275 0.235 1"/></material>
     </visual>
   </link>
   <link name="cabin_a_roof">
@@ -227,7 +262,14 @@
     <visual>
       <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
       <geometry><mesh filename="meshes/cabin_a_door_left.obj"/></geometry>
-      <material name="cabin_a_door_left_mat"><color rgba="0.922 0.282 0.208 1"/></material>
+      <material name="cabin_a_door_left_mat"><color rgba="0.773 0.282 0.208 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_door_left_outline_lights">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_door_left_outline_lights.obj"/></geometry>
+      <material name="cabin_a_door_left_outline_lights_mat"><color rgba="0.937 0.910 0.831 1"/></material>
     </visual>
   </link>
   <link name="cabin_a_door_left_pane">
@@ -248,7 +290,14 @@
     <visual>
       <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
       <geometry><mesh filename="meshes/cabin_a_door_right.obj"/></geometry>
-      <material name="cabin_a_door_right_mat"><color rgba="0.922 0.282 0.208 1"/></material>
+      <material name="cabin_a_door_right_mat"><color rgba="0.773 0.282 0.208 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_a_door_right_outline_lights">
+    <visual>
+      <origin xyz="198.488118487 -112.298834262 -94.7787876155"/>
+      <geometry><mesh filename="meshes/cabin_a_door_right_outline_lights.obj"/></geometry>
+      <material name="cabin_a_door_right_outline_lights_mat"><color rgba="0.937 0.910 0.831 1"/></material>
     </visual>
   </link>
   <link name="cabin_a_door_right_pane">
@@ -305,6 +354,13 @@
       <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
       <geometry><mesh filename="meshes/cabin_b.obj"/></geometry>
       <material name="cabin_b_mat"><color rgba="0.714 0.765 0.757 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_header">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_header.obj"/></geometry>
+      <material name="cabin_b_header_mat"><color rgba="0.714 0.765 0.757 1"/></material>
     </visual>
   </link>
   <link name="cabin_b_interior_liner">
@@ -375,6 +431,34 @@
       <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
       <geometry><mesh filename="meshes/cabin_b_glazing.obj"/></geometry>
       <material name="cabin_b_glazing_mat"><color rgba="0.510 0.616 0.620 0.23"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_light_channels">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_light_channels.obj"/></geometry>
+      <material name="cabin_b_light_channels_mat"><color rgba="0.573 0.584 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_outline_lights">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_outline_lights.obj"/></geometry>
+      <material name="cabin_b_outline_lights_mat"><color rgba="0.937 0.910 0.831 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_amber_corners">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_amber_corners.obj"/></geometry>
+      <material name="cabin_b_amber_corners_mat"><color rgba="0.961 0.792 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_red_corners">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_red_corners.obj"/></geometry>
+      <material name="cabin_b_red_corners_mat"><color rgba="0.678 0.275 0.235 1"/></material>
     </visual>
   </link>
   <link name="cabin_b_roof">
@@ -489,6 +573,13 @@
       <material name="cabin_b_door_left_mat"><color rgba="0.714 0.765 0.757 1"/></material>
     </visual>
   </link>
+  <link name="cabin_b_door_left_outline_lights">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_door_left_outline_lights.obj"/></geometry>
+      <material name="cabin_b_door_left_outline_lights_mat"><color rgba="0.937 0.910 0.831 1"/></material>
+    </visual>
+  </link>
   <link name="cabin_b_door_left_pane">
     <visual>
       <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
@@ -508,6 +599,13 @@
       <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
       <geometry><mesh filename="meshes/cabin_b_door_right.obj"/></geometry>
       <material name="cabin_b_door_right_mat"><color rgba="0.714 0.765 0.757 1"/></material>
+    </visual>
+  </link>
+  <link name="cabin_b_door_right_outline_lights">
+    <visual>
+      <origin xyz="-201.661368239 113.973688276 -76.0458886184"/>
+      <geometry><mesh filename="meshes/cabin_b_door_right_outline_lights.obj"/></geometry>
+      <material name="cabin_b_door_right_outline_lights_mat"><color rgba="0.937 0.910 0.831 1"/></material>
     </visual>
   </link>
   <link name="cabin_b_door_right_pane">
@@ -569,6 +667,7 @@
     <parent link="track_ropes"/><child link="cabin_a"/>
     <origin xyz="-198.488118487 112.298834262 94.7787876155"/><axis xyz="0.8753885187554392 -0.47706762943527864 -0.07811157517398908"/><limit lower="-352.72826071030283" upper="808.1086896347741" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_cabin_a_header" type="fixed"><parent link="cabin_a"/><child link="cabin_a_header"/></joint>
   <joint name="fix_cabin_a_interior_liner" type="fixed"><parent link="cabin_a"/><child link="cabin_a_interior_liner"/></joint>
   <joint name="fix_cabin_a_interior_floor" type="fixed"><parent link="cabin_a"/><child link="cabin_a_interior_floor"/></joint>
   <joint name="fix_cabin_a_interior_headliner" type="fixed"><parent link="cabin_a"/><child link="cabin_a_interior_headliner"/></joint>
@@ -579,6 +678,10 @@
   <joint name="fix_cabin_a_seals" type="fixed"><parent link="cabin_a"/><child link="cabin_a_seals"/></joint>
   <joint name="fix_cabin_a_sashes" type="fixed"><parent link="cabin_a"/><child link="cabin_a_sashes"/></joint>
   <joint name="fix_cabin_a_glazing" type="fixed"><parent link="cabin_a"/><child link="cabin_a_glazing"/></joint>
+  <joint name="fix_cabin_a_light_channels" type="fixed"><parent link="cabin_a"/><child link="cabin_a_light_channels"/></joint>
+  <joint name="fix_cabin_a_outline_lights" type="fixed"><parent link="cabin_a"/><child link="cabin_a_outline_lights"/></joint>
+  <joint name="fix_cabin_a_amber_corners" type="fixed"><parent link="cabin_a"/><child link="cabin_a_amber_corners"/></joint>
+  <joint name="fix_cabin_a_red_corners" type="fixed"><parent link="cabin_a"/><child link="cabin_a_red_corners"/></joint>
   <joint name="fix_cabin_a_roof" type="fixed"><parent link="cabin_a"/><child link="cabin_a_roof"/></joint>
   <joint name="fix_cabin_a_roof_grilles" type="fixed"><parent link="cabin_a"/><child link="cabin_a_roof_grilles"/></joint>
   <joint name="fix_cabin_a_underside" type="fixed"><parent link="cabin_a"/><child link="cabin_a_underside"/></joint>
@@ -598,12 +701,14 @@
     <parent link="cabin_a"/><child link="cabin_a_door_left"/>
     <origin xyz="0 0 0"/><axis xyz="-0.8780713575676219 0.4785297180106516 0.0"/><limit lower="0.0" upper="0.7699999999999999" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_cabin_a_door_left_outline_lights" type="fixed"><parent link="cabin_a_door_left"/><child link="cabin_a_door_left_outline_lights"/></joint>
   <joint name="fix_cabin_a_door_left_pane" type="fixed"><parent link="cabin_a_door_left"/><child link="cabin_a_door_left_pane"/></joint>
   <joint name="fix_cabin_a_door_left_handle" type="fixed"><parent link="cabin_a_door_left"/><child link="cabin_a_door_left_handle"/></joint>
   <joint name="cabin_a_door_right_slide" type="prismatic">
     <parent link="cabin_a"/><child link="cabin_a_door_right"/>
     <origin xyz="0 0 0"/><axis xyz="0.8780713575676219 -0.4785297180106516 0.0"/><limit lower="0.0" upper="0.7699999999999999" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_cabin_a_door_right_outline_lights" type="fixed"><parent link="cabin_a_door_right"/><child link="cabin_a_door_right_outline_lights"/></joint>
   <joint name="fix_cabin_a_door_right_pane" type="fixed"><parent link="cabin_a_door_right"/><child link="cabin_a_door_right_pane"/></joint>
   <joint name="fix_cabin_a_door_right_handle" type="fixed"><parent link="cabin_a_door_right"/><child link="cabin_a_door_right_handle"/></joint>
   <joint name="fix_cabin_a_hanger" type="fixed"><parent link="cabin_a"/><child link="cabin_a_hanger"/></joint>
@@ -615,6 +720,7 @@
     <parent link="track_ropes"/><child link="cabin_b"/>
     <origin xyz="201.661368239 -113.973688276 76.0458886184"/><axis xyz="0.8780668650875169 -0.4785272697070834 -0.0031988407375697814"/><limit lower="-812.8556218103489" upper="347.98132853472805" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_cabin_b_header" type="fixed"><parent link="cabin_b"/><child link="cabin_b_header"/></joint>
   <joint name="fix_cabin_b_interior_liner" type="fixed"><parent link="cabin_b"/><child link="cabin_b_interior_liner"/></joint>
   <joint name="fix_cabin_b_interior_floor" type="fixed"><parent link="cabin_b"/><child link="cabin_b_interior_floor"/></joint>
   <joint name="fix_cabin_b_interior_headliner" type="fixed"><parent link="cabin_b"/><child link="cabin_b_interior_headliner"/></joint>
@@ -625,6 +731,10 @@
   <joint name="fix_cabin_b_seals" type="fixed"><parent link="cabin_b"/><child link="cabin_b_seals"/></joint>
   <joint name="fix_cabin_b_sashes" type="fixed"><parent link="cabin_b"/><child link="cabin_b_sashes"/></joint>
   <joint name="fix_cabin_b_glazing" type="fixed"><parent link="cabin_b"/><child link="cabin_b_glazing"/></joint>
+  <joint name="fix_cabin_b_light_channels" type="fixed"><parent link="cabin_b"/><child link="cabin_b_light_channels"/></joint>
+  <joint name="fix_cabin_b_outline_lights" type="fixed"><parent link="cabin_b"/><child link="cabin_b_outline_lights"/></joint>
+  <joint name="fix_cabin_b_amber_corners" type="fixed"><parent link="cabin_b"/><child link="cabin_b_amber_corners"/></joint>
+  <joint name="fix_cabin_b_red_corners" type="fixed"><parent link="cabin_b"/><child link="cabin_b_red_corners"/></joint>
   <joint name="fix_cabin_b_roof" type="fixed"><parent link="cabin_b"/><child link="cabin_b_roof"/></joint>
   <joint name="fix_cabin_b_roof_grilles" type="fixed"><parent link="cabin_b"/><child link="cabin_b_roof_grilles"/></joint>
   <joint name="fix_cabin_b_underside" type="fixed"><parent link="cabin_b"/><child link="cabin_b_underside"/></joint>
@@ -644,12 +754,14 @@
     <parent link="cabin_b"/><child link="cabin_b_door_left"/>
     <origin xyz="0 0 0"/><axis xyz="-0.8780713575676219 0.4785297180106516 0.0"/><limit lower="0.0" upper="0.7699999999999999" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_cabin_b_door_left_outline_lights" type="fixed"><parent link="cabin_b_door_left"/><child link="cabin_b_door_left_outline_lights"/></joint>
   <joint name="fix_cabin_b_door_left_pane" type="fixed"><parent link="cabin_b_door_left"/><child link="cabin_b_door_left_pane"/></joint>
   <joint name="fix_cabin_b_door_left_handle" type="fixed"><parent link="cabin_b_door_left"/><child link="cabin_b_door_left_handle"/></joint>
   <joint name="cabin_b_door_right_slide" type="prismatic">
     <parent link="cabin_b"/><child link="cabin_b_door_right"/>
     <origin xyz="0 0 0"/><axis xyz="0.8780713575676219 -0.4785297180106516 0.0"/><limit lower="0.0" upper="0.7699999999999999" effort="1" velocity="1"/>
   </joint>
+  <joint name="fix_cabin_b_door_right_outline_lights" type="fixed"><parent link="cabin_b_door_right"/><child link="cabin_b_door_right_outline_lights"/></joint>
   <joint name="fix_cabin_b_door_right_pane" type="fixed"><parent link="cabin_b_door_right"/><child link="cabin_b_door_right_pane"/></joint>
   <joint name="fix_cabin_b_door_right_handle" type="fixed"><parent link="cabin_b_door_right"/><child link="cabin_b_door_right_handle"/></joint>
   <joint name="fix_cabin_b_hanger" type="fixed"><parent link="cabin_b"/><child link="cabin_b_hanger"/></joint>
