@@ -41,16 +41,23 @@ def specs():
     parking = Polygon(json.loads((DATA / "theatre_grounds.json").read_text())["features"]["parking"]["outer"])
     near_parking = parking.envelope.buffer(50)
     rows = {r["id"]: r for r in json.loads(CACHE.read_text())["buildings"]}
-    for extra in quarters.extract()["extra_buildings"]:
-        rows.setdefault(extra["id"],extra)
+    for additions in (quarters.extract()["extra_buildings"],
+                      json.loads((DATA / "danzishi_blocks.json").read_text())["buildings"]):
+        for extra in additions:
+            rows.setdefault(extra["id"], extra)
     for row in rows.values():
         if near_parking.covers(Point(row["origin"])):
             footprint = affinity.translate(Polygon(row["footprint"]["outer"], row["footprint"]["inners"]), *row["origin"])
             if footprint.intersection(parking).area > .7 * footprint.area:
                 continue
         h = row["height"]
-        archetype = _archetype(row["use"], h)
-        levels = max(1, round(h / (3.1 if row["use"] == "Residential" else 3.8)))
+        use = row.get("mapped_use", row["use"])
+        archetype = _archetype(use, h)
+        # Production halls have high service bays below their clerestories.
+        floor_height = 3.1 if use == "Residential" else 3.8
+        if "hall_roof" in row:
+            floor_height = 7.5
+        levels = max(1, round(h / floor_height))
         zone = {"name": "main", "polygon": row["footprint"], "base": 0., "top": h,
                 "height_source": "cbmf", "storeys": storeys_for(0., h, levels)}
         site = {"origin": row["origin"], "ground_z": row["ground_z"], "footprint": row["footprint"]}
@@ -60,6 +67,11 @@ def specs():
             site["grade"] = row["grade"]
         if "slope_frontage" in row:
             spec["slope_frontage"] = row["slope_frontage"]
+        if "quarter" in row:
+            spec["quarter"] = row["quarter"]
+            site["footing_depth"] = row["footing_depth"]
+            if "hall_roof" in row:
+                spec["hall_roof"] = row["hall_roof"]
         yield spec
 
 

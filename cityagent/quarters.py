@@ -31,6 +31,13 @@ def areas():
 
 
 def frontage(spec, archetype):
+    if "quarter" in spec:
+        style = "district"
+        if "hall_roof" in spec:
+            style = "factory_hall"
+        elif archetype == "residential_tower":
+            style = "housing"
+        return style, spec["quarter"]
     if "slope_frontage" in spec:
         return spec["slope_frontage"], "千佛寺东侧坡地"
     bid = spec["id"]

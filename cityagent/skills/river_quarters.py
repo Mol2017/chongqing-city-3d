@@ -488,7 +488,67 @@ def hillside_podium(b, z):
     paint(b, "sill_courses", sills, "#b8ad99", "ornament")
 
 
+def factory_hall(b, z, seed):
+    """Broad production bays, high clerestories and roof lights inside the mapped roof plan."""
+    p = z.polygon
+    eaves = z.top - 0.48
+    paint(b, "hall_walls", sdk.extrude(p, eaves - z.base, z.base), "#aaa89d", "wall")
+    oxide = b.spec["hall_roof"] == "oxide"
+    paint(b, "sheet_roof", sdk.extrude(p, 0.23, eaves), "#99725e" if oxide else "#8c9694", "roof")
+
+    corners = np.asarray(p.minimum_rotated_rectangle.exterior.coords)[:4]
+    sides = np.roll(corners, -1, axis=0) - corners
+    along = sides[np.argmax(np.linalg.norm(sides, axis=1))]
+    length = np.linalg.norm(along)
+    along /= length
+    across = np.array([-along[1], along[0]])
+    width = np.ptp(corners @ across)
+    centre = corners.mean(axis=0)
+    strips = []
+    inset = p.buffer(-1.8)
+    count = max(1, min(4, round(width / 14.0)))
+    for k in range(count):
+        mid = centre + across * width * ((k + 0.5) / count - 0.5)
+        line = LineString([mid - along * length, mid + along * length])
+        for segment in sdk_lines(line.intersection(inset)):
+            if segment.length > 5:
+                skylight = segment.buffer(0.65, cap_style="flat")
+                strips.append(sdk.extrude(skylight, 0.25, eaves + 0.23))
+    if strips:
+        paint(b, "roof_lights", strips, "#b6c3be", "equipment")
+
+    lit, dark, doors = [], [], []
+    for i, edge in enumerate(sorted(z.edges(5.0, 0), key=lambda e: -e.length)[:16]):
+        bays = max(1, round(edge.length / 7.8))
+        pitch = edge.length / bays
+        for k in range(bays):
+            middle = (k + 0.5) * pitch
+            half = 0.35 * pitch
+            panes = lit if (seed + 3 * i + k) % 5 < 2 else dark
+            panes.append(sdk.wall_panel(edge, middle - half, middle + half, eaves - 2.5, eaves - 0.6))
+            if i == 0 and k % 3 == 0:
+                door = min(2.6, half)
+                doors.append(sdk.wall_panel(edge, middle - door, middle + door, z.base + 0.1, z.base + 4.6))
+    for name, meshes, colour, semantic in (
+        ("clerestories", lit, "#849e9e", "window"),
+        ("closed_bays", dark, "#576766", "structure"),
+        ("loading_doors", doors, "#717975", "door"),
+    ):
+        if meshes:
+            paint(b, name, meshes, colour, semantic)
+
+
 def build_frontage(b, seed, style):
+    depth = b.spec["site"].get("footing_depth", 0)
+    if depth > 0:
+        paint(b, "terrain_footing", sdk.extrude(b.footprint, depth, -depth), "#887e70", "structure")
+    if style == "district":
+        recipe_district(b, seed, b.spec["archetype"])
+        return
+    if style == "factory_hall":
+        for z in b.zones.values():
+            factory_hall(b, z, seed)
+        return
     if style == "podium":
         for z in b.zones.values():
             hillside_podium(b, z)

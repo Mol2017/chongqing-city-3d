@@ -236,6 +236,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       </optgroup>
       <optgroup label="街区与车流">
         <option value="streetTraffic">南滨路车流</option>
+        <option value="nananBlocks">弹子石新街·街区与两江</option>
         <option value="nananHillside">南岸·千佛寺东侧坡地住宅</option>
         <option value="rafflesOpposite">来福士对岸·南岸楼群</option>
         <option value="ciyunBank">慈云寺与安达森洋行</option>
@@ -746,6 +747,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       landmarks:["dongshuimen_bridge","qiansimen_bridge","chaotianmen_bridge"]
     },
     nananHillside: {eye:[1510,1860,421], at:[1199,1537,242], fitAspect:1.15},
+    nananBlocks: {eye:[2574.444,3367.482,719.151], at:[1620.877,2201.066,540.298], fitAspect:1.44},
     rafflesDeckWest: {eye:[275,858,478], at:[331,826,453], fitAspect:1.12, landmark:"raffles_city"},
     xinyiWalk: {eye:[208,875,216], at:[116,735,177], fitAspect:1.39},
     changbinTerraces: {eye:[724,446,197], at:[627,354,171.8], fitAspect:1.39},
@@ -958,7 +960,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       h += '<p><a href="hongya-west-photos.html" target="_blank" rel="noopener">对照洪崖洞西端六张实拍</a></p>';
     }
     if (b.arch === "moored_vessel") h += '<p class="note">船型、尺寸与泊位按场景布置。</p>';
-    if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。数据集估高 ' + b.source_height.toFixed(1) + ' 米，层数由高度推算。轮廓、楼高和用途来自 Zheng 等人的 CBMF 数据集（CC BY 4.0）。</p>';
+    if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。轮廓与估算楼高来自 Zheng 等人的 CBMF 数据集（CC BY 4.0），数据集估高 ' + b.source_height.toFixed(1) + ' 米。层数按高度推算，用途参考数据集分类和已知地块。</p>';
     if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
     if (b.skills && b.skills.length) { h += "<h3>程序里的函数</h3><div class=\"chips\">" + b.skills.map(function (s) { return "<code>" + esc(s) + "</code>"; }).join("") + "</div>"; }
     h += '<p class="note">高度来源：' + (b.arch === "moored_vessel" ? "按船型与甲板层数估算" : b.src.map(function (s) { return SRC[s] || s; }).join("、")) + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + (b.ship ? "场景编号 " : "地图编号 ") + esc(b.id) + "。</p>";
