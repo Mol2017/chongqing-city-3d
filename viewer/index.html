@@ -49,13 +49,22 @@ body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-si
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .overlay > * { pointer-events: auto; }
 #top { top: 14px; left: 0; max-width: min(380px, 100%); }
+#city-info { position: relative; pointer-events: none; }
+#city-info:not([open]) { align-self: flex-start; }
+#city-info > .panel { pointer-events: auto; }
+#city-info > summary { width: max-content; padding: 7px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+#city-info[open] > summary { position: absolute; z-index: 1; top: 5px; right: 5px; color: var(--muted);
+  background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#city-info > summary:hover { color: var(--ink); border-color: var(--accent); }
+#city-info > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#city-info[open] .expand-info, #city-info:not([open]) .collapse-info { display: none; }
 #bottom { bottom: 14px; left: 0; right: 0; flex-direction: row; flex-wrap: wrap; gap: 6px; align-items: center; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 #title { padding: 12px 14px 12px; }
-#title h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: 0.04em; text-wrap: balance; }
+#title h1 { margin: 0; padding-right: 6.1rem; font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: 0.04em; text-wrap: balance; }
 #title h1 span { font-family: var(--ui); font-weight: 500; font-size: 13.5px; letter-spacing: 0.02em; color: var(--muted); display: block; margin-top: 6px; }
 #title p { margin: 8px 0 0; color: var(--muted); font-size: 13px; max-width: 46ch; }
-#legend { padding: 4px 6px; display: flex; flex-direction: column; }
+#legend { margin-top: 10px; padding: 4px 6px; display: flex; flex-direction: column; }
 #legend > button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 12px 1fr auto; gap: 10px; align-items: center; padding: 7px 8px; border-radius: 3px; cursor: pointer; }
 #legend > button:hover { background: var(--chip); }
 #legend > button:focus-visible, .view:focus-visible, #mode:focus-visible, #close:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -101,6 +110,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   #bottom { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #bottom::-webkit-scrollbar { display: none; } .view { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (pointer: coarse) { #city-info > summary { padding-block: 13px; } }
 </style>
 
 <div id="stage">
@@ -108,16 +118,19 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div id="tags" aria-hidden="true"></div>
 
   <div class="overlay" id="top">
-    <div class="panel" id="title">
-      <h1>重庆 · 两江四岸<span>重庆渝中、江北与南岸</span></h1>
-      <p>沿两江浏览地标、街区与滨江道路。点击建筑可查看高度来源和建模方式。</p>
-    </div>
-    <div class="panel" id="legend" role="group" aria-label="每栋建筑的建造方式">
-      <button type="button" id="f-strong" data-stage="strong" aria-pressed="true"><span class="sw" style="background:var(--strong)"></span><span class="lab"><b>地标 · 智能体逐栋建造</b><small>查证、规划、编码、渲染、挑错、修正</small></span><span class="num" id="n-strong">–</span></button>
-      <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>按地图轮廓和建筑类型生成</small></span><span class="num" id="n-base">–</span></button>
-      <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
-      <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="true">白天</button><button type="button" id="t-night" aria-pressed="false">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
-    </div>
+    <details id="city-info" open>
+      <summary class="panel"><span class="collapse-info">收起城市信息</span><span class="expand-info">展开城市信息</span></summary>
+      <div class="panel" id="title">
+        <h1>重庆 · 两江四岸<span>重庆渝中、江北与南岸</span></h1>
+        <p>沿两江浏览地标、街区与滨江道路。点击建筑可查看高度来源和建模方式。</p>
+      </div>
+      <div class="panel" id="legend" role="group" aria-label="每栋建筑的建造方式">
+        <button type="button" id="f-strong" data-stage="strong" aria-pressed="true"><span class="sw" style="background:var(--strong)"></span><span class="lab"><b>地标 · 智能体逐栋建造</b><small>查证、规划、编码、渲染、挑错、修正</small></span><span class="num" id="n-strong">–</span></button>
+        <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>按地图轮廓和建筑类型生成</small></span><span class="num" id="n-base">–</span></button>
+        <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
+        <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="true">白天</button><button type="button" id="t-night" aria-pressed="false">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
+      </div>
+    </details>
   </div>
 
   <aside class="panel" id="card" hidden aria-live="polite">
@@ -239,6 +252,16 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   <div class="panel" id="status">正在加载两江四岸…</div>
 </div>
 
+<script>
+(() => {
+  const info = document.getElementById("city-info");
+  const key = "chongqing.cityInfoCollapsed";
+  try { info.open = localStorage.getItem(key) !== "true"; } catch {}
+  info.addEventListener("toggle", () => {
+    try { localStorage.setItem(key, String(!info.open)); } catch {}
+  });
+})();
+</script>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/Reflector.js"></script>
