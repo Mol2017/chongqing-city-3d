@@ -82,6 +82,11 @@ RETAIL = (
 )
 
 LANDMARKS = {
+    "jiangbeizui_financial_city_9": (
+        (("t1_glass", "t2_glass", "t3_glass", "hotel_glass", "terrace_lounge"), SECONDARY_OFFICE),
+        (("diamond_roof", "crown_lantern_glass"), OBSERVATION_GLASS),
+        (("diagonal_crown_steel",), SILVER_GRAZE), (("terrace_handrails",), CHAMPAGNE_EDGE),
+    ),
     "huguang_guild": (
         (("ochre_walls", "fire_gables", "court_screens"), MUSEUM_STONE), (("terrace_stone", "court_stairs", "gate_stone_posts"), WEATHERED_STONE),
         (("stage_columns", "arcade_beams", "timber_eaves"), HALL_TIMBER), (("court_lanterns",), FIXTURE),

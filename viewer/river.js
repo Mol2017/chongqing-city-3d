@@ -1,5 +1,18 @@
+// R stores distance to the finished waterline. G stores the grade of the bank at that contact.
+const riverEdgeGLSL = `
+  uniform sampler2D uEdgeMap;
+  uniform vec4 uEdgeRegion;
+  uniform float uEdgeReach;
+  vec2 riverBedEdge(vec2 en) {
+    if (uEdgeRegion.z <= 0.) return vec2(uEdgeReach, .7);
+    vec2 uv=(en-uEdgeRegion.xy)/uEdgeRegion.zw;
+    if (min(uv.x,uv.y)<0. || max(uv.x,uv.y)>1.) return vec2(uEdgeReach, .7);
+    return texture2D(uEdgeMap,uv).rg*vec2(uEdgeReach,1.5);
+  }
+`;
+
 // Planar reflection of the actual skyline, mixed with the two terrain-derived river colours.
-function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, islandWater, shallowMap) {
+function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, islandWater, shallowMap, shoreField) {
   geometry.translate(0, -level, 0).rotateX(Math.PI / 2);
   var river = new THREE.Reflector(geometry, {
     textureWidth: 896, textureHeight: 504, clipBias: 0.0002,
@@ -23,6 +36,7 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, 
         uniform vec4 uRegion, uWakeBounds[5];
         uniform vec4 uIsletRects[5];
         uniform vec3 uBeacon;
+        ${riverEdgeGLSL}
         uniform vec2 uWakeTrail[30];
         uniform float uTime, uNight;
         varying vec3 vTint, vWorld;
@@ -118,17 +132,22 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, 
           float grain=(1.-smoothstep(.28,1.28,max(fwidth(crossWave.x)*1.12,fwidth(crossWave.y)*1.85)))*
                       (noise(crossWave*vec2(1.12,1.85)-drift*2.1)-.5);
           vec2 shelf=islandEdge(en);
-          float edgeMetres=shelf.x*32., bank=1.-smoothstep(2.0,26.0,edgeMetres);
+          vec2 bed=riverBedEdge(en);
+          float islet=1.-smoothstep(.72,1.,shelf.x);
+          float edgeMetres=min(bed.x,shelf.x*32.);
+          float bank=1.-smoothstep(2.,26.,edgeMetres);
+          float shoal=(1.-smoothstep(.22,1.03,bed.y))*(1.-islet);
+          float lee=mix(.18+.42*shoal,shelf.y,islet);
           float contact=0.;
           if (bank>.001) {
             // Small wavelets curl around the actual coastline; the downstream side is sheltered.
             float phase=edgeMetres*1.55-uTime*1.7+2.9*noise(en*.16+drift*.28)+1.6*swell;
             float filtered=1.-smoothstep(.72,3.,fwidth(edgeMetres)*1.55);
             contact=(.5+.5*cos(phase))*filtered*(1.-smoothstep(.4,8.5,edgeMetres))
-                    *(.24+.76*noise(en*.21+uTime*.05))*(1.-.48*shelf.y);
+                    *(.24+.76*noise(en*.21+uTime*.05))*(1.-.48*lee);
           }
           vec2 slope=vec2(.48*ripples+.36*swell+.23*skin,.39*ripples+.33*swell+.33*capillary+.20*grain);
-          slope*=1.-bank*(.10+.34*shelf.y);
+          slope*=1.-bank*(.10+.42*lee);
 
           vec2 uv=vMirror.xy/vMirror.w;
           uv+=slope*vec2(.005+.018*grazing,.014+.065*grazing);
@@ -136,7 +155,13 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, 
           vec3 tint=max(vTint,vec3(0.));
           vec3 day=mix(tint*(.94+.12*ripples),centre,.11+.23*pow(grazing,3.));
           day*=1.+.11*skin+.06*grain;
+          // Sediment is visible through the first metres of shallow water. A wall
+          // reflects almost to its foot, while a gravel bank attenuates the mirror.
+          float bedPatch=.74+.26*noise(en*.12+1.9*noise(en*.032));
+          float shallowness=shoal*(1.-smoothstep(1.,18.,edgeMetres))*bedPatch;
+          vec3 silt=mix(tint,vec3(.285,.240,.168),.64);
           day=mix(day,vec3(.27,.29,.22),bank*.17);
+          day=mix(day,silt,.47*shallowness*(1.-.52*grazing));
           day+=contact*vec3(.12,.13,.105);
           day=mix(day,vec3(.43,.48,.45),min(.65,washAmount*.59));
           if (uNight < .5) {
@@ -175,7 +200,10 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, 
             float spec=(.40*exp(-rough*3.)+.96*exp(-rough*23.))*sparkle;
             dark+=energy.b*spec*mix(vec3(.74,.41,.16),vec3(.69,.51,.34),energy.g/max(.001,energy.r+energy.g));
           }
-          dark+=contact*(vec3(.008,.011,.012)+.16*lobe);
+          dark*=1.-shallowness*.11;
+          vec3 crestLight=mix(vec3(.0016,.0023,.0031),vec3(.008,.011,.012),islet);
+          crestLight+=energy.r*vec3(.11,.073,.039)+energy.g*vec3(.095,.079,.057);
+          dark+=contact*(crestLight+.20*lobe);
           dark+=vec3(.007,.145,.032)*navGlint(en,vec2(cameraPosition.x,-cameraPosition.z),
                        cameraPosition.y-vWorld.y,clamp(.30+2.1*skin+1.4*grain+.75*ripples,.02,1.24));
           dark+=washAmount*(vec3(.020,.027,.029)+.27*lobe+energy.r*vec3(.10,.061,.025));
@@ -185,6 +213,9 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, 
   });
   river.material.vertexColors = true;
   river.material.extensions.derivatives = true;
+  river.material.uniforms.uEdgeMap = shoreField.map;
+  river.material.uniforms.uEdgeRegion = shoreField.region;
+  river.material.uniforms.uEdgeReach = shoreField.reach;
   river.material.uniforms.uNight = night;
   river.material.uniforms.uTime = waterTime;
   function atlas(texture, filter) {

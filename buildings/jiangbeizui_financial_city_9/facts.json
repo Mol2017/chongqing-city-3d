@@ -1,0 +1,27 @@
+{
+ "confidence": "high",
+ "facts": [
+  "B01地块由一座44层酒店、三座办公塔楼和商业裙房组成。酒店高199.95米，一座写字楼29层、高137.65米，另两座各19层、高93.55米。",
+  "酒店塔冠的玻璃和斜向钢构围合挑空云台。屋顶由一组斜面组成。",
+  "塔楼相对位置和进深按地块、影像和施工方照片估算。裙房退台、窗格与夜间照明为模拟。"
+ ],
+ "sources": [
+  "https://www.bucng.cn/new_1/146.html",
+  "https://www.bucg.com/xwxx/qydt/20230816/26605.shtml",
+  "https://www.cqnews.net/1/detail/1303820912542605312/app/content_1303820912542605312.html",
+  "https://static.sse.com.cn/disclosure/bond/announcement/company/c/new/2026-08-03/245797_20260803_61AT.pdf#page=55",
+  "https://www.openstreetmap.org/way/964684393"
+ ],
+ "declared": {
+  "height_m": 199.95,
+  "has_parts": [
+   "hotel_glass",
+   "diamond_roof",
+   "sky_terrace",
+   "t1_glass",
+   "t2_glass",
+   "t3_glass"
+  ],
+  "storeys": 44
+ }
+}

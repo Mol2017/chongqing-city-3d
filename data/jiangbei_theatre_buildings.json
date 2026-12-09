@@ -1,0 +1,835 @@
+{
+ "sources": {
+  "east_asia": {
+   "author": "Qian Shi et al.",
+   "url": "https://zenodo.org/records/8174931",
+   "licence": "CC BY 4.0",
+   "distribution": "Overture Maps 2026-11-18.0, buildings/building. The UUID after overture- is the source record ID."
+  },
+  "cbmf": {
+   "author": "Yue Zheng et al.",
+   "url": "https://zenodo.org/records/18595960",
+   "licence": "CC BY 4.0"
+  },
+  "land_use": "https://www.openstreetmap.org/way/703025184"
+ },
+ "method": "与已有建筑、已测绘道路、人行铺装、江面、分区绿地、操场和工地核对。height_match 是提供高度的同位置 CBMF 轮廓编号。缺少对应高度的附楼使用低层估值。",
+ "buildings": [
+  {
+   "id": "cbmf-1960092",
+   "bank": "江北",
+   "origin": [
+    -320.38,
+    1624.49
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -14.79,
+      0.91
+     ],
+     [
+      -14.42,
+      1.34
+     ],
+     [
+      -6.46,
+      25.35
+     ],
+     [
+      -6.5,
+      25.93
+     ],
+     [
+      -6.94,
+      26.3
+     ],
+     [
+      -11.87,
+      27.92
+     ],
+     [
+      -8.74,
+      38.15
+     ],
+     [
+      21.82,
+      32.1
+     ],
+     [
+      18.17,
+      20.13
+     ],
+     [
+      18.23,
+      19.56
+     ],
+     [
+      18.67,
+      19.19
+     ],
+     [
+      23.1,
+      17.86
+     ],
+     [
+      -2.26,
+      -62.88
+     ],
+     [
+      -5.15,
+      -61.82
+     ],
+     [
+      4.52,
+      -32.36
+     ],
+     [
+      -27.12,
+      -21.96
+     ],
+     [
+      -19.71,
+      2.29
+     ],
+     [
+      -15.36,
+      0.87
+     ]
+    ],
+    "inners": []
+   },
+   "height": 28.13,
+   "use": "Residential",
+   "ground_z": 217.6,
+   "quarter": "寰宇天下-观澜苑",
+   "footing_depth": 6.86
+  },
+  {
+   "id": "cbmf-1960100",
+   "bank": "江北",
+   "origin": [
+    -288.25,
+    1803.88
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -4.47,
+      9.49
+     ],
+     [
+      1.89,
+      10.26
+     ],
+     [
+      4.39,
+      -9.59
+     ],
+     [
+      -1.79,
+      -10.36
+     ]
+    ],
+    "inners": []
+   },
+   "height": 11.76,
+   "use": "Residential",
+   "ground_z": 206.04,
+   "quarter": "江北城住宅街区",
+   "footing_depth": 0.78
+  },
+  {
+   "id": "overture-1358bd62-ad96-4716-8fe4-1576c7e4055a",
+   "origin": [
+    -481.58,
+    1862.91
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -2.0,
+      15.78
+     ],
+     [
+      8.56,
+      15.78
+     ],
+     [
+      9.44,
+      11.87
+     ],
+     [
+      16.66,
+      13.5
+     ],
+     [
+      21.56,
+      -8.13
+     ],
+     [
+      8.15,
+      -11.15
+     ],
+     [
+      9.08,
+      -15.28
+     ],
+     [
+      -8.46,
+      -19.24
+     ],
+     [
+      -10.32,
+      -10.99
+     ],
+     [
+      -15.48,
+      -12.16
+     ],
+     [
+      -20.85,
+      11.53
+     ]
+    ],
+    "inners": []
+   },
+   "height": 11.8,
+   "use": "Residential",
+   "ground_z": 237.23,
+   "quarter": "寰宇天下天擎",
+   "footing_depth": 2.57,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-47bc2853-3c3c-465e-b61e-6922b22cc47b",
+   "origin": [
+    -753.77,
+    1366.24
+   ],
+   "footprint": {
+    "outer": [
+     [
+      0.7,
+      -9.75
+     ],
+     [
+      -7.03,
+      -5.21
+     ],
+     [
+      -11.59,
+      -12.92
+     ],
+     [
+      -20.61,
+      -7.61
+     ],
+     [
+      -3.15,
+      21.97
+     ],
+     [
+      0.72,
+      19.7
+     ],
+     [
+      -3.08,
+      13.27
+     ],
+     [
+      2.08,
+      10.24
+     ],
+     [
+      4.36,
+      14.1
+     ],
+     [
+      20.04,
+      4.87
+     ],
+     [
+      4.05,
+      -20.39
+     ],
+     [
+      -3.1,
+      -16.18
+     ]
+    ],
+    "inners": []
+   },
+   "height": 11.4,
+   "use": "Commercial",
+   "ground_z": 245.83,
+   "quarter": "中国银行重庆市分行",
+   "footing_depth": 1.74,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated",
+   "mapped_use": "Commercial"
+  },
+  {
+   "id": "overture-6ccad679-c65e-479a-ac36-2cfc9a3ea321",
+   "origin": [
+    -1214.33,
+    1471.71
+   ],
+   "footprint": {
+    "outer": [
+     [
+      18.85,
+      -6.74
+     ],
+     [
+      18.16,
+      -7.35
+     ],
+     [
+      -18.57,
+      -8.98
+     ],
+     [
+      -19.33,
+      7.89
+     ],
+     [
+      15.02,
+      9.42
+     ],
+     [
+      15.12,
+      2.8
+     ],
+     [
+      21.16,
+      2.47
+     ],
+     [
+      21.57,
+      -6.73
+     ]
+    ],
+    "inners": []
+   },
+   "height": 8.0,
+   "use": "Commercial",
+   "ground_z": 230.76,
+   "quarter": "江北嘴金融街区",
+   "footing_depth": 1.6,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated",
+   "mapped_use": "Commercial"
+  },
+  {
+   "id": "overture-89c9586c-0108-417d-af5d-e34805a8b53f",
+   "origin": [
+    -337.59,
+    1750.51
+   ],
+   "footprint": {
+    "outer": [
+     [
+      2.94,
+      -17.12
+     ],
+     [
+      -11.46,
+      -13.06
+     ],
+     [
+      -2.93,
+      17.11
+     ],
+     [
+      11.47,
+      13.06
+     ]
+    ],
+    "inners": []
+   },
+   "height": 7.6,
+   "use": "Residential",
+   "ground_z": 213.36,
+   "quarter": "寰宇天下-观澜苑",
+   "footing_depth": 1.59,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-ad86ae9b-8ab9-4fa3-8413-949bd0c7973e",
+   "origin": [
+    -97.8,
+    1527.08
+   ],
+   "footprint": {
+    "outer": [
+     [
+      16.03,
+      -20.45
+     ],
+     [
+      8.6,
+      -24.51
+     ],
+     [
+      -14.96,
+      18.4
+     ],
+     [
+      -13.71,
+      22.28
+     ],
+     [
+      -8.9,
+      24.91
+     ]
+    ],
+    "inners": []
+   },
+   "height": 6.6,
+   "use": "Public",
+   "ground_z": 188.74,
+   "quarter": "江北城街区",
+   "footing_depth": 2.87,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated",
+   "mapped_use": "Commercial"
+  },
+  {
+   "id": "overture-9375a8ec-0f1a-486c-90a7-be9e7ca216a9",
+   "origin": [
+    -539.55,
+    2128.89
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -12.51,
+      9.51
+     ],
+     [
+      1.91,
+      12.86
+     ],
+     [
+      3.83,
+      4.62
+     ],
+     [
+      11.04,
+      6.3
+     ],
+     [
+      14.16,
+      -7.07
+     ],
+     [
+      -7.48,
+      -12.09
+     ]
+    ],
+    "inners": []
+   },
+   "height": 7.2,
+   "use": "Public",
+   "ground_z": 187.68,
+   "quarter": "江北城街区",
+   "footing_depth": 3.37,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated",
+   "mapped_use": "Commercial"
+  },
+  {
+   "id": "overture-2b862bb1-da59-4475-8b8b-98d10a91a87b",
+   "origin": [
+    -1308.61,
+    1533.31
+   ],
+   "footprint": {
+    "outer": [
+     [
+      4.68,
+      19.08
+     ],
+     [
+      4.68,
+      -19.07
+     ],
+     [
+      -4.67,
+      -19.09
+     ],
+     [
+      -4.68,
+      19.07
+     ]
+    ],
+    "inners": []
+   },
+   "height": 6.8,
+   "use": "Commercial",
+   "ground_z": 240.12,
+   "quarter": "江北嘴金融街区",
+   "footing_depth": 3.92,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated",
+   "mapped_use": "Commercial"
+  },
+  {
+   "id": "overture-ed93a122-efc0-49d8-90f2-e98d86fae499",
+   "origin": [
+    -410.67,
+    1784.58
+   ],
+   "footprint": {
+    "outer": [
+     [
+      7.01,
+      12.32
+     ],
+     [
+      7.01,
+      -4.26
+     ],
+     [
+      0.77,
+      -9.41
+     ],
+     [
+      -7.54,
+      -9.42
+     ],
+     [
+      -7.55,
+      3.9
+     ]
+    ],
+    "inners": []
+   },
+   "height": 6.96,
+   "use": "Residential",
+   "ground_z": 226.26,
+   "quarter": "寰宇天下天擎",
+   "footing_depth": 1.25,
+   "height_match": "cbmf-1958084",
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "cbmf"
+  },
+  {
+   "id": "overture-95caab57-313f-4801-9d00-358925c4872e",
+   "origin": [
+    -748.74,
+    2285.95
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -3.15,
+      1.44
+     ],
+     [
+      -2.4,
+      2.18
+     ],
+     [
+      -2.28,
+      9.7
+     ],
+     [
+      3.39,
+      9.91
+     ],
+     [
+      4.08,
+      -8.02
+     ],
+     [
+      -4.38,
+      -8.35
+     ],
+     [
+      -4.76,
+      1.43
+     ]
+    ],
+    "inners": []
+   },
+   "height": 4.2,
+   "use": "Public",
+   "ground_z": 213.29,
+   "quarter": "江北城街区",
+   "footing_depth": 1.8,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-faf06e95-ab17-45b4-8ca0-5e83f2ff3aa4",
+   "origin": [
+    -838.38,
+    2297.31
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -6.77,
+      -3.18
+     ],
+     [
+      -1.17,
+      7.37
+     ],
+     [
+      6.77,
+      3.18
+     ],
+     [
+      1.17,
+      -7.37
+     ]
+    ],
+    "inners": []
+   },
+   "height": 5.2,
+   "use": "Residential",
+   "ground_z": 220.49,
+   "quarter": "紫御江山天誉",
+   "footing_depth": 1.8,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-bd257eea-872f-4e98-bb53-508ad121d2fb",
+   "origin": [
+    -747.93,
+    2332.68
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -7.87,
+      3.52
+     ],
+     [
+      8.02,
+      3.11
+     ],
+     [
+      8.2,
+      -3.08
+     ],
+     [
+      -7.66,
+      -3.55
+     ]
+    ],
+    "inners": []
+   },
+   "height": 4.4,
+   "use": "Public",
+   "ground_z": 216.55,
+   "quarter": "江北城街区",
+   "footing_depth": 1.75,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-7daf7fd9-d964-4b37-9b2b-0c08b6516e84",
+   "origin": [
+    -727.52,
+    2325.4
+   ],
+   "footprint": {
+    "outer": [
+     [
+      2.05,
+      8.61
+     ],
+     [
+      3.22,
+      -8.25
+     ],
+     [
+      -2.06,
+      -8.61
+     ],
+     [
+      -3.22,
+      8.24
+     ]
+    ],
+    "inners": []
+   },
+   "height": 4.2,
+   "use": "Public",
+   "ground_z": 212.16,
+   "quarter": "江北城街区",
+   "footing_depth": 0.85,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-1c7465fa-05f7-4e3c-b438-bf1e13d4e5b8",
+   "origin": [
+    -426.35,
+    1851.3
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -2.91,
+      -6.45
+     ],
+     [
+      -3.43,
+      6.2
+     ],
+     [
+      2.91,
+      6.47
+     ],
+     [
+      3.44,
+      -6.2
+     ]
+    ],
+    "inners": []
+   },
+   "height": 6.96,
+   "use": "Residential",
+   "ground_z": 229.18,
+   "quarter": "寰宇天下天擎",
+   "footing_depth": 1.07,
+   "height_match": "cbmf-1958084",
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "cbmf"
+  },
+  {
+   "id": "overture-bdd81d44-76c0-4cba-a850-8ecf54f11780",
+   "origin": [
+    -723.09,
+    2293.31
+   ],
+   "footprint": {
+    "outer": [
+     [
+      2.54,
+      -6.9
+     ],
+     [
+      -3.43,
+      -6.5
+     ],
+     [
+      -2.54,
+      6.91
+     ],
+     [
+      3.42,
+      6.51
+     ]
+    ],
+    "inners": []
+   },
+   "height": 4.2,
+   "use": "Public",
+   "ground_z": 210.18,
+   "quarter": "江北城街区",
+   "footing_depth": 0.94,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  },
+  {
+   "id": "overture-37c320ca-ec63-48e8-9a9f-0ef68eb9645f",
+   "origin": [
+    -570.41,
+    1355.07
+   ],
+   "footprint": {
+    "outer": [
+     [
+      -7.17,
+      -3.23
+     ],
+     [
+      3.48,
+      7.04
+     ],
+     [
+      7.16,
+      3.25
+     ],
+     [
+      -3.49,
+      -7.03
+     ]
+    ],
+    "inners": []
+   },
+   "height": 4.4,
+   "use": "Commercial",
+   "ground_z": 240.65,
+   "quarter": "江北嘴金融街区",
+   "footing_depth": 0.82,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated",
+   "mapped_use": "Commercial"
+  },
+  {
+   "id": "overture-5da1d989-b99d-4a28-868f-4d2b6c69a04c",
+   "origin": [
+    -845.84,
+    2282.57
+   ],
+   "footprint": {
+    "outer": [
+     [
+      5.06,
+      1.88
+     ],
+     [
+      3.68,
+      -3.93
+     ],
+     [
+      -5.05,
+      -1.88
+     ],
+     [
+      -3.67,
+      3.94
+     ]
+    ],
+    "inners": []
+   },
+   "height": 4.5,
+   "use": "Public",
+   "ground_z": 217.08,
+   "quarter": "江北城街区",
+   "footing_depth": 1.17,
+   "bank": "江北",
+   "outline_source": "east_asia",
+   "height_source": "estimated"
+  }
+ ],
+ "replaced_cbmf": [
+  "cbmf-1958140"
+ ],
+ "replacement_note": "B01 西南角旧轮廓与按已封顶实况重建的金融城9号 T3 和裙房共用位置。"
+}

@@ -18,7 +18,7 @@ from shapely.strtree import STRtree
 
 from . import bank_infill, bridge_approaches, chaotianmen, dongshuimen_head, harbour, jiangbei, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya, hongya_hillside, qiansimen_landing
-from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
+from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_edge, river_islands, river_landings, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -479,6 +479,8 @@ def main():
             bank = spec["bank"]
             stats["bank_infill"][bank] = stats["bank_infill"].get(bank, 0) + 1
             entry["bank"] = bank
+            if "outline_source" in spec:
+                entry["outline_source"] = spec["outline_source"]
             entry["source_height"] = spec["massing"][0]["top"]
         rev = [z.get("revision") for z in spec["massing"] if z.get("revision")]
         if rev:
@@ -585,6 +587,7 @@ def main():
     walks, quay_cuts, stats["quay_walks"], walk_lamps = peninsula_banks.build(g, reaches, network, river_lamps)
     ground_lights.extend(walk_lamps)
     building_openings.extend(quay_cuts)
+    boarding, berth_sign, stats["river_landings"], dock_lines = river_landings.build(g, network, banks, fleet)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling,shopping_square)
     north_streets, north_lamps, stats["jiangbei_streets"] = jiangbei.build(g, network, obstacle_index, river_lamps)
     parts.extend(north_streets)
@@ -604,6 +607,12 @@ def main():
     near_lamps = river_lamps + banks.lights
     bank_light = river_light.BankLight(g, banks, near_lamps)
     margins = pack_mesh(store, *weld(banks.finish(bank_light)))
+    boarding_parts = [(sdk.merge(group),sdk.hex_color(color),emit) for (color,emit),group in boarding.items()]
+    bv,bf,bc,be = weld(boarding_parts)
+    boarding_mesh = pack_mesh(store,bv,bf,bc,np.maximum(be,bank_light.sample(bv)))
+    shingle, banks.stats["gravel_bars"] = river_edge.shingle(banks,west,obstacle_index,dock_lines,network.profiles)
+    sv,sf,sc,se = shingle
+    gravel_mesh = pack_mesh(store,sv,sf,sc,np.maximum(se,bank_light.sample(sv)))
     stats["shoreline"] = banks.stats
     terrain_data = banks.terrain(bank_light, *terrain_mesh(g, cents, ground_lights))
     terrain_data = road_details.grade_terrain(g,terrain_data,network.profiles)
@@ -638,7 +647,14 @@ def main():
     shallows["beacon"] = beacon
     rail = rail_transit.build(monorail,rail_transit.line_six(railways),west,[*network.profiles,*west_profiles],lambda parts: pack_mesh(store,*weld(parts)))
     west_land = west.tint_slopes(terrain_mesh(west,cents,[]))
-    west_terrain = pack_mesh(store,*road_details.cut_terrain(west_land,west.approach_cuts))
+    west_land = road_details.cut_terrain(west_land,west.approach_cuts)
+    west_terrain = pack_mesh(store,*west_land)
+    # Only the retaining courses crossing the datum contribute to the mainland edge.
+    # Boat hulls and pontoon fenders are free-standing objects on the water.
+    masonry = {sdk.hex_color(c) for c in ("#8b816e", peninsula_banks.WET, peninsula_banks.JOINT)}
+    edges = [(v,f), (pv,pf), west_land[:2], *((i.vertices,i.faces) for i in islets)]
+    edges.extend((m.vertices,m.faces) for m,color,_ in [*quay_parts,*walks] if tuple(color) in masonry)
+    river_edge_map = river_edge.bake(g.level,edges,OUT / "river-edge.png")
     west_streets = pack_mesh(store, *weld(west_roads.parts()+west.surroundings(monorail).parts()))
     for entry, key, origin, parts in material_layers:
         vertices, faces, colours, codes = weld(parts)
@@ -669,6 +685,8 @@ def main():
              "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,
              "streetPaving": street_paving, "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "jiefangbeiGrounds": shopping_grounds, "jiefangbeiSigns": shopping_signs, "shoreline": margins, "riverLight": spill,
+             "riverEdge": river_edge_map, "gravelBars": gravel_mesh,
+             "riverLandings": {"mesh": boarding_mesh, "sign": berth_sign},
              "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}

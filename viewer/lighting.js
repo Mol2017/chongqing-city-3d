@@ -40,6 +40,8 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
+  const foreshore = ground === "foreshore";
+  const bank = ground === "bank" || foreshore;
   const plaza = ground === "jiefangbei";
   const quayWalk = ground === "quayWalk";
   const landing = ground === "qiansimen";
@@ -68,7 +70,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
     var common = "uniform float uNight; varying float vGlow; varying vec3 vModel;\n";
     if (windowBays) common += "#define HAIKE_APARTMENTS\nvarying vec3 vWindowBay;\n";
     if (ground) {
-      if (ground === "bank") {
+      if (bank) {
         // On steep banks a PCF tap can land uphill of its receiver. Bias by the
         // receiving plane's depth change over a texel, leaving flat quays alone.
         const shadow = THREE.ShaderChunk.shadowmap_pars_fragment.replace("shadowCoord.z += shadowBias;", `
@@ -102,7 +104,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
           diffuseColor.rgb *= 1.+asphalt*tone;`);
       }
       const island = ground === "reef" || ground === "alluvium";
-      if (ground === "bank" || island) {
+      if (bank || island) {
         shader.uniforms.uRiverDatum = riverDatum;
         common += `uniform float uRiverDatum;
           float stoneRand(vec2 p) {
@@ -132,7 +134,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
             float damp=1.-smoothstep(.2,2.5,height);
             diffuseColor.rgb*=1.+mineral*(.36*mottle+.36*grit-.15*seam-.14*damp);
           }`);
-        if (ground === "bank") {
+        if (bank) {
           shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>",`
             #include <color_fragment>
             vec2 cliffDelta=vModel.xz-vec2(-469.49,-399.38);
@@ -146,6 +148,38 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
               cliffColor*=.70+.34*mass+.19*bedding(face*9.5);
               diffuseColor.rgb=mix(diffuseColor.rgb,cliffColor,blend*.95);
             }`);
+        }
+        if (foreshore) {
+          shader.uniforms.uEdgeMap=fixtures.map;
+          shader.uniforms.uEdgeRegion=fixtures.region;
+          shader.uniforms.uEdgeReach=fixtures.reach;
+          common+=riverEdgeGLSL;
+          shader.fragmentShader=shader.fragmentShader.replace("#include <color_fragment>", `
+            #include <color_fragment>
+            vec2 bankXY=vec2(vModel.x,-vModel.z);
+            vec2 edge=riverBedEdge(bankXY);
+            float bankZ=vModel.y-uRiverDatum;
+            float mineralBelt=(1.-smoothstep(16.,37.,edge.x))*(1.-smoothstep(6.,10.,bankZ))*smoothstep(-2.2,-.45,bankZ);
+            float gravel=1.-smoothstep(.38,1.12,edge.y);
+            float stains=bedding(bankXY*.19+vec2(bankZ*.32,-bankZ*.16));
+            float wetFilm=mineralBelt*(1.-smoothstep(.32,1.35,bankZ+.50*(stains-.5)));
+            float deposit=bedding(bankXY*.082+vec2(1.3*stains,.7*stains));
+            float sediment=mineralBelt*gravel*smoothstep(.27,.76,deposit);
+            // The exposed gravel changes scale with view distance, without sparkling
+            // from a panorama. The broken silt mark follows elevation around each bend.
+            vec2 stones=bankXY*2.15;
+            float resolve=1.-smoothstep(.24,1.05,max(fwidth(stones.x),fwidth(stones.y)));
+            float grain=(bedding(stones+.42*stains)-.5)*resolve;
+            vec3 gravelColour=mix(vec3(.217,.185,.137),vec3(.352,.316,.245),stains);
+            diffuseColor.rgb=mix(diffuseColor.rgb,gravelColour*(1.+.62*grain),.40*sediment);
+            float mark=bankZ-1.85-.44*stains-.21*deposit;
+            float tide=(1.-smoothstep(.12,.52,abs(mark)))*smoothstep(.33,.70,deposit);
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.35,.32,.246),.23*mineralBelt*tide);
+            diffuseColor.rgb*=mix(vec3(1.),vec3(.63,.67,.70),wetFilm);
+          `);
+          shader.fragmentShader=shader.fragmentShader.replace("#include <roughnessmap_fragment>", `
+            #include <roughnessmap_fragment>
+            roughnessFactor=mix(roughnessFactor,.38,wetFilm);`);
         }
         if (island) {
           shader.fragmentShader = shader.fragmentShader.replace("#include <roughnessmap_fragment>", `

@@ -1,3 +1,4 @@
+import json
 import unittest
 
 import numpy as np
@@ -33,6 +34,25 @@ class JiangbeiBlocks(unittest.TestCase):
         self.assertEqual(report["status"], "ok")
         self.assertEqual(max(z.top for z in towers.zones.values()), 188)
         self.assertLess(built.intersection(affinity.translate(towers.footprint, *towers.spec["site"]["origin"])).area, .02)
+
+    def test_theatre_infill_keeps_footprint_and_height_provenance_separate(self):
+        extract = json.loads((ROOT / "data/jiangbei_theatre_buildings.json").read_text())
+        rows = {r["id"]: r for r in extract["buildings"]}
+        imported = {s["id"]: s for s in bank_infill.specs()}
+        self.assertTrue(set(extract["replaced_cbmf"]).isdisjoint(imported))
+        for bid, row in rows.items():
+            spec = imported[bid]
+            if row.get("outline_source") == "east_asia":
+                self.assertEqual(spec["outline_source"], "east_asia")
+                expected = "cbmf" if row.get("height_match") else "estimated"
+                self.assertEqual(spec["massing"][0]["height_source"], expected)
+        buildings = [affinity.translate(Polygon(r["footprint"]["outer"], r["footprint"]["inners"]), *r["origin"])
+                     for r in rows.values()]
+        grounds = json.loads((ROOT / "data/theatre_grounds.json").read_text())["features"]
+        open_areas = shapely.union_all([Polygon(r["outer"], r.get("inners", [])) for r in grounds.values()])
+        footprint = shapely.union_all(buildings)
+        self.assertTrue(footprint.disjoint(open_areas))
+        self.assertAlmostEqual(footprint.area, sum(p.area for p in buildings), places=3)
 
     def test_sidewalks_yield_to_driveways_paths_and_buildings(self):
         left = road_details.xyz(np.c_[np.arange(5), np.zeros(5)], 0)

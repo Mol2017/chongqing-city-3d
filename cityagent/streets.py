@@ -27,7 +27,7 @@ def mapped_walks(p, banks, obstacles, lights):
     way = p.way
     mids = (p.xy[:-1] + p.xy[1:]) / 2
     keep = np.ones(len(mids), bool)
-    if way["id"] in chaotianmen.PIERS or way["id"] == theatre.GANGWAY or way["id"] in peoples_square.REPLACED:
+    if way["id"] in banks.landing_ways or way["id"] in chaotianmen.PIERS or way["id"] == theatre.GANGWAY or way["id"] in peoples_square.REPLACED:
         return ~keep
     if way["id"] in theatre.REPLACED:
         keep &= ~shapely.intersects_xy(theatre.WINDOW, *mids.T)
@@ -98,7 +98,7 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
     cuts = []
     traffic.configure(network, obstacles)
     for way, coords in network.areas:
-        if way["id"] in theatre.REPLACED or way["id"] in chaotianmen.PIERS or way["id"] in peoples_square.REPLACED:
+        if way["id"] in theatre.REPLACED or way["id"] in banks.landing_ways or way["id"] in chaotianmen.PIERS or way["id"] in peoples_square.REPLACED:
             continue
         shape = (
             Polygon(coords)

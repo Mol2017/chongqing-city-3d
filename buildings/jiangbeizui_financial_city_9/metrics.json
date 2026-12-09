@@ -1,0 +1,30 @@
+{
+ "id": "jiangbeizui_financial_city_9",
+ "status": "ok",
+ "stage": null,
+ "errors": [],
+ "warnings": [
+  "geometry reaches -13.0 m below the ground line"
+ ],
+ "metrics": {
+  "triangles": 15280,
+  "parts": 30,
+  "joints": 0,
+  "height_m": 199.95,
+  "spec_height_m": 199.95,
+  "storeys": 44,
+  "footprint_iou": 0.96,
+  "bounds": [
+   [
+    -67.95,
+    -80.45,
+    -12.98
+   ],
+   [
+    83.95,
+    61.95,
+    199.95
+   ]
+  ]
+ }
+}

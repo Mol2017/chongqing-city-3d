@@ -139,7 +139,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>按地图轮廓和建筑类型生成</small></span><span class="num" id="n-base">–</span></button>
         <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
         <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="true">白天</button><button type="button" id="t-night" aria-pressed="false">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
-        <p id="map-credits">数据来源　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        <p id="map-credits">数据来源　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://zenodo.org/records/8174931">东亚建筑轮廓 · Shi 等</a>（<a href="https://docs.overturemaps.org/attribution/">Overture</a>） · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
       </div>
     </details>
   </div>
@@ -259,6 +259,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="eastwardConfluence">东水门望朝天门</option>
         <option value="xinyiWalk">信义街外侧·嘉陵江石阶步道</option>
         <option value="changbinTerraces">长滨路二层路·临江台地</option>
+        <option value="danzishiPontoon">弹子石码头·登船趸船</option>
+        <option value="changbinGates">长滨路·登船梯道</option>
+        <option value="westBankGravel">李子坝·嘉陵江石滩</option>
         <option value="nanbinWalk">南滨路·临水步道</option>
         <option value="portBerths">朝天门·趸船与泊位</option>
         <option value="theatreShallows">大剧院·消落带江滩</option>
@@ -271,6 +274,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       <optgroup label="嘉陵江 · 江北嘴">
         <option value="swSecurities">西南证券总部·临江柱廊</option>
         <option value="ruilingHall">中央公园·明玉珍睿陵陈列馆</option>
+        <option value="jiangbeiTheatreBlocks">大剧院后方·江北嘴建筑群</option>
+        <option value="financeNine">北滨二路·金融城9号四座塔楼</option>
         <option value="jiangbeiBank">黄花园大桥与江北嘴街区</option>
         <option value="wangjiangHomes">望江阁·住宅街区</option>
         <option value="yongpingStreet">江北嘴·永平门街人行道</option>
@@ -465,6 +470,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var matGround = citySurfaceMaterial(night, shadowNormal, true);
   var riverDatum = {value:0};
   var matQuayWalk = citySurfaceMaterial(night, shadowNormal, "quayWalk", null, riverDatum);
+  var shoreField = {map:{value:null},region:{value:new THREE.Vector4()},reach:{value:48}};
+  var matForeshore = citySurfaceMaterial(night,shadowNormal,"foreshore",shoreField,riverDatum);
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
   var islandMaterials = {reef:citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum),
                          alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
@@ -516,6 +523,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var lightMap = light ? Promise.all([loader.loadAsync(light.file), light.heads ? loader.loadAsync(light.heads) : null])
                            : Promise.resolve([]);
       var paneMaps = (sc.railTransit || sc.buildings.some(b=>b.cableway)) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
+      const edgeMap = sc.riverEdge && loader.loadAsync(sc.riverEdge.file);
       var shallows = sc.islandWater && loader.loadAsync(sc.islandWater.file);
       const facadeMap = loader.loadAsync('facade-env-day.jpg').catch(() => null);
       const posterNames = [...new Set(sc.buildings.flatMap(b => (b.displays || []).map(s => s.art)))];
@@ -526,11 +534,18 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         return [name,map];
       }));
-      return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows,facadeMap,posters]).then(function (data) {
+      return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows,facadeMap,posters,edgeMap]).then(function (data) {
         data[2].forEach(map=>{map.minFilter=THREE.LinearFilter; map.generateMipmaps=false;});
         if (data[4]) {
           data[4].minFilter=THREE.LinearFilter; data[4].generateMipmaps=false;
           facadeDayMap.value=data[4]; facadeDayMapReady.value=1;
+        }
+        if (data[6]) {
+          const edge=data[6];
+          edge.flipY=false; edge.minFilter=edge.magFilter=THREE.LinearFilter; edge.generateMipmaps=false;
+          shoreField.map.value=edge;
+          shoreField.region.value.set(...sc.riverEdge.origin,...sc.riverEdge.size);
+          shoreField.reach.value=sc.riverEdge.reach;
         }
         glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3],data[2],Object.fromEntries(data[5]));
       });
@@ -581,9 +596,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var tiles = [], daylightDetails = [], streetDisplays = [], selectionMesh = null;
   function build(sc, chunks, lightMap, shallowMap, paneMaps, posters) {
     riverDatum.value = waterLevel = sc.water_level;
-    var land = new THREE.Mesh(geometry(sc.terrain, chunks), matBank);
+    var land = new THREE.Mesh(geometry(sc.terrain, chunks), matForeshore);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
-    scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic, sc.islandWater, shallowMap));
+    scene.add(makeRiver(geometry(sc.water, chunks), sc.water_level, night, waterTime, sc.riverLight, lightMap, traffic, sc.islandWater, shallowMap, shoreField));
     (sc.riverIslands || []).forEach(island => {
       const info=island.mesh, mat=island.carving ? citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum,null,island.carving)
                                                 : islandMaterials[island.kind==="reef" ? "reef" : "alluvium"];
@@ -592,6 +607,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       islandBounds.push({id:"island-"+island.osm_way,x:info.lo[0]+info.span[0]/2,z:-(info.lo[1]+info.span[1]/2),
                          w:info.span[0]/2+22,h:info.span[1]/2+22,extent:Math.max(115,Math.max(...info.span)*.63)});
     });
+    if (sc.riverLandings) scene.add(modelLettering(sc.riverLandings.sign));
     if (sc.hongyaRavine) {
       (sc.hongyaRavine.lettering || []).forEach(sign => scene.add(modelLettering(sign)));
       const sandstone=hongyaRockMaterial(night,shadowNormal,sc.hongyaRavine.walkLamps);
@@ -617,7 +633,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
     matJiefangbei = citySurfaceMaterial(night, shadowNormal, "jiefangbei", litDisplays);
     matLanding = citySurfaceMaterial(night,shadowNormal,"qiansimen",sc.qiansimenLamps);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.qiansimenLanding,matLanding],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.lizibaTerrain,matBank],[sc.lizibaStreets,matGround]].forEach(function (layer) {
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.qiansimenLanding,matLanding],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.riverLandings && sc.riverLandings.mesh,matGround],[sc.gravelBars,matBank],[sc.lizibaTerrain,matForeshore],[sc.lizibaStreets,matGround]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
@@ -794,6 +810,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (matLanding) matLanding.color.copy(matGround.color);
     if (matJiefangbei) matJiefangbei.color.copy(matGround.color);
     matBank.color.copy(matGround.color);
+    matForeshore.color.copy(matGround.color);
     matQuayWalk.color.copy(matGround.color);
     scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc6cdd1, d ? 180 : 700, d ? 7300 : 10000);
     renderer.toneMappingExposure = d ? 1.02 : .94;
@@ -841,6 +858,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     ruilingHall: {eye:[-707.8,1643.5,271.8], at:[-670.7,1626.6,268.7], fitAspect:1.42, landmark:"w1379109699"},
     swSecurities: {eye:[-1091,1129,361], at:[-831,1310,328], fitAspect:1.42, landmark:"w1453572943", zoom:0.89},
     nanshanPavilion: {eye:[1861,-1418,454], at:[1922,-1443,447.3], fitAspect:1.42, landmark:"w249650423", zoom:0.98},
+    jiangbeiTheatreBlocks: {eye:[466,1295,729], at:[-476,1500,333], fitAspect:1.43},
+    financeNine: {eye:[-74,2225,355], at:[-455,1978,309], fitAspect:1.35, landmark:"jiangbeizui_financial_city_9"},
     jiangbeiBank: {eye:[-2017,-713,1469], at:[-1280,1475,217], fitAspect:1.45,
                    landmarks:["huanghuayuan_bridge","jiangbeizui_financial_city_3","w1278988189","guohua_center","w486221629"]},
     wangjiangHomes: {eye:[-1450,2006,450], at:[-1690,2263,282], fitAspect:1.43},
@@ -861,6 +880,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     rafflesDeckWest: {eye:[275,858,478], at:[331,826,453], fitAspect:1.12, landmark:"raffles_city"},
     xinyiWalk: {eye:[208,875,216], at:[116,735,177], fitAspect:1.39},
     changbinTerraces: {eye:[724,446,197], at:[627,354,171.8], fitAspect:1.39},
+    danzishiPontoon: {eye:[173,2014,178], at:[261,2043,166], fitAspect:1.20},
+    changbinGates: {eye:[524,-276,177], at:[447,-256,167], fitAspect:1.20},
+    westBankGravel: {eye:[-4802.31,-368.24,168.83], at:[-4827.59,-360.16,165.13], fitAspect:1.20},
     nanbinWalk: {eye:[1050,690,201], at:[1124,558,174], fitAspect:1.10},
     portBerths: {eye:[979,1075,283], at:[695,863,172], fitAspect:1.32},
     theatreShallows: {eye:[256,1422,194], at:[104,1288,170], fitAspect:1.2},
@@ -1080,10 +1102,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       h += '<p><a href="hongya-west-photos.html" target="_blank" rel="noopener">对照洪崖洞西端六张实拍</a></p>';
     }
     if (b.arch === "moored_vessel") h += '<p class="note">船型、尺寸与泊位按场景布置。</p>';
-    if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。轮廓与估算楼高来自 Zheng 等人的 CBMF 数据集（CC BY 4.0），数据集估高 ' + b.source_height.toFixed(1) + ' 米。层数按高度推算，用途参考数据集分类和已知地块。</p>';
+    if (b.outline_source === "east_asia") {
+      var heightNote = b.src.includes("cbmf") ? "楼高采用同位置 CBMF 建筑的估值" : "楼高按低层配楼估算";
+      h += '<p class="note">轮廓取自 Shi 等人的东亚建筑数据，由 Overture Maps 发布。' + heightNote + '，约 ' + b.source_height.toFixed(1) + ' 米。</p>';
+    } else if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。轮廓与估算楼高来自 Zheng 等人的 CBMF 数据集（CC BY 4.0），数据集估高 ' + b.source_height.toFixed(1) + ' 米。层数按高度推算，用途参考数据集分类和已知地块。</p>';
     if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
     if (b.skills && b.skills.length) { h += "<h3>程序里的函数</h3><div class=\"chips\">" + b.skills.map(function (s) { return "<code>" + esc(s) + "</code>"; }).join("") + "</div>"; }
-    h += '<p class="note">高度来源：' + (b.arch === "moored_vessel" ? "按船型与甲板层数估算" : b.src.map(function (s) { return SRC[s] || s; }).join("、")) + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + (b.ship ? "场景编号 " : "地图编号 ") + esc(b.id) + "。</p>";
+    h += '<p class="note">高度来源：' + (b.arch === "moored_vessel" ? "按船型与甲板层数估算" : b.src.map(function (s) { return b.outline_source === "east_asia" && s === "estimated" ? "按低层配楼尺度估算" : SRC[s] || s; }).join("、")) + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + (b.ship ? "场景编号 " : "地图编号 ") + esc(b.id) + "。</p>";
     $("card-body").innerHTML = h; card.hidden = false; card.scrollTop = 0;
   }
 

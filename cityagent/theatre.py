@@ -58,8 +58,9 @@ def footprint(s):
 def ground_height(g, xy):
     """Height on the same triangular faces the viewer draws, including steep banks."""
     xy = np.atleast_2d(xy)
-    c = np.clip((xy[:, 0] - g.gx[0]) / CELL, 0, len(g.gx) - 1.001)
-    r = np.clip((xy[:, 1] - g.gy[0]) / CELL, 0, len(g.gy) - 1.001)
+    cell = g.gx[1] - g.gx[0]
+    c = np.clip((xy[:, 0] - g.gx[0]) / cell, 0, len(g.gx) - 1.001)
+    r = np.clip((xy[:, 1] - g.gy[0]) / cell, 0, len(g.gy) - 1.001)
     j, i = c.astype(int), r.astype(int)
     u, v = c - j, r - i
     sw, ne = g.Z[i, j], g.Z[i + 1, j + 1]

@@ -1,0 +1,211 @@
+<robot name="jiangbeizui_financial_city_9">
+  <link name="terrace_plinth">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_plinth.obj"/></geometry>
+      <material name="terrace_plinth_mat"><color rgba="0.506 0.486 0.451 1"/></material>
+    </visual>
+  </link>
+  <link name="retail_storefront">
+    <visual>
+      <geometry><mesh filename="meshes/retail_storefront.obj"/></geometry>
+      <material name="retail_storefront_mat"><color rgba="0.329 0.404 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="shopfront_lintels">
+    <visual>
+      <geometry><mesh filename="meshes/shopfront_lintels.obj"/></geometry>
+      <material name="shopfront_lintels_mat"><color rgba="0.706 0.667 0.573 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_parapets">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_parapets.obj"/></geometry>
+      <material name="terrace_parapets_mat"><color rgba="0.667 0.643 0.604 1"/></material>
+    </visual>
+  </link>
+  <link name="t1_glass">
+    <visual>
+      <geometry><mesh filename="meshes/t1_glass.obj"/></geometry>
+      <material name="t1_glass_mat"><color rgba="0.396 0.478 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="t1_fins">
+    <visual>
+      <geometry><mesh filename="meshes/t1_fins.obj"/></geometry>
+      <material name="t1_fins_mat"><color rgba="0.612 0.682 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="t1_floor_edges">
+    <visual>
+      <geometry><mesh filename="meshes/t1_floor_edges.obj"/></geometry>
+      <material name="t1_floor_edges_mat"><color rgba="0.439 0.506 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="t1_roof_screen">
+    <visual>
+      <geometry><mesh filename="meshes/t1_roof_screen.obj"/></geometry>
+      <material name="t1_roof_screen_mat"><color rgba="0.651 0.686 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="t1_plantroom">
+    <visual>
+      <geometry><mesh filename="meshes/t1_plantroom.obj"/></geometry>
+      <material name="t1_plantroom_mat"><color rgba="0.510 0.549 0.553 1"/></material>
+    </visual>
+  </link>
+  <link name="t2_glass">
+    <visual>
+      <geometry><mesh filename="meshes/t2_glass.obj"/></geometry>
+      <material name="t2_glass_mat"><color rgba="0.396 0.478 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="t2_fins">
+    <visual>
+      <geometry><mesh filename="meshes/t2_fins.obj"/></geometry>
+      <material name="t2_fins_mat"><color rgba="0.612 0.682 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="t2_floor_edges">
+    <visual>
+      <geometry><mesh filename="meshes/t2_floor_edges.obj"/></geometry>
+      <material name="t2_floor_edges_mat"><color rgba="0.439 0.506 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="t2_roof_screen">
+    <visual>
+      <geometry><mesh filename="meshes/t2_roof_screen.obj"/></geometry>
+      <material name="t2_roof_screen_mat"><color rgba="0.651 0.686 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="t2_plantroom">
+    <visual>
+      <geometry><mesh filename="meshes/t2_plantroom.obj"/></geometry>
+      <material name="t2_plantroom_mat"><color rgba="0.510 0.549 0.553 1"/></material>
+    </visual>
+  </link>
+  <link name="t3_glass">
+    <visual>
+      <geometry><mesh filename="meshes/t3_glass.obj"/></geometry>
+      <material name="t3_glass_mat"><color rgba="0.396 0.478 0.514 1"/></material>
+    </visual>
+  </link>
+  <link name="t3_fins">
+    <visual>
+      <geometry><mesh filename="meshes/t3_fins.obj"/></geometry>
+      <material name="t3_fins_mat"><color rgba="0.612 0.682 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="t3_floor_edges">
+    <visual>
+      <geometry><mesh filename="meshes/t3_floor_edges.obj"/></geometry>
+      <material name="t3_floor_edges_mat"><color rgba="0.439 0.506 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="t3_roof_screen">
+    <visual>
+      <geometry><mesh filename="meshes/t3_roof_screen.obj"/></geometry>
+      <material name="t3_roof_screen_mat"><color rgba="0.651 0.686 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="t3_plantroom">
+    <visual>
+      <geometry><mesh filename="meshes/t3_plantroom.obj"/></geometry>
+      <material name="t3_plantroom_mat"><color rgba="0.510 0.549 0.553 1"/></material>
+    </visual>
+  </link>
+  <link name="hotel_glass">
+    <visual>
+      <geometry><mesh filename="meshes/hotel_glass.obj"/></geometry>
+      <material name="hotel_glass_mat"><color rgba="0.306 0.392 0.420 1"/></material>
+    </visual>
+  </link>
+  <link name="hotel_fins">
+    <visual>
+      <geometry><mesh filename="meshes/hotel_fins.obj"/></geometry>
+      <material name="hotel_fins_mat"><color rgba="0.612 0.682 0.694 1"/></material>
+    </visual>
+  </link>
+  <link name="hotel_floor_edges">
+    <visual>
+      <geometry><mesh filename="meshes/hotel_floor_edges.obj"/></geometry>
+      <material name="hotel_floor_edges_mat"><color rgba="0.439 0.506 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="sky_terrace">
+    <visual>
+      <geometry><mesh filename="meshes/sky_terrace.obj"/></geometry>
+      <material name="sky_terrace_mat"><color rgba="0.694 0.659 0.584 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_lounge">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_lounge.obj"/></geometry>
+      <material name="terrace_lounge_mat"><color rgba="0.333 0.384 0.408 1"/></material>
+    </visual>
+  </link>
+  <link name="crown_lantern_glass">
+    <visual>
+      <geometry><mesh filename="meshes/crown_lantern_glass.obj"/></geometry>
+      <material name="crown_lantern_glass_mat"><color rgba="0.522 0.600 0.620 1"/></material>
+    </visual>
+  </link>
+  <link name="diagonal_crown_steel">
+    <visual>
+      <geometry><mesh filename="meshes/diagonal_crown_steel.obj"/></geometry>
+      <material name="diagonal_crown_steel_mat"><color rgba="0.757 0.788 0.780 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_posts">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_posts.obj"/></geometry>
+      <material name="terrace_posts_mat"><color rgba="0.569 0.604 0.596 1"/></material>
+    </visual>
+  </link>
+  <link name="terrace_handrails">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_handrails.obj"/></geometry>
+      <material name="terrace_handrails_mat"><color rgba="0.753 0.733 0.690 1"/></material>
+    </visual>
+  </link>
+  <link name="diamond_roof">
+    <visual>
+      <geometry><mesh filename="meshes/diamond_roof.obj"/></geometry>
+      <material name="diamond_roof_mat"><color rgba="0.655 0.714 0.718 1"/></material>
+    </visual>
+  </link>
+  <link name="roof_ribs">
+    <visual>
+      <geometry><mesh filename="meshes/roof_ribs.obj"/></geometry>
+      <material name="roof_ribs_mat"><color rgba="0.784 0.796 0.769 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_retail_storefront" type="fixed"><parent link="terrace_plinth"/><child link="retail_storefront"/></joint>
+  <joint name="fix_shopfront_lintels" type="fixed"><parent link="terrace_plinth"/><child link="shopfront_lintels"/></joint>
+  <joint name="fix_terrace_parapets" type="fixed"><parent link="terrace_plinth"/><child link="terrace_parapets"/></joint>
+  <joint name="fix_t1_glass" type="fixed"><parent link="terrace_plinth"/><child link="t1_glass"/></joint>
+  <joint name="fix_t1_fins" type="fixed"><parent link="terrace_plinth"/><child link="t1_fins"/></joint>
+  <joint name="fix_t1_floor_edges" type="fixed"><parent link="terrace_plinth"/><child link="t1_floor_edges"/></joint>
+  <joint name="fix_t1_roof_screen" type="fixed"><parent link="terrace_plinth"/><child link="t1_roof_screen"/></joint>
+  <joint name="fix_t1_plantroom" type="fixed"><parent link="terrace_plinth"/><child link="t1_plantroom"/></joint>
+  <joint name="fix_t2_glass" type="fixed"><parent link="terrace_plinth"/><child link="t2_glass"/></joint>
+  <joint name="fix_t2_fins" type="fixed"><parent link="terrace_plinth"/><child link="t2_fins"/></joint>
+  <joint name="fix_t2_floor_edges" type="fixed"><parent link="terrace_plinth"/><child link="t2_floor_edges"/></joint>
+  <joint name="fix_t2_roof_screen" type="fixed"><parent link="terrace_plinth"/><child link="t2_roof_screen"/></joint>
+  <joint name="fix_t2_plantroom" type="fixed"><parent link="terrace_plinth"/><child link="t2_plantroom"/></joint>
+  <joint name="fix_t3_glass" type="fixed"><parent link="terrace_plinth"/><child link="t3_glass"/></joint>
+  <joint name="fix_t3_fins" type="fixed"><parent link="terrace_plinth"/><child link="t3_fins"/></joint>
+  <joint name="fix_t3_floor_edges" type="fixed"><parent link="terrace_plinth"/><child link="t3_floor_edges"/></joint>
+  <joint name="fix_t3_roof_screen" type="fixed"><parent link="terrace_plinth"/><child link="t3_roof_screen"/></joint>
+  <joint name="fix_t3_plantroom" type="fixed"><parent link="terrace_plinth"/><child link="t3_plantroom"/></joint>
+  <joint name="fix_hotel_glass" type="fixed"><parent link="terrace_plinth"/><child link="hotel_glass"/></joint>
+  <joint name="fix_hotel_fins" type="fixed"><parent link="terrace_plinth"/><child link="hotel_fins"/></joint>
+  <joint name="fix_hotel_floor_edges" type="fixed"><parent link="terrace_plinth"/><child link="hotel_floor_edges"/></joint>
+  <joint name="fix_sky_terrace" type="fixed"><parent link="terrace_plinth"/><child link="sky_terrace"/></joint>
+  <joint name="fix_terrace_lounge" type="fixed"><parent link="terrace_plinth"/><child link="terrace_lounge"/></joint>
+  <joint name="fix_crown_lantern_glass" type="fixed"><parent link="terrace_plinth"/><child link="crown_lantern_glass"/></joint>
+  <joint name="fix_diagonal_crown_steel" type="fixed"><parent link="terrace_plinth"/><child link="diagonal_crown_steel"/></joint>
+  <joint name="fix_terrace_posts" type="fixed"><parent link="terrace_plinth"/><child link="terrace_posts"/></joint>
+  <joint name="fix_terrace_handrails" type="fixed"><parent link="terrace_plinth"/><child link="terrace_handrails"/></joint>
+  <joint name="fix_diamond_roof" type="fixed"><parent link="terrace_plinth"/><child link="diamond_roof"/></joint>
+  <joint name="fix_roof_ribs" type="fixed"><parent link="terrace_plinth"/><child link="roof_ribs"/></joint>
+</robot>

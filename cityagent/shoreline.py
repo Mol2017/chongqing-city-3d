@@ -11,7 +11,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import linemerge, unary_union
 from shapely.strtree import STRtree
 
-from . import chaotianmen, road_graph, sdk, theatre
+from . import chaotianmen, river_landings, road_graph, sdk, theatre
 from .ground import CELL
 from .theatre import ground_height, linear_parts, oriented_box, xyz
 
@@ -112,6 +112,7 @@ class Banks:
         self.graded = unary_union([quay, theatre.WINDOW])
         self.protected = unary_union([self.graded, *promenades])
         self.lights = []
+        self.landing_ways = set()
         self.groups = defaultdict(list)
         self.stats = {
             "bank_m": defaultdict(int),
@@ -120,6 +121,9 @@ class Banks:
             "lamps": 0,
             "stone_groups": 0,
             "sedge_groups": 0,
+            "stair_nosings": 0,
+            "walk_drains": 0,
+            "stair_handrail_m": 0,
         }
         self.rows = []
         lines = []
@@ -494,6 +498,33 @@ class Banks:
         self.stats["nanbin_wall_m"] = self.stats.get("nanbin_wall_m", 0) + round(along[-1])
         self.stats["nanbin_rail_lights"] = self.stats.get("nanbin_rail_lights", 0) + count
 
+    def walk_paving(self, xy, n, height, along, side, clearance):
+        """Cross joints and flush slotted inlets along the outer edge of mapped paved paths."""
+        def panel(station, across):
+            station, across = np.broadcast_arrays(station, across)
+            s = station.ravel()
+            p = np.column_stack([np.interp(s, along, col) for col in xy.T])
+            normal = np.column_stack([np.interp(s, along, col) for col in n.T])
+            v = xyz(p + normal * across.ravel()[:, None], np.interp(s, along, height) + .024)
+            faces = np.arange(len(v)).reshape(-1, 4)[:, [0, 1, 2, 0, 2, 3]].reshape(-1, 3)
+            return sdk.mesh_from(v, faces)
+
+        joints = np.arange(2.1, along[-1]-.4, 3.2)
+        if len(joints):
+            self.add("#948c7d", panel(joints[:, None] + [0, .038, .038, 0],
+                                      [-side+.17, -side+.17, side-.24, side-.24]))
+        drains = np.arange(9.5, along[-1]-2., 21.5)
+        drains = drains[np.interp(drains, along, clearance) > 3.6]
+        if len(drains):
+            self.add("#6a6c60", panel(drains[:, None] + [-.42,.42,.42,-.42],
+                                      [side-.46, side-.46, side-.21, side-.21]))
+            slots = (drains[:, None] + np.linspace(-.33,.33,7)).ravel()
+            mesh = panel(slots[:, None] + [-.022,.022,.022,-.022],
+                         [side-.43,side-.43,side-.24,side-.24])
+            mesh.vertices[:, 2] += .010
+            self.add("#474f4b", mesh)
+            self.stats["walk_drains"] += len(drains)
+
     def walk(self, way, line, width, obstacles, ground_lights):
         """Replace the mapped ribbon with a supported cross-section and a river-facing edge."""
         g = self.g
@@ -509,6 +540,7 @@ class Banks:
         height = (
             np.maximum.reduce([ground_height(g, left), ground_height(g, right), ground_height(g, xy)]) + 0.17
         )
+        dist_to_node = self.junctions.query(right)[0]
         if kind == "steps":
             # Small flights track each change in mapped grade; both ends meet the approach.
             for i in range(len(xy) - 1):
@@ -525,6 +557,15 @@ class Banks:
                 )
                 faces = np.arange(count)[:, None] * 6 + [0, 1, 2, 0, 2, 3, 3, 2, 5, 3, 5, 4]
                 self.add("#b2a58b", sdk.mesh_from(stair.reshape(-1, 3), faces.reshape(-1, 3)))
+                if abs(levels[1] - levels[0]) >= .04:
+                    inset = min(.27, .065 * count / max(.01, along[i+1]-along[i]))
+                    near = row[1:] if levels[-1] < levels[0] else row[:-1]
+                    band = near + (row[:-1] + row[1:] - 2*near) * inset
+                    nose = np.stack([xyz(q,levels[:-1]+.012) for q in
+                                     (near[:,0],near[:,1],band[:,1],band[:,0])], axis=1)
+                    idx4 = np.arange(count)[:,None]*4 + [0,1,2,0,2,3]
+                    self.add("#c5baa1",sdk.mesh_from(nose.reshape(-1,3),idx4.reshape(-1,3)))
+                    self.stats["stair_nosings"] += count
         else:
             paving = {"cycleway": "#a08470", "path": "#aaa081"}.get(kind, "#b4aa98")
             for a, b, col in [
@@ -540,7 +581,17 @@ class Banks:
         slope = np.abs(np.gradient(height, along))
         drop = height - ground_height(g, right + n * 2.8)
         railing = (slope < 0.50) & ((drop > 0.95) | ((nearest < 27) & (kind != "path")))
-        dist_to_node = self.junctions.query(right)[0]
+        if kind == "steps":
+            railing[:] = False
+            for a,b in runs((dist_to_node > 2.0) & (slope > .045)):
+                if b-a < 3:
+                    continue
+                for sign in (-1,1):
+                    edge = xy[a:b]+sign*n[a:b]*(side-.10)
+                    river_landings.rail(self,xyz(edge,height[a:b]))
+                self.stats["stair_handrail_m"] += round(2*(along[b-1]-along[a]))
+        elif kind != "path" and width >= 1.65:
+            self.walk_paving(xy,n,height,along,side,dist_to_node)
         if way["id"] == 1430576446:
             railing = slope < .50
             self.nanbin_wall(right,n,height,along,dist_to_node>3.3)

@@ -42,12 +42,14 @@ def specs():
     near_parking = parking.envelope.buffer(50)
     rows = {r["id"]: r for r in json.loads(CACHE.read_text())["buildings"]}
     jiangbei = json.loads((DATA / "jiangbeizui_blocks.json").read_text())
+    theatre_blocks = json.loads((DATA / "jiangbei_theatre_buildings.json").read_text())
     for additions in (quarters.extract()["extra_buildings"],
                       json.loads((DATA / "danzishi_blocks.json").read_text())["buildings"],
-                      jiangbei["buildings"]):
+                      jiangbei["buildings"],
+                      theatre_blocks["buildings"]):
         for extra in additions:
             rows.setdefault(extra["id"], extra)
-    for bid in jiangbei["replaced_cbmf"]:
+    for bid in (*jiangbei["replaced_cbmf"], *theatre_blocks["replaced_cbmf"]):
         rows.pop(bid, None)
     for bid, outline in dongshuimen_head.survey()["outlines"].items():
         if bid in rows:
@@ -69,10 +71,12 @@ def specs():
             floor_height = 7.5
         levels = max(1, round(h / floor_height))
         zone = {"name": "main", "polygon": row["footprint"], "base": 0., "top": h,
-                "height_source": "cbmf", "storeys": storeys_for(0., h, levels)}
+                "height_source": row.get("height_source", "cbmf"), "storeys": storeys_for(0., h, levels)}
         site = {"origin": row["origin"], "ground_z": row["ground_z"], "footprint": row["footprint"]}
         spec = {"id": row["id"], "tier": "base", "bank": row["bank"], "archetype": archetype,
                 "site": site, "massing": [zone]}
+        if "outline_source" in row:
+            spec["outline_source"] = row["outline_source"]
         if "grade" in row:
             site["grade"] = row["grade"]
         if "slope_frontage" in row:
