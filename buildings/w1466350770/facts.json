@@ -1,0 +1,19 @@
+{
+ "sources": [
+  "https://www.openstreetmap.org/way/1466350770",
+  "https://gdylzz.ijournals.cn/gdyl/article/pdf/202403003#page=7"
+ ],
+ "facts": [
+  "庆隆海客瀛洲三栋住宅沿长江并列，此栋在地图中标为 C。",
+  "滨江立面与退台参考《广东园林》现场照片及住宅套型研究。灯位、色温与住户亮窗为场景设计。"
+ ],
+ "confidence": "medium",
+ "declared": {
+  "has_parts": [
+   "apartments_bay_windows",
+   "duplex_garden_balustrade",
+   "rooftop_lantern",
+   "entrance_downlights"
+  ]
+ }
+}

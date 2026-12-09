@@ -12,23 +12,24 @@ function facadeCoordinates(building, positions) {
   var seed = (hash >>> 0) % 4093;
   var floors = Math.max(1, Math.min(255, building.lv || 1));
   var height = building.source_height || building.h;
-  var pitch = Math.max(2.8, Math.min(4.8, (height - 4.5) / Math.max(1, floors - 1)));
+  var levels = building.facadeLevels || [0,4.5];
+  var pitch = Math.max(2.8, Math.min(4.8, (height - levels[0] - levels[1]) / Math.max(1, floors - 1)));
   var data = new Uint16Array(positions.length);
   for (var i = 0; i < positions.length; i += 3) {
-    var relative = Math.max(0, positions[i+1] - building.o[2]);
-    var floor = relative <= 4.5 ? relative/4.5 : 1 + (relative-4.5)/pitch;
+    var relative = Math.max(0, positions[i+1] - building.o[2] - levels[0]);
+    var floor = relative <= levels[1] ? relative/levels[1] : 1 + (relative-levels[1])/pitch;
     data[i] = seed; data[i+1] = 256*(type + (building.structure ? 8 : 0)) + floors;
     data[i+2] = Math.min(65535, Math.round(floor*256));
   }
   return new THREE.BufferAttribute(data, 3);
 }
 
-function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, downlights, carving) {
+function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, downlights, carving, windowBays) {
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
   var lights = (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : ""); };
+  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : "") + (windowBays ? "-window-bays" : ""); };
   let inscription;
   if (carving) {
     const canvas=document.createElement("canvas"); canvas.width=640; canvas.height=144;
@@ -42,9 +43,12 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
     shader.uniforms.uNight = night;
     var vertex = "attribute float glow; varying float vGlow; varying vec3 vModel;\n";
     if (!ground) vertex += "attribute vec3 parcel; varying vec3 vParcel;\n";
+    if (windowBays) vertex += "attribute vec3 windowBay; varying vec3 vWindowBay;\n";
     shader.vertexShader = vertex + shader.vertexShader.replace("#include <begin_vertex>",
-      "#include <begin_vertex>\n vModel = transformed; vGlow = glow;" + (ground ? "" : " vParcel = parcel;"));
+      "#include <begin_vertex>\n vModel = transformed; vGlow = glow;" + (ground ? "" : " vParcel = parcel;") +
+      (windowBays ? " vWindowBay = windowBay;" : ""));
     var common = "uniform float uNight; varying float vGlow; varying vec3 vModel;\n";
+    if (windowBays) common += "#define HAIKE_APARTMENTS\nvarying vec3 vWindowBay;\n";
     if (ground) {
       if (ground === "bank") {
         // On steep banks a PCF tap can land uphill of its receiver. Bias by the
@@ -334,6 +338,70 @@ void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
   }
 }
 
+#ifdef HAIKE_APARTMENTS
+// Haike Yingzhou. The balcony slabs, sill returns and garden rails are separate
+// meshes. Divide the glazing on the actual storey datum above the shared podium.
+void haikeSurface(float code, vec3 n, float seed, float story, float floors,
+                  inout vec3 base, inout vec3 light, inout vec3 spec, inout float rough, inout float metal) {
+  float side=1.-smoothstep(.64,.96,abs(n.y));
+  if (code==122.) {
+    float blade=aperture(vModel.y/.31,.24,.95,fwidth(vModel.y)/.31);
+    base*=mix(1.,.72+.26*blade,side);
+    if (uNight>.5) {
+      float direction=atan(n.z,n.x+.0001);
+      float beam=pow(.5+.5*cos(5.*direction+.7),1.8);
+      float reach=clamp((floors-story)/2.9,0.,1.);
+      light+=side*vec3(1.,.63,.32)*(.12+.37*beam)*(.40+.60*reach)*(.72+.28*blade);
+    }
+    return;
+  }
+  if (code==125.) {
+    if (uNight>.5) light+=vec3(.79,.46,.22)*(.30+.42*smoothstep(7.,floors,story));
+    return;
+  }
+  if (code==123.) {
+    float door=vModel.z/1.65;
+    if (uNight<.5) dayFacade(178.,n,story,door,seed,1.,base,spec,rough,metal);
+    else light+=vec3(.92,.55,.27)*(.36+.17*aperture(door,.09,.91,fwidth(door)));
+    return;
+  }
+  float u=vWindowBay.x, col=floor(vWindowBay.y+.5), panes=floor(vWindowBay.z+.5);
+  float row=floor(story), fw=fwidth(u), fh=fwidth(story);
+  float suite=roomHash(vec2(seed+floor(col/2.),row+11.));
+  float room=roomHash(vec2(col+seed+37.,row+53.));
+  float tint=roomHash(vec2(col+24.,row+seed*.33));
+  float sill=code==121. ? .095 : mix(.24,.15,step(24.,row));
+  float glazing=aperture(story,sill,.924,fh)*aperture(u,.032,.968,fw);
+  float sash=aperture(u*panes,.023,.977,panes*fw);
+  float transom=1.-.77*aperture(story,.732,.757,fh);
+  float resolved=1.-smoothstep(.38,1.38,max(fw,fh));
+  if (uNight<.5) {
+    vec3 glass=base, reflection=vec3(0.);
+    dayFacade(255.,n,story,col+u,seed,1.,glass,reflection,rough,metal);
+    vec3 frame=code==121. ? vec3(.27,.30,.27) : vec3(.38,.405,.35);
+    base=mix(frame,glass*vec3(.87,1.065,1.025),glazing*sash*transom);
+    spec+=reflection*glazing;
+    return;
+  }
+  float rate=.40+.10*roomHash(vec2(seed,14.));
+  float home=step(1.-rate,suite);
+  float on=home*step(.11,room)*(.31+.69*room)+(1.-home)*step(.91,room)*.46;
+  // A drawn curtain filters the light from one side; a roller blind descends from the head.
+  float lateral=mix(u,1.-u,step(.5,tint));
+  float drape=1.-smoothstep(.15+.23*room,.19+.23*room,lateral);
+  float blind=step(.61,room)*aperture(story,.83-.33*suite,.93,fh);
+  float fabric=(1.-.64*blind)*(1.-drape*(.40+.18*aperture(lateral*13.,.22,.69,13.*fw)));
+  float height=clamp((fract(story)-sill)/(.924-sill),0.,1.);
+  float ceiling=.57+.46*smoothstep(.08,.93,height)*(.62+.38*lateral);
+  vec3 lamp=mix(vec3(1.,.37,.13),vec3(.99,.73,.44),tint);
+  lamp=mix(lamp,vec3(.65,.79,.86),smoothstep(.77,.94,tint));
+  vec3 interior=mix(vec3(.84,.57,.35)*(.50*rate),lamp*on*fabric*ceiling,resolved);
+  vec3 unlit=vec3(.006,.012,.016)*(.65+.35*abs(n.x));
+  light+=glazing*(interior*(code==121. ? .83 : 1.02)*sash*transom+unlit);
+  base=mix(vec3(.22,.24,.225),base*.55,glazing);
+}
+#endif
+
 void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout float rough, inout float metal) {
   float code = floor(vGlow*255.+.5);
   if (uNight>.5 && code>=222. && code<=227.) {
@@ -357,6 +425,11 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
   float ht = clamp(story/numberOfFloors,0.,1.);
   vec3 crossN = cross(dFdx(vModel), dFdy(vModel));
   vec3 n = crossN * inversesqrt(max(dot(crossN,crossN),1.e-16));
+  #ifdef HAIKE_APARTMENTS
+  if ((code>=120. && code<=123.) || code==125.) {
+    haikeSurface(code,n,seed,story,numberOfFloors,diffuse,light,spec,rough,metal); return;
+  }
+  #endif
   if (code>=206. && code<=221.) { hongyaSurface(code,n,diffuse,light); return; }
   float facadeAxis = abs(n.x)>abs(n.z) ? vModel.z : vModel.x;
   bool housing = type < 1.5;

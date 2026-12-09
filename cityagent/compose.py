@@ -425,6 +425,8 @@ def main():
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
                  "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if hasattr(b, 'facade_levels'):
+            entry['facadeLevels'] = list(b.facade_levels)
         if daylight_parts:
             parts = [b.parts[name] for name in daylight_parts]
             daylight_meshes.append((entry, off, [
@@ -470,6 +472,9 @@ def main():
             fleet.append((b.id, np.linalg.norm(V[:,:2], axis=1).max(), route["points"]))
         elif static:
             V, F, C, G = weld(static)
+            if hasattr(b, 'window_bays'):
+                coordinates = [b.window_bays.get(tuple(p), (0, 0, 0)) for p in V.round(3)]
+                entry['windowBays'] = store.add(np.asarray(coordinates, dtype=np.uint16))
             V = V + off
             if b.id in rail_transit.PASSAGES:
                 V,F,C,G = monorail.open_passage(spec["site"],V,F,C,G)

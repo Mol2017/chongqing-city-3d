@@ -3,6 +3,11 @@
 Values below 120 belong to light pools on pavement. These codes select individual
 surfaces in viewer/lighting.js; the per-part daylight colour stays independent.
 """
+APARTMENT_BAY = 120
+BALCONY_DOOR = 121
+LOUVRED_LANTERN = 122
+GARDEN_LOBBY = 123
+RECESSED_STRIP = 125
 GREY_BRICK = 124
 OCHRE_BRICK = 126
 WEATHERED_STONE = 128
@@ -50,8 +55,21 @@ SECONDARY_OFFICE = 235
 CURTAIN_WALL = 239
 WINDOW = 255
 
+HAIKE_RESIDENCES = (
+    (("apartments_bay_windows", "penthouses_bay_windows"), APARTMENT_BAY),
+    (("apartments_balcony_doors", "penthouses_balcony_doors"), BALCONY_DOOR),
+    (("apartments_pier_slots", "penthouses_pier_slots"), RECESSED_STRIP),
+    (("penthouses_piers",), AMBER_WASH),
+    (("rooftop_lantern",), LOUVRED_LANTERN),
+    (("lantern_lip", "duplex_garden_rail_lamps", "roof_garden_rail_lamps"), CHAMPAGNE_EDGE),
+    (("entrance_glazing",), GARDEN_LOBBY), (("entrance_downlights",), FIXTURE),
+)
+
 # Only modeled surfaces corresponding to the architectural feature are tagged.
 LANDMARKS = {
+    "w486221620": HAIKE_RESIDENCES,
+    "w1466350771": HAIKE_RESIDENCES,
+    "w1466350770": HAIKE_RESIDENCES,
     "w302764526": (
         (("illuminated_eave_", "hall_bandline_", "entry_brass_line"), CHAMPAGNE_EDGE),
         (("hall_roof_tier","gate_roof","central_skirt_roof","wing_s_roof","wing_n_roof",
