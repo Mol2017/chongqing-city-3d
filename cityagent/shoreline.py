@@ -103,13 +103,14 @@ class BankCurve:
 
 
 class Banks:
-    def __init__(self, g, district, footprints=()):
+    def __init__(self, g, district, footprints=(), promenades=()):
         self.g = g
         self.water = max((Polygon(p["outer"], p["inners"]) for p in district["water"]), key=lambda p: p.area)
         self.channel = Polygon(self.water.exterior)
         domain = box(g.gx[0], g.gy[0], g.gx[-1], g.gy[-1])
         quay = LineString(chaotianmen.shore_samples(g, district)[0]).buffer(67)
-        self.protected = unary_union([quay, theatre.WINDOW])
+        self.graded = unary_union([quay, theatre.WINDOW])
+        self.protected = unary_union([self.graded, *promenades])
         self.lights = []
         self.groups = defaultdict(list)
         self.stats = {
@@ -617,8 +618,10 @@ class Banks:
         d = self.tree.query(centres)[0]
         heights = vertices[sw[:, None] + [0, 1, cols, cols + 1], 2]
         use = (d < 64) & (heights.max(axis=1) > g.level - 0.5) & (heights.min(axis=1) < g.level + 19)
-        # Distinct quays and theatre terraces already have a graded bank and materials.
-        use &= ~shapely.intersects_xy(self.protected, *centres.T)
+        # The original quay and theatre regrade entire DEM cells. Narrow promenade
+        # meshes instead clip exact footprints later. Keep the natural material
+        # and light on the remainder of those cells, right up to the cut edge.
+        use &= ~shapely.intersects_xy(self.graded, *centres.T)
         use |= self.curve.refine
         side = SUBDIVISIONS + 1
         u, v = np.meshgrid(np.linspace(0, 1, side), np.linspace(0, 1, side))

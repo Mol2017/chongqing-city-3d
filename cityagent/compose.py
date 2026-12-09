@@ -18,7 +18,7 @@ from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, harbour, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya, hongya_hillside
-from . import jiefangbei, liziba, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
+from . import jiefangbei, liziba, peninsula_banks, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -534,6 +534,7 @@ def main():
     plaza = json.loads((ROOT / "buildings" / "w230583762" / "spec.json").read_text())
     river_lamps = []
     access = []
+    reaches = peninsula_banks.layout(g, district)
     quay_parts, stats["chaotianmen"] = chaotianmen.build(g, district, plaza, river_lamps,access,port)
     quay = pack_mesh(store, *weld(quay_parts))
     obstacle_index = STRtree(obstacles)
@@ -547,7 +548,7 @@ def main():
                                np.broadcast_to([.16,.37,.38], (*west.Z.shape,3)))
     water = pack_mesh(store, np.vstack([V,wv]), np.vstack([F,wf+len(V)]), np.vstack([C,wc]))
     from shapely.ops import unary_union
-    banks = shoreline.Banks(g, district, obstacles)
+    banks = shoreline.Banks(g, district, obstacles, [r.protected for r in reaches.values()])
     islets, mark = river_islands.load(g, district)
     # Include the full mapped shorelines and the cobble toes in the swept-hull check.
     emerged = unary_union([isle.land.buffer(1.8) for isle in islets])
@@ -570,6 +571,9 @@ def main():
     civic, stats["peoples_square"], civic_lamps, civic_signs = peoples_square.build(g,civic_layout,network,obstacle_index)
     civic_grounds = pack_mesh(store,*weld(civic))
     ground_lights.extend(civic_lamps)
+    walks, quay_cuts, stats["quay_walks"], walk_lamps = peninsula_banks.build(g, reaches, network, river_lamps)
+    ground_lights.extend(walk_lamps)
+    building_openings.extend(quay_cuts)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling,shopping_square)
     parts.extend(hongya.viaduct_supports(g))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
@@ -612,8 +616,9 @@ def main():
         vertices, faces, colours, codes = weld(parts)
         entry[key] = pack_mesh(store, vertices + origin, faces, colours, codes)
     shopping_grounds = pack_mesh(store, *weld(shopping_parts))
+    quay_walks = pack_mesh(store, *weld(walks))
     n = store.write()
-    scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
+    scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay, "quayWalks": quay_walks,
              "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,
              "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "jiefangbeiGrounds": shopping_grounds, "jiefangbeiSigns": shopping_signs, "shoreline": margins, "riverLight": spill,

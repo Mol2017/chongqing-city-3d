@@ -29,7 +29,8 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
   const plaza = ground === "jiefangbei";
-  const pavedSite = plaza || ground === "theatre" || ground === "square";
+  const quayWalk = ground === "quayWalk";
+  const pavedSite = plaza || ground === "theatre" || ground === "square" || quayWalk;
   const screens = plaza ? (fixtures || []) : [];
   var lights = (ground ? [] : fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
   mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") + (plaza ? "-"+screens.length : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : "") + (windowBays ? "-window-bays" : ""); };
@@ -215,10 +216,27 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
 `;
       }
       if (pavedSite) {
+        if (quayWalk) {
+          common += "uniform float uRiverDatum;\n";
+          shader.uniforms.uRiverDatum = riverDatum;
+        }
         shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
           #include <color_fragment>
           // Honed granite slabs and narrow running-bond joints, resolved only at walking distance.
-          vec2 tile = ${ground === "square" ?
+          vec3 normalGeo = cross(dFdx(vModel),dFdy(vModel));
+          float horizontal = abs(normalGeo.y)/max(length(normalGeo),.00001);
+          ${quayWalk ? `
+          // Cut sandstone blocks follow the river on upright faces. The same
+          // stone is laid broad-face up, in staggered bays, on the walks.
+          vec2 axis = vModel.x < 390. ? vec2(.835,-.55) : vec2(.05,-.99875);
+          float along = dot(vModel.xz,axis);
+          float faceProjection = abs(dot(normalGeo.xz,axis))/max(length(normalGeo.xz),.00001);
+          vec2 crossAxis = vec2(-axis.y,axis.x);
+          float crossBank = dot(vModel.xz,crossAxis);
+          vec2 course = vec2(faceProjection>.72 ? crossBank : along, vModel.y);
+          vec2 stoneUV = horizontal>.7 ? vec2(along/1.34,crossBank/.66) : course/vec2(1.65,.55);
+          ` : ""}
+          vec2 tile = ${quayWalk ? "stoneUV" : ground === "square" ?
             "vec2(dot(vModel.xz-vec2(-2970.268,-407.757),vec2(.981397,.191989))/.91,dot(vModel.xz-vec2(-2970.268,-407.757),vec2(.191989,-.981397))/.59)" :
             plaza ? "vec2(dot(vModel.xz,vec2(.588,-.809))/.95,dot(vModel.xz,vec2(.809,.588))/.54)" :
             "vec2(vModel.x/1.48,vModel.z/.76)"};
@@ -226,13 +244,17 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
           float row = floor(tile.y); tile.x += .5*mod(row,2.);
           vec2 seam = min(fract(tile),1.-fract(tile));
           vec2 face = smoothstep(vec2(.006)-footprint*.5,vec2(.006)+footprint*.5,seam);
-          vec3 normalGeo = cross(dFdx(vModel),dFdy(vModel));
-          float horizontal = abs(normalGeo.y)/max(length(normalGeo),.00001);
-          float stone = smoothstep(.31,.45,vColor.r)*smoothstep(.75,.95,horizontal);
+          float stone = ${quayWalk ? "smoothstep(.15,.28,vColor.r)*smoothstep(.002,.02,vColor.r-vColor.g)" :
+                                      "smoothstep(.31,.45,vColor.r)*smoothstep(.75,.95,horizontal)"};
           float resolvable = 1.-smoothstep(.28,1.05,max(footprint.x,footprint.y));
           vec2 grid = floor(tile);
           float tone = fract(sin(mod(dot(grid,vec2(13.81,34.19)),6.28318))*2834.1);
           float slabTexture = 1.+stone*resolvable*((tone-.5)*.085-.19*(1.-face.x*face.y));
+          ${quayWalk ? `
+          float broad = .5+.5*sin(along*.73+sin(vModel.y*1.4)+.36*sin(crossBank*2.1));
+          float wet = 1.-smoothstep(.15,2.8,vModel.y-uRiverDatum);
+          slabTexture *= 1.+stone*(resolvable*((tone-.5)*.14+(broad-.5)*.055)-wet*.23);
+          ` : ""}
           diffuseColor.rgb *= slabTexture;
           float leaves = smoothstep(.014,.045,vColor.g-vColor.r)*(1.-smoothstep(.18,.32,vColor.r));
           vec3 leafGrid = floor(vModel*vec3(4.,6.,4.));
@@ -244,7 +266,7 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
         #include <emissivemap_fragment>
         if (uNight > .5) {
           if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * ${island ? "vec3(.30,.85,.22)" : "vec3(2.4,1.45,.62)"};
-          else totalEmissiveRadiance += ${island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : plaza ?
+          else totalEmissiveRadiance += ${island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : (plaza || quayWalk) ?
             "slabTexture * (vGlow * vec3(.71,.51,.34) * (.08+1.72*vColor.rgb) + .021*vColor.rgb)" : pavedSite ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
             (ground === true || ground === "road") ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :

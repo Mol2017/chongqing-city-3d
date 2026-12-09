@@ -247,6 +247,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       <optgroup label="岸线与游轮">
         <option value="bankLamps">南滨路水岸灯影</option>
         <option value="eastwardConfluence">东水门望朝天门</option>
+        <option value="xinyiWalk">信义街外侧·嘉陵江石阶步道</option>
+        <option value="changbinTerraces">长滨路二层路·临江台地</option>
         <option value="nanbinWalk">南滨路·临水步道</option>
         <option value="portBerths">朝天门·趸船与泊位</option>
         <option value="theatreShallows">大剧院·消落带江滩</option>
@@ -443,6 +445,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var matRoad = citySurfaceMaterial(night,shadowNormal,"road");
   var matGround = citySurfaceMaterial(night, shadowNormal, true);
   var riverDatum = {value:0};
+  var matQuayWalk = citySurfaceMaterial(night, shadowNormal, "quayWalk", null, riverDatum);
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
   var islandMaterials = {reef:citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum),
                          alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
@@ -575,7 +578,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
     const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
     matJiefangbei = citySurfaceMaterial(night, shadowNormal, "jiefangbei", litDisplays);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.lizibaTerrain,matBank],[sc.lizibaStreets,matGround]].forEach(function (layer) {
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.lizibaTerrain,matBank],[sc.lizibaStreets,matGround]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
@@ -695,6 +698,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     matTheatre.color.copy(matGround.color);
     if (matJiefangbei) matJiefangbei.color.copy(matGround.color);
     matBank.color.copy(matGround.color);
+    matQuayWalk.color.copy(matGround.color);
     scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc6cdd1, d ? 180 : 700, d ? 7300 : 10000);
     renderer.toneMappingExposure = d ? 1.02 : .94;
     hemi.intensity = d ? .108 : .65; hemi.color.set(d ? 0x8ca4c3 : 0xc8dcf0); hemi.groundColor.set(d ? 0x46516b : 0x948779);
@@ -743,6 +747,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     },
     nananHillside: {eye:[1510,1860,421], at:[1199,1537,242], fitAspect:1.15},
     rafflesDeckWest: {eye:[275,858,478], at:[331,826,453], fitAspect:1.12, landmark:"raffles_city"},
+    xinyiWalk: {eye:[208,875,216], at:[116,735,177], fitAspect:1.39},
+    changbinTerraces: {eye:[724,446,197], at:[627,354,171.8], fitAspect:1.39},
     nanbinWalk: {eye:[1050,690,201], at:[1124,558,174], fitAspect:1.10},
     portBerths: {eye:[979,1075,283], at:[695,863,172], fitAspect:1.32},
     theatreShallows: {eye:[256,1422,194], at:[104,1288,170], fitAspect:1.2},

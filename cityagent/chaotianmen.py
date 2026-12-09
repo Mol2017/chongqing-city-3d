@@ -55,6 +55,11 @@ def shore_samples(g, district):
     return xy, np.column_stack((tangents[:, 1], -tangents[:, 0])), distances
 
 
+def upper_walk(g, shore, inland):
+    land = shore + 34 * inland
+    return np.clip(gaussian_filter1d(g.z(*land.T), 8) + 0.7, 179.0, 182.5)
+
+
 def grade_bank(g, shore, inland, stations, upper):
     """Cut the coarse elevation cells under the new stonework; blend to the existing city."""
     X, Y = np.meshgrid(g.gx, g.gy)
@@ -171,8 +176,7 @@ def access_lane(groups, way, occupied, height_at, road_access):
 
 def build(g, district, plaza, river_lamps=None, road_access=None, port=None):
     shore, normal, stations = shore_samples(g, district)
-    land = shore + 34 * normal
-    upper = np.clip(gaussian_filter1d(g.z(*land.T), 8) + 0.7, 179.0, 182.5)
+    upper = upper_walk(g, shore, normal)
     grade_bank(g, shore, normal, stations, upper)
     # The raster includes the old embankment surface. Reserve headroom for roads
     # beneath the plaza slab, particularly the city-side approach from Chaoqian Road.
