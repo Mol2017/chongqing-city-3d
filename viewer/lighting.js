@@ -308,7 +308,13 @@ void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
   float post = .5+.5*cos((bay+.82)*1.88);
   float band = fract((height+.18)/3.93);
   float warmth = (.12+.88*pow(post,4.))*(.22+.78*exp(-band*2.9));
-  if (code==207. || code==220. || code==221.) {
+  if (code==205.) {
+    float row=across/.54, tile=along/1.06+.5*mod(floor(row),2.);
+    float mortar=1.-aperture(tile,.012,.989,fwidth(tile))*aperture(row,.019,.981,fwidth(row));
+    float stone=roomHash(vec2(floor(tile),floor(row)));
+    color*=.94+.09*stone-.23*mortar+.055*(fieldNoise(en*3.6)-.5);
+    if(uNight>.5) light+=vec3(.033,.016,.005)*(.35+.65*stone);
+  } else if (code==207. || code==220. || code==221.) {
     // Rows break across each pitch. The tangent follows the actual roof normal, including cross-gables.
     vec2 slope=n.xz/max(.001,length(n.xz));
     float roll=dot(en,vec2(-slope.y,slope.x))/.24, course=z/.17;
@@ -316,12 +322,12 @@ void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
     color*=.83+.22*rib-.11*lap+.12*fieldNoise(en*.9);
     if(uNight>.5) {
       float wash=.09+.91*smoothstep(.22,.84,fieldNoise(vec2(along*.073,across*.142)));
-      if(code==220.) light+=vec3(.48,.207,.054)*wash;
-      else if(code==221.) light+=vec3(.46,.19,.034)*(.29+.71*wash);
-      else light+=vec3(.27,.135,.047)*(.23+.77*rib)*(.47+.53*abs(n.y))*wash;
+      if(code==220.) light+=vec3(.52,.175,.040)*wash;
+      else if(code==221.) light+=vec3(.51,.157,.026)*(.29+.71*wash);
+      else light+=vec3(.29,.115,.034)*(.23+.77*rib)*(.47+.53*abs(n.y))*wash;
     }
   } else if (code==206. || code==208. || code==212. || code==214. || code==215.) {
-    if(code==206.) color*=.96+.18*grain;
+    if(code==206.) color*=vec3(1.055,1.,.96)*(.96+.18*grain);
     if(code==208. || code==215.) color*=.94+.11*fieldNoise(vec2(bay*.9,z*.8));
     if(code==215.) {
       float row=z/.50, joint=aperture(row,.06,.98,fwidth(row));
@@ -331,7 +337,9 @@ void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
     if(uNight>.5){
       if(code==214.) light+=vec3(.87,.42,.105)*(.12+.88*exp(-band*2.2));
       else if(code==212.) light+=vec3(.35,.173,.053)*(.24+.76*post)*(.29+2.15*color.r);
-      else light+=vec3(.32,.165,.065)*(code==206.? .23 : code==208.? .56 : .41)*(.095+warmth);
+      else light+=vec3(.38,.151,.044)*(code==206.? .29 : code==208.? .56 : .41)*(.095+warmth);
+      // Amber light from the eave falls onto the nearest timber bays and dies into the galleries.
+      if(code==206.) light+=vec3(.32,.092,.019)*smoothstep(.65,.98,band)*(.18+.82*post)*(.32+.68*room);
     }
   } else if (code==209. || code==210. || code==216. || code==219.) {
     float vertical=aperture(bay/.92,.06,.97,fwidth(bay)/.92);
@@ -364,7 +372,7 @@ void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
       light+=vec3(.008,.014,.019)*sky*(1.-.58*facing);
     }
   } else if (uNight>.5) {
-    if(code==211.) light+=vec3(2.60,1.17,.22)*(.83+.17*room);
+    if(code==211.) light+=vec3(2.68,.91,.13)*(.83+.17*room);
     else if(code==213.) light+=vec3(1.18,.072,.016)*(.69+.31*post);
     else if(code==217.) light+=color.r>color.g*2.8 ? vec3(1.66,.048,.016) : vec3(1.22,.60,.15);
     else if(code==218.) light+=vec3(.27,.64,.32)*aperture(z/.27,.06,.73,fwidth(z)/.27);
@@ -504,7 +512,7 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     }
     return;
   }
-  if (code>=206. && code<=221.) { hongyaSurface(code,n,diffuse,light); return; }
+  if (code>=205. && code<=221.) { hongyaSurface(code,n,diffuse,light); return; }
   float facadeAxis = abs(n.x)>abs(n.z) ? vModel.z : vModel.x;
   bool housing = type < 1.5;
   bool office = type > 1.5 && type < 2.5;
@@ -725,15 +733,19 @@ function hongyaWaterMaterial(night, clock) {
 }
 
 // Weathered bedding, damp runnels and moss use the cliff's own metre coordinates.
-function hongyaRockMaterial(night, shadowNormal) {
+function hongyaRockMaterial(night, shadowNormal, walkLamps=[]) {
   const material = new THREE.MeshStandardMaterial({vertexColors:true, flatShading:true, side:THREE.DoubleSide, roughness:.88});
+  const fixtures=walkLamps.map(([x,y,z])=>new THREE.Vector3(x,z,-y));
+  material.customProgramCacheKey=()=>"hongya-sandstone-"+fixtures.length;
   material.onBeforeCompile = function(shader) {
     shadowNormal(shader);
     shader.uniforms.uRavineNight = night;
+    if(fixtures.length) shader.uniforms.uWalkLamps={value:fixtures};
     shader.vertexShader = "varying vec3 vRock;\n"+shader.vertexShader.replace("#include <begin_vertex>",
       "#include <begin_vertex>\n vRock=transformed;");
     shader.fragmentShader = `varying vec3 vRock;
       uniform float uRavineNight;
+      ${fixtures.length ? `uniform vec3 uWalkLamps[${fixtures.length}];` : ""}
       float ravineHash(vec2 p) {
         vec3 s=fract(p.xyx*vec3(.1031,.11369,.13787));
         s+=dot(s,s.yzx+19.19); return fract((s.x+s.y)*s.z);
@@ -764,6 +776,11 @@ function hongyaRockMaterial(night, shadowNormal) {
           vec2 a=(rockUV-vec2(-6.,12.4))/vec2(4.6,5.8);
           vec2 b=(rockUV-vec2(6.,4.))/vec2(4.,4.8);
           float lamp=.075+exp(-dot(a,a))*.75+exp(-dot(b,b))*.63;
+          ${fixtures.length ? `for (int i=0; i<${fixtures.length}; ++i) {
+            vec3 ray = uWalkLamps[i]-vRock;
+            float d2=dot(ray,ray);
+            lamp += 3.4*(1.-smoothstep(25.,100.,d2))/(3.5+d2);
+          }` : ""}
           totalEmissiveRadiance+=diffuseColor.rgb*vec3(1.44,1.21,.73)*lamp*(.48+.7*coarse);
         }`);
   };

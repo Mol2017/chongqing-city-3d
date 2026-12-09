@@ -1,0 +1,64 @@
+<robot name="w809713509">
+  <link name="sandstone_footings">
+    <visual>
+      <geometry><mesh filename="meshes/sandstone_footings.obj"/></geometry>
+      <material name="sandstone_footings_mat"><color rgba="0.514 0.486 0.424 1"/></material>
+    </visual>
+  </link>
+  <link name="limewashed_wing_0">
+    <visual>
+      <geometry><mesh filename="meshes/limewashed_wing_0.obj"/></geometry>
+      <material name="limewashed_wing_0_mat"><color rgba="0.886 0.855 0.792 1"/></material>
+    </visual>
+  </link>
+  <link name="grey_tile_roofs">
+    <visual>
+      <geometry><mesh filename="meshes/grey_tile_roofs.obj"/></geometry>
+      <material name="grey_tile_roofs_mat"><color rgba="0.337 0.345 0.329 1"/></material>
+    </visual>
+  </link>
+  <link name="fascia">
+    <visual>
+      <geometry><mesh filename="meshes/fascia.obj"/></geometry>
+      <material name="fascia_mat"><color rgba="0.314 0.255 0.220 1"/></material>
+    </visual>
+  </link>
+  <link name="timber_bays">
+    <visual>
+      <geometry><mesh filename="meshes/timber_bays.obj"/></geometry>
+      <material name="timber_bays_mat"><color rgba="0.314 0.255 0.220 1"/></material>
+    </visual>
+  </link>
+  <link name="recessed_windows">
+    <visual>
+      <geometry><mesh filename="meshes/recessed_windows.obj"/></geometry>
+      <material name="recessed_windows_mat"><color rgba="0.467 0.498 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_walk">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_walk.obj"/></geometry>
+      <material name="gallery_walk_mat"><color rgba="0.443 0.376 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="limewashed_wing_1">
+    <visual>
+      <geometry><mesh filename="meshes/limewashed_wing_1.obj"/></geometry>
+      <material name="limewashed_wing_1_mat"><color rgba="0.839 0.784 0.667 1"/></material>
+    </visual>
+  </link>
+  <link name="limewashed_wing_2">
+    <visual>
+      <geometry><mesh filename="meshes/limewashed_wing_2.obj"/></geometry>
+      <material name="limewashed_wing_2_mat"><color rgba="0.906 0.871 0.820 1"/></material>
+    </visual>
+  </link>
+  <joint name="fix_limewashed_wing_0" type="fixed"><parent link="sandstone_footings"/><child link="limewashed_wing_0"/></joint>
+  <joint name="fix_grey_tile_roofs" type="fixed"><parent link="sandstone_footings"/><child link="grey_tile_roofs"/></joint>
+  <joint name="fix_fascia" type="fixed"><parent link="sandstone_footings"/><child link="fascia"/></joint>
+  <joint name="fix_timber_bays" type="fixed"><parent link="sandstone_footings"/><child link="timber_bays"/></joint>
+  <joint name="fix_recessed_windows" type="fixed"><parent link="sandstone_footings"/><child link="recessed_windows"/></joint>
+  <joint name="fix_gallery_walk" type="fixed"><parent link="sandstone_footings"/><child link="gallery_walk"/></joint>
+  <joint name="fix_limewashed_wing_1" type="fixed"><parent link="sandstone_footings"/><child link="limewashed_wing_1"/></joint>
+  <joint name="fix_limewashed_wing_2" type="fixed"><parent link="sandstone_footings"/><child link="limewashed_wing_2"/></joint>
+</robot>

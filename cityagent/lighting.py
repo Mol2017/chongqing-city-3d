@@ -161,6 +161,7 @@ LANDMARKS = {
         (("wall_ashlar_", "arch_stones", "string_courses", "inscription_tablets"), STONE_GRAZE),
     ),
     "w939578294": (
+        (("terrace_paving",), 205),
         (("gallery_posts", "gallery_rails", "gallery_slabs", "tower_walls", "terrace_walls",
           "timber_frames", "window_lattice", "lift_mullions", "stilts", "sign_board", "sign_corner"), 206),
         (("roof_tiles",), 207),

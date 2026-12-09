@@ -7,7 +7,6 @@ from shapely.geometry import Polygon
 
 from .. import sdk
 
-
 # The long axis follows the OSM footprint towards Qiansimen Bridge. v increases riverwards.
 ORIGIN = np.array([-357.35232, 444.75831])
 U = np.array([0.94021185, 0.34059020])
@@ -15,6 +14,7 @@ V = np.array([-U[1], U[0]])
 LANDMARK_DATUM = 197.87
 CARRIAGEWAYS = {672167672, 831047009, 831047010, 176330516}
 PAVEMENTS = {1416968840, 1416968841, 1416968842, 1416968845, 1416968869}
+UPPER_STATIONS = np.array([-104, -75, -50, -24, 0, 32, 50, 78, 101])
 
 
 def xy(u, v):
@@ -26,9 +26,58 @@ def street_height(u):
     return 6.32 - 0.082 * u
 
 
+def upper_street(u):
+    """Cangbai Road profile, relative to the landmark datum, sampled along the upper kerb."""
+    return np.interp(
+        u,
+        UPPER_STATIONS,
+        [60.2, 58.4, 57.5, 54.8, 52.1, 50.7, 51.0, 52.9, 52.4],
+    )
+
+
+def bearing_height(u, v):
+    """The rear of each gallery bears on rock; the riverward bays bridge the falling slope."""
+    u, v = np.broadcast_arrays(u, v)
+    street = street_height(u)
+    benches = [-40, -31, -25, -22, -17, -12, -9, -5, -1, 2, 5, 8, 11, 14, 17, 30]
+    levels = [
+        46.5,
+        46.2,
+        45.8,
+        38.7,
+        37.4,
+        31.5,
+        31.1,
+        23.6,
+        23.2,
+        19.5,
+        19.0,
+        13.8,
+        13.35,
+        7.2,
+        6.7,
+        4.2,
+    ]
+    ripple = 0.35 * np.sin(u * 0.19) + 0.22 * np.sin(u * 0.41 + v * 0.10)
+    crest = (upper_street(u) - 47.1) * np.clip((-v - 13) / 13, 0, 1)
+    toe = (street - 6.32) * np.clip((v - 5) / 11, 0, 1)
+    return (
+        np.interp(v + ripple, benches, levels)
+        + crest
+        + toe
+        + 0.30 * np.sin(u * 0.23 + v * 0.07)
+    )
+
+
 def constrain_viaduct(p):
     """Both carriageways and mapped footways occupy one physical deck above the bank."""
     way = p.way["id"]
+    if way in (59146722, 1416968847):
+        u = (p.xy - ORIGIN) @ U
+        within = np.flatnonzero((u >= -100) & (u <= 101))
+        deck = LANDMARK_DATUM + upper_street(u) + (0.16 if way == 1416968847 else 0.0)
+        p.deck_grades.update((int(i), float(deck[i])) for i in within)
+        return
     if way not in CARRIAGEWAYS | PAVEMENTS:
         return
     station = (p.xy - ORIGIN) @ U
@@ -50,32 +99,42 @@ def viaduct_supports(g):
     for u in np.arange(-95.0, 98.0, 17.5):
         top = LANDMARK_DATUM + street_height(u) - 1.28
         a, b = xy(u, 39.4), xy(u, 58.6)
-        parts.append((sdk.beam((*a, top - 0.46), (*b, top - 0.46), 1.46, 0.96), concrete, 0))
+        parts.append(
+            (sdk.beam((*a, top - 0.46), (*b, top - 0.46), 1.46, 0.96), concrete, 0)
+        )
         for v in (42.3, 56.5):
             point = xy(u, v)
             base = float(g.z(*point)[0]) - 0.65
             if top - base < 1.6:
                 continue
-            parts.append((sdk.cylinder(0.79, top - base, 12, (*point, base)), concrete, 0))
+            parts.append(
+                (sdk.cylinder(0.79, top - base, 12, (*point, base)), concrete, 0)
+            )
             pad = sdk.rotate_z(sdk.box(2.30, 2.24, 0.75), 19.91)
             parts.append((sdk.translate(pad, *point, base + 0.50), dark, 0))
     for a, b in zip((-98.0, 0.0), (0.0, 98.0)):
         levels = [LANDMARK_DATUM + street_height(u) - 1.27 for u in (a, b)]
-        vertices = [(*xy(u, v), h) for u, h in zip((a, b), levels) for v in (39.6, 58.3)]
-        mesh = trimesh.Trimesh(vertices=vertices, faces=[(0, 1, 3), (0, 3, 2)], process=False)
+        vertices = [
+            (*xy(u, v), h) for u, h in zip((a, b), levels) for v in (39.6, 58.3)
+        ]
+        mesh = trimesh.Trimesh(
+            vertices=vertices, faces=[(0, 1, 3), (0, 3, 2)], process=False
+        )
         parts.append((mesh, dark, 0))
     return parts
 
 
-def graded_rim(g, terrain):
+def graded_rim(g, terrain, bounds=None):
     """Sample the actual graded DEM triangles on the small Hongya site, including the approach cuttings."""
     if terrain is None:
         return lambda q: g.z(*np.atleast_2d(q).T)
     vertices, faces = terrain[:2]
-    centre = xy(-120.0, 12.0)
+    if bounds is None:
+        centre = xy(-120.0, 12.0)
+        bounds = np.r_[centre - 55, centre + 55]
     triangles = vertices[faces]
-    around = np.all(triangles[:, :, :2].min(axis=1) < centre + 55.0, axis=1)
-    around &= np.all(triangles[:, :, :2].max(axis=1) > centre - 55.0, axis=1)
+    around = np.all(triangles[:, :, :2].min(axis=1) <= bounds[2:], axis=1)
+    around &= np.all(triangles[:, :, :2].max(axis=1) >= bounds[:2], axis=1)
     nearby = triangles[around]
     normals = np.cross(nearby[:, 1] - nearby[:, 0], nearby[:, 2] - nearby[:, 0])
     valid = abs(normals[:, 2]) > 1.0e-7
@@ -87,7 +146,9 @@ def graded_rim(g, terrain):
         z = g.z(*q.T)
         at, face = index.query(points(q), predicate="intersects")
         origin, n = nearby[face, 0], normals[face]
-        z[at] = origin[:, 2] - np.sum((q[at] - origin[:, :2]) * n[:, :2], axis=1) / n[:, 2]
+        z[at] = (
+            origin[:, 2] - np.sum((q[at] - origin[:, :2]) * n[:, :2], axis=1) / n[:, 2]
+        )
         return z
 
     return sample
@@ -247,7 +308,7 @@ def ravine(g, terrain=None):
         base = point[2] + 0.59
         h = 2.82
 
-        def pt(a, b, z):
+        def pt(a, b, z, point=point):
             return np.r_[point[:2] + a * U + b * V, z]
 
         def block(a, b, z, w, d, ht):
@@ -315,43 +376,3 @@ def ravine(g, terrain=None):
             water_faces.extend([(old + j, old + j + 1, old + j + 3), (old + j, old + j + 3, old + j + 2)])
     water = [np.array(water_pos), np.array(water_faces), np.array(water_col), np.zeros(len(water_pos))]
     return Polygon(boundary), rock, decor, water
-
-
-def lookout_walk(network):
-    """The mapped upper walkway crosses above the cleft. Fit its own deck, posts and rails to its grade."""
-    parts = []
-    wood = (0.395, 0.295, 0.222)
-    stone = (0.45, 0.44, 0.415)
-    for p in network.profiles:
-        if p.way["id"] != 1418261460:
-            continue
-        station = (p.xy - ORIGIN) @ U
-        use = np.flatnonzero((station > -148) & (station < -94))
-        if len(use) < 2:
-            continue
-        for side in (-1, 1):
-            edge = np.column_stack([p.xy + side * p.width * 0.49 * p.right, p.z])
-            for a, b in zip(use[:-1], use[1:]):
-                if b != a + 1:
-                    continue
-                for level, width, depth, tint in (
-                    (-0.16, 0.22, 0.31, stone),
-                    (0.64, 0.075, 0.075, wood),
-                    (1.05, 0.11, 0.10, wood),
-                ):
-                    parts.append(
-                        (
-                            sdk.beam(edge[a] + [0, 0, level], edge[b] + [0, 0, level], width, depth),
-                            tint,
-                            0.07,
-                        )
-                    )
-            along = p.along[use]
-            for s in np.arange(along[0], along[-1] + 0.01, 1.95):
-                at = np.array([np.interp(s, along, c) for c in edge[use].T])
-                parts.append((sdk.cylinder(0.058, 1.09, 6, at), wood, 0.08))
-        for s in np.arange(along[0] + 1.0, along[-1], 8.4):
-            c = np.array([np.interp(s, along, axis) for axis in np.column_stack([p.xy[use], p.z[use]]).T])
-            # The path predates the high-resolution cliff. Footings descend into the bedrock.
-            parts.append((sdk.cylinder(0.22, 8.05, 8, c - [0, 0, 8.15]), stone, 0.04))
-    return parts

@@ -1,14 +1,26 @@
 <robot name="w939578294">
+  <link name="terrace_paving">
+    <visual>
+      <geometry><mesh filename="meshes/terrace_paving.obj"/></geometry>
+      <material name="terrace_paving_mat"><color rgba="0.596 0.565 0.525 1"/></material>
+    </visual>
+  </link>
+  <link name="gallery_slabs">
+    <visual>
+      <geometry><mesh filename="meshes/gallery_slabs.obj"/></geometry>
+      <material name="gallery_slabs_mat"><color rgba="0.396 0.341 0.282 1"/></material>
+    </visual>
+  </link>
   <link name="base_stone">
     <visual>
       <geometry><mesh filename="meshes/base_stone.obj"/></geometry>
       <material name="base_stone_mat"><color rgba="0.506 0.494 0.467 1"/></material>
     </visual>
   </link>
-  <link name="terrace_paving">
+  <link name="stilts">
     <visual>
-      <geometry><mesh filename="meshes/terrace_paving.obj"/></geometry>
-      <material name="terrace_paving_mat"><color rgba="0.596 0.565 0.525 1"/></material>
+      <geometry><mesh filename="meshes/stilts.obj"/></geometry>
+      <material name="stilts_mat"><color rgba="0.333 0.251 0.208 1"/></material>
     </visual>
   </link>
   <link name="stone_coping">
@@ -21,12 +33,6 @@
     <visual>
       <geometry><mesh filename="meshes/terrace_walls.obj"/></geometry>
       <material name="terrace_walls_mat"><color rgba="0.384 0.322 0.267 1"/></material>
-    </visual>
-  </link>
-  <link name="gallery_slabs">
-    <visual>
-      <geometry><mesh filename="meshes/gallery_slabs.obj"/></geometry>
-      <material name="gallery_slabs_mat"><color rgba="0.396 0.341 0.282 1"/></material>
     </visual>
   </link>
   <link name="timber_frames">
@@ -281,12 +287,6 @@
       <material name="visitors_coats_mat"><color rgba="0.682 0.518 0.451 1"/></material>
     </visual>
   </link>
-  <link name="stilts">
-    <visual>
-      <geometry><mesh filename="meshes/stilts.obj"/></geometry>
-      <material name="stilts_mat"><color rgba="0.333 0.251 0.208 1"/></material>
-    </visual>
-  </link>
   <link name="door_main_left">
     <visual>
       <origin xyz="28.9904622292 -21.7293167345 -7.81"/>
@@ -301,59 +301,59 @@
       <material name="door_main_right_mat"><color rgba="0.380 0.263 0.220 1"/></material>
     </visual>
   </link>
-  <joint name="fix_terrace_paving" type="fixed"><parent link="base_stone"/><child link="terrace_paving"/></joint>
-  <joint name="fix_stone_coping" type="fixed"><parent link="base_stone"/><child link="stone_coping"/></joint>
-  <joint name="fix_terrace_walls" type="fixed"><parent link="base_stone"/><child link="terrace_walls"/></joint>
-  <joint name="fix_gallery_slabs" type="fixed"><parent link="base_stone"/><child link="gallery_slabs"/></joint>
-  <joint name="fix_timber_frames" type="fixed"><parent link="base_stone"/><child link="timber_frames"/></joint>
-  <joint name="fix_shop_windows" type="fixed"><parent link="base_stone"/><child link="shop_windows"/></joint>
-  <joint name="fix_shop_transoms" type="fixed"><parent link="base_stone"/><child link="shop_transoms"/></joint>
-  <joint name="fix_window_lattice" type="fixed"><parent link="base_stone"/><child link="window_lattice"/></joint>
-  <joint name="fix_shop_awnings" type="fixed"><parent link="base_stone"/><child link="shop_awnings"/></joint>
-  <joint name="fix_shop_amber" type="fixed"><parent link="base_stone"/><child link="shop_amber"/></joint>
-  <joint name="fix_shop_recess" type="fixed"><parent link="base_stone"/><child link="shop_recess"/></joint>
-  <joint name="fix_brass_fittings" type="fixed"><parent link="base_stone"/><child link="brass_fittings"/></joint>
-  <joint name="fix_gallery_posts" type="fixed"><parent link="base_stone"/><child link="gallery_posts"/></joint>
-  <joint name="fix_column_wash" type="fixed"><parent link="base_stone"/><child link="column_wash"/></joint>
-  <joint name="fix_lime_plaster" type="fixed"><parent link="base_stone"/><child link="lime_plaster"/></joint>
-  <joint name="fix_lit_windows" type="fixed"><parent link="base_stone"/><child link="lit_windows"/></joint>
-  <joint name="fix_spandrel_panels" type="fixed"><parent link="base_stone"/><child link="spandrel_panels"/></joint>
-  <joint name="fix_roundel_rims" type="fixed"><parent link="base_stone"/><child link="roundel_rims"/></joint>
-  <joint name="fix_roundel_centres" type="fixed"><parent link="base_stone"/><child link="roundel_centres"/></joint>
-  <joint name="fix_screen_windows" type="fixed"><parent link="base_stone"/><child link="screen_windows"/></joint>
-  <joint name="fix_roof_tiles" type="fixed"><parent link="base_stone"/><child link="roof_tiles"/></joint>
-  <joint name="fix_roof_eaves" type="fixed"><parent link="base_stone"/><child link="roof_eaves"/></joint>
-  <joint name="fix_eave_lights" type="fixed"><parent link="base_stone"/><child link="eave_lights"/></joint>
-  <joint name="fix_roof_ribs" type="fixed"><parent link="base_stone"/><child link="roof_ribs"/></joint>
-  <joint name="fix_roof_ridges" type="fixed"><parent link="base_stone"/><child link="roof_ridges"/></joint>
-  <joint name="fix_roof_gables" type="fixed"><parent link="base_stone"/><child link="roof_gables"/></joint>
-  <joint name="fix_lanterns" type="fixed"><parent link="base_stone"/><child link="lanterns"/></joint>
-  <joint name="fix_lantern_tassels" type="fixed"><parent link="base_stone"/><child link="lantern_tassels"/></joint>
-  <joint name="fix_gallery_rails" type="fixed"><parent link="base_stone"/><child link="gallery_rails"/></joint>
-  <joint name="fix_tower_walls" type="fixed"><parent link="base_stone"/><child link="tower_walls"/></joint>
-  <joint name="fix_sign_board" type="fixed"><parent link="base_stone"/><child link="sign_board"/></joint>
-  <joint name="fix_sign_red" type="fixed"><parent link="base_stone"/><child link="sign_red"/></joint>
-  <joint name="fix_sign_corner" type="fixed"><parent link="base_stone"/><child link="sign_corner"/></joint>
-  <joint name="fix_marker_bulbs" type="fixed"><parent link="base_stone"/><child link="marker_bulbs"/></joint>
-  <joint name="fix_sign_gold" type="fixed"><parent link="base_stone"/><child link="sign_gold"/></joint>
-  <joint name="fix_portal_reveals" type="fixed"><parent link="base_stone"/><child link="portal_reveals"/></joint>
-  <joint name="fix_street_portal" type="fixed"><parent link="base_stone"/><child link="street_portal"/></joint>
-  <joint name="fix_arch_stones" type="fixed"><parent link="base_stone"/><child link="arch_stones"/></joint>
-  <joint name="fix_planters" type="fixed"><parent link="base_stone"/><child link="planters"/></joint>
-  <joint name="fix_leaf_dark" type="fixed"><parent link="base_stone"/><child link="leaf_dark"/></joint>
-  <joint name="fix_leaf_light" type="fixed"><parent link="base_stone"/><child link="leaf_light"/></joint>
-  <joint name="fix_lift_glass" type="fixed"><parent link="base_stone"/><child link="lift_glass"/></joint>
-  <joint name="fix_lift_mullions" type="fixed"><parent link="base_stone"/><child link="lift_mullions"/></joint>
-  <joint name="fix_visitors" type="fixed"><parent link="base_stone"/><child link="visitors"/></joint>
-  <joint name="fix_visitors_heads" type="fixed"><parent link="base_stone"/><child link="visitors_heads"/></joint>
-  <joint name="fix_visitors_coats" type="fixed"><parent link="base_stone"/><child link="visitors_coats"/></joint>
-  <joint name="fix_stilts" type="fixed"><parent link="base_stone"/><child link="stilts"/></joint>
+  <joint name="fix_gallery_slabs" type="fixed"><parent link="terrace_paving"/><child link="gallery_slabs"/></joint>
+  <joint name="fix_base_stone" type="fixed"><parent link="terrace_paving"/><child link="base_stone"/></joint>
+  <joint name="fix_stilts" type="fixed"><parent link="terrace_paving"/><child link="stilts"/></joint>
+  <joint name="fix_stone_coping" type="fixed"><parent link="terrace_paving"/><child link="stone_coping"/></joint>
+  <joint name="fix_terrace_walls" type="fixed"><parent link="terrace_paving"/><child link="terrace_walls"/></joint>
+  <joint name="fix_timber_frames" type="fixed"><parent link="terrace_paving"/><child link="timber_frames"/></joint>
+  <joint name="fix_shop_windows" type="fixed"><parent link="terrace_paving"/><child link="shop_windows"/></joint>
+  <joint name="fix_shop_transoms" type="fixed"><parent link="terrace_paving"/><child link="shop_transoms"/></joint>
+  <joint name="fix_window_lattice" type="fixed"><parent link="terrace_paving"/><child link="window_lattice"/></joint>
+  <joint name="fix_shop_awnings" type="fixed"><parent link="terrace_paving"/><child link="shop_awnings"/></joint>
+  <joint name="fix_shop_amber" type="fixed"><parent link="terrace_paving"/><child link="shop_amber"/></joint>
+  <joint name="fix_shop_recess" type="fixed"><parent link="terrace_paving"/><child link="shop_recess"/></joint>
+  <joint name="fix_brass_fittings" type="fixed"><parent link="terrace_paving"/><child link="brass_fittings"/></joint>
+  <joint name="fix_gallery_posts" type="fixed"><parent link="terrace_paving"/><child link="gallery_posts"/></joint>
+  <joint name="fix_column_wash" type="fixed"><parent link="terrace_paving"/><child link="column_wash"/></joint>
+  <joint name="fix_lime_plaster" type="fixed"><parent link="terrace_paving"/><child link="lime_plaster"/></joint>
+  <joint name="fix_lit_windows" type="fixed"><parent link="terrace_paving"/><child link="lit_windows"/></joint>
+  <joint name="fix_spandrel_panels" type="fixed"><parent link="terrace_paving"/><child link="spandrel_panels"/></joint>
+  <joint name="fix_roundel_rims" type="fixed"><parent link="terrace_paving"/><child link="roundel_rims"/></joint>
+  <joint name="fix_roundel_centres" type="fixed"><parent link="terrace_paving"/><child link="roundel_centres"/></joint>
+  <joint name="fix_screen_windows" type="fixed"><parent link="terrace_paving"/><child link="screen_windows"/></joint>
+  <joint name="fix_roof_tiles" type="fixed"><parent link="terrace_paving"/><child link="roof_tiles"/></joint>
+  <joint name="fix_roof_eaves" type="fixed"><parent link="terrace_paving"/><child link="roof_eaves"/></joint>
+  <joint name="fix_eave_lights" type="fixed"><parent link="terrace_paving"/><child link="eave_lights"/></joint>
+  <joint name="fix_roof_ribs" type="fixed"><parent link="terrace_paving"/><child link="roof_ribs"/></joint>
+  <joint name="fix_roof_ridges" type="fixed"><parent link="terrace_paving"/><child link="roof_ridges"/></joint>
+  <joint name="fix_roof_gables" type="fixed"><parent link="terrace_paving"/><child link="roof_gables"/></joint>
+  <joint name="fix_lanterns" type="fixed"><parent link="terrace_paving"/><child link="lanterns"/></joint>
+  <joint name="fix_lantern_tassels" type="fixed"><parent link="terrace_paving"/><child link="lantern_tassels"/></joint>
+  <joint name="fix_gallery_rails" type="fixed"><parent link="terrace_paving"/><child link="gallery_rails"/></joint>
+  <joint name="fix_tower_walls" type="fixed"><parent link="terrace_paving"/><child link="tower_walls"/></joint>
+  <joint name="fix_sign_board" type="fixed"><parent link="terrace_paving"/><child link="sign_board"/></joint>
+  <joint name="fix_sign_red" type="fixed"><parent link="terrace_paving"/><child link="sign_red"/></joint>
+  <joint name="fix_sign_corner" type="fixed"><parent link="terrace_paving"/><child link="sign_corner"/></joint>
+  <joint name="fix_marker_bulbs" type="fixed"><parent link="terrace_paving"/><child link="marker_bulbs"/></joint>
+  <joint name="fix_sign_gold" type="fixed"><parent link="terrace_paving"/><child link="sign_gold"/></joint>
+  <joint name="fix_portal_reveals" type="fixed"><parent link="terrace_paving"/><child link="portal_reveals"/></joint>
+  <joint name="fix_street_portal" type="fixed"><parent link="terrace_paving"/><child link="street_portal"/></joint>
+  <joint name="fix_arch_stones" type="fixed"><parent link="terrace_paving"/><child link="arch_stones"/></joint>
+  <joint name="fix_planters" type="fixed"><parent link="terrace_paving"/><child link="planters"/></joint>
+  <joint name="fix_leaf_dark" type="fixed"><parent link="terrace_paving"/><child link="leaf_dark"/></joint>
+  <joint name="fix_leaf_light" type="fixed"><parent link="terrace_paving"/><child link="leaf_light"/></joint>
+  <joint name="fix_lift_glass" type="fixed"><parent link="terrace_paving"/><child link="lift_glass"/></joint>
+  <joint name="fix_lift_mullions" type="fixed"><parent link="terrace_paving"/><child link="lift_mullions"/></joint>
+  <joint name="fix_visitors" type="fixed"><parent link="terrace_paving"/><child link="visitors"/></joint>
+  <joint name="fix_visitors_heads" type="fixed"><parent link="terrace_paving"/><child link="visitors_heads"/></joint>
+  <joint name="fix_visitors_coats" type="fixed"><parent link="terrace_paving"/><child link="visitors_coats"/></joint>
   <joint name="door_main_left_hinge" type="revolute">
-    <parent link="base_stone"/><child link="door_main_left"/>
+    <parent link="terrace_paving"/><child link="door_main_left"/>
     <origin xyz="-28.9904622292 21.7293167345 7.81"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_right_hinge" type="revolute">
-    <parent link="base_stone"/><child link="door_main_right"/>
+    <parent link="terrace_paving"/><child link="door_main_right"/>
     <origin xyz="-26.8749855749 22.4956446833 7.81"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
   </joint>
 </robot>

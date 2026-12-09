@@ -17,7 +17,7 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
-from .skills import hongya_frontage as hongya
+from .skills import hongya_frontage as hongya, hongya_hillside
 from . import jiefangbei, liziba, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
@@ -374,6 +374,7 @@ def main():
     skip = absorbed_ids()
     stats["absorbed"] = len(skip)
     obstacles = []
+    bluff_footings = []
     fleet = []
     traffic = road_traffic.Traffic()
     bridges = road_bridges.Bridges()
@@ -512,6 +513,9 @@ def main():
             fp = Polygon(spec["site"]["footprint"]["outer"])
             from shapely import affinity
             obstacles.append(affinity.translate(fp, ox, oy))
+            u, v = hongya_hillside.local(np.array([ox, oy]))
+            if -335 < u < -73 and -42 < v < 51:
+                bluff_footings.append((obstacles[-1], gz))
             if quarter and style in ("oldstreet","retail","warehouse","temple"):
                 terraced.append((obstacles[-1],gz,style))
             for x, y in list(fp.exterior.coords)[::2] + [fp.centroid.coords[0]]:
@@ -557,7 +561,6 @@ def main():
     ground_lights.extend(civic_lamps)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling,shopping_square)
     parts.extend(hongya.viaduct_supports(g))
-    parts.extend(hongya.lookout_walk(network))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
     V,F,C,G = weld(parts)
     stats["road_network"] = dict(network.stats)
@@ -577,9 +580,12 @@ def main():
     terrain_data = monorail.cut_ground(terrain_data)
     terrain_data = river_islands.cover_old_dem(terrain_data, islets, banks.channel)
     cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data)
-    hongya_grounds = {"cliff": pack_mesh(store,*cliff), "details": pack_mesh(store,*weld(cliff_detail)),
+    hillside_cut, hillside, hill_detail, walk_lamps = hongya_hillside.build(
+        g, terrain_data, network, obstacle_index, bluff_footings, cliff_cut, building_openings)
+    hongya_grounds = {"cliff": pack_mesh(store,*cliff), "hillside": pack_mesh(store,*hillside),
+                     "details": pack_mesh(store,*weld(cliff_detail + hill_detail)), "walkLamps": walk_lamps,
                      "water": pack_mesh(store,*falls)}
-    building_openings.extend([cliff_cut, shopping_square.domain.buffer(-.04)])
+    building_openings.extend([cliff_cut, hillside_cut, shopping_square.domain.buffer(-.04)])
     terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts + building_openings))
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))

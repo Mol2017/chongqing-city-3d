@@ -5,7 +5,7 @@ The roof kit and the timber gallery kit below are written to be lifted into the 
 skill library unchanged (they depend only on the SDK).
 """
 from cityagent.sdk import *
-from cityagent.skills.hongya_frontage import street_height as street_z
+from cityagent.skills.hongya_frontage import UPPER_STATIONS, bearing_height, street_height as street_z, upper_street
 import math
 import numpy as np
 
@@ -904,17 +904,26 @@ def legend(out, letters, text, key, x, y, z, size, vertical=False, turn=0):
         out.add(key, place(glyph, x, y, z, turn))
 
 
-def screen_shop(out, x, y, z, width, depth):
-    out.block("terrace_paving", x, y - depth / 2, z - 0.40, width, depth, 0.40)
-    rail(out, width, y + 0.02, z, x)
-    for dx in (-width * 0.44, width * 0.44):
-        out.block("planters", x + dx, y - 1.0, z, 0.97, 0.91, 0.62)
+def roof_balcony(out, left, right, y=-14., depth=6.9):
+    # Join the front lip to the graded plaza and carry its handrail across each change of slope.
+    ends = np.r_[left, UPPER_STATIONS[(UPPER_STATIONS > left) & (UPPER_STATIONS < right)], right]
+    for a, b in zip(ends, ends[1:]):
+        panel = Assembly()
+        panel.block("terrace_paving", (a+b)/2, y-depth/2, -.36, b-a, depth, .36)
+        rail(panel, b-a, y+.02, 0., (a+b)/2)
+        for key, pieces in panel.groups.items():
+            mesh = merge(pieces)
+            mesh.vertices[:, 2] += upper_street(mesh.vertices[:, 0]) + .35
+            out.add(key, mesh)
+    for px in (left+1.2, right-1.2):
+        z = upper_street(px) + .35
+        out.block("planters", px, y - 1.0, z, 0.97, 0.91, 0.62)
         for i in range(3):
             bush = scale(sphere(1, subdivisions=1), 0.64, 0.56, 0.55 + i * 0.13)
             out.add(
                 "leaf_light" if i == 2 else "leaf_dark",
                 translate(
-                    bush, x + dx + 0.24 * np.sin(i * 2.5), y - 1 + 0.21 * np.cos(i * 2.1), z + 0.65 + 0.17 * i
+                    bush, px + 0.24 * np.sin(i * 2.5), y - 1 + 0.21 * np.cos(i * 2.1), z + 0.65 + 0.17 * i
                 ),
             )
 
@@ -1018,8 +1027,28 @@ def gallery_people(out, sites):
             )
             out.add(
                 "visitors_heads",
-                translate(scale(sphere(1, subdivisions=1), 0.14, 0.13, 0.16), xx, yy, z + height - 0.14),
+                translate(scale(sphere(1, subdivisions=0), 0.14, 0.13, 0.16), xx, yy, z + height - 0.14),
             )
+
+
+def gallery_bearings(site, x, front, width, level):
+    """Stone shoes on the slope, timber posts, tie beam and knee braces below a gallery."""
+    left, right = x-width*.43, x+width*.43
+    site.block("gallery_slabs", x, front, level-.66, width, .52, .50)
+    for i, s in enumerate(np.linspace(left, right, max(3, round(width/5.2)))):
+        # Set these two uphill supports back from the mapped stair cut below the terrace.
+        post_v = front - 2.7 if front < -12 and 7 < s < 20 else front
+        floor = min(level-.95, float(bearing_height(s, post_v)))
+        if post_v != front:
+            site.block("gallery_slabs", s, (front+post_v)/2, level-.68, .48, front-post_v+.65, .5)
+            # The mapped stair excavation lowers the rock under these two columns.
+            floor = min(floor, float(np.interp(s, [9.,16.], [31.3,29.])))
+        embed = 4.7 if front < -12 else 4.
+        site.block("base_stone", s, post_v, floor-embed, .97, .93, embed+.67)
+        site.block("stilts", s, post_v, floor+.35, .48, .48, level-floor-.62)
+        if level-floor > 2.3:
+            side = 1 if i == 0 else -1
+            site.add("stilts", beam((s,post_v,level-2.0),(s+side*1.36,post_v,level-.53),.26,.28))
 
 
 def build_building(spec):
@@ -1031,14 +1060,26 @@ def build_building(spec):
     boundary = (np.asarray(b.footprint.exterior.coords) - frame.o) @ np.column_stack([frame.u, frame.v])
     outline = Polygon(boundary)
     for x0, x1, y0, y1, z in [
-        (-98, 98, -39, -13, 46.7),
+        (-98, 98, -28.0, -13, 46.7),
         (-98, 95, -16, 3, 32.0),
         (-96, 20, 2, 16, 20.2),
         (34, 95, 2, 16, 18.6),
     ]:
         area = outline.intersection(Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]))
-        site.add("base_stone", extrude(area, z + 0.5, -0.50))
-        site.add("terrace_paving", extrude(area, 0.22, z - 0.04))
+        # The uphill edge sits in sandstone. Leave the downhill edge open beneath its floor.
+        breaks = UPPER_STATIONS[(UPPER_STATIONS > x0) & (UPPER_STATIONS < x1)] if y0 == -28.0 else []
+        ends = np.r_[x0, breaks, x1]
+        for a, b_end in zip(ends, ends[1:]):
+            patch = area.intersection(Polygon([(a,y0),(b_end,y0),(b_end,y1),(a,y1)]))
+            if patch.is_empty or patch.area < .02:
+                continue
+            slab = extrude(patch, .61, z-.44)
+            if y0 == -28.0:
+                slab.vertices[:,2] += upper_street(slab.vertices[:,0]) + .16-z
+            site.add("terrace_paving", slab)
+        if y0 == -28.0:
+            for s in (-71,-48,-25,0,25,50,75,90):
+                gallery_bearings(site, s, -14.1, 12 if s==90 else 21, upper_street(s)+.25)
     # The forecourt follows the existing sloping road. The two storey datums meet at each doorstep.
     us = np.linspace(-94, 98, 33)
     ys = (15.0, 38.6)
@@ -1089,7 +1130,12 @@ def build_building(spec):
         (89, -6.5, 15.8, 15, 32.3, 3, "gallery", False),
     ]
     for x, y, w, d, z, n, kind, peak in middle:
-        site.block("base_stone", x, y - d / 2, 0, w, d, z)
+        site.block("gallery_slabs", x, y - d / 2, z-.46, w+.38, d+.40, .47)
+        gallery_bearings(site, x, y-.95, w, z)
+        # A narrow uphill abutment steps into the rock, behind the open post bays.
+        rear = y-d+1.0
+        base = min(float(bearing_height(x,rear))-1.8, z-1.0)
+        site.block("base_stone", x, rear, base, w-.2, 1.8, z-base)
         house(site, x, y, w, d, z, n * 3.72, n, kind, peak)
     # Real through-arch and the raised street above it. Preserve a clear framed view through the passage.
     px = 26.5
@@ -1103,12 +1149,12 @@ def build_building(spec):
     for y in (18.2, 21.7, 27.4):
         site.block("brass_fittings", px + 3.91, y, floor + 3.17, 0.15, 0.62, 0.21)
     # Top street in back: balustrades, arcaded masonry and the bridge-end lookout.
-    for x, w in [(-30, 28), (0.5, 30), (33, 28), (66, 33)]:
-        screen_shop(site, x, -14, 47.1, w, 6.9)
+    for left, right in [(-44., -15.), (-15., 18.), (18., 49.), (49., 82.5)]:
+        roof_balcony(site, left, right)
     for x in (46, 51.8, 57.6, 63.4, 69.2, 75.0, 80.8, 86.6):
-        arch(site, x, -16.7, 46.7, 4.47, 2.35, 5.6, 5.52)
-    site.block("stone_coping", 66.3, -19.5, 52.22, 47.45, 5.9, 0.40)
-    house(site, 83.9, -18.3, 8.8, 8.9, 52.62, 4.85, 1, "balcony", hip=True)
+        arch(site, x, -16.7, upper_street(x)+.28, 4.47, 2.35, 5.6, 5.52)
+        site.block("stone_coping", x, -19.5, upper_street(x)+5.80, 5.82, 5.9, .40)
+    house(site, 83.9, -18.3, 8.8, 8.9, upper_street(83.9)+6.20, 4.85, 1, "balcony", hip=True)
     # Glass observation lift. Its centre is the OSM lift node, projected in this frontage frame.
     lx, ly = -59.32, -5.62
     lbase = 19.7
@@ -1135,7 +1181,8 @@ def build_building(spec):
     gallery_people(
         site,
         [(x, 34.1, street_z(x) + 0.19) for x in (-78, -55, -41, -18, 3, 16, 31, 54, 74, 90)]
-        + [(-29, -15.2, 47.13), (33, -15.1, 47.13), (px - 1, 27.2, floor + soffit + 0.29)],
+        + [(-29, -15.2, upper_street(-30)+.52), (33, -15.1, upper_street(33)+.52),
+           (px - 1, 27.2, floor + soffit + 0.29)],
     )
     # A stilt-supported awning at the foot of the long middle gallery.
     site.absorb(facade(19.1, 3.68, 1, "gallery_shop"), -15, 32.05, street_z(-15) + 0.23)

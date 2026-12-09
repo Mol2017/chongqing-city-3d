@@ -159,6 +159,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="jieSkyline">解放碑商圈天际线</option>
       </optgroup>
       <optgroup label="洪崖洞">
+        <option value="hongyaCliff">戴家巷一侧·依山吊脚楼</option>
+        <option value="hongyaCliffWalk">戴家巷·崖壁栈道望楼群</option>
+        <option value="hongyaCangbai">沧白路·顶层城市阳台</option>
         <option value="hongyadong">千厮门大桥·望洪崖洞</option>
         <option value="hongyaWest">嘉滨路·西端招牌楼</option>
         <option value="hongyaFront">江上·临江立面</option>
@@ -245,7 +248,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     <button type="button" class="view" data-view="confluence">两江交汇</button>
     <button type="button" class="view" data-view="riverApproach">江上望朝天门</button>
     <button type="button" class="view" data-view="jiefangbei">解放碑</button>
-    <button type="button" class="view" data-view="hongyadong">洪崖洞</button>
+    <button type="button" class="view" data-view="hongyaCliff">洪崖洞</button>
     <button type="button" class="view" data-view="jiangbeizui">江北嘴</button>
     <button type="button" class="view" data-view="nanbin">南滨路</button>
     <button type="button" class="view" data-view="beibin">北滨一路</button>
@@ -335,7 +338,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(0.6, 0.3, -0.5); scene.add(fill);
 
   var railClose=false, railFocus=null, autoRail=false, railTimeOffset=0;
-  var shadowSite = "", cableClose = false, islandBounds = [];
+  var shadowSite = "", cableClose = false, pedestrianView = false, islandBounds = [];
   function updateLocalShadows(radius) {
     var target = controls.target;
     const theatre = Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
@@ -347,17 +350,18 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     const site = raffles ? "raffles" : radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : monument ? "jiefangbei" : hongya ? "hongya" : island ? island.id : railClose ? "rail" : "" : "";
     const close = Boolean(site);
     controls.minDistance = close || cableClose ? 5 : 40;
-    var near = close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
+    var near = pedestrianView ? Math.min(8, .46 + Math.max(0, radius - 175)*.045)
+                              : close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
     if (Math.abs(camera.near-near) > Math.max(.015,near*.06)) {
       camera.near = near; camera.updateProjectionMatrix();
     }
     if (site === shadowSite && (site !== "rail" || sun.target.position.distanceToSquared(target)<160*160)) return;
     shadowSite = site;
-    var extent = site === "jiefangbei" ? 146 : raffles ? 450 : island ? island.extent : site === "hongya" ? 168 : close ? 340 : 3900;
+    var extent = site === "jiefangbei" ? 146 : raffles ? 450 : island ? island.extent : site === "hongya" ? 237 : close ? 340 : 3900;
     if (raffles) sun.target.position.set(434,346,-748);
     else if (island) sun.target.position.set(island.x,waterLevel+4,island.z);
     else if (site === "rail") sun.target.position.copy(target);
-    else if (site === "hongya") sun.target.position.set(-357,230,-445);
+    else if (site === "hongya") sun.target.position.set(-416,233,-422);
     else if (site === "jiefangbei") sun.target.position.set(-546.42,283,99.37);
     else if (site === "auditorium") sun.target.position.set(-2965,230,-410);
     else sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
@@ -498,7 +502,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
                          w:info.span[0]/2+22,h:info.span[1]/2+22,extent:Math.max(115,Math.max(...info.span)*.63)});
     });
     if (sc.hongyaRavine) {
-      for (const [key, material] of [["cliff",hongyaRockMaterial(night,shadowNormal)],["details",matGround],["water",hongyaWaterMaterial(night,waterTime)]]) {
+      const sandstone=hongyaRockMaterial(night,shadowNormal,sc.hongyaRavine.walkLamps);
+      for (const [key, material] of [["cliff",sandstone],["hillside",sandstone],["details",matGround],["water",hongyaWaterMaterial(night,waterTime)]]) {
+        if (!sc.hongyaRavine[key]) continue;
         const mesh = new THREE.Mesh(geometry(sc.hongyaRavine[key],chunks), material);
         mesh.castShadow = key !== "water";
         mesh.receiveShadow = true;
@@ -721,6 +727,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     jieClock: { eye: [-526.7,-72.3,292.7], at: [-546.42,-99.37,290.5], landmark: "w589752618" },
     jieSkyline: { eye: [-300,-640,560], at: [-520,-60,330] },
     hongyadong: { eye: [-290.88, 590.09, 255], at: [-367.18, 445.45, 231], landmark: "w939578294" },
+    hongyaCliff: { eye:[-584.74,479.38,258], at:[-415.39,425.86,232], fitAspect:1.48, landmark:"w939578294",
+                   portrait:{eye:[-610.48,532.81,266],at:[-435.39,416.49,239],fitAspect:.80} },
+    hongyaCliffWalk: { eye:[-551.69,379.33,251.46], at:[-437.86,426.23,235], fitAspect:.93, pedestrian:true, landmark:"w939578294" },
+    hongyaCangbai: { eye:[-387.81,411.39,256.38], at:[-305.11,479.64,238], fitAspect:1.16, pedestrian:true, landmark:"w939578294" },
     hongyaWest: { eye: [-489.97, 496.7, 217], at: [-419.83, 426.38, 237], landmark: "w939578294" },
     hongyaFront: { eye: [-418.73, 628.86, 220], at: [-358.37, 447.58, 232], landmark: "w939578294" },
     hongyaArcade: { eye: [-345.64, 518.13, 206], at: [-342.02, 475.84, 212], landmark: "w939578294" },
@@ -781,6 +791,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     frameCityInfo(!!framedView);
     fitView(pose);
     var e = v3(pose.eye), a = v3(pose.at);
+    pedestrianView = !!v.pedestrian;
     cableClose = !!(v.ride || v.station);
     cableOverview = !!v.span;
     const atTime = Number.isFinite(T0) ? T0 : waterTime.value;
