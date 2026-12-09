@@ -29,6 +29,36 @@
       <material name="planters_flowers_mat"><color rgba="0.722 0.208 0.173 1"/></material>
     </visual>
   </link>
+  <link name="planters_flowers_1">
+    <visual>
+      <geometry><mesh filename="meshes/planters_flowers_1.obj"/></geometry>
+      <material name="planters_flowers_1_mat"><color rgba="0.820 0.337 0.306 1"/></material>
+    </visual>
+  </link>
+  <link name="planters_flowers_2">
+    <visual>
+      <geometry><mesh filename="meshes/planters_flowers_2.obj"/></geometry>
+      <material name="planters_flowers_2_mat"><color rgba="0.843 0.667 0.251 1"/></material>
+    </visual>
+  </link>
+  <link name="planters_urns">
+    <visual>
+      <geometry><mesh filename="meshes/planters_urns.obj"/></geometry>
+      <material name="planters_urns_mat"><color rgba="0.627 0.561 0.475 1"/></material>
+    </visual>
+  </link>
+  <link name="planters_stems">
+    <visual>
+      <geometry><mesh filename="meshes/planters_stems.obj"/></geometry>
+      <material name="planters_stems_mat"><color rgba="0.459 0.400 0.294 1"/></material>
+    </visual>
+  </link>
+  <link name="planters_topiary">
+    <visual>
+      <geometry><mesh filename="meshes/planters_topiary.obj"/></geometry>
+      <material name="planters_topiary_mat"><color rgba="0.271 0.388 0.259 1"/></material>
+    </visual>
+  </link>
   <link name="floodlights">
     <visual>
       <geometry><mesh filename="meshes/floodlights.obj"/></geometry>
@@ -79,12 +109,14 @@
   </link>
   <link name="door_main">
     <visual>
+      <origin xyz="2.35276949192 2.13246334085 -2.05"/>
       <geometry><mesh filename="meshes/door_main.obj"/></geometry>
       <material name="door_main_mat"><color rgba="0.420 0.290 0.169 1"/></material>
     </visual>
   </link>
   <link name="door_main_2">
     <visual>
+      <origin xyz="1.30104739923 2.89658416883 -2.05"/>
       <geometry><mesh filename="meshes/door_main_2.obj"/></geometry>
       <material name="door_main_2_mat"><color rgba="0.420 0.290 0.169 1"/></material>
     </visual>
@@ -98,13 +130,13 @@
   <link name="shaft_ribs">
     <visual>
       <geometry><mesh filename="meshes/shaft_ribs.obj"/></geometry>
-      <material name="shaft_ribs_mat"><color rgba="0.886 0.816 0.612 1"/></material>
+      <material name="shaft_ribs_mat"><color rgba="0.827 0.722 0.643 1"/></material>
     </visual>
   </link>
   <link name="shaft_panels">
     <visual>
       <geometry><mesh filename="meshes/shaft_panels.obj"/></geometry>
-      <material name="shaft_panels_mat"><color rgba="0.871 0.827 0.714 1"/></material>
+      <material name="shaft_panels_mat"><color rgba="0.898 0.851 0.765 1"/></material>
     </visual>
   </link>
   <link name="shaft_base_course">
@@ -116,7 +148,7 @@
   <link name="inscription">
     <visual>
       <geometry><mesh filename="meshes/inscription.obj"/></geometry>
-      <material name="inscription_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+      <material name="inscription_mat"><color rgba="0.612 0.463 0.251 1"/></material>
     </visual>
   </link>
   <link name="shaft_windows">
@@ -140,7 +172,7 @@
   <link name="clock_stage_course">
     <visual>
       <geometry><mesh filename="meshes/clock_stage_course.obj"/></geometry>
-      <material name="clock_stage_course_mat"><color rgba="0.886 0.816 0.612 1"/></material>
+      <material name="clock_stage_course_mat"><color rgba="0.827 0.722 0.643 1"/></material>
     </visual>
   </link>
   <link name="relief_panels">
@@ -164,7 +196,7 @@
   <link name="clock_rim_NE">
     <visual>
       <geometry><mesh filename="meshes/clock_rim_NE.obj"/></geometry>
-      <material name="clock_rim_NE_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+      <material name="clock_rim_NE_mat"><color rgba="0.612 0.463 0.251 1"/></material>
     </visual>
   </link>
   <link name="clock_marks_NE">
@@ -175,12 +207,14 @@
   </link>
   <link name="clock_hand_hour_NE">
     <visual>
+      <origin xyz="-1.49885239335 -2.06299333566 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_hour_NE.obj"/></geometry>
       <material name="clock_hand_hour_NE_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
   </link>
   <link name="clock_hand_minute_NE">
     <visual>
+      <origin xyz="-1.49885239335 -2.06299333566 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_minute_NE.obj"/></geometry>
       <material name="clock_hand_minute_NE_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
@@ -194,7 +228,7 @@
   <link name="clock_rim_NW">
     <visual>
       <geometry><mesh filename="meshes/clock_rim_NW.obj"/></geometry>
-      <material name="clock_rim_NW_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+      <material name="clock_rim_NW_mat"><color rgba="0.612 0.463 0.251 1"/></material>
     </visual>
   </link>
   <link name="clock_marks_NW">
@@ -205,12 +239,14 @@
   </link>
   <link name="clock_hand_hour_NW">
     <visual>
+      <origin xyz="2.06299333566 -1.49885239335 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_hour_NW.obj"/></geometry>
       <material name="clock_hand_hour_NW_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
   </link>
   <link name="clock_hand_minute_NW">
     <visual>
+      <origin xyz="2.06299333566 -1.49885239335 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_minute_NW.obj"/></geometry>
       <material name="clock_hand_minute_NW_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
@@ -224,7 +260,7 @@
   <link name="clock_rim_SW">
     <visual>
       <geometry><mesh filename="meshes/clock_rim_SW.obj"/></geometry>
-      <material name="clock_rim_SW_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+      <material name="clock_rim_SW_mat"><color rgba="0.612 0.463 0.251 1"/></material>
     </visual>
   </link>
   <link name="clock_marks_SW">
@@ -235,12 +271,14 @@
   </link>
   <link name="clock_hand_hour_SW">
     <visual>
+      <origin xyz="1.49885239335 2.06299333566 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_hour_SW.obj"/></geometry>
       <material name="clock_hand_hour_SW_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
   </link>
   <link name="clock_hand_minute_SW">
     <visual>
+      <origin xyz="1.49885239335 2.06299333566 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_minute_SW.obj"/></geometry>
       <material name="clock_hand_minute_SW_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
@@ -254,7 +292,7 @@
   <link name="clock_rim_SE">
     <visual>
       <geometry><mesh filename="meshes/clock_rim_SE.obj"/></geometry>
-      <material name="clock_rim_SE_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+      <material name="clock_rim_SE_mat"><color rgba="0.612 0.463 0.251 1"/></material>
     </visual>
   </link>
   <link name="clock_marks_SE">
@@ -265,12 +303,14 @@
   </link>
   <link name="clock_hand_hour_SE">
     <visual>
+      <origin xyz="-2.06299333566 1.49885239335 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_hour_SE.obj"/></geometry>
       <material name="clock_hand_hour_SE_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
   </link>
   <link name="clock_hand_minute_SE">
     <visual>
+      <origin xyz="-2.06299333566 1.49885239335 -22.9"/>
       <geometry><mesh filename="meshes/clock_hand_minute_SE.obj"/></geometry>
       <material name="clock_hand_minute_SE_mat"><color rgba="0.137 0.149 0.169 1"/></material>
     </visual>
@@ -337,14 +377,20 @@
   </link>
   <link name="wind_vane">
     <visual>
+      <origin xyz="-0 -0 -29.13"/>
       <geometry><mesh filename="meshes/wind_vane.obj"/></geometry>
-      <material name="wind_vane_mat"><color rgba="0.788 0.635 0.153 1"/></material>
+      <material name="wind_vane_mat"><color rgba="0.612 0.463 0.251 1"/></material>
     </visual>
   </link>
   <joint name="fix_base_steps_landing" type="fixed"><parent link="base_steps"/><child link="base_steps_landing"/></joint>
   <joint name="fix_planters" type="fixed"><parent link="base_steps"/><child link="planters"/></joint>
   <joint name="fix_planters_planting" type="fixed"><parent link="base_steps"/><child link="planters_planting"/></joint>
   <joint name="fix_planters_flowers" type="fixed"><parent link="base_steps"/><child link="planters_flowers"/></joint>
+  <joint name="fix_planters_flowers_1" type="fixed"><parent link="base_steps"/><child link="planters_flowers_1"/></joint>
+  <joint name="fix_planters_flowers_2" type="fixed"><parent link="base_steps"/><child link="planters_flowers_2"/></joint>
+  <joint name="fix_planters_urns" type="fixed"><parent link="base_steps"/><child link="planters_urns"/></joint>
+  <joint name="fix_planters_stems" type="fixed"><parent link="base_steps"/><child link="planters_stems"/></joint>
+  <joint name="fix_planters_topiary" type="fixed"><parent link="base_steps"/><child link="planters_topiary"/></joint>
   <joint name="fix_floodlights" type="fixed"><parent link="base_steps"/><child link="floodlights"/></joint>
   <joint name="fix_floodlights_lens" type="fixed"><parent link="base_steps"/><child link="floodlights_lens"/></joint>
   <joint name="fix_pedestal" type="fixed"><parent link="base_steps"/><child link="pedestal"/></joint>
@@ -355,11 +401,11 @@
   <joint name="fix_door_main_frame" type="fixed"><parent link="base_steps"/><child link="door_main_frame"/></joint>
   <joint name="door_main_hinge" type="revolute">
     <parent link="base_steps"/><child link="door_main"/>
-    <origin xyz="2.3527694919179 2.132463340854292 2.0500000000000003"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
+    <origin xyz="-2.35276949192 -2.13246334085 2.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.4" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_hinge_2" type="revolute">
     <parent link="base_steps"/><child link="door_main_2"/>
-    <origin xyz="1.3010473992304685 2.8965841688345075 2.0500000000000003"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
+    <origin xyz="-1.30104739923 -2.89658416883 2.05"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.4" upper="0.0" effort="1" velocity="1"/>
   </joint>
   <joint name="fix_shaft" type="fixed"><parent link="base_steps"/><child link="shaft"/></joint>
   <joint name="fix_shaft_ribs" type="fixed"><parent link="base_steps"/><child link="shaft_ribs"/></joint>
@@ -377,44 +423,44 @@
   <joint name="fix_clock_marks_NE" type="fixed"><parent link="base_steps"/><child link="clock_marks_NE"/></joint>
   <joint name="clock_hour_NE" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_hour_NE"/>
-    <origin xyz="1.4988523933458073 2.0629933356561154 22.9"/><axis xyz="-0.5877852522924735 -0.8090169943749472 0.0"/>
+    <origin xyz="1.49885239335 2.06299333566 22.9"/><axis xyz="-0.5877852522924735 -0.8090169943749472 0.0"/>
   </joint>
   <joint name="clock_minute_NE" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_minute_NE"/>
-    <origin xyz="1.4988523933458073 2.0629933356561154 22.9"/><axis xyz="-0.5877852522924735 -0.8090169943749472 0.0"/>
+    <origin xyz="1.49885239335 2.06299333566 22.9"/><axis xyz="-0.5877852522924735 -0.8090169943749472 0.0"/>
   </joint>
   <joint name="fix_clock_dial_NW" type="fixed"><parent link="base_steps"/><child link="clock_dial_NW"/></joint>
   <joint name="fix_clock_rim_NW" type="fixed"><parent link="base_steps"/><child link="clock_rim_NW"/></joint>
   <joint name="fix_clock_marks_NW" type="fixed"><parent link="base_steps"/><child link="clock_marks_NW"/></joint>
   <joint name="clock_hour_NW" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_hour_NW"/>
-    <origin xyz="-2.0629933356561163 1.4988523933458069 22.9"/><axis xyz="0.8090169943749473 -0.5877852522924732 0.0"/>
+    <origin xyz="-2.06299333566 1.49885239335 22.9"/><axis xyz="0.8090169943749473 -0.5877852522924732 0.0"/>
   </joint>
   <joint name="clock_minute_NW" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_minute_NW"/>
-    <origin xyz="-2.0629933356561163 1.4988523933458069 22.9"/><axis xyz="0.8090169943749473 -0.5877852522924732 0.0"/>
+    <origin xyz="-2.06299333566 1.49885239335 22.9"/><axis xyz="0.8090169943749473 -0.5877852522924732 0.0"/>
   </joint>
   <joint name="fix_clock_dial_SW" type="fixed"><parent link="base_steps"/><child link="clock_dial_SW"/></joint>
   <joint name="fix_clock_rim_SW" type="fixed"><parent link="base_steps"/><child link="clock_rim_SW"/></joint>
   <joint name="fix_clock_marks_SW" type="fixed"><parent link="base_steps"/><child link="clock_marks_SW"/></joint>
   <joint name="clock_hour_SW" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_hour_SW"/>
-    <origin xyz="-1.4988523933458064 -2.0629933356561163 22.9"/><axis xyz="0.5877852522924731 0.8090169943749475 0.0"/>
+    <origin xyz="-1.49885239335 -2.06299333566 22.9"/><axis xyz="0.5877852522924731 0.8090169943749475 0.0"/>
   </joint>
   <joint name="clock_minute_SW" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_minute_SW"/>
-    <origin xyz="-1.4988523933458064 -2.0629933356561163 22.9"/><axis xyz="0.5877852522924731 0.8090169943749475 0.0"/>
+    <origin xyz="-1.49885239335 -2.06299333566 22.9"/><axis xyz="0.5877852522924731 0.8090169943749475 0.0"/>
   </joint>
   <joint name="fix_clock_dial_SE" type="fixed"><parent link="base_steps"/><child link="clock_dial_SE"/></joint>
   <joint name="fix_clock_rim_SE" type="fixed"><parent link="base_steps"/><child link="clock_rim_SE"/></joint>
   <joint name="fix_clock_marks_SE" type="fixed"><parent link="base_steps"/><child link="clock_marks_SE"/></joint>
   <joint name="clock_hour_SE" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_hour_SE"/>
-    <origin xyz="2.062993335656116 -1.4988523933458069 22.9"/><axis xyz="-0.8090169943749473 0.5877852522924734 0.0"/>
+    <origin xyz="2.06299333566 -1.49885239335 22.9"/><axis xyz="-0.8090169943749473 0.5877852522924734 0.0"/>
   </joint>
   <joint name="clock_minute_SE" type="continuous">
     <parent link="base_steps"/><child link="clock_hand_minute_SE"/>
-    <origin xyz="2.062993335656116 -1.4988523933458069 22.9"/><axis xyz="-0.8090169943749473 0.5877852522924734 0.0"/>
+    <origin xyz="2.06299333566 -1.49885239335 22.9"/><axis xyz="-0.8090169943749473 0.5877852522924734 0.0"/>
   </joint>
   <joint name="fix_deck_slab" type="fixed"><parent link="base_steps"/><child link="deck_slab"/></joint>
   <joint name="fix_deck_corbels" type="fixed"><parent link="base_steps"/><child link="deck_corbels"/></joint>
@@ -428,6 +474,6 @@
   <joint name="fix_mast" type="fixed"><parent link="base_steps"/><child link="mast"/></joint>
   <joint name="wind_vane_spin" type="continuous">
     <parent link="base_steps"/><child link="wind_vane"/>
-    <origin xyz="0.0 0.0 29.13"/><axis xyz="0.0 0.0 1.0"/>
+    <origin xyz="0 0 29.13"/><axis xyz="0.0 0.0 1.0"/>
   </joint>
 </robot>

@@ -10,13 +10,13 @@ import numpy as np
 from cityagent.sdk import *
 
 RENDER = hex_color("#e9e0c8")
-PANEL = hex_color("#ded3b6")
-TILE = hex_color("#e2d09c")
+PANEL = hex_color("#e5d9c3")
+TILE = hex_color("#d3b8a4")
 STONE = hex_color("#b7ae9a")
 BLUESTONE = hex_color("#7d888b")
 PAVING = hex_color("#9aa1a0")
 TABLET = hex_color("#4a4640")
-GOLD = hex_color("#c9a227")
+GOLD = hex_color("#9c7640")
 DIAL = hex_color("#f3efe2")
 METAL = hex_color("#23262b")
 LATTICE = hex_color("#39424a")
@@ -29,7 +29,7 @@ DOOR = hex_color("#6b4a2b")
 LAMP = hex_color("#f2e9b8")
 
 GRID_DEG = 54.0          # direction of Minzu Road seen from the monument (from the street map)
-FRONT_DEG = GRID_DEG + 180.0   # inscription face (towards Minquan Road; not verified)
+FRONT_DEG = GRID_DEG      # front faces north-east along Minzu Road
 
 
 # ----------------------------------------------------------------------------- shapes
@@ -86,19 +86,38 @@ def add_stepped_base(b, zone_name, steps, tread, color, top_color=None, name="ba
 def add_planter_ring(b, count, r_in, r_out, z0, height, sweep_deg, start_deg, wall_color, plant_color,
                      flower_color=None, name="planters"):
     """`count` curved planting beds on a circle: stone kerb block with soil/planting on top."""
-    kerbs, beds, flowers = [], [], []
+    kerbs, beds = [], []
+    blossoms = [[], [], []]
+    foliage, stems, pots = [], [], []
+    rng = np.random.default_rng(1949)
+    clump = sphere(1, subdivisions=0)
     for k in range(count):
         mid = start_deg + k * 360.0 / count
         a0, a1 = mid - sweep_deg / 2, mid + sweep_deg / 2
         kerbs.append(shape_annular_sector(r_in, r_out, a0, a1, height, z0))
-        beds.append(shape_annular_sector(r_in + 0.2, r_out - 0.2, a0 + 1, a1 - 1, 0.25, z0 + height))
-        if flower_color is not None:
-            flowers.append(shape_annular_sector((r_in + r_out) / 2 - 0.25, (r_in + r_out) / 2 + 0.25,
-                                                a0 + 3, a1 - 3, 0.18, z0 + height + 0.25))
-    b.add(name, merge(kerbs), wall_color, "ground")
-    b.add(name + "_planting", merge(beds), plant_color, "ornament")
-    if flowers:
-        b.add(name + "_flowers", merge(flowers), flower_color, "ornament")
+        beds.append(shape_annular_sector(r_in + .12, r_out - .12, a0+.7, a1-.7, .14, z0+height))
+        for row, r in enumerate(np.linspace(r_in+.36, r_out-.36, 4)):
+            for j, a in enumerate(np.linspace(a0+2,a1-2,13)):
+                ang = math.radians(a+rng.uniform(-.45,.45))
+                radius = r+rng.uniform(-.095,.095)
+                pos = [radius*math.cos(ang),radius*math.sin(ang)]
+                crown = scale(clump, .29, .29, rng.uniform(.11,.20))
+                shade = 2 if row==0 or (row==1 and j>7) else int(rng.integers(2))
+                blossoms[shade].append(translate(crown,*pos,z0+height+.18+rng.uniform(0,.045)))
+        if k%2==0:
+            angle=math.radians(mid)
+            x,y=(r_in-2.1)*np.array([math.cos(angle),math.sin(angle)])
+            pots.append(revolve([(.38,0),(.54,.55),(.58,.66),(.47,.70)],12,(x,y,1.62)))
+            stems.append(cylinder(.08,1.5,8,(x,y,2.21)))
+            for dx,dy,h,r in [(0,0,.48,.68),(.27,-.13,1.02,.42),(-.08,.04,1.48,.33)]:
+                foliage.append(translate(scale(sphere(1,subdivisions=1),r,r*.88,r*.77),x+dx,y+dy,2.38+h))
+    b.add(name,merge(kerbs),wall_color,"ground")
+    b.add(name+"_planting",merge(beds),plant_color,"ornament")
+    for i,col in enumerate((flower_color,hex_color("#d1564e"),hex_color("#d7aa40"))):
+        b.add(name+("_flowers" if i==0 else "_flowers_"+str(i)),merge(blossoms[i]),col,"ornament")
+    b.add(name+"_urns",merge(pots),hex_color("#a08f79"),"ornament")
+    b.add(name+"_stems",merge(stems),hex_color("#75664b"),"ornament")
+    b.add(name+"_topiary",merge(foliage),hex_color("#456342"),"ornament")
 
 
 def add_corner_ribs(b, zone_name, width, proud, color, z0=None, z1=None, name=None):
@@ -147,31 +166,13 @@ def add_string_course(b, zone_name, z, height, proud, color, name):
     return b.add(name, extrude(zn.polygon.buffer(proud, join_style=2), height, z), color, "ornament")
 
 
-def add_inscription_column(b, zone_name, bearing_deg, characters, z0, z1, glyph_width, color, name="inscription",
-                           seed=7):
-    """Vertical inscription: `characters` gilded glyphs stacked on one face between z0 and z1.
-    Each glyph is a different small set of horizontal and vertical strokes, so the column reads
-    as writing rather than as tiles."""
+def add_inscription_column(b, zone_name, bearing_deg, text, z0, z1, glyph_width, color):
+    """Raised, individually outlined characters, readable in the viewer and the exported model."""
     e = face_edge(b.zone(zone_name), bearing_deg)
-    pitch = (z1 - z0) / characters
-    g = min(glyph_width, pitch * 0.78)
-    u0 = e.length / 2 - g / 2
-    s = g * 0.13
-    ms = []
-    for k in range(characters):
-        zc = z1 - (k + 0.5) * pitch
-        code = (k * 37 + seed * 11) % 17
-        n_h = 2 + code % 3                      # 2..4 horizontal strokes
-        n_v = 1 + (code // 3) % 3               # 1..3 vertical strokes
-        for i in range(n_h):
-            zz = zc - g / 2 + i * (g - s) / max(n_h - 1, 1)
-            short = (code + i) % 4 == 0
-            ms.append(wall_slab(e, u0 + (g * 0.2 if short else 0), u0 + g - (g * 0.2 if short else 0), zz, zz + s, 0.05))
-        for j in range(n_v):
-            uu = u0 + (g - s) * ((j + 0.5) / n_v if n_v > 1 else 0.5)
-            lo = zc - g / 2 if (code + j) % 3 else zc - g * 0.1
-            ms.append(wall_slab(e, uu, uu + s, lo, zc + g / 2, 0.05))
-    return b.add(name, merge(ms), color, "sign")
+    pitch = (z1-z0)/len(text)
+    centres = [(e.length/2, z1-(i+.5)*pitch) for i in range(len(text))]
+    relief = wall_lettering(e, text, b.spec["site"]["inscription_outlines"], centres, glyph_width, .043)
+    b.add("inscription", relief, color, "sign")
 
 
 def add_floodlights(b, count, radius, z0, start_deg, color, lens_color, size=0.45, name="floodlights"):
@@ -186,6 +187,7 @@ def add_floodlights(b, count, radius, z0, start_deg, color, lens_color, size=0.4
         bodies.append(translate(rotate_z(head, a + 180), p[0], p[1], z0 + size * 1.1))
         lens = rotate(box(0.03, size * 0.66, size * 0.56, (size / 2 + 0.015, 0, 0)), -35, (0, 1, 0))
         lenses.append(translate(rotate_z(lens, a + 180), p[0], p[1], z0 + size * 1.1))
+    b.facade_lamps = [[*np.mean(m.bounds,axis=0),12.] for m in lenses]
     b.add(name, merge(bodies), color, "equipment")
     b.add(name + "_lens", merge(lenses), lens_color, "equipment")
 
@@ -410,7 +412,7 @@ def build_building(spec):
     add_corner_ribs(b, "shaft", 0.30, 0.10, TILE, name="shaft_ribs")
     add_face_panels(b, "shaft", 0.42, PEDESTAL_TOP + 0.6, SHAFT_TOP - 0.5, PANEL, "shaft_panels")
     add_string_course(b, "shaft", PEDESTAL_TOP, 0.30, 0.14, RENDER, "shaft_base_course")
-    add_inscription_column(b, "shaft", FRONT_DEG, 9, PEDESTAL_TOP + 1.6, SHAFT_TOP - 1.4, 0.95, GOLD)
+    add_inscription_column(b, "shaft", FRONT_DEG, "人民解放纪念碑", PEDESTAL_TOP + 1.6, SHAFT_TOP - 1.4, 1.03, GOLD)
     add_lattice_windows(b, "shaft", diagonal, sh.storeys, 0.62, 1.25, 1.0, LATTICE, RENDER)
 
     # clock stage

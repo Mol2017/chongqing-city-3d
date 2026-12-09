@@ -149,6 +149,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="haike">长滨路·海客瀛洲三栋住宅</option>
         <option value="haikeCrown">海客瀛洲 C 栋·空中花园与楼顶</option>
       </optgroup>
+      <optgroup label="解放碑步行街">
+        <option value="jiefangbei">民族路望解放碑</option>
+        <option value="jieSquare">解放碑广场俯看</option>
+        <option value="jieMinquan">民权路街口</option>
+        <option value="jieZourong">邹容路步行街</option>
+        <option value="jieClock">碑名与钟楼</option>
+        <option value="jieSkyline">解放碑商圈天际线</option>
+      </optgroup>
       <optgroup label="洪崖洞">
         <option value="hongyadong">千厮门大桥·望洪崖洞</option>
         <option value="hongyaWest">嘉滨路·西端招牌楼</option>
@@ -325,10 +333,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var target = controls.target;
     const theatre = Math.abs(target.x+145) < 215 && Math.abs(target.z+1260) < 225;
     const auditorium = Math.abs(target.x+2965) < 248 && Math.abs(target.z+410) < 165;
+    const monument = radius < 300 && Math.abs(target.x+546.42)<120 && Math.abs(target.z-99.37)<120;
     const hongya = Math.abs(target.x+367)<142 && Math.abs(target.z+449)<95;
     const island = radius < 680 && islandBounds.find(b => Math.abs(target.x-b.x) < b.w && Math.abs(target.z-b.z) < b.h);
     const raffles = !night.value && radius < 1150 && Math.abs(target.x-434)<205 && Math.abs(target.z+748)<198;
-    const site = raffles ? "raffles" : radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : hongya ? "hongya" : island ? island.id : railClose ? "rail" : "" : "";
+    const site = raffles ? "raffles" : radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : monument ? "jiefangbei" : hongya ? "hongya" : island ? island.id : railClose ? "rail" : "" : "";
     const close = Boolean(site);
     controls.minDistance = close || cableClose ? 5 : 40;
     var near = close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
@@ -337,11 +346,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     }
     if (site === shadowSite && (site !== "rail" || sun.target.position.distanceToSquared(target)<160*160)) return;
     shadowSite = site;
-    var extent = raffles ? 450 : island ? island.extent : site === "hongya" ? 168 : close ? 340 : 3900;
+    var extent = site === "jiefangbei" ? 146 : raffles ? 450 : island ? island.extent : site === "hongya" ? 168 : close ? 340 : 3900;
     if (raffles) sun.target.position.set(434,346,-748);
     else if (island) sun.target.position.set(island.x,waterLevel+4,island.z);
     else if (site === "rail") sun.target.position.copy(target);
     else if (site === "hongya") sun.target.position.set(-357,230,-445);
+    else if (site === "jiefangbei") sun.target.position.set(-546.42,283,99.37);
     else if (site === "auditorium") sun.target.position.set(-2965,230,-410);
     else sun.target.position.set(close ? -145 : 0,close ? 198 : 180,close ? -1260 : -450);
     sun.position.copy(sun.target.position).add(night.value ? nightSun : daySun);
@@ -375,6 +385,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var matBank = citySurfaceMaterial(night, shadowNormal, "bank", null, riverDatum);
   var islandMaterials = {reef:citySurfaceMaterial(night,shadowNormal,"reef",null,riverDatum),
                          alluvium:citySurfaceMaterial(night,shadowNormal,"alluvium",null,riverDatum)};
+  var matJiefangbei;
   var matTheatre = citySurfaceMaterial(night, shadowNormal, "theatre");
   var matSquare = citySurfaceMaterial(night, shadowNormal, "square");
   var stageMat = {}, stageHex = {};
@@ -421,13 +432,21 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var paneMaps = (sc.railTransit || sc.buildings.some(b=>b.cableway)) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
       var shallows = sc.islandWater && loader.loadAsync(sc.islandWater.file);
       const facadeMap = loader.loadAsync('facade-env-day.jpg').catch(() => null);
-      return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows,facadeMap]).then(function (data) {
+      const posterNames = [...new Set(sc.buildings.flatMap(b => (b.displays || []).map(s => s.art)))];
+      const posters = Promise.all(posterNames.map(async name => {
+        const map = await loader.loadAsync("jiefangbei-"+name+".jpg").catch(() => null);
+        if (!map) return [name,null];
+        map.encoding = THREE.sRGBEncoding;
+        map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        return [name,map];
+      }));
+      return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows,facadeMap,posters]).then(function (data) {
         data[2].forEach(map=>{map.minFilter=THREE.LinearFilter; map.generateMipmaps=false;});
         if (data[4]) {
           data[4].minFilter=THREE.LinearFilter; data[4].generateMipmaps=false;
           facadeDayMap.value=data[4]; facadeDayMapReady.value=1;
         }
-        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3],data[2]);
+        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3],data[2],Object.fromEntries(data[5]));
       });
     }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
   }
@@ -457,8 +476,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     scene.add(plate);
   }
 
-  var tiles = [], daylightDetails = [], selectionMesh = null;
-  function build(sc, chunks, lightMap, shallowMap, paneMaps) {
+  var tiles = [], daylightDetails = [], streetDisplays = [], selectionMesh = null;
+  function build(sc, chunks, lightMap, shallowMap, paneMaps, posters) {
     riverDatum.value = waterLevel = sc.water_level;
     var land = new THREE.Mesh(geometry(sc.terrain, chunks), matBank);
     land.receiveShadow = true; land.castShadow = true; scene.add(land);
@@ -490,17 +509,19 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matRoad);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.shoreline,matBank]].forEach(function (layer) {
+    const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
+    matJiefangbei = citySurfaceMaterial(night, shadowNormal, "jiefangbei", litDisplays);
+    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.theatreGrounds,matTheatre],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
-    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || []).forEach(addSiteSign);
+    (sc.theatreSigns || []).concat(sc.streetSigns || [],sc.squareSigns || [],sc.jiefangbeiSigns || []).forEach(addSiteSign);
     var counts = { strong: 0, base: 0, draft: 0 };
     var staticDistrict = [];
     sc.buildings.forEach(function (b) {
       counts[b.stage]++;
-      if (b.stage === "base" && b.mesh && !b.daylightMesh && !(b.lamps || []).length && !(b.moving || []).length) { staticDistrict.push(b); return; }
+      if (b.stage === "base" && b.mesh && !b.daylightMesh && !(b.displays || []).length && !(b.lamps || []).length && !(b.moving || []).length) { staticDistrict.push(b); return; }
       var group = new THREE.Group(); group.userData.b = b; b.group = group; b.meshes = [];
       b.mat = b.lamps && b.lamps.length ? citySurfaceMaterial(night, shadowNormal, false, b.lamps, null, b.platformLighting, null, !!b.windowBays) : matCity;
       if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks, b), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
@@ -547,6 +568,17 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
           period: j.kind === "cruise" ? Math.max(40, Math.abs(hi - lo) / 5) : j.kind === "prismatic" ? Math.max(12, Math.abs(hi - lo) / 9) : 7 });
       });
       b.meshes.forEach(function(m) { m.castShadow = !b.ship || !b.moving.length; m.receiveShadow = true; });
+      for (const display of b.displays || []) {
+        const map = posters[display.art];
+        if (!map) continue;
+        const material = new THREE.MeshStandardMaterial({map, emissive:0xffffff, emissiveMap:map, roughness:.72});
+        const face = new THREE.Mesh(new THREE.PlaneGeometry(display.width,display.height),material);
+        face.position.copy(v3(display.at));
+        face.rotation.y = Math.atan2(display.normal[0],-display.normal[1]);
+        face.userData.b = b;
+        face.userData.inscription = true;
+        group.add(face); b.meshes.push(face); streetDisplays.push(material);
+      }
       (b.lettering || []).forEach(sign => {
         const face=modelLettering(sign), holder=carPivots[sign.owner] || group;
         if (holder!==group) face.position.sub(holder.position);
@@ -590,6 +622,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     matGround.color.set(d ? 0x8897ab : 0xffffff);
     matRoad.color.copy(matGround.color);
     matTheatre.color.copy(matGround.color);
+    if (matJiefangbei) matJiefangbei.color.copy(matGround.color);
     matBank.color.copy(matGround.color);
     scene.fog = new THREE.Fog(d ? 0x373a49 : 0xc6cdd1, d ? 180 : 700, d ? 7300 : 10000);
     renderer.toneMappingExposure = d ? 1.02 : .94;
@@ -602,6 +635,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       renderer.shadowMap.needsUpdate = true;
     }
     night.value = d ? 1 : 0;
+    streetDisplays.forEach(material => { material.emissiveIntensity = d ? .88 : .22; });
     daylightDetails.forEach(mesh => { mesh.visible = !d; });
     ["strong", "base", "draft"].forEach(function (k) {
       stageHex[k] = css("--" + k);
@@ -668,7 +702,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     barracks: { eye: [108, 2339, 211], at: [170, 2366, 194.3], landmark: "french_naval_barracks" },
     riverApproach: { eye: [660, 1700, 186], at: [355, 736, 297] },
     confluence: { eye: [1750, 2350, 560], at: [330, 620, 300] },
-    jiefangbei: { eye: [-300, -640, 560], at: [-520, -60, 330] },
+    jiefangbei: { eye: [-514,-54.2,275.3], at: [-546.42,-99.37,282.0], landmark: "w589752618" },
+    jieSquare: { eye: [-593,-65,307], at: [-546.42,-99.37,279], landmark: "w589752618" },
+    jieMinquan: { eye: [-566,-135.2,275.5], at: [-546.42,-99.37,283], landmark: "w589752618" },
+    jieZourong: { eye: [-607.7,-68.2,270.3], at: [-546.42,-99.37,278.5], landmark: "w589752618" },
+    jieClock: { eye: [-526.7,-72.3,292.7], at: [-546.42,-99.37,290.5], landmark: "w589752618" },
+    jieSkyline: { eye: [-300,-640,560], at: [-520,-60,330] },
     hongyadong: { eye: [-290.88, 590.09, 255], at: [-367.18, 445.45, 231], landmark: "w939578294" },
     hongyaWest: { eye: [-489.97, 496.7, 217], at: [-419.83, 426.38, 237], landmark: "w939578294" },
     hongyaFront: { eye: [-418.73, 628.86, 220], at: [-358.37, 447.58, 232], landmark: "w939578294" },
@@ -868,8 +907,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         L.p.z = L.b.shipPivot.position.z;
       }
       tmp.copy(L.p).project(camera);
-      // At plaza scale, distant skyline tags otherwise project onto the auditorium itself.
-      var localLabel = (shadowSite !== "auditorium" && shadowSite !== "hongya" && shadowSite !== "rail" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
+      // Keep distant labels from projecting onto the monument at pedestrian eye level.
+      var localLabel = shadowSite === "jiefangbei" ? L.p.distanceToSquared(controls.target) < 145 * 145 : (shadowSite !== "auditorium" && shadowSite !== "hongya" && shadowSite !== "rail" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
       var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);

@@ -5,8 +5,8 @@
  "errors": [],
  "warnings": [],
  "metrics": {
-  "triangles": 4468,
-  "parts": 40,
+  "triangles": 5816,
+  "parts": 41,
   "joints": 1,
   "height_m": 195.0,
   "spec_height_m": 195.0,

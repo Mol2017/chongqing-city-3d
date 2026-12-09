@@ -5,7 +5,7 @@ import shapely
 import trimesh
 from shapely.geometry import LineString, Polygon
 
-from . import chaotianmen, peoples_square, river_islands, theatre, waterfront
+from . import chaotianmen, jiefangbei, peoples_square, river_islands, theatre, waterfront
 from . import road_details as detail
 
 WALK_COLORS = {
@@ -84,7 +84,7 @@ def walk_surface(batch, left, right, cut, color):
                 )
 
 
-def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traffic, fixture_ceiling=None):
+def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traffic, fixture_ceiling=None, shopping_square=None):
     parts = []
     batch = detail.Batch()
     cuts = []
@@ -140,6 +140,8 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
         if w["tunnel"]:
             col = (0.275, 0.28, 0.275)
         walk_cut = None if p.motor else crossing_pavement(p, network)
+        if shopping_square is not None and not p.motor and w["id"] in jiefangbei.WALKS:
+            walk_cut = shopping_square.domain if walk_cut is None else walk_cut.union(shopping_square.domain)
         for run in p.sections(keep):
             xy, z, r = p.xy[run], p.z[run], p.right[run]
             left, right = xy - r * p.width / 2, xy + r * p.width / 2

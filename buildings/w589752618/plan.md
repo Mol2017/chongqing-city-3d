@@ -15,7 +15,7 @@ Octagon faces are turned 54° so four faces look down Minzu / Minquan / Zourong 
 ## Facade (L3)
 - pedestal: bluestone plinth course, eight dark stone tablets, eight bluestone corner columns, cornice.
 - shaft: cream render, recessed panel on every face, cream-yellow tile ribs on the eight corners,
-  lattice windows per level on the four diagonal faces, gilded 9-character inscription on the front face.
+  lattice windows per level on the four diagonal faces, seven-character relief 人民解放纪念碑 on the northeast face towards Minzu Road.
 - clock stage: four clock faces (cardinal faces), four relief panels in low relief (diagonal faces), string courses.
 
 ## Elements (L4)
@@ -27,7 +27,7 @@ Octagon faces are turned 54° so four faces look down Minzu / Minquan / Zourong 
 ## Palette
 render #e9e0c8, corner tile #e2d09c, pedestal stone #b7ae9a, bluestone #7d888b, tablets #4a4640,
 gold #c9a227, dial #f3efe2, hands/metal #23262b, lattice glass #39424a, relief ground #cbbd9c with figures #b3a27c,
-cap #98a093 (weathered grey-green), planting #4f7f3a, flowers #b8352c, door #6b4a2b.
+cap #98a093 (weathered grey-green), planting #4f7f3a, red and yellow flower drifts, clipped evergreens in four planters, door #6b4a2b.
 
 ## Joints
 `door_main_hinge` (revolute), `clock_minute_<face>` and `clock_hour_<face>` (continuous, about the face normal),

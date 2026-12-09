@@ -18,7 +18,7 @@ from shapely.strtree import STRtree
 
 from . import bank_infill, chaotianmen, lighting, navigation, quarter_grounds, quarters, river_light, road_traffic, sdk, shoreline, theatre, waterfront
 from .skills import hongya_frontage as hongya
-from . import peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
+from . import jiefangbei, peoples_square, rail_transit, river_islands, road_bridges, road_details, road_graph, streets
 from .compile import compile_building, validate, connectivity
 from .skills.district import recipe_district
 from .skills.river_quarters import build_frontage
@@ -352,6 +352,7 @@ def main():
     g = Ground()
     store = Bin()
     district = json.loads((DATA / "district.json").read_text())
+    shopping_square = jiefangbei.Layout(g, district["ways"])
     railways = {w["id"]: w for w in district["ways"] if w["kind"] == "rail"}
     monorail = rail_transit.LineTwo(railways,g.gx[0])
     arche = {}
@@ -394,6 +395,8 @@ def main():
                 stats["quarters"][quarter] = stats["quarters"].get(quarter, 0) + 1
             else:
                 recipe_district(b, recipe_seed(b.id), archetype)
+            if b.id in jiefangbei.SHOPS:
+                jiefangbei.dress_frontage(b, shopping_square)
             validate(b)
             connectivity(b)
             if b.triangle_count() > 6000:
@@ -432,6 +435,8 @@ def main():
             daylight_meshes.append((entry, off, [
                 (p.mesh, p.color, lighting.surface_code(b, p)) for p in parts
             ]))
+        if getattr(b, "displays", None):
+            entry["displays"] = [dict(s, at=(np.array(s["at"])+off).round(4).tolist()) for s in b.displays]
         if hasattr(b, 'lettering'):
             entry['lettering'] = [dict(s, at=(np.array(s['at'])+off).round(5).tolist()) for s in b.lettering]
         if hasattr(b, "facade_lamps"):
@@ -526,11 +531,21 @@ def main():
     road_stats = {"carriageway_m": {}, "trees": 0, "lamps": 0}
     civic_layout = peoples_square.Layout()
     civic_layout.grade(g)
-    network = road_graph.RoadGraph(g,bridges,port_access=access,tunnel_cover=civic_layout.limit_tunnels,profile_limit=monorail.limit_roads)
+    shopping_square.grade(g)
+
+    def tunnel_cover(p):
+        civic_layout.limit_tunnels(p)
+        shopping_square.limit_tunnels(p)
+
+    network = road_graph.RoadGraph(g,bridges,port_access=access,tunnel_cover=tunnel_cover,profile_limit=monorail.limit_roads)
+    shopping_parts, stats["jiefangbei"], shopping_lamps, shopping_signs, _ = jiefangbei.build(
+        g, shopping_square, network, obstacle_index
+    )
+    ground_lights.extend(shopping_lamps)
     civic, stats["peoples_square"], civic_lamps, civic_signs = peoples_square.build(g,civic_layout,network,obstacle_index)
     civic_grounds = pack_mesh(store,*weld(civic))
     ground_lights.extend(civic_lamps)
-    parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling)
+    parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling,shopping_square)
     parts.extend(hongya.viaduct_supports(g))
     parts.extend(hongya.lookout_walk(network))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
@@ -554,7 +569,7 @@ def main():
     cliff_cut, cliff, cliff_detail, falls = hongya.ravine(g, terrain_data)
     hongya_grounds = {"cliff": pack_mesh(store,*cliff), "details": pack_mesh(store,*weld(cliff_detail)),
                      "water": pack_mesh(store,*falls)}
-    building_openings.append(cliff_cut)
+    building_openings.extend([cliff_cut, shopping_square.domain.buffer(-.04)])
     terrain = pack_mesh(store, *road_details.cut_terrain(terrain_data,cuts + building_openings))
     spill, stats["river_lamps"] = river_light.bake(g, banks, near_lamps, OUT / "river-lamps.png")
     island_meshes, beacon = river_islands.build(islets, mark, bank_light, lambda *a: pack_mesh(store, *a))
@@ -564,10 +579,11 @@ def main():
     for entry, origin, parts in daylight_meshes:
         vertices, faces, colours, codes = weld(parts)
         entry["daylightMesh"] = pack_mesh(store, vertices + origin, faces, colours, codes)
+    shopping_grounds = pack_mesh(store, *weld(shopping_parts))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "railTransit": rail, "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
-             "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "shoreline": margins, "riverLight": spill,
+             "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "jiefangbeiGrounds": shopping_grounds, "jiefangbeiSigns": shopping_signs, "shoreline": margins, "riverLight": spill,
              "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}

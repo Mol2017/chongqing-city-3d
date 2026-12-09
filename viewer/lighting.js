@@ -28,8 +28,11 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
   var mat = new THREE.MeshStandardMaterial({
     vertexColors: true, flatShading: true, roughness: ground ? 1 : .78, side: THREE.DoubleSide
   });
-  var lights = (fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
-  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : "") + (windowBays ? "-window-bays" : ""); };
+  const plaza = ground === "jiefangbei";
+  const pavedSite = plaza || ground === "theatre" || ground === "square";
+  const screens = plaza ? (fixtures || []) : [];
+  var lights = (ground ? [] : fixtures || []).map(p => new THREE.Vector4(p[0],p[2],-p[1],p[3]));
+  mat.customProgramCacheKey = function () { return ground ? "ground-" + ground + (carving ? "-carved" : "") + (plaza ? "-"+screens.length : "") : "building-surface-" + lights.length + (downlights ? "-downlit" : "") + (windowBays ? "-window-bays" : ""); };
   let inscription;
   if (carving) {
     const canvas=document.createElement("canvas"); canvas.width=640; canvas.height=144;
@@ -185,12 +188,39 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
           }
         }
       }
-      if (ground === "theatre" || ground === "square") {
+      if (screens.length) {
+        const tint = {times:[.94,.57,.31], department:[1.,.69,.40], river:[.37,.67,.79], cable:[.90,.43,.32]};
+        shader.uniforms.uDisplayAt = {value:screens.map(s => new THREE.Vector4(s.at[0],s.at[2],-s.at[1],s.width))};
+        shader.uniforms.uDisplayFacing = {value:screens.map(s => new THREE.Vector2(s.normal[0],-s.normal[1]))};
+        shader.uniforms.uDisplayTint = {value:screens.map(s => new THREE.Vector3(...tint[s.art]))};
+        common += `#define DISPLAY_COUNT ${screens.length}
+          uniform vec4 uDisplayAt[DISPLAY_COUNT];
+          uniform vec2 uDisplayFacing[DISPLAY_COUNT];
+          uniform vec3 uDisplayTint[DISPLAY_COUNT];
+          vec3 shopSpill(vec3 surface) {
+            vec3 sum = vec3(0.);
+            vec3 normal = cross(dFdx(vModel),dFdy(vModel));
+            normal *= inversesqrt(max(dot(normal,normal),.00000001));
+            for (int i=0; i<DISPLAY_COUNT; i++) {
+              vec3 delta = vModel-uDisplayAt[i].xyz;
+              vec2 dir = uDisplayFacing[i];
+              float forward = dot(delta.xz,dir);
+              float side = max(0.,abs(dot(delta.xz,vec2(-dir.y,dir.x)))-uDisplayAt[i].w*.45);
+              float lobe = exp(-side*side/180.-forward*forward/950.);
+              float incidence=.20+.80*abs(dot(normal,delta/max(length(delta),.01)));
+              sum += uDisplayTint[i]*incidence*lobe*smoothstep(-1.,4.,forward)*clamp(-delta.y*.09,0.,1.);
+            }
+            return sum*(.004+.38*surface);
+          }
+`;
+      }
+      if (pavedSite) {
         shader.fragmentShader = shader.fragmentShader.replace("#include <color_fragment>", `
           #include <color_fragment>
           // Honed granite slabs and narrow running-bond joints, resolved only at walking distance.
           vec2 tile = ${ground === "square" ?
             "vec2(dot(vModel.xz-vec2(-2970.268,-407.757),vec2(.981397,.191989))/.91,dot(vModel.xz-vec2(-2970.268,-407.757),vec2(.191989,-.981397))/.59)" :
+            plaza ? "vec2(dot(vModel.xz,vec2(.588,-.809))/.95,dot(vModel.xz,vec2(.809,.588))/.54)" :
             "vec2(vModel.x/1.48,vModel.z/.76)"};
           vec2 footprint = max(fwidth(tile), vec2(.001));
           float row = floor(tile.y); tile.x += .5*mod(row,2.);
@@ -202,7 +232,8 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
           float resolvable = 1.-smoothstep(.28,1.05,max(footprint.x,footprint.y));
           vec2 grid = floor(tile);
           float tone = fract(sin(mod(dot(grid,vec2(13.81,34.19)),6.28318))*2834.1);
-          diffuseColor.rgb *= 1.+stone*resolvable*((tone-.5)*.085-.19*(1.-face.x*face.y));
+          float slabTexture = 1.+stone*resolvable*((tone-.5)*.085-.19*(1.-face.x*face.y));
+          diffuseColor.rgb *= slabTexture;
           float leaves = smoothstep(.014,.045,vColor.g-vColor.r)*(1.-smoothstep(.18,.32,vColor.r));
           vec3 leafGrid = floor(vModel*vec3(4.,6.,4.));
           float leafTone = fract(sin(mod(dot(leafGrid,vec3(17.4,27.7,11.2)),6.28318))*3183.1);
@@ -213,10 +244,12 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
         #include <emissivemap_fragment>
         if (uNight > .5) {
           if (vGlow > .5) totalEmissiveRadiance += vColor.rgb * ${island ? "vec3(.30,.85,.22)" : "vec3(2.4,1.45,.62)"};
-          else totalEmissiveRadiance += ${island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : ground === "theatre" || ground === "square" ?
+          else totalEmissiveRadiance += ${island ? "vColor.rgb*vec3(.032,.038,.052) + vGlow*vec3(.55,.37,.21)" : plaza ?
+            "slabTexture * (vGlow * vec3(.71,.51,.34) * (.08+1.72*vColor.rgb) + .021*vColor.rgb)" : pavedSite ?
             "vGlow * vec3(.61,.39,.22) * (.40 + 1.3*vColor.rgb) + .008*vColor.rgb" :
             (ground === true || ground === "road") ? "vGlow * vec3(.61,.42,.26) * (.12 + 1.25*vColor.rgb) + .008*vColor.rgb" :
             "vGlow * vec3(.57,.29,.115)"};
+          ${screens.length ? "totalEmissiveRadiance += shopSpill(vColor.rgb)*slabTexture;" : ""}
         }`);
       return;
     }
@@ -430,6 +463,47 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     haikeSurface(code,n,seed,story,numberOfFloors,diffuse,light,spec,rough,metal); return;
   }
   #endif
+  if (code==229. || code==230.) {
+    if (uNight>.5) {
+      if (code==230.) light += vec3(.96,.78,.52);
+      else {
+        float facing=.60+.40*abs(dot(n,normalize(vec3(.65,.20,-.72))));
+        float rise=smoothstep(.05,.91,ht);
+        float wash=.48+.42*pow(1.-rise,1.6)+.28*smoothstep(.74,.98,rise);
+        light+=diffuse*vec3(1.04,.70,.39)*facing*wash;
+      }
+    }
+    return;
+  }
+  if (code>=232. && code<=234.) {
+    // Visible shop displays, brass pulls and goods stay legible behind the street glazing.
+    float along = abs(n.x)>abs(n.z) ? vModel.z : vModel.x;
+    float bay = floor(along/4.3);
+    float variation = roomHash(vec2(bay,seed));
+    if (code==234.) {
+      if (uNight>.5) light+=diffuse*vec3(.72,.55,.38);
+      return;
+    }
+    vec3 eye=normalize(cameraPosition-vModel);
+    vec3 ray=reflect(-eye,n);
+    float sky=smoothstep(-.20,.50,ray.y);
+    float fresnel=pow(1.-abs(dot(eye,n)),2.);
+    float glassLine=aperture(along/1.45,.024,.977,fwidth(along)/1.45);
+    if (uNight>.5) {
+      float ceiling=.62+.38*pow(.5+.5*cos(along*1.43),3.);
+      if (code==232.) light+=mix(vec3(.33,.155,.074),vec3(.76,.55,.36),variation)*ceiling*glassLine;
+      else {
+        float room=roomHash(vec2(bay,floor(vModel.y/3.8)));
+        light+=mix(vec3(.014,.032,.041),vec3(.36,.27,.18),smoothstep(.55,.90,room))*glassLine;
+      }
+    } else {
+      diffuse=mix(diffuse*.63,mix(vec3(.13,.15,.14),vec3(.37,.47,.50),sky),
+                  .18+.42*fresnel+.10*variation);
+      diffuse*=.82+.18*glassLine;
+      rough=.37;
+    }
+    return;
+  }
   if (code>=206. && code<=221.) { hongyaSurface(code,n,diffuse,light); return; }
   float facadeAxis = abs(n.x)>abs(n.z) ? vModel.z : vModel.x;
   bool housing = type < 1.5;

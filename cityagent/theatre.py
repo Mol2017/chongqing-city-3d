@@ -139,8 +139,9 @@ def support_bank(g, shape, surface, reveal, slope, reach):
 
 
 class Site:
-    def __init__(self, g, river_lamps=None):
+    def __init__(self, g, river_lamps=None, default_glow=0):
         self.g = g
+        self.default_glow = default_glow
         self.river_lamps = river_lamps
         self.groups = defaultdict(list)
         self.lights = []
@@ -149,8 +150,8 @@ class Site:
         self.stats = defaultdict(int)
         self.rng = np.random.default_rng(12969832)
 
-    def add(self, color, mesh, glow=0):
-        self.groups[color, glow].append(mesh)
+    def add(self, color, mesh, glow=None):
+        self.groups[color, self.default_glow if glow is None else glow].append(mesh)
 
     def lamp(self, xy, z, side, low=False):
         side = np.asarray(side)

@@ -76,6 +76,12 @@
 
 夜间的「朝天门桥左3号」在地图标注的位置显示绿色定光，灯的倒影随水波和观察角度变化。塔身比例按场景估算。固定机位可用 `?shot=islandSanhu&time=day&t=30`、`?shot=islandBedding&time=day&t=30` 或 `?shot=islandBeacon&time=night&t=30`。[航标地图位置](https://www.openstreetmap.org/node/11975440697) · [长江重庆航道局公布的灯色](https://www.mot.gov.cn/fuwu/yujingtishi/cjhangdaotonggao/202608/t20260822_4222999.html)
 
+## 解放碑与步行街
+
+点页面底部「解放碑」可以从民族路看碑名、钟面和街角橱窗。「解放碑步行街」菜单另有民权路、邹容路、广场俯看、碑身近景和商圈天际线。同机位日夜截图使用 `?shot=jiefangbei&time=day&t=30` 或 `?shot=jiefangbei&time=night&t=30`。[步行街日景](renders/解放碑步行街_日景.png) · [步行街夜景](renders/解放碑步行街_夜景.png) · [广场俯看](renders/解放碑广场_俯看.png) · [民权路望时代广场](renders/解放碑民权路_夜景.png) · [同机位更新前后](renders/解放碑广场_同机位对比.jpg)
+
+四个街口沿地图中的民族路、民权路与邹容路两端接入广场。重庆时代广场两块媒体屏分别朝向广场和民族路。碑座八级台阶、四面钟和朝北偏东的七字碑名按文物资料处理。花坛、庭灯和三栋临街商场的橱窗参考现场照片，店面陈列、屏幕海报和灯光为场景设计，碑名采用衬线字体近似。[重庆市文旅委文物资料](https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240514_13203460.html) · [重庆市地方志资料](https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html) · [渝中区政府实景照片](https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202501/t20250106_14048621.html) · [重庆市政府昼夜照片](https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html) · [广场地图](https://www.openstreetmap.org/way/1358370847)
+
 ## 人民大礼堂与人民广场
 
 从博物馆前的弧形台阶望向大礼堂，视线穿过红灰花岗石铺装、四列三跨的牌楼、两侧花台和礼堂主阶。反向可以看到三峡博物馆的砂岩馆体、倾斜的弧形玻璃前厅和屋顶采光穹顶。广场两侧设球形庭灯、座椅和休憩亭，夜间台阶边灯照亮踏步，三重檐下的轮廓灯勾出礼堂屋顶。[昼夜近景](renders/人民大礼堂与广场_昼夜近景.jpg) · [广场夜景](renders/人民广场_中轴夜景.png) · [博物馆前厅](renders/三峡博物馆_广场入口.png)

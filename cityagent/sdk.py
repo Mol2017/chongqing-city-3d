@@ -577,6 +577,17 @@ def place_on_wall(mesh, edge: Edge, u, z, out=0.0):
     return m
 
 
+def wall_lettering(edge, text, outlines, centres, glyph_size, proud):
+    """Extrude 100-unit glyph outlines on a wall; centres are (along-wall, elevation)."""
+    meshes = []
+    for char, (u, z) in zip(text, centres, strict=True):
+        for outer, *holes in outlines[char]:
+            glyph = extrude(Polygon(outer, holes), 2.5)
+            raised = rotate(scale(glyph, glyph_size / 100), 90, (1, 0, 0))
+            meshes.append(place_on_wall(raised, edge, u, z, proud))
+    return merge(meshes)
+
+
 def storeys_for(base, top, levels=None, ground=4.5):
     """Lay out floor bands between base and top (a taller ground floor, equal floors above)."""
     H = top - base

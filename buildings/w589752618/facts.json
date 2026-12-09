@@ -1,19 +1,22 @@
 {
  "sources": [
+  "https://whlyw.cq.gov.cn/zjwl/yzq/cqwlzy/zqwwzy/202405/t20240514_13203460.html",
+  "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html",
+  "https://jda.cq.gov.cn/web/article/1511396797364793344/web/content_1511396797364793344.html",
+  "https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202501/t20250106_14048621.html",
   "https://zh.wikipedia.org/wiki/抗战胜利纪功碑暨人民解放纪念碑 (shaft 24 m, 4 m inner cylinder, platform r 10 m x 1.6 m with 8 steps and 8 planting beds, 8 pedestal tablets and 8 bluestone corner columns, cream-yellow glazed tile on the shaft corners, 140-step spiral stair, lattice windows each level, 4 clocks at 23 m facing the roads, 4 reliefs between the clocks, lookout deck at 24 m, 4.5 m across, wind vane / anemometer / compass on top, 8 lamps round the crown, nanmu entrance door)",
   "web search summary of Chinese encyclopaedia entries (maigoo.com, thepaper.cn): octagonal column with helmet roof (八面柱体盔顶), reinforced concrete, overall height 27.5 m, side length 2.55 m",
-  "OpenStreetMap way 589752618 (height=27.5, material=concrete, start_date 1947-10-10) and the street centrelines in data/district.json (Minzu, Minquan and Zourong roads meet here at about 54 / 234 / 154 / 334 degrees)",
-  "model knowledge (overall look: cream octagonal shaft, wider stone pedestal, gilded vertical inscription on the front face, white round clock dials, railed lookout, small lantern with cap and mast)"
+  "OpenStreetMap way 589752618 (height=27.5, material=concrete, start_date 1947-10-10) and the street centrelines in data/district.json (Minzu, Minquan and Zourong roads meet here at about 54 / 234 / 154 / 334 degrees)"
  ],
  "facts": [
   "碑通高27.5米；碑身高24米，瞭望台在24米处；四面钟的钟心在23米处",
+  "正面朝北偏东，竖排碑名为“人民解放纪念碑”七字。模型以衬线字近似题字，朝民族路。",
   "外部八角形、内部为直径4米的圆筒；钢筋混凝土结构，白水泥饰面，八个转角贴米黄色釉面砖",
   "资料中的“边长2.55米”按碑座八边形处理（对边距6.16米）；碑身按对边距4.6米建模，使直径4.5米的瞭望台能落在其上（这是我的假设）",
   "圆形青石碑台，台面半径10米、高1.6米，周边8级踏步、8个花圃；地图轮廓（半径约11.8米）正是踏步的外沿",
   "碑座有8面石碑、8根青石护柱和木质（楠木）入口门",
   "四面钟装在正对四条道路的四个面上，钟与钟之间的四个面是浮雕",
   "顶部为带栏杆的瞭望台、盔顶小亭，以及带风向标、风速仪和方位标的桅杆；碑顶四周有8盏灯",
-  "正面竖排鎏金碑名“重庆人民解放纪念碑”9个字。碑名朝向哪条路未能核实：模型中朝向民权路（西南）",
   "层数沿用规格中的8层；资料没有给出层数"
  ],
  "confidence": "中",

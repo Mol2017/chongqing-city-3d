@@ -224,10 +224,12 @@ def add_podium_facade(b, zone_name, wall_color, glass_color, pier_color, shop_le
         add_parapet(b, zone_name, parapet, 0.4, wall_color)
 
 
-def add_media_screen(b, name, edge, u0, u1, z0, z1, frame_color, screen_color, depth=0.5, border=0.4):
+def add_media_screen(b, name, edge, u0, u1, z0, z1, frame_color, screen_color, art, depth=0.5, border=0.4):
     """Large LED media wall hung on a facade: framed box with a dark screen face."""
     b.add(f"{name}_frame", wall_slab(edge, u0, u1, z0, z1, depth), frame_color, "structure")
     b.add(name, wall_panel(edge, u0 + border, u1 - border, z0 + border, z1 - border, depth + 0.04), screen_color, "sign")
+    b.displays.append(dict(art=art, at=edge.point((u0+u1)/2,(z0+z1)/2,depth+.08).tolist(),
+                           normal=edge.normal.tolist(), width=u1-u0-2*border, height=z1-z0-2*border))
 
 
 def add_corner_pylons(b, zone_name, max_face, proud, color, glass_color, rise=0.0, strip=2.4, z0=None,
@@ -317,12 +319,13 @@ def add_atrium_front(b, name, edge, u0, u1, z0, z1, glass_color, frame_color, ba
     b.add(f"{name}_frame", merge(fr), frame_color, "structure")
 
 
-def add_sign_letters(b, name, edge, u0, u1, z, height, letters, color, depth=0.3):
-    """Row of `letters` raised sign letters (plain blocks, 70 % of their pitch wide) on a wall."""
-    pitch = (u1 - u0) / letters
-    ms = [wall_slab(edge, u0 + k * pitch + pitch * 0.15, u0 + (k + 1) * pitch - pitch * 0.15, z, z + height, depth)
-          for k in range(letters)]
-    return b.add(name, merge(ms), color, "sign")
+def add_sign_letters(b, name, edge, u0, u1, z, height, text, color):
+    """Bronze letters on a narrow stone fascia above the square-facing screen."""
+    pitch = (u1-u0)/len(text)
+    centres = [(u0+(i+.5)*pitch, z+height/2) for i in range(len(text))]
+    b.add(name+"_fascia", wall_slab(edge,u0-.34,u1+.34,z-.22,z+height+.22,.31), DARK, "wall")
+    letters = wall_lettering(edge, text, b.spec["site"]["inscription_outlines"], centres, min(pitch*.83,height), .32)
+    return b.add(name,letters,color,"sign")
 
 
 def add_edge_fins(b, zone_name, height, spacing, fin_depth, fin_width, color, name="crown_fins"):
@@ -356,6 +359,7 @@ PLANT_SIZE, PLANT_CENTER = (20.0, 9.0), (22.0, 8.0)   # cooling plant enclosure 
 
 def build_building(spec):
     b = Building(spec)
+    b.displays = []
     main = b.zone("main")
 
     # L1: podium with mall storeys, tower set against the Qingnian Road edge
@@ -378,11 +382,11 @@ def build_building(spec):
     sq = face_edge(pod, SQUARE_BEARING, min_length=30)
     mz = face_edge(pod, MINZU_BEARING, min_length=15)
     add_atrium_front(b, "atrium_square", sq, sq.length * 0.08, sq.length * 0.46, 0.4, pod.top - 2.0, ATRIUM_GLASS, METAL)
-    add_media_screen(b, "screen_square", sq, sq.length * 0.54, sq.length * 0.94, PODIUM_STOREY + 1.5, pod.top - 5.0, DARK, SCREEN)
-    add_sign_letters(b, "sign_main", sq, sq.length * 0.56, sq.length * 0.92, pod.top - 4.0, 2.4, 11, SIGN)
+    add_media_screen(b, "screen_square", sq, sq.length * 0.54, sq.length * 0.94, PODIUM_STOREY + 1.5, pod.top - 5.0, DARK, SCREEN, "times")
+    add_sign_letters(b, "sign_main", sq, sq.length * 0.56, sq.length * 0.92, pod.top - 4.0, 2.4, "重庆时代广场", SIGN)
     add_entrance_canopy(b, "canopy_main", sq, sq.length * 0.27, 16.0, PODIUM_STOREY + 0.3, 4.5, 0.4, METAL, METAL, rods=5)
     add_revolving_door(b, "door_main", sq, sq.length * 0.27, 0.0, 3.4, 2.9, METAL, SHOP_GLASS)
-    add_media_screen(b, "screen_minzu", mz, mz.length * 0.30, mz.length * 0.70, 2 * PODIUM_STOREY + 1.0, pod.top - 5.0, DARK, SCREEN)
+    add_media_screen(b, "screen_minzu", mz, mz.length * 0.30, mz.length * 0.70, 2 * PODIUM_STOREY + 1.0, pod.top - 5.0, DARK, SCREEN, "river")
     add_entrance_canopy(b, "canopy_tower", road, road.length / 2 + north * TOWER_SHIFT, 10.0, PODIUM_STOREY + 0.3, 3.5, 0.35, METAL, METAL, rods=3)
     plant = b.add_zone("podium_plant", shape_chamfered_rect(PLANT_SIZE[0], PLANT_SIZE[1], 0.5, sq.angle, PLANT_CENTER), pod.top, pod.top + 3.5,
                        levels=1, kind="plant")

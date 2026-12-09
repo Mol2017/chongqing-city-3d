@@ -16,8 +16,8 @@ Tower position and plate are inferred from the address of the tower lobby (7 Qin
 
 ## Facade (L3)
 - podium: light stone body, shopfront glazing between piers at street level, ribbon windows and bands above,
-  parapet; on the square (south) face a glazed atrium front, a media screen, sign lettering, canopy and revolving
-  door; a second screen on the Minzu Road (south-east) face.
+  parapet; on the square (south) face a glazed atrium front, a media screen, raised 重庆时代广场 lettering, canopy and revolving
+  door; a second screen on the Minzu Road (south-east) face. Both screens carry original city artwork in the viewer.
 - tower: pale spandrel body with a blue-green ribbon window per storey, solid piers every 7.3 m, solid chamfered
   corners.
 - crown tiers: same ribbon facade; coping on each step; fin screen on top.

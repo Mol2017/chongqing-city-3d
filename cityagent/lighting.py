@@ -50,6 +50,11 @@ CRYSTAL_CANOPY = 225
 CRYSTAL_FRAME = 226
 RAFFLES_PODIUM_STONE = 227
 CRYSTAL_FOLD = 228
+MONUMENT_STONE = 229
+CLOCK_OPAL = 230
+RETAIL_DISPLAY = 232
+RETAIL_UPPER = 233
+RETAIL_OBJECT = 234
 GUEST_GLASS = 231
 SECONDARY_OFFICE = 235
 CURTAIN_WALL = 239
@@ -66,7 +71,26 @@ HAIKE_RESIDENCES = (
 )
 
 # Only modeled surfaces corresponding to the architectural feature are tagged.
+RETAIL = (
+    (("retail_glass",), RETAIL_DISPLAY), (("retail_upper",), RETAIL_UPPER),
+    (("retail_ochre","retail_linen","retail_teal","retail_shelves","retail_brass"), RETAIL_OBJECT),
+    (("retail_lamps",), CHAMPAGNE_EDGE), (("retail_piers", "retail_surround"), AMBER_WASH),
+    (("retail_screen",), 0),
+)
+
 LANDMARKS = {
+    "w412612153": RETAIL,
+    "w412612145": RETAIL,
+    "w923829979": RETAIL,
+    "w412612144": (
+        (("sign_main_fascia", "screen_square", "screen_minzu"), 0), (("sign_main",), CHAMPAGNE_EDGE),
+    ),
+    "w589752618": (
+        (("clock_dial_",), CLOCK_OPAL), (("shaft_windows", "pedestal_tablets"), 0),
+        (("shaft", "pedestal", "clock_stage", "lantern_core", "lantern_columns", "lantern_roof",
+          "balcony_slab", "relief"), MONUMENT_STONE),
+        (("floodlights_lens", "crown_lamps"), FIXTURE), (("inscription",), AMBER_WASH),
+    ),
     "w486221620": HAIKE_RESIDENCES,
     "w1466350771": HAIKE_RESIDENCES,
     "w1466350770": HAIKE_RESIDENCES,
