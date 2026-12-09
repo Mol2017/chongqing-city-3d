@@ -57,8 +57,25 @@ def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps, fixture
 
     lamps = {side: [] for side in sides}
     for side in sides:
-        strip(side*half, side*outer, .17, .17, PAVING)
-        strip(side*half, side*half, 0, .17, STONE)
+        if side in profile.kerb_ramps:
+            from .street_crossings import kerb
+
+            ss, height, clear = kerb(profile, side)
+            lip = profile.point(ss, side * half, height)
+            for run in profile.sections(clear):
+                parts.append(
+                    (
+                        _strip(lip[run], profile.point(ss[run], side * outer, 0.17)),
+                        PAVING,
+                        0,
+                    )
+                )
+                parts.append(
+                    (_strip(profile.point(ss[run], side * half), lip[run]), STONE, 0)
+                )
+        else:
+            strip(side * half, side * outer, 0.17, 0.17, PAVING)
+            strip(side*half, side*half, 0, .17, STONE)
     for side in (-1, 1):
         margin = side * (outer if side in sides else half)
         bottom = (z - 1.4) if way["bridge"] else np.minimum(z-.25, ground_at(margin)-.45)
@@ -69,7 +86,14 @@ def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps, fixture
             for run in profile.sections(free):
                 parts.append((_strip(edge(margin,.17 if side in sides else 0)[run],
                                      np.column_stack((xy+right*margin,bottom))[run]),STONE,0))
-        strip(side*(half-.38), side*(half-.23), .045, .045, PAINT)
+        # End the edge paint at the actual pedestrian crossing.
+        marks = (
+            profile.paint_clear(lengths[:-1], lengths[1:])
+            if profile.crossing_zones
+            else free
+        )
+        for run in profile.sections(marks):
+            parts.append((_strip(edge(side*(half-.38), .045)[run], edge(side*(half-.23), .045)[run]), PAINT, 0))
 
     rng = np.random.default_rng(way["id"])
     foliage = trimesh.creation.icosphere(subdivisions=1)
@@ -78,7 +102,7 @@ def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps, fixture
 
     for side in sides:
         for dist in np.arange(14., lengths[-1] - 9., 31.):
-            if not profile.free(dist, 1.1):
+            if not profile.paint_clear(dist-1.1, dist+1.1):
                 continue
             pos = at(dist, side*(half + 1.7))
             if len(obstacles.query(Point(pos[:2]).buffer(1.0), predicate="intersects")):
@@ -111,7 +135,7 @@ def road_parts(g, profile, obstacles, stats, ground_lights, river_lamps, fixture
                 parts.append((sdk.box(.14, .14, 1., p+[0, 0, .5]), METAL, 0))
             continue
         for dist in np.arange(9., lengths[-1] - 7., 17.):
-            if not profile.free(dist, 2.1):
+            if not profile.paint_clear(dist-2.1, dist+2.1):
                 continue
             p = at(dist, side*(half + 2.2))
             if p[2] < g.level + 1. or len(obstacles.query(Point(p[:2]).buffer(3.1), predicate="intersects")):
@@ -177,7 +201,7 @@ STREET_LAMPS = {"motorway": 44., "trunk": 42., "primary": 36., "secondary": 34.,
                 "secondary_link": 34.}
 
 
-def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None, clear=None):
+def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None, clear=None, ceiling=None):
     """Small fixtures and soft pavement pools on the other mapped urban streets."""
     spacing = STREET_LAMPS[way["class"]]
     along = np.r_[0., np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
@@ -195,18 +219,30 @@ def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None
         t = (dist-along[i])/ds
         centre = (1-t)*pts[i]+t*pts[i+1]
         tangent = (pts[i+1]-pts[i])/ds
-        side = 1 if (j+way["id"]) % 2 else -1
-        normal = np.array([tangent[1],-tangent[0]])
-        pos = centre + normal*side*(width/2-.18)
-        if len(obstacles.query(Point(pos).buffer(.6), predicate="intersects")):
+        side = 1 if way["oneway"] or (j + way["id"]) % 2 else -1
+        outward = side * np.array([tangent[1], -tangent[0]])
+        # The pedestal stands on the kerb or on the deck's outer shoulder.
+        pos = centre + outward * (width / 2 + (-0.16 if way["bridge"] else 0.19))
+        if len(obstacles.query(Point(pos).buffer(.48), predicate="intersects")):
             continue
         z = (1-t)*zs[i]+t*zs[i+1]
-        fixtures.append([*pos,z])
+        overhang = min(1.65, width * 0.18)
+        head = pos - outward * overhang
+        h = height
+        if ceiling:
+            h = min(
+                h,
+                ceiling([*head, z], 0.52) - z - 0.32,
+                ceiling([*pos, z], 0.22) - z - 0.32,
+            )
+        if h < 3.2:
+            continue
+        fixtures.append((pos, z, outward, overhang, h))
         if river_lamps is not None:
-            river_lamps.append((*pos,z+height+.10,"street"))
+            river_lamps.append((*head,z+h-.04,"street"))
         pools.append((dist, side))
         if not way["bridge"]:
-            ground_lights.append(pos)
+            ground_lights.append(head)
     # A two-edge ribbon retains the lateral falloff, without a second road surface.
     glow = np.full((2,len(along)), .017)
     for dist, side in pools:
@@ -216,12 +252,31 @@ def street_lamps(way, pts, zs, width, obstacles, ground_lights, river_lamps=None
         glow[1,nearby] += warm*(1. if side == 1 else .47)
     if not fixtures:
         return [], glow.ravel()
-    feet = np.asarray(fixtures)
-    def boxes(size, above):
-        unit = sdk.box(*size)
-        positions = feet + [0,0,above]
-        verts = (unit.vertices[None,:,:]+positions[:,None,:]).reshape(-1,3)
-        faces = (unit.faces[None,:,:]+len(unit.vertices)*np.arange(len(feet))[:,None,None]).reshape(-1,3)
-        return sdk.mesh_from(verts,faces)
-    return [(boxes((.17,.17,height),height/2),METAL,0),
-            (boxes((.75,.48,.22),height+.10), LIGHT,.8)], np.minimum(glow,.46).ravel()
+    pos, z, outward, arm, h = (np.asarray(column) for column in zip(*fixtures))
+    along_road = np.column_stack([-outward[:, 1], outward[:, 0]])
+    unit_box = sdk.box(1, 1, 1)
+
+    def boxes(length, breadth, depth, offset, above):
+        x, y, dz = unit_box.vertices.T
+        lateral = (
+            np.asarray(offset)[:, None] + np.broadcast_to(length, len(pos))[:, None] * x
+        )
+        xy = (
+            pos[:, None, :]
+            + lateral[:, :, None] * outward[:, None, :]
+            + (y * breadth)[None, :, None] * along_road[:, None, :]
+        )
+        v = np.dstack(
+            (xy, (above + z)[:, None] + np.broadcast_to(depth, len(pos))[:, None] * dz)
+        )
+        f = unit_box.faces + np.arange(len(pos))[:, None, None] * len(x)
+        return sdk.mesh_from(v.reshape(-1, 3), f.reshape(-1, 3))
+
+    zero = np.zeros(len(pos))
+    return [
+        (boxes(0.32, 0.32, 0.42, zero, zero + 0.03), STONE, 0),
+        (boxes(0.14, 0.14, h, zero, h / 2), METAL, 0),
+        (boxes(arm, 0.12, 0.12, -arm / 2, h - 0.025), METAL, 0),
+        (boxes(0.67, 0.37, 0.13, -arm, h - 0.07), (0.34, 0.38, 0.385), 0),
+        (boxes(0.59, 0.32, 0.043, -arm, h - 0.145), LIGHT, 0.83),
+    ], np.minimum(glow, 0.46).ravel()

@@ -45,21 +45,23 @@ def paint_road(roads, xy, normal, zl, zr, half, at, bridge, one_way_lanes=0):
             roads.band(
                 edge(side - 0.06, 0.24), edge(side + 0.06, 0.24), (0.74, 0.72, 0.64)
             )
+
+        def dashes(offset, period, length, color):
+            starts = np.arange(0, at[-1], period)
+            ss = np.unique(np.minimum(np.r_[at, starts, starts + length], at[-1]))
+            take = ((ss[:-1] + ss[1:]) / 2) % period < length
+
+            def ribbon(lateral):
+                return np.column_stack(
+                    [np.interp(ss, at, c) for c in edge(lateral, 0.265).T]
+                )
+
+            roads.band(ribbon(offset-.075), ribbon(offset+.075), color, keep=take)
         if one_way_lanes:
             for offset in np.linspace(-half, half, one_way_lanes + 1)[1:-1]:
-                roads.band(
-                    edge(offset - 0.075, 0.265),
-                    edge(offset + 0.075, 0.265),
-                    (0.86, 0.85, 0.79),
-                    keep=np.mod(at[:-1], 15) < 8,
-                )
+                dashes(offset, 10.5, 3.5, (0.86, 0.85, 0.79))
         else:
-            roads.band(
-                edge(-0.075, 0.26),
-                edge(0.075, 0.26),
-                (0.81, 0.65, 0.35),
-                keep=np.mod(at[:-1], 18) < 9,
-            )
+            dashes(0.0, 12.0, 5.0, (0.81, 0.65, 0.35))
 
 
 # Principal river spans in the mapped western strip.
@@ -218,6 +220,8 @@ def binjiang_underpasses(profiles, roads):
                     "bridge": False,
                     "class": "primary",
                     "zh": "嘉陵江滨江路",
+                    "oneway": True,
+                    "lanes": 2,
                 },
             )
         )
@@ -460,6 +464,10 @@ class WestDistrict:
                         "bridge": bridge,
                         "class": row["road"],
                         "zh": row["name"],
+                        "oneway": row.get("oneway", row["id"] in RIVER_SPANS),
+                        "lanes": row.get(
+                            "lanes", 4 if row["id"] in RIVER_SPANS else None
+                        ),
                     },
                 )
             )
@@ -476,10 +484,8 @@ class WestDistrict:
                 p.width / 2,
                 p.along,
                 p.way["bridge"],
-                one_way_lanes=4
-                if p.way["id"] in RIVER_SPANS
-                else 2
-                if p.way["tunnel"]
+                one_way_lanes=(p.way.get("lanes") or 1)
+                if p.way.get("oneway") or p.way["tunnel"]
                 else 0,
             )
         return roads, profiles

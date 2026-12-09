@@ -78,9 +78,19 @@ def drains(batch, p, keep):
         batch.band(xyz(inner, p.z + 0.052), xyz(outer, p.z + 0.052), GUTTER, keep=keep)
         if p.way["class"] not in MAJOR | {"residential", "unclassified"}:
             continue
-        lip = p.xy + p.right * (half + side * 0.19)
-        batch.band(xyz(outer, p.z + 0.055), xyz(outer, p.z + 0.17), CURB, keep=keep)
-        batch.band(xyz(outer, p.z + 0.17), xyz(lip, p.z + 0.17), CURB, keep=keep)
+        if side in p.kerb_ramps:
+            from .street_crossings import kerb
+
+            ss, height, clear = kerb(p, side)
+            lip = p.point(ss, half, height)
+            batch.band(
+                p.point(ss, half, np.minimum(0.055, height)), lip, CURB, keep=clear
+            )
+            batch.band(lip, p.point(ss, half + side * 0.19, height), CURB, keep=clear)
+        else:
+            lip = p.xy + p.right * (half + side * 0.19)
+            batch.band(xyz(outer, p.z + 0.055), xyz(outer, p.z + 0.17), CURB, keep=keep)
+            batch.band(xyz(outer, p.z + 0.17), xyz(lip, p.z + 0.17), CURB, keep=keep)
 
 
 def edge_furniture(ground, p, batch, free):

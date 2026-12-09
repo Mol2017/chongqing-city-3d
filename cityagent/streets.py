@@ -34,7 +34,7 @@ def mapped_walks(p, banks, obstacles, lights):
     if way["id"] in river_islands.TRAILS:
         # The island surface includes the dry sections. Seasonal crossings disappear under water.
         keep &= ~shapely.intersects_xy(banks.channel, *mids.T)
-    if way["tunnel"]:
+    if way["tunnel"] or way["tags"].get("footway") == "crossing":
         return keep
     waterfront_walk = keep.copy()
     if way["id"] == 1416968844:
@@ -53,7 +53,7 @@ def mapped_walks(p, banks, obstacles, lights):
 
 def crossing_pavement(p, network):
     """At a shared pedestrian crossing the walking surface continues on the asphalt."""
-    cuts = []
+    cuts = list(p.apron_cuts)
     for n, k in p.refs:
         for road, j in network.members.get(n, ()):
             if not road.motor or abs(road.z[j] - p.z[k]) > 0.35:
@@ -96,7 +96,7 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
     parts = []
     batch = detail.Batch()
     cuts = []
-    traffic.configure(network)
+    traffic.configure(network, obstacles)
     for way, coords in network.areas:
         if way["id"] in theatre.REPLACED or way["id"] in chaotianmen.PIERS or way["id"] in peoples_square.REPLACED:
             continue
@@ -135,6 +135,10 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
             stats["carriageway_m"][name] = round(
                 stats["carriageway_m"].get(name, 0.0) + p.along[-1], 2
             )
+            for side in [1] if p.way["oneway"] else [-1, 1]:
+                edge = side * p.width / 2
+                a, b = sorted((edge + side * 0.19, edge + side * 3.03))
+                traffic.paving(p, a, b, .199, p.free((p.along[1:]+p.along[:-1])/2))
             parts.extend(
                 waterfront.road_parts(ground, p, obstacles, stats, lights, river_lamps, fixture_ceiling)
             )
@@ -159,6 +163,8 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
         walk_cut = None if p.motor else crossing_pavement(p, network)
         if shopping_square is not None and not p.motor and w["id"] in jiefangbei.WALKS:
             walk_cut = shopping_square.domain if walk_cut is None else walk_cut.union(shopping_square.domain)
+        if w["tags"].get("footway") == "sidewalk" and not w["tunnel"]:
+            traffic.paving(p, -p.width/2+.05, p.width/2-.05, .031, keep, walk_cut)
         for run in p.sections(keep):
             xy, z, r = p.xy[run], p.z[run], p.right[run]
             left, right = xy - r * p.width / 2, xy + r * p.width / 2
@@ -177,7 +183,10 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
                     obstacles,
                     lights,
                     river_lamps,
-                    lambda s, m, profile=p, origin=start: profile.free(s + origin, m),
+                    lambda s, m, profile=p, origin=start: profile.paint_clear(
+                        s + origin - m, s + origin + m
+                    ),
+                    fixture_ceiling,
                 )
                 parts.extend(fixtures)
             if np.isscalar(light):

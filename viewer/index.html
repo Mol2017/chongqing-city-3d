@@ -241,6 +241,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       </optgroup>
       <optgroup label="街区与车流">
         <option value="streetTraffic">南滨路车流</option>
+        <option value="xinhuaCrossing">新华路 · 小什字街口</option>
+        <option value="wenhuaCrossing">文华街 · 斜向过街</option>
+        <option value="beibinCrossing">北滨一路 · 江岸人行道</option>
+        <option value="nanbinCrossing">南滨路 · 双向车道与过街灯</option>
         <option value="nananBlocks">弹子石新街·街区与两江</option>
         <option value="nananHillside">南岸·千佛寺东侧坡地住宅</option>
         <option value="rafflesOpposite">来福士对岸·南岸楼群</option>
@@ -609,6 +613,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
     });
+    for (const tile of sc.streetPaving || []) {
+      const crosswalk = new THREE.Mesh(geometry(tile, chunks), matGround);
+      crosswalk.receiveShadow = crosswalk.castShadow = true;
+      scene.add(crosswalk);
+    }
     if (sc.bridgeApproaches) {
       const menu = document.createElement("optgroup");
       menu.label = "桥头上桥段";
@@ -870,6 +879,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     theatreDistrict: { eye:[263,1057,301], at:[-600,1480,278] },
     theatreStreet: { eye:[-437.79, 1317.58, 231.07], at:[-375.53, 1315.49, 228.77] },
     cableMuseum: { eye:[-344,1100,216], at:[-368,1157,204], landmark:"w1278748727" },
+    xinhuaCrossing: {eye:[82.38, 162.69, 268.53], at:[86.74, 194.41, 260.08], fitAspect:1.30, pedestrian:true},
+    wenhuaCrossing: {eye:[-420.11, 1367.08, 233.74], at:[-428.64, 1351.36, 224.04], fitAspect:1.30, pedestrian:true},
+    beibinCrossing: {eye:[-1567.63, 1274.82, 198.53], at:[-1596.21, 1270.79, 185.75], fitAspect:1.30, pedestrian:true},
+    nanbinCrossing: {eye:[681.58, 1722.09, 206.87], at:[706.08, 1714.84, 186.07], fitAspect:1.30, pedestrian:true},
     streetTraffic: { eye:[1064,1174,181], at:[1042,1242,174] },
     bankLamps: { eye: [984, 1235, 177], at: [891, 1480, 188] },
     riverCruises: { eye: [704, 1766, 284], at: [416, 1167, 250] },

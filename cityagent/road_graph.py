@@ -130,6 +130,30 @@ class Profile:
     ceilings: dict = field(default_factory=dict)
     deck_grades: dict = field(default_factory=dict)
 
+    # Stations occupied by mapped crossings, and lowered kerbs on each road edge.
+    crossing_zones: list = field(default_factory=list)
+    kerb_ramps: dict = field(default_factory=dict)
+    apron_cuts: list = field(default_factory=list)
+
+    def point(self, station, offset=0.0, lift=0.0):
+        """Sample the same graded, laterally offset ribbon used by the road renderer."""
+        offset = np.asarray(offset)
+        x, y = (
+            np.interp(station, self.along, self.xy[:, k])
+            + offset * np.interp(station, self.along, self.right[:, k])
+            for k in (0, 1)
+        )
+        return np.stack(
+            np.broadcast_arrays(x, y, np.interp(station, self.along, self.z) + lift),
+            axis=-1,
+        )
+
+    def paint_clear(self, start, end):
+        clear = np.ones(np.broadcast(start, end).shape, bool)
+        for lo, hi in itertools.chain(self.openings, self.crossing_zones):
+            clear &= (end < lo) | (start > hi)
+        return clear
+
     @property
     def motor(self):
         return self.way["class"] in MOTOR
@@ -167,7 +191,7 @@ class Profile:
                 self.z += change
 
 
-def profile(ground, way, width, coords, refs, important):
+def profile(ground, way, width, coords, refs, important, crossing_nodes=()):
     ds = stations(coords)
     keep = np.r_[True, np.diff(ds) > 0.005]
     ds, coords, refs = ds[keep], coords[keep], np.asarray(refs, dtype=object)[keep]
@@ -179,7 +203,16 @@ def profile(ground, way, width, coords, refs, important):
             samples.append(np.linspace(a, b, int(np.ceil((b - a) / 5.5)) + 1)[1:-1])
     # Sample the mouths of the junction explicitly so the kerb ends close to its return.
     for s, n in zip(ds, refs):
-        if n in important:
+        if (
+            n in crossing_nodes
+            and way["class"] in WALK
+            and not way["bridge"]
+            and not way["tunnel"]
+        ):
+            # Keep a sample at each metre through the kerbs and the rear of the
+            # landings. Coarse DEM samples can otherwise put a step at the lip.
+            samples.append(np.clip(s + np.arange(-17.0, 18.0), 0, ds[-1]))
+        elif n in important:
             samples.append(
                 np.clip(s + np.array([-10.0, -6.0, -3.0, 3.0, 6.0, 10.0]), 0, ds[-1])
             )
@@ -234,6 +267,7 @@ class RoadGraph:
                 for n in (refs[0], refs[-1]):
                     self.features[n].add(kind)
         keys = {n for n, v in important.items() if v >= 2}
+        crossing_nodes = {n for n, t in self.controls.items() if t.get("highway") == "crossing"}
         for i, tags, refs in data["ways"]:
             if tags["highway"] not in MOTOR | WALK:
                 continue
@@ -252,11 +286,11 @@ class RoadGraph:
                 # fabricated node and cannot join another level at the same XY.
                 ids = dict(zip(coords, refs))
                 pieces = [
-                    (np.asarray(l.coords), [ids.get(p) for p in l.coords])
-                    for l in lines(line.intersection(self.bounds))
+                    (np.asarray(piece.coords), [ids.get(p) for p in piece.coords])
+                    for piece in lines(line.intersection(self.bounds))
                 ]
             for pts, ids in pieces:
-                p = profile(ground, way, width, pts, ids, keys)
+                p = profile(ground, way, width, pts, ids, keys, crossing_nodes)
                 if p is None:
                     continue
                 self.profiles.append(p)
@@ -438,6 +472,115 @@ class RoadGraph:
         if gaps and min(gaps) < 4.65:
             raise ValueError(f"Unresolved grade separation: {min(gaps):.2f} m")
 
+    def pedestrian_seams(self):
+        """Match the transverse walking line to the road surface and the back of the kerb.
+
+        A shared centre node alone leaves both ends of a zebra crossing on the
+        raw hillside. Bind nearby walk samples to the interpolated carriageway,
+        including each separate carriageway of a divided street.
+        """
+        seams = []
+        crossed = defaultdict(list)
+        for n, tag in self.controls.items():
+            if tag.get("highway") != "crossing":
+                continue
+            items = self.members.get(n, ())
+            roads = [
+                (p, k)
+                for p, k in items
+                if p.motor
+                and not p.built[k]
+                and not p.way["tunnel"]
+                and not p.way["bridge"]
+            ]
+            walks = [
+                (w, j)
+                for w, j in items
+                if w.way["class"] in {"footway", "path", "cycleway", "pedestrian"}
+                and not w.way["tunnel"]
+                and not w.way["bridge"]
+                and w.way["tags"].get("footway") != "sidewalk"
+            ]
+            for road, k in roads:
+                tangent = np.array([-road.right[k, 1], road.right[k, 0]])
+                for walk, j in walks:
+                    if road.way["oneway"] and road.way["zh"]:
+                        crossed[walk].append((j, road, k))
+                    radius = road.width * 0.5 + 4.1
+                    for i in np.flatnonzero(
+                        abs(walk.along - walk.along[j]) <= 2.5 * radius
+                    ):
+                        delta = walk.xy[i] - road.xy[k]
+                        offset = abs(delta @ road.right[k])
+                        along = delta @ tangent
+                        if (
+                            i == j
+                            or not 0.1 < offset <= radius
+                            or abs(along) > offset * 1.7
+                        ):
+                            continue
+                        station = road.along[k] + along
+                        if not 0 <= station <= road.along[-1]:
+                            continue
+                        lift = 0.17 * np.clip(
+                            (offset - road.width / 2) / 2.55, 0.0, 1.0
+                        )
+                        seams.append((walk, i, road, station, lift))
+        # A continuous mapped crosswalk also identifies paired carriageways.
+        # Fit their approaches together so they do not buckle towards a single
+        # shared point. Stop at a divergence, different level or distinct street.
+        pairs = set()
+        for walk, members in crossed.items():
+            for (j, a, k), (next_j, b, m) in itertools.combinations(members, 2):
+                if (
+                    a is b
+                    or a.way["zh"] != b.way["zh"]
+                    or a.way["layer"] != b.way["layer"]
+                ):
+                    continue
+                if (
+                    abs(walk.along[j] - walk.along[next_j]) > 29
+                    or a.right[k] @ b.right[m] > -0.91
+                ):
+                    continue
+                line = LineString(b.xy)
+                for direction in (-1, 1):
+                    last = None
+                    for i in range(k, len(a.xy) if direction == 1 else -1, direction):
+                        distance = abs(a.along[i] - a.along[k])
+                        if distance > 100 or a.built[i]:
+                            break
+                        if last is not None and abs(a.along[i] - last) < 5.5:
+                            continue
+                        pt = Point(a.xy[i])
+                        station = line.project(pt)
+                        n = np.searchsorted(b.along, station).clip(1, len(b.xy) - 1)
+                        if (
+                            line.distance(pt) > (a.width + b.width) / 2 + 3.8
+                            or min(station, b.along[-1] - station) < 0.25
+                            or a.right[i] @ b.right[n] > -0.90
+                            or b.built[n]
+                            or abs(b.along[m] - station) > distance * 1.25 + 8
+                        ):
+                            break
+                        last = a.along[i]
+                        pairs.add((a, i, b, station, 0.0))
+        # Preserve traversal order for a deterministic sparse fit.
+        seams.extend(
+            sorted(
+                pairs,
+                key=lambda x: (
+                    x[0].way["id"],
+                    x[0].along[0],
+                    x[1],
+                    x[2].way["id"],
+                    x[3],
+                ),
+            )
+        )
+        self.stats["divided_road_seams"] = len(pairs)
+        return seams
+
     def fit_crossing_grades(self, crossings):
         """Fit junction, crossing and bridge control points as one sparse problem.
 
@@ -448,9 +591,14 @@ class RoadGraph:
         from scipy.optimize import linprog
         from scipy.sparse import coo_matrix
 
-        if not crossings and not any(p.ceilings for p in self.profiles):
+        seams = self.pedestrian_seams()
+        if not crossings and not seams and not any(p.ceilings for p in self.profiles):
             return
         controls = defaultdict(set)
+        for walk, i, road, station, lift in seams:
+            controls[walk].add(i)
+            j = np.searchsorted(road.along, station).clip(1, len(road.xy) - 1)
+            controls[road].update((j-1, j))
         for p, s, q, t in crossings:
             for path, station in ((p, s), (q, t)):
                 i = int(np.searchsorted(path.along, station).clip(1, len(path.xy) - 1))
@@ -534,15 +682,29 @@ class RoadGraph:
                 indices.extend((vertices[path, i - 1], vertices[path, i]))
                 coef.extend((sign * (1 - f), sign * f))
             add(indices, coef, -4.9)
+        for m, (walk, i, road, station, lift) in enumerate(seams):
+            j = np.searchsorted(road.along, station).clip(1, len(road.xy) - 1)
+            f = (station - road.along[j - 1]) / (road.along[j] - road.along[j - 1])
+            # A curb shared with a fixed elevated deck can conflict with an
+            # adjacent mapped surface. Clearance and authored levels take priority.
+            ids = (
+                vertices[walk, i],
+                vertices[road, j - 1],
+                vertices[road, j],
+                2 * n + m,
+            )
+            add(ids, (1, f - 1, -f, -1), lift + 0.035)
+            add(ids, (-1, 1 - f, f, -1), -lift + 0.035)
+        self.stats["pedestrian_seam_samples"] = len(seams)
         for i, z in enumerate(initial):
             add((i, i + n), (1.0, -1.0), z)
             add((i, i + n), (-1.0, -1.0), -z)
-        matrix = coo_matrix((val, (row, col)), shape=(len(rhs), 2 * n)).tocsr()
+        matrix = coo_matrix((val, (row, col)), shape=(len(rhs), 2 * n + len(seams))).tocsr()
         bounds = [
             (locks[i], locks[i]) if i in locks else (None, ceilings.get(i))
             for i in range(n)
-        ] + [(0, None)] * n
-        objective = np.r_[np.zeros(n), weights]
+        ] + [(0, None)] * (n + len(seams))
+        objective = np.r_[np.zeros(n), weights, np.full(len(seams), 36.0)]
         for scale in (1.0, 1.18, 1.4, 1.65):
             b = np.array(rhs)
             b[:grade_rows] *= scale

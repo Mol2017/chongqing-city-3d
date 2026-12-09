@@ -4,14 +4,18 @@ import itertools
 import zlib
 from collections import defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
+import shapely
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial import cKDTree
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
+import trimesh
 from shapely.strtree import STRtree
 
-from . import quarters, sdk, waterfront
+from . import quarters, sdk, waterfront, street_crossings
 from . import road_details as detail
 from .road_graph import MAJOR, MOTOR
 
@@ -23,6 +27,74 @@ METAL = (0.28, 0.32, 0.32)
 
 def unit(vector):
     return vector / np.maximum(np.linalg.norm(vector, axis=-1, keepdims=True), 1e-8)
+
+
+@lru_cache(maxsize=12)
+def arrow_shape(movements):
+    """Road stencil in metres in the driver's frame. Positive lateral is right."""
+    shapes = []
+    if "through" in movements:
+        shapes.append(
+            Polygon(
+                [
+                    (-2.5, -0.15),
+                    (0.53, -0.15),
+                    (0.53, -0.66),
+                    (2.62, 0),
+                    (0.53, 0.66),
+                    (0.53, 0.15),
+                    (-2.5, 0.15),
+                ]
+            )
+        )
+    for turn, side in (("left", -1), ("right", 1)):
+        if turn in movements:
+            outline = np.array(
+                [
+                    [-2.5, -0.15],
+                    [-0.35, -0.15],
+                    [0.30, 0.05],
+                    [0.72, 0.45],
+                    [0.98, 0.72],
+                    [1.38, 0.46],
+                    [1.23, 1.42],
+                    [0.28, 1.17],
+                    [0.66, 0.94],
+                    [0.42, 0.63],
+                    [0.05, 0.29],
+                    [-0.42, 0.15],
+                    [-2.5, 0.15],
+                ]
+            )
+            shapes.append(Polygon(outline * [1, side]))
+    if not shapes:
+        return None
+    return trimesh.creation.triangulate_polygon(unary_union(shapes), engine="earcut")
+
+
+def lane_turns(way, count):
+    """Read a lane list only when its direction and count match the road model."""
+    tags = way["tags"]
+    turns = {}
+    for direction in (1, -1):
+        lanes = [
+            k
+            for k in range(count)
+            if (1 if way["oneway"] or k >= count // 2 else -1) == direction
+        ]
+        if not lanes:
+            continue
+        forward = direction == (-1 if tags.get("oneway") == "-1" else 1)
+        value = tags.get("turn:lanes:forward" if forward else "turn:lanes:backward")
+        if not value and way["oneway"]:
+            value = tags.get("turn:lanes")
+        if not value or len(value.split("|")) != len(lanes):
+            continue
+        for k, item in zip(lanes[::direction], value.split("|")):
+            turns[k] = tuple(
+                sorted(set(item.split(";")) & {"left", "right", "through"})
+            )
+    return turns
 
 
 @dataclass
@@ -196,12 +268,15 @@ class Traffic:
         self.signals = []
         self.crossing_groups = []
         self.profiles = []
+        self.paving_tiles = defaultdict(detail.Batch)
+        self.warnings = {}
 
-    def configure(self, graph):
+    def configure(self, graph, obstacles):
         self.graph = graph
-        self.objects = list(quarters.extract()["street_objects"])
-        known = {o["id"] for o in self.objects if o["kind"] == "crossing"}
-        self.objects.extend(o for o in graph.crossings if o["id"] not in known)
+        self.objects = [
+            o for o in quarters.extract()["street_objects"] if o["kind"] != "crossing"
+        ]
+        self.crosswalks = street_crossings.prepare(graph, obstacles)
 
     def add(self, p, graph):
         way = p.way
@@ -240,50 +315,8 @@ class Traffic:
     def street_objects(self, obstacles, ground):
         parts = []
         tree = STRtree([d.line for d in self.decks])
-        by_id = defaultdict(list)
-        for d in self.decks:
-            by_id[d.way["id"]].append(d)
-        occupied = []
         for item in self.objects:
             point = Point(item["xy"])
-            if item["kind"] == "crossing":
-                choices = [
-                    d
-                    for way in item["ways"]
-                    for d in by_id[way]
-                    if d.line.distance(point) < 2.0 and d.along[-1] >= 6.0
-                ]
-                if not choices:
-                    continue
-                d = min(choices, key=lambda a: a.line.distance(point))
-                s = d.line.project(point)
-                # Where OSM splits a road at the crossing, centre the paint on the
-                # first intact stretch of pavement instead of painting half a stripe.
-                if d.along[-1] < 6.0:
-                    continue
-                s = np.clip(s, 2.3, d.along[-1] - 2.3)
-                if any(np.linalg.norm(d.point(s, 0.0) - p) < 3.0 for p in occupied):
-                    continue
-                occupied.append(d.point(s, 0.0))
-                span = d.width - 1.0
-                n = max(3, round(span / 0.89))
-                bars = []
-                for off in np.linspace(-span / 2 + 0.29, span / 2 - 0.29, n):
-                    bars.append(
-                        d.patch(
-                            [
-                                (s - 1.8, off - 0.23),
-                                (s + 1.8, off - 0.23),
-                                (s + 1.8, off + 0.23),
-                                (s - 1.8, off + 0.23),
-                            ]
-                        )
-                    )
-                parts.append((sdk.merge(bars), WHITE, 0))
-                if item.get("signal"):
-                    self.signal(d, s, item["id"], parts)
-                self.stats["crossings"] += 1
-                continue
             choices = [self.decks[i] for i in tree.query(point.buffer(26))]
             choices = [
                 d
@@ -353,8 +386,122 @@ class Traffic:
         )
         self.stats["bus_shelters"] += 1
 
-    def signal(self, d, s, osm, parts):
-        centre = d.point(s, 0)
+    def paving(self, p, left, right, lift, keep, cut=None):
+        tile = tuple(np.floor(p.xy[len(p.xy) // 2] / 640).astype(int))
+        sections = street_crossings.paving_joints(
+            self.paving_tiles[tile], p, left, right, lift, keep, cut
+        )
+        self.stats["paving_joints"] += sections
+        if sections:
+            self.stats["paved_walks"] += 1
+
+    def crossings(self, obstacles, lamps=None, ceiling=None):
+        counts = dict(self.profiles)
+        posts = []
+        for cross in self.crosswalks:
+            p = cross.road
+            tile = tuple(np.floor(p.point(cross.center)[:2] / 640).astype(int))
+            batch = self.paving_tiles[tile]
+            street_crossings.paint(batch, cross)
+            self.stats["crossings" if cross.marked else "unmarked_crossings"] += 1
+            self.stats["mapped_crossing_paths"] += int(cross.mapped)
+            for ramp in cross.landings:
+                street_crossings.landing_surface(batch, cross, ramp)
+                self.stats["kerb_ramps"] += 1
+            count = counts.get(p, max(1, round((p.width - 0.9) / 3.3)))
+            self.stats["warning_diamonds"] += street_crossings.advance_markings(
+                batch, cross, count, self.warnings
+            )
+            for direction in [1] if p.way["oneway"] else [1, -1]:
+                divider = (count // 2 - count / 2) * (p.width - 0.9) / count
+                stop = cross.stop(direction, divider)
+                if not 0.3 < stop < p.along[-1] - 0.3:
+                    continue
+                half = p.width / 2
+                inner = -half + 0.26 if p.way["oneway"] else divider
+                left, right = (
+                    (inner, half - 0.26) if direction == 1 else (-half + 0.26, divider)
+                )
+                if cross.marked or cross.signal:
+                    street_crossings.drape_mark(
+                        batch,
+                        p,
+                        [
+                            (stop - 0.18, left),
+                            (stop + 0.18, left),
+                            (stop + 0.18, right),
+                            (stop - 0.18, right),
+                        ],
+                        0.074,
+                    )
+                    self.stats["stop_bars"] += 1
+                if cross.signal:
+                    pos = self.signal(cross, direction, stop, left, right, batch)
+                    if any(r.side == direction for r in cross.landings):
+                        posts.append((cross, direction, pos, 4.08, batch))
+                elif cross.marked and any(r.side == direction for r in cross.landings):
+                    st = stop - 1.35 * direction
+                    if 0 < st < p.along[-1] and p.free(st, 0.6):
+                        pos = p.point(st, direction * (half + 0.83))
+                        if not len(
+                            obstacles.query(
+                                Point(pos[:2]).buffer(0.55), predicate="intersects"
+                            )
+                        ):
+                            street_crossings.crossing_sign(batch, p, st, direction)
+                            self.stats["crossing_signs"] += 1
+                            posts.append(
+                                (cross, direction, pos + [0, 0, 0.05], 2.85, batch)
+                            )
+        if lamps is not None:
+            self.stats["crossing_lamps"] = self.light_crossings(posts, lamps, ceiling)
+        return [batch.parts() for batch in self.paving_tiles.values()]
+
+    def light_crossings(self, posts, lamps, ceiling):
+        """Light an unserved crossing from its existing kerbside sign or signal post."""
+        sources = np.array(
+            [entry[:3] for entry in lamps if entry[3] in ("road", "street")],
+            dtype=float,
+        ).reshape(-1, 3)
+        tree = cKDTree(sources[:, :2])
+        added = []
+        for cross, direction, base, mount_height, batch in posts:
+            target = cross.road.point(cross.center, direction * cross.road.width * 0.22)
+            lit = sources[tree.query_ball_point(target[:2], 11.0)]
+            if np.any((lit[:, 2] > target[2] + 2) & (lit[:, 2] < target[2] + 11)):
+                continue
+            if any(np.linalg.norm(other - target) < 10 for other in added):
+                continue
+            aim = unit(target[:2] - base[:2])
+            head = base + np.r_[aim * 2.05, 5.65]
+            if (
+                ceiling
+                and min(ceiling(head, 0.6), ceiling(base, 0.22)) < head[2] + 0.28
+            ):
+                continue
+            top = base + [0, 0, 5.55]
+            extension = sdk.cylinder(
+                0.076, 5.55 - mount_height, 8, base + [0, 0, mount_height]
+            )
+            arm = sdk.beam(top, head, 0.12, 0.12)
+            angle = np.degrees(np.arctan2(aim[1], aim[0]))
+            for size, drop, color, glow in [
+                ((0.72, 0.38, 0.14), 0.0, METAL, 0),
+                ((0.62, 0.32, 0.04), 0.079, (0.99, 0.91, 0.74), 0.83),
+            ]:
+                mesh = sdk.translate(
+                    sdk.rotate_z(sdk.box(*size), angle), *head[:2], head[2] - drop
+                )
+                batch.add(mesh.vertices, mesh.faces, color, glow)
+            for mesh in (extension, arm):
+                batch.add(mesh.vertices, mesh.faces, METAL)
+            lamps.append((*head[:2], head[2] - 0.09, "street"))
+            added.append(target)
+        return len(added)
+
+    def signal(self, cross, direction, stop, left, right, batch):
+        d, s, osm = cross.road, cross.center, cross.node
+        centre = d.point(s)
         group = next(
             (
                 phase
@@ -366,51 +513,33 @@ class Traffic:
         if group is None:
             group = int(osm % 60)
             self.crossing_groups.append((centre, group))
-        self.gates[d.way["id"]].append((centre, group))
-        for direction in [1] if d.way.get("oneway") else [1, -1]:
-            # A kerbside head faces approaching traffic. The painted bar is set
-            # back from the pedestrian stripes on its own half of the carriageway.
-            side = direction
-            half = d.width / 2
-            pos = d.point(s + direction * 2.0, side * (half + 0.68), 0.14)
-            facing = unit(
-                (d.point(s - 0.45 * direction, 0) - d.point(s + 0.45 * direction, 0))[
-                    :2
-                ]
-            )
-            angle = np.degrees(np.arctan2(facing[1], facing[0]))
-            parts.append((sdk.cylinder(0.105, 4.10, 8, pos), METAL, 0))
-            head = sdk.rotate_z(sdk.box(0.33, 0.45, 1.14), angle)
-            parts.append(
-                (sdk.translate(head, *pos[:2], pos[2] + 3.8), (0.17, 0.19, 0.19), 0)
-            )
-            front = pos[:2] + facing * 0.19
-            self.signals.append(
-                {
-                    "xy": front.round(3).tolist(),
-                    "z": round(pos[2] + 3.8, 3),
-                    "front": facing.round(5).tolist(),
-                    "phase": group,
-                }
-            )
-            stop = s - 4.5 * direction
-            if 0 < stop < d.along[-1]:
-                left = -half + 0.38 if d.way.get("oneway") else 0
-                a, b = (left, half - 0.38) if direction == 1 else (-half + 0.38, 0)
-                parts.append(
-                    (
-                        d.patch(
-                            [
-                                (stop - 0.18, a),
-                                (stop + 0.18, a),
-                                (stop + 0.18, b),
-                                (stop - 0.18, b),
-                            ]
-                        ),
-                        WHITE,
-                        0,
-                    )
-                )
+        # Heads face incoming traffic. Keep the post outside the kerb ramp.
+        side = direction
+        far = cross.station(side * d.width / 2) + direction * (cross.half + 0.86)
+        far = np.clip(far, 0.0, d.along[-1])
+        pos = d.point(far, side * (d.width / 2 + 0.72), 0.14)
+        tangent = unit((d.point(stop + 0.28) - d.point(stop - 0.28))[:2]) * direction
+        a, b = d.point(stop, left - 0.10), d.point(stop, right + 0.10)
+        self.gates[d.way["id"]].append(
+            (LineString([a[:2], b[:2]]), a[2], tangent, group)
+        )
+        facing = -tangent
+        angle = np.degrees(np.arctan2(facing[1], facing[0]))
+        pole = sdk.cylinder(0.105, 4.10, 8, pos)
+        case = sdk.translate(
+            sdk.rotate_z(sdk.box(0.33, 0.45, 1.14), angle), *pos[:2], pos[2] + 3.8
+        )
+        for mesh, color in ((pole, METAL), (case, (0.17, 0.19, 0.19))):
+            batch.add(mesh.vertices, mesh.faces, color)
+        self.signals.append(
+            {
+                "xy": (pos[:2] + facing * 0.19).round(3).tolist(),
+                "z": round(pos[2] + 3.8, 3),
+                "front": facing.round(5).tolist(),
+                "phase": group,
+            }
+        )
+        return pos
 
     def marks(self):
         batch = detail.Batch()
@@ -433,6 +562,8 @@ class Traffic:
             else np.ones(len(along) - 1, bool)
         )
         free = p.free((along[:-1] + along[1:]) / 2) & visible
+        for lo, hi in p.crossing_zones:
+            free &= (along[1:] < lo) | (along[:-1] > hi)
         lane = (p.width - 0.9) / count
         one = p.way["oneway"]
 
@@ -442,28 +573,24 @@ class Traffic:
             batch.band(left, right, color, keep=free)
 
         def painted(start, finish, offset, half):
-            keep = p.free(start, 1.5) & p.free(finish, 1.5)
+            keep = p.paint_clear(start - 1.5, finish + 1.5)
             idx = np.searchsorted(along, (start + finish) / 2).clip(1, len(along) - 1)
             keep &= visible[idx - 1]
             start, finish = start[keep], finish[keep]
             if not len(start):
                 return
 
-            def at(s, o):
-                edge = detail.xyz(p.xy + p.right * o, p.z + 0.085)
-                return np.column_stack([np.interp(s, along, c) for c in edge.T])
-
-            v = np.stack(
-                [
-                    at(start, offset - half),
-                    at(start, offset + half),
-                    at(finish, offset + half),
-                    at(finish, offset - half),
-                ],
-                axis=1,
+            # Follow every bend and crown of the deck inside a dash.
+            ss = np.unique(np.r_[along, start, finish])
+            mids = (ss[:-1] + ss[1:]) / 2
+            index = np.searchsorted(start, mids, side="right") - 1
+            take = (index >= 0) & (mids < finish[np.maximum(index, 0)])
+            batch.band(
+                p.point(ss, offset - half, 0.080),
+                p.point(ss, offset + half, 0.080),
+                WHITE,
+                keep=take,
             )
-            f = np.arange(len(v))[:, None] * 4 + np.array([0, 1, 2, 0, 2, 3])
-            batch.add(v.reshape(-1, 3), f.reshape(-1, 3), WHITE)
 
         for side in (-1, 1):
             if not waterfront.corridor(p.way):
@@ -476,38 +603,45 @@ class Traffic:
             else:
                 starts = np.arange(1.8, along[-1] - 3.9, 10.5)
                 painted(starts, starts + 3.5, offset, 0.085)
-        for s in np.arange(21.0, along[-1] - 9.0, 94.0):
-            i = np.searchsorted(along, s)
-            if p.built[i] or not p.free(s, 3.0):
+        turns = lane_turns(p.way, count)
+        for k in range(count):
+            direction = 1 if one or k >= count // 2 else -1
+            off = (k + 0.5 - count / 2) * lane
+            if k in turns:
+                hull = arrow_shape(turns[k])
+                # Place the final set before the exit even on short mapped ways.
+                starts = np.arange(3.1, along[-1] - 3.0, 2.0)
+                if direction == 1:
+                    starts = starts[::-1]
+            else:
+                hull = arrow_shape(("through",))
+                starts = np.arange(21.0, along[-1] - 9.0, 94.0)
+            if hull is None:
                 continue
-            for k in range(count):
-                direction = 1 if one or k >= count // 2 else -1
-                off = (k + 0.5 - count / 2) * lane
-                hull = np.array(
-                    [
-                        [-2.5, -0.15],
-                        [0.65, -0.15],
-                        [0.65, -0.69],
-                        [2.63, 0],
-                        [0.65, 0.69],
-                        [0.65, 0.15],
-                        [-2.5, 0.15],
-                    ]
+            last = None
+            for s in starts:
+                if last is not None and abs(s - last) < 48:
+                    continue
+                if (
+                    not p.paint_clear(s - 3.0, s + 3.0)
+                    or p.built[np.searchsorted(along, s)]
+                ):
+                    continue
+                if any(
+                    abs(s - warning) < 6 for warning in self.warnings.get((p, k), ())
+                ):
+                    continue
+                local, faces = hull
+                xyz = p.point(
+                    s + direction * local[:, 0],
+                    off + direction * local[:, 1] * min(1, lane / 3.05),
+                    0.088,
                 )
-                ss = s + direction * hull[:, 0]
-                xy = np.column_stack(
-                    [
-                        np.interp(ss, along, p.xy[:, c])
-                        + (off + hull[:, 1]) * np.interp(ss, along, p.right[:, c])
-                        for c in (0, 1)
-                    ]
-                )
-                batch.add(
-                    detail.xyz(xy, np.interp(ss, along, p.z) + 0.092),
-                    [[0, 1, 5], [0, 5, 6], [2, 3, 4]],
-                    WHITE,
-                )
+                batch.add(xyz, faces, WHITE)
                 self.stats["direction_arrows"] += 1
+                if k in turns:
+                    self.stats["tagged_lane_arrows"] += 1
+                last = s
 
     def lanes(self):
         # Stitch interior OSM way boundaries before placing a stream. Lane centres
@@ -636,18 +770,24 @@ class Traffic:
             gates = [gate for way_id in sorted(way_ids) for gate in self.gates[way_id]]
             if gates:
                 centreline = LineString(xyz[:, :2])
-                controls = sorted(
-                    {
-                        (round(centreline.project(Point(point[:2])) - 10.4, 2), phase)
-                        for point, phase in gates
-                        if centreline.distance(Point(point[:2])) < 12
-                    }
-                )
-                controls = [
-                    (station, phase)
-                    for station, phase in controls
-                    if 5.0 < station < along[-1] - 5
-                ]
+                controls = set()
+                for bar, z, direction, phase in gates:
+                    for point in shapely.get_parts(centreline.intersection(bar)):
+                        if point.geom_type != "Point":
+                            continue
+                        station = centreline.project(point)
+                        segment = np.searchsorted(along, station).clip(1, len(xyz) - 1)
+                        tangent = unit(xyz[segment, :2] - xyz[segment - 1, :2])
+                        if (
+                            tangent @ direction < 0.55
+                            or abs(np.interp(station, along, xyz[:, 2]) - z) > 1.0
+                        ):
+                            continue
+                        # Lane positions reference the vehicle centre. Leave room for a bus nose.
+                        where = round(station - 5.9, 2)
+                        if 5 < where < along[-1] - 5:
+                            controls.add((where, phase))
+                controls = sorted(controls)
                 if controls:
                     lanes[-1]["gates"] = controls
                     lanes[-1]["schedule"] = timetable(

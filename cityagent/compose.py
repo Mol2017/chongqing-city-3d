@@ -575,6 +575,7 @@ def main():
     ground_lights.extend(walk_lamps)
     building_openings.extend(quay_cuts)
     parts,cuts = streets.assemble(g,network,obstacle_index,road_stats,ground_lights,river_lamps,banks,traffic,monorail.fixture_ceiling,shopping_square)
+    paving_tiles = traffic.crossings(obstacle_index, river_lamps, monorail.fixture_ceiling)
     parts.extend(hongya.viaduct_supports(g))
     parts.extend(railway_parts(g,district["ways"],unary_union(structures)))
     V,F,C,G = weld(parts)
@@ -641,13 +642,18 @@ def main():
         approaches.append(entry)
     joints = [pack_mesh(store,*weld(parts)) for parts in local_joints]
     stats["bridge_approaches"] = {"banks": len(heads), "street_transitions": transitions}
+    street_paving = []
+    for parts in paving_tiles:
+        if parts:
+            v, f, colors, codes = weld(parts)
+            street_paving.append(pack_mesh(store, v, f, colors, road_traffic.street_light(v, codes, river_lamps)))
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay, "quayWalks": quay_walks,
              "bridgeApproaches": approaches, "bridgeJoints": joints, "bridgeSigns": head_signs,
              "qiansimenLanding": landing, "qiansimenScreens": landing_glass, "qiansimenLamps": landing_lamps,
              "dongshuimenHead": gate, "dongshuimenSigns": gate_signs,
              "railTransit": rail, "lizibaTerrain": west_terrain, "lizibaStreets": west_streets,
-             "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
+             "streetPaving": street_paving, "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,
              "theatreGrounds": grounds, "theatreSigns": site_signs, "peoplesSquare": civic_grounds, "squareSigns": civic_signs, "jiefangbeiGrounds": shopping_grounds, "jiefangbeiSigns": shopping_signs, "shoreline": margins, "riverLight": spill,
              "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
