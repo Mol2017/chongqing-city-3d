@@ -665,7 +665,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     $("tot").textContent = sc.buildings.length.toLocaleString("zh-CN") + " 个模型 · " + (sc.tris / 1e4).toFixed(0) + " 万三角面";
     // Distant skyline tags and smaller riverside landmarks at neighbourhood scale.
     var lm = sc.buildings.filter(function (b) { return b.stage === "strong" && (b.zh || b.name); }).sort(function (a, b) { return b.h - a.h; }).slice(0, 22);
-    var nearby = new Set(Object.values(VIEWS).map(v => v.landmark).filter(Boolean));
+    var nearby = new Set(Object.values(VIEWS).flatMap(v => v.landmarks || v.landmark || []));
     sc.buildings.forEach(b => { if (nearby.has(b.id) && !lm.includes(b)) lm.push(b); });
     lm.forEach(function (b) {
       var el = document.createElement("div"); el.className = "tag"; el.textContent = (b.zh || b.name).replace(/^.*暨/, "").replace(/（.*）/, "").replace(/ [A-Za-z].*$/, "");
@@ -736,7 +736,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   // ---- viewpoints (file coordinates: metres east, north, elevation)
   var VIEWS = {
-    eastwardConfluence: {eye:[595.95,-1441.28,1173.83], at:[342.22,528.65,337.53], fitAspect:1.447},
+    eastwardConfluence: {
+      eye:[-590,-1450,2440], at:[250.7,1026.8,235], fitAspect:1.448, zoom:.974,
+      portrait:{eye:[1440,-1080,1650], at:[557.7,420.6,235], fitAspect:.55, zoom:.568},
+      landmarks:["dongshuimen_bridge","qiansimen_bridge","chaotianmen_bridge"]
+    },
     nananHillside: {eye:[1510,1860,421], at:[1199,1537,242], fitAspect:1.15},
     rafflesDeckWest: {eye:[275,858,478], at:[331,826,453], fitAspect:1.12, landmark:"raffles_city"},
     nanbinWalk: {eye:[1050,690,201], at:[1124,558,174], fitAspect:1.10},
@@ -845,7 +849,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
   function fitView(pose) {
     // Widen the lens on narrow screens without moving the eye behind a building.
-    camera.zoom = pose.fitAspect ? Math.min(1, camera.aspect / pose.fitAspect) : 1;
+    const aspectScale = pose.fitAspect ? Math.min(1, camera.aspect / pose.fitAspect) : 1;
+    camera.zoom = (pose.zoom || 1) * aspectScale;
     camera.updateProjectionMatrix();
   }
   function railFocusAt(time) {
@@ -1023,10 +1028,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (Q.shot) { document.title = "ready"; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
     var placed = [];
-    const focusLabel = framedView && VIEWS[framedView].landmark;
+    const focusView = VIEWS[framedView];
     for (var j = 0; j < labels.length; j++) {          // tallest first; a label that would cover another is dropped
       var L = labels[j];
-      if (focusLabel && L.b.id !== focusLabel) { L.el.hidden = true; continue; }
+      const inGroup = focusView?.landmarks?.includes(L.b.id);
+      if (inGroup === false || (focusView?.landmark && L.b.id !== focusView.landmark)) {
+        L.el.hidden = true;
+        continue;
+      }
       if (L.b.shipPivot) {
         L.p.x = L.b.shipPivot.position.x;
         L.p.z = L.b.shipPivot.position.z;
@@ -1034,7 +1043,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       tmp.copy(L.p).project(camera);
       // Keep distant labels from projecting onto the monument at pedestrian eye level.
       var localLabel = shadowSite === "jiefangbei" ? L.p.distanceToSquared(controls.target) < 145 * 145 : (shadowSite !== "auditorium" && shadowSite !== "hongya" && shadowSite !== "rail" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
-      var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
+      var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (inGroup || camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);
         if (lx - lw / 2 < 8 || lx + lw / 2 > w - 8 || ly < 30) show = false;
