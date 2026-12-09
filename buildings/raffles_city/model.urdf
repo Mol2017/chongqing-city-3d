@@ -425,6 +425,18 @@
       <material name="crystal_deck_mat"><color rgba="0.769 0.737 0.667 1"/></material>
     </visual>
   </link>
+  <link name="crystal_outer_glazing">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_outer_glazing.obj"/></geometry>
+      <material name="crystal_outer_glazing_mat"><color rgba="0.702 0.839 0.863 1"/></material>
+    </visual>
+  </link>
+  <link name="crystal_folded_returns">
+    <visual>
+      <geometry><mesh filename="meshes/crystal_folded_returns.obj"/></geometry>
+      <material name="crystal_folded_returns_mat"><color rgba="0.784 0.812 0.824 1"/></material>
+    </visual>
+  </link>
   <link name="crystal_ribs">
     <visual>
       <geometry><mesh filename="meshes/crystal_ribs.obj"/></geometry>
@@ -577,24 +589,28 @@
   </link>
   <link name="door_main_1">
     <visual>
+      <origin xyz="-165.772908479 100.274349349 -0.6"/>
       <geometry><mesh filename="meshes/door_main_1.obj"/></geometry>
       <material name="door_main_1_mat"><color rgba="0.227 0.322 0.361 1"/></material>
     </visual>
   </link>
   <link name="door_main_2">
     <visual>
+      <origin xyz="-165.441968448 97.0915080564 -0.6"/>
       <geometry><mesh filename="meshes/door_main_2.obj"/></geometry>
       <material name="door_main_2_mat"><color rgba="0.227 0.322 0.361 1"/></material>
     </visual>
   </link>
   <link name="door_main_3">
     <visual>
+      <origin xyz="-164.738720883 90.3279703089 -0.6"/>
       <geometry><mesh filename="meshes/door_main_3.obj"/></geometry>
       <material name="door_main_3_mat"><color rgba="0.227 0.322 0.361 1"/></material>
     </visual>
   </link>
   <link name="door_main_4">
     <visual>
+      <origin xyz="-164.407780852 87.145129016 -0.6"/>
       <geometry><mesh filename="meshes/door_main_4.obj"/></geometry>
       <material name="door_main_4_mat"><color rgba="0.227 0.322 0.361 1"/></material>
     </visual>
@@ -705,6 +721,8 @@
   <joint name="fix_crystal_hull" type="fixed"><parent link="podium_wall"/><child link="crystal_hull"/></joint>
   <joint name="fix_crystal_glass" type="fixed"><parent link="podium_wall"/><child link="crystal_glass"/></joint>
   <joint name="fix_crystal_deck" type="fixed"><parent link="podium_wall"/><child link="crystal_deck"/></joint>
+  <joint name="fix_crystal_outer_glazing" type="fixed"><parent link="podium_wall"/><child link="crystal_outer_glazing"/></joint>
+  <joint name="fix_crystal_folded_returns" type="fixed"><parent link="podium_wall"/><child link="crystal_folded_returns"/></joint>
   <joint name="fix_crystal_ribs" type="fixed"><parent link="podium_wall"/><child link="crystal_ribs"/></joint>
   <joint name="fix_crystal_rim_light" type="fixed"><parent link="podium_wall"/><child link="crystal_rim_light"/></joint>
   <joint name="fix_crystal_pool" type="fixed"><parent link="podium_wall"/><child link="crystal_pool"/></joint>
@@ -732,19 +750,19 @@
   <joint name="fix_entrance_canopy" type="fixed"><parent link="podium_wall"/><child link="entrance_canopy"/></joint>
   <joint name="door_main_1_hinge" type="revolute">
     <parent link="podium_wall"/><child link="door_main_1"/>
-    <origin xyz="165.77290847869085 -100.27434934935133 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.45" upper="0.0" effort="1" velocity="1"/>
+    <origin xyz="165.772908479 -100.274349349 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.45" upper="0.0" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_2_hinge" type="revolute">
     <parent link="podium_wall"/><child link="door_main_2"/>
-    <origin xyz="165.44196844798455 -97.09150805640627 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
+    <origin xyz="165.441968448 -97.0915080564 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_3_hinge" type="revolute">
     <parent link="podium_wall"/><child link="door_main_3"/>
-    <origin xyz="164.73872088273362 -90.32797030889805 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.45" upper="0.0" effort="1" velocity="1"/>
+    <origin xyz="164.738720883 -90.3279703089 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="-1.45" upper="0.0" effort="1" velocity="1"/>
   </joint>
   <joint name="door_main_4_hinge" type="revolute">
     <parent link="podium_wall"/><child link="door_main_4"/>
-    <origin xyz="164.40778085202732 -87.14512901595299 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
+    <origin xyz="164.407780852 -87.145129016 0.6"/><axis xyz="0.0 0.0 1.0"/><limit lower="0.0" upper="1.45" effort="1" velocity="1"/>
   </joint>
   <joint name="fix_atrium_north_glass" type="fixed"><parent link="podium_wall"/><child link="atrium_north_glass"/></joint>
   <joint name="fix_atrium_north_frame" type="fixed"><parent link="podium_wall"/><child link="atrium_north_frame"/></joint>

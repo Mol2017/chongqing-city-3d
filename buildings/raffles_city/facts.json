@@ -1,5 +1,6 @@
 {
  "sources": [
+  "https://www.safdiearchitects.com/projects/raffles-city-chongqing",
   "https://en.wikipedia.org/wiki/Raffles_City_Chongqing",
   "https://www.dezeen.com/2020/06/25/safdie-architects-the-crystal-raffles-city-chongqing-architecturre/",
   "https://www.skyscrapercenter.com/complex/398",
@@ -8,6 +9,7 @@
   "model knowledge (tower profile, colours, which end of the Crystal is the open deck)"
  ],
  "facts": [
+  "萨夫迪建筑事务所的日景照片和项目说明显示，水晶连廊采用折叠式玻璃与铝板外壳。模型依据照片估算铝板间距和折边深度。",
   "重庆来福士由摩西·萨夫迪设计，位于朝天门长江与嘉陵江交汇处，2019年建成，共八座塔楼加裙楼商场（维基百科）",
   "北侧两座高塔 T3N、T4N 高 354.5 米，分别为 79 层和 74 层；模型中玻璃塔身到 347 米，帆形幕架尖顶到 354.5 米（CTBUH、维基百科）",
   "T2、T3S、T4S、T5 四座塔楼顶在 250 米处托起“水晶连廊”，层数分别为 57、48、51、58 层；T1、T6 独立，高 228 米、52 层（CTBUH）",

@@ -1,8 +1,8 @@
 // The sky is fixed to the horizon, including in the river's reflected camera.
 // Haze is concentrated over the built-up peninsula and financial district.
-function citySky(night) {
+function citySky(night, daySun) {
   var material = new THREE.ShaderMaterial({
-    uniforms: { uNight: night }, side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false,
+    uniforms: { uNight: night, uSun: {value: daySun.clone().normalize()} }, side: THREE.BackSide, depthWrite: false, depthTest: false, toneMapped: false,
     vertexShader: `
       varying vec3 vDirection;
       void main() {
@@ -11,8 +11,14 @@ function citySky(night) {
         gl_Position=clip.xyww;
       }`,
     fragmentShader: `
-      uniform float uNight;
+      uniform float uNight; uniform vec3 uSun;
       varying vec3 vDirection;
+      float cloudNoise(vec3 p) {
+        vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+        vec4 k=dot(i,vec3(1.,37.,113.))+vec4(0.,37.,113.,150.);
+        vec4 v=mix(fract(sin(k)*14352.37),fract(sin(k+1.)*14352.37),f.x);
+        return mix(mix(v.x,v.y,f.y),mix(v.z,v.w,f.y),f.z);
+      }
       float quarterGlow(vec2 ray, vec2 centre) {
         vec2 delta=centre-cameraPosition.xz;
         vec2 bearing=delta/max(length(delta),1.);
@@ -26,10 +32,14 @@ function citySky(night) {
         float haze=exp(-h*7.);
         vec3 dark=mix(vec3(.028,.044,.084),vec3(.170,.190,.231),haze);
         dark+=vec3(.074,.030,.009)*min(1.,city)*exp(-h*12.);
-        float sun=pow(max(0.,dot(ray,normalize(vec3(-.72,.38,.56)))),7.);
-        vec3 day=mix(vec3(.48,.63,.71),vec3(.80,.83,.84),exp(-h*3.7));
-        day+=vec3(.08,.064,.037)*sun;
-        gl_FragColor=vec4(mix(day,dark,uNight),1.);
+        if(uNight>.5) { gl_FragColor=vec4(dark,1.); return; }
+        float sun=max(0.,dot(ray,uSun));
+        vec3 day=mix(vec3(.38,.55,.72),vec3(.79,.82,.84),exp(-h*3.2));
+        vec3 p=vec3(5.5*ray.x+2.2*ray.z,17.*ray.y+2.5*ray.x,8.*ray.z);
+        float veil=.61*cloudNoise(p)+.27*cloudNoise(p*2.08)+.12*cloudNoise(p*4.3);
+        day=mix(day,vec3(.85,.87,.88),.21*smoothstep(.38,.76,veil)*smoothstep(.01,.19,h));
+        day+=vec3(.11,.085,.052)*pow(sun,8.)+vec3(.06,.055,.045)*pow(sun,90.);
+        gl_FragColor=vec4(day,1.);
       }`
   });
   var mesh=new THREE.Mesh(new THREE.SphereGeometry(1,32,16),material);

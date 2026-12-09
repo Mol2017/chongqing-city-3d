@@ -215,7 +215,7 @@ function makeRiver(geometry, level, night, waterTime, lightArea, maps, traffic, 
   var drawReflection = river.onBeforeRender, last = -Infinity, previousNight = -1;
   river.onBeforeRender = function(renderer, scene, camera) {
     var now = performance.now();
-    if (now-last >= 150 || previousNight !== night.value) {
+    if (camera.userData.bakeReflection || now-last >= 150 || previousNight !== night.value) {
       drawReflection.call(river, renderer, scene, camera);
       last = now; previousNight = night.value;
     }

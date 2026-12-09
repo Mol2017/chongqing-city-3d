@@ -36,6 +36,15 @@ CABIN_INTERIOR = 200
 CABIN_RED = 201
 CABIN_CEILING = 202
 FIXTURE = 204
+# Day finishes on the Raffles envelope. The viewer maps each to its former
+# night response before applying the architectural lighting.
+RAFFLES_SPANDREL = 222
+CRYSTAL_SOFFIT = 223
+RAFFLES_GLAZING = 224
+CRYSTAL_CANOPY = 225
+CRYSTAL_FRAME = 226
+RAFFLES_PODIUM_STONE = 227
+CRYSTAL_FOLD = 228
 GUEST_GLASS = 231
 SECONDARY_OFFICE = 235
 CURTAIN_WALL = 239
@@ -98,10 +107,13 @@ LANDMARKS = {
     ),
     "raffles_city": (
         (("sail_screen_",), SAIL_SCREEN), (("sail_fins_",), SAIL_FINS),
-        (("sail_light_", "crystal_rim_light", "crystal_ribs"), CHAMPAGNE_EDGE),
-        (("crystal_glass",), CRYSTAL_GLASS),
+        (("sail_light_", "crystal_rim_light"), CHAMPAGNE_EDGE),
+        (("crystal_ribs",), CRYSTAL_FRAME), (("crystal_glass", "crystal_outer_glazing"), CRYSTAL_CANOPY),
+        (("crystal_folded_returns",), CRYSTAL_FOLD),
+        (("crystal_hull",), CRYSTAL_SOFFIT), (("tower_spandrels_",), RAFFLES_SPANDREL),
+        (("tower_glass_", "tower_north_glass_"), RAFFLES_GLAZING),
         (("podium_terrace_1_shopfront", "podium_terrace_2_shopfront", "podium_terrace_3_shopfront"), SHOP_WINDOW),
-        (("podium_wall", "podium_terrace_2_wall", "podium_terrace_3_wall"), STONE_GRAZE),
+        (("podium_wall", "podium_terrace_2_wall", "podium_terrace_3_wall"), RAFFLES_PODIUM_STONE),
     ),
     "w230583762": (
         (("wall_ashlar_", "arch_stones", "string_courses", "inscription_tablets"), STONE_GRAZE),

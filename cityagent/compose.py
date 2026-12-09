@@ -360,6 +360,7 @@ def main():
             arche.update(json.loads((DATA / name).read_text()))
     folders = sorted(p for p in (ROOT / "buildings").iterdir() if (p / "spec.json").exists())
     building_openings = []
+    daylight_meshes = []
     blds, cents, structures, stats = [], [], [], {"strong": 0, "base": 0, "draft": 0, "failed": []}
     skip = absorbed_ids()
     stats["absorbed"] = len(skip)
@@ -416,12 +417,19 @@ def main():
         if b.id in rail_transit.BRIDGES:
             movable.pop("metro_train", None)
             moving_parts.add("metro_train")
-        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in movable and p.name not in cable_parts and p.name not in moving_parts]
+        daylight_parts = getattr(b, "daylight_parts", ())
+        excluded_parts = set(movable).union(cable_parts, moving_parts, daylight_parts)
+        static = [(p.mesh, p.color, lighting.surface_code(b, p)) for p in b.parts.values() if p.name not in excluded_parts]
         entry = {"id": spec["id"], "name": spec.get("name"), "zh": spec.get("name_zh"), "stage": stage,
                  "o": [round(ox, 2), round(oy, 2), round(gz, 2)], "h": round(float(b.bounds()[1][2]), 1),
                  "lv": b.storey_count, "parts": len(b.parts), "tris": b.triangle_count(), "structure": bool(spec.get("structure")),
                  "arch": spec.get("archetype") or (arche.get(spec["id"]) or {}).get("archetype"),
                  "src": sorted({z.get("height_source", "") for z in spec["massing"]})}
+        if daylight_parts:
+            parts = [b.parts[name] for name in daylight_parts]
+            daylight_meshes.append((entry, off, [
+                (p.mesh, p.color, lighting.surface_code(b, p)) for p in parts
+            ]))
         if hasattr(b, 'lettering'):
             entry['lettering'] = [dict(s, at=(np.array(s['at'])+off).round(5).tolist()) for s in b.lettering]
         if hasattr(b, "facade_lamps"):
@@ -548,6 +556,9 @@ def main():
     shallows = river_islands.bake_shallows(islets, OUT / "river-islands.png")
     shallows["beacon"] = beacon
     rail = rail_transit.build(monorail,rail_transit.line_six(railways),g,network.profiles,lambda parts: pack_mesh(store,*weld(parts)))
+    for entry, origin, parts in daylight_meshes:
+        vertices, faces, colours, codes = weld(parts)
+        entry["daylightMesh"] = pack_mesh(store, vertices + origin, faces, colours, codes)
     n = store.write()
     scene = {"origin": district["origin"], "water_level": g.level, "chunks": n, "terrain": terrain, "water": water, "roads": roads, "quay": quay,
              "railTransit": rail, "roadTraffic": lanes, "streetSignals": traffic.signals, "streetDetails": street_furniture, "streetSigns": traffic.signs,

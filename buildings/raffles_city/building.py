@@ -481,6 +481,35 @@ def add_sky_tube(b, zone_name, n_stations=45, belly=7.0, ring_pts=20, open_len=3
     b.add("crystal_glass", shape_strip([[surf(k, a, 0.15) for a in arc] for k in canopy]), glass, "glass")
     b.add("crystal_deck", shape_strip([[surf(k, a, 0.12) for a in arc] for k in open_k + [canopy[0]]]), deck, "floor")
 
+    # Each glazing bay returns into a folded aluminium blade. Use the same curved
+    # centreline and tapered section as the hull, stopping short of the open deck.
+    # The exterior glazing sits in front of the structural diagrid. Leave the
+    # end arch and open observation deck exposed.
+    outer_arc = np.radians(np.linspace(4, 176, 37))
+    outer_glass = [[surf(k, a, .71) for a in outer_arc] for k in canopy[1:-1]]
+    b.add("crystal_outer_glazing", shape_strip(outer_glass), glass, "glass")
+    blades = []
+    angles = np.linspace(0, 2 * math.pi, 48, endpoint=False)
+    cosine, sine = np.cos(angles), np.sin(angles)
+    scales = np.asarray(sc)
+    for station in np.arange(st[canopy[0]] + 2.0, st[canopy[-1]] - 1.0, 4.55):
+        centre = np.array([np.interp(station, st, axis) for axis in pts.T])
+        tangent = np.array([np.interp(station, st, axis) for axis in tan.T])
+        tangent /= np.linalg.norm(tangent)
+        normal = np.array([-tangent[1], tangent[0]])
+        kw, kt, kb = [np.interp(station, st, axis) for axis in scales.T]
+        rise = np.where(sine >= 0, r_top * kt, belly * kb)
+        rows = []
+        cladding = .17 + .56 * np.clip(sine / .16, 0, 1)
+        for run, lift in ((-1.30, .04), (.12, 1.04), (.42, .04)):
+            proud = cladding + lift
+            xy = (centre + np.outer((half_w * kw + proud) * cosine, normal)
+                  + np.outer(run + .85 * cosine, tangent))
+            rows.append(np.column_stack((xy, deck_z + (rise + proud) * sine)))
+        blades.append(shape_strip(rows, closed=True))
+    b.add("crystal_folded_returns", merge(blades), hex_color("#c8cfd2"), "structure")
+    b.daylight_parts = ("crystal_outer_glazing", "crystal_folded_returns")
+
     # diagrid: two families of diagonals over the canopy
     bars = []
     nc = len(canopy)
@@ -814,6 +843,7 @@ def run_tests(b):
                  "atrium_east_glass", "entrance_stair"):
         assert part in b.parts, f"missing {part}"
     assert len(b.joints) == 4 and all(j.kind == "revolute" for j in b.joints.values())
+    assert 6500 < len(b.parts["crystal_folded_returns"].mesh.faces) < 14000
     top = b.bounds()[1][2]
     assert abs(top - 354.5) < 1.0, f"sail tip should reach 354.5 m, got {top:.1f}"
     # the Crystal: sits on 250 m, about 26.5 m high, close to 300 m long

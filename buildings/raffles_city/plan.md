@@ -41,6 +41,10 @@ links (6 m wide) run from the north side to T3N and T4N at deck level.
 | Crystal | light glass canopy with a diagrid of white ribs, end arches |
 | podium | pale stone, solid: a fine joint line per floor, parapet band, shopfront glazing only on the first storey of each terrace, four large glazed atrium fronts |
 
+The daytime Crystal has an outer glazed skin over the diagrid. Folded aluminium returns follow
+the curved centreline and taper with the shell. Their approximate spacing and depth are based
+on the design architect's exterior photographs. [Safdie Architects project gallery](https://www.safdiearchitects.com/projects/raffles-city-chongqing)
+
 ## L4 elements
 
 roof garden on each terrace (lawn, trees), skylight vaults, glass atrium prow at the north

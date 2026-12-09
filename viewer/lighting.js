@@ -17,7 +17,7 @@ function facadeCoordinates(building, positions) {
   for (var i = 0; i < positions.length; i += 3) {
     var relative = Math.max(0, positions[i+1] - building.o[2]);
     var floor = relative <= 4.5 ? relative/4.5 : 1 + (relative-4.5)/pitch;
-    data[i] = seed; data[i+1] = 256*type + floors;
+    data[i] = seed; data[i+1] = 256*(type + (building.structure ? 8 : 0)) + floors;
     data[i+2] = Math.min(65535, Math.round(floor*256));
   }
   return new THREE.BufferAttribute(data, 3);
@@ -46,6 +46,19 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
       "#include <begin_vertex>\n vModel = transformed; vGlow = glow;" + (ground ? "" : " vParcel = parcel;"));
     var common = "uniform float uNight; varying float vGlow; varying vec3 vModel;\n";
     if (ground) {
+      if (ground === "bank") {
+        // On steep banks a PCF tap can land uphill of its receiver. Bias by the
+        // receiving plane's depth change over a texel, leaving flat quays alone.
+        const shadow = THREE.ShaderChunk.shadowmap_pars_fragment.replace("shadowCoord.z += shadowBias;", `
+          shadowCoord.z += shadowBias;
+          if (uNight<.5) {
+            vec3 dx=dFdx(shadowCoord.xyz), dy=dFdy(shadowCoord.xyz);
+            float det=abs(dx.x*dy.y-dx.y*dy.x);
+            vec2 depthSlope=abs(vec2(dx.z*dy.y-dy.z*dx.y,dx.x*dy.z-dy.x*dx.z))/max(det,1.e-18);
+            shadowCoord.z-=min(.001,1.4*dot(depthSlope,1./shadowMapSize));
+          }`);
+        shader.fragmentShader=shader.fragmentShader.replace("#include <shadowmap_pars_fragment>",shadow);
+      }
       if (ground === "road") {
         common += `float roadHash(vec2 p) {
           vec3 q = fract(p.xyx * vec3(.1031,.1379,.1247));
@@ -208,9 +221,12 @@ function citySurfaceMaterial(night, shadowNormal, ground, fixtures, riverDatum, 
       shader.uniforms.uFixtures = { value: lights };
       common += "#define FIXTURE_COUNT " + lights.length + "\nuniform vec4 uFixtures[FIXTURE_COUNT];\n";
     }
+    shader.uniforms.uDayFacadeMap = facadeDayMap;
+    shader.uniforms.uDayMapReady = facadeDayMapReady;
+    shader.uniforms.uDayProbe = {value: facadeProbeSites};
     shader.fragmentShader = common + FACADE_GLSL + "\n" + shader.fragmentShader.replace("#include <emissivemap_fragment>", `
       #include <emissivemap_fragment>
-      shadeFacade(diffuseColor.rgb, totalEmissiveRadiance);
+      shadeFacade(diffuseColor.rgb, totalEmissiveRadiance, reflectedLight.indirectSpecular, roughnessFactor, metalnessFactor);
     `);
   };
   return mat;
@@ -240,6 +256,8 @@ float fieldNoise(vec2 p) {
   return mix(mix(roomHash(i),roomHash(i+vec2(1.,0.)),f.x),
              mix(roomHash(i+vec2(0.,1.)),roomHash(i+vec2(1.)),f.x),f.y);
 }
+
+${DAY_FACADE_GLSL}
 
 // Hongyadong's exposed timber, lime infill, windows and applied luminaires have distinct night responses.
 void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
@@ -316,13 +334,21 @@ void hongyaSurface(float code, vec3 n, inout vec3 color, inout vec3 light) {
   }
 }
 
-void shadeFacade(inout vec3 diffuse, inout vec3 light) {
+void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout float rough, inout float metal) {
   float code = floor(vGlow*255.+.5);
+  if (uNight>.5 && code>=222. && code<=227.) {
+    if (code<=223.) code=0.;           // Floor bands and soffit
+    else if (code==224.) code=239.;    // Tower curtain wall
+    else if (code==225.) code=174.;    // Crystal glazing
+    else if (code==226.) code=142.;    // Illuminated frame
+    else code=134.;                    // Podium stone
+  }
   // Parcel identity is discrete. Perspective interpolation can perturb even equal vertex
   // values; snap them before hashing or a single lit room breaks up into bright speckles.
   float seed = floor(vParcel.x + .5);
   float parcelType = floor(vParcel.y + .5);
-  float type = floor(parcelType/256.);
+  float packedType = floor(parcelType/256.);
+  float type = mod(packedType,8.);
   // Towers sharing one selectable site have different tenants and independently lit floors.
   if (code == 231.) { type = 3.; seed += 613.; }
   if (code == 235.) seed += 817.;
@@ -394,6 +420,10 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light) {
     return;
   }
   if (uNight < .5) {
+    if (packedType<8.) {
+      dayFacade(code,n,story,col,seed,type,diffuse,spec,rough,metal);
+      return;
+    }
     if (glass || shopfront || code==162. || code==174.) {
       vec3 ray = normalize(cameraPosition-vModel);
       vec3 skyRay = reflect(-ray,n);
