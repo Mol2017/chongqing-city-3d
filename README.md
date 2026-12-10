@@ -1,5 +1,7 @@
 # 重庆两江四岸数字孪生
 
+[在线浏览重庆三维模型](https://mol2017.github.io/chongqing-city-3d/)
+
 用智能体把重庆渝中半岛和两江对岸一栋一栋写成 Python 程序，复现论文
 [Building New York City with Agents](https://arxiv.org/html/2612.07444)（arXiv 2612.07444）的做法。
 
