@@ -39,7 +39,7 @@
   --accent: #b3312a; --strong: #b3312a; --base: #2c7072; --draft: #8b9294; --chip: rgba(27, 34, 38, 0.07); color-scheme: light; }
 #stage.night { --bg: #0b0e1a; --panel: rgba(15, 19, 34, 0.86); --ink: #eef0f5; --muted: #9aa4ba; --line: rgba(238, 240, 245, 0.16);
   --accent: #ffb14a; --strong: #ff7352; --base: #52c7b8; --draft: #5d6578; --chip: rgba(238, 240, 245, 0.08); color-scheme: dark; }
-#stage { color: var(--ink); }
+#stage { color: var(--ink); background: var(--bg); }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; overflow: hidden; }
 #stage { position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; }
@@ -124,7 +124,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 @media (pointer: coarse) { #city-info > summary, #view-toggle { min-height: 44px; box-sizing: border-box; } #city-info > summary { padding-block: 13px; } }
 </style>
 
-<div id="stage">
+<div id="stage" class="night">
   <canvas id="gl" aria-label="重庆两江四岸三维模型"></canvas>
   <div id="tags" aria-hidden="true"></div>
 
@@ -139,7 +139,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <button type="button" id="f-strong" data-stage="strong" aria-pressed="true"><span class="sw" style="background:var(--strong)"></span><span class="lab"><b>地标 · 智能体逐栋建造</b><small>查证、规划、编码、渲染、挑错、修正</small></span><span class="num" id="n-strong">–</span></button>
         <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>按地图轮廓和建筑类型生成</small></span><span class="num" id="n-base">–</span></button>
         <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
-        <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="true">白天</button><button type="button" id="t-night" aria-pressed="false">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
+        <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="false">白天</button><button type="button" id="t-night" aria-pressed="true">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
         <p id="map-credits">数据来源　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://zenodo.org/records/8174931">东亚建筑轮廓 · Shi 等</a>（<a href="https://docs.overturemaps.org/attribution/">Overture</a>） · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
       </div>
     </details>
@@ -806,17 +806,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
 
   // ---- theme: light = hazy day, dark = night with lit windows
-  function isDark() {
-    var t = document.documentElement.getAttribute("data-theme");
-    if (t === "dark") return true; if (t === "light") return false;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  }
   function css(name) { return getComputedStyle(stage).getPropertyValue(name).trim(); }
-  var timeOfDay = null;                 // null = follow the theme; "day" | "night" once chosen
   function applyTheme() {
-    if (gateRailLights) gateRailLights.visible = timeOfDay === "night";
-    if (gatePanels) gatePanels.material[1] = timeOfDay === "night" ? gateCanopyNight : gatePanels.material[0];
-    var d = timeOfDay ? timeOfDay === "night" : isDark();
+    var d = timeOfDay === "night";
+    if (gateRailLights) gateRailLights.visible = d;
+    if (gatePanels) gatePanels.material[1] = d ? gateCanopyNight : gatePanels.material[0];
     $("t-day").setAttribute("aria-pressed", String(!d)); $("t-night").setAttribute("aria-pressed", String(d));
     stage.classList.toggle("night", d); stage.classList.toggle("day", !d);
     matGround.color.set(d ? 0x8897ab : 0xffffff);
@@ -852,8 +846,6 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     });
     if (selMat) styleSelection();
   }
-  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); (mq.addEventListener ? mq.addEventListener("change", applyTheme) : mq.addListener(applyTheme)); }
 
   function paint() {
     tiles.forEach(function(m) { m.visible = visible.base; m.material = byMethod ? stageMat.base : matCity; });
@@ -1157,7 +1149,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     gardenSeason.value = seasons.indexOf(seasonMenu.value);
     scheduleFrame();
   });
-  if (Q.time) timeOfDay = Q.time === "night" ? "night" : "day";
+  var timeOfDay = Q.time === "day" ? "day" : "night";
   if (Q.shot) { document.querySelectorAll(".overlay, #card, #tags").forEach(function (e) { e.style.display = "none"; }); }
   var clock = new THREE.Clock(), q = new THREE.Quaternion(), tmp = new THREE.Vector3();
   var loaded = false, pendingFrame = false, fixedShot = !!Q.shot && Number.isFinite(T0);
