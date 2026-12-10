@@ -4,6 +4,9 @@ Run with: python tests/viewer_loading.py URL
 Requires Playwright for Python and an installed Google Chrome.
 """
 import argparse
+import gzip
+import json
+import struct
 from pathlib import Path
 import re
 import shutil
@@ -24,7 +27,8 @@ new MutationObserver((mutations, observer) => {
   observer.disconnect();
 }).observe(document, {subtree:true, attributes:true, attributeFilter:['class']});
 """
-DETAIL_READY = "document.querySelector('#detail-state').textContent === '近景已加载'"
+NEAR_READY = "document.querySelector('#stage').dataset.nearReady === 'true'"
+FULL_READY = "document.querySelector('#stage').dataset.quality === 'full'"
 
 
 def check(browser, url, recovery, screenshot=None):
@@ -49,7 +53,8 @@ def check(browser, url, recovery, screenshot=None):
                 "offline": False, "latency": 120, "downloadThroughput": 500000,
                 "uploadThroughput": 125000, "connectionType": "cellular4g",
             })
-        page.goto(url, wait_until="domcontentloaded")
+        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v2.gz")) as opening:
+            page.goto(url, wait_until="domcontentloaded")
         page.wait_for_function("window.firstCityFrame")
         stats = page.evaluate("window.firstCityFrame")
         count = page.locator("#tot").text_content()
@@ -62,15 +67,34 @@ def check(browser, url, recovery, screenshot=None):
             page.unroute("**/nearby/*.gz")
             page.locator("#t-day").evaluate("button => button.click()")
             assert page.evaluate("!navigator.onLine")
-            with page.expect_event("requestfailed", predicate=lambda request: "/nearby/" in request.url):
-                page.locator('[data-view="hongyaCliff"]').evaluate("button => button.click()")
+            page.locator('[data-view="hongyaCliff"]').evaluate("button => button.click()")
             page.wait_for_function("document.querySelector('#stage.day.rendered') && document.querySelector('#status').hidden")
-            page.wait_for_function("!document.querySelector('#detail-retry').hidden")
+            page.wait_for_function("document.querySelector('#detail-state').textContent.includes('网络已断开')")
             context.set_offline(False)
-        page.wait_for_function(DETAIL_READY)
+        page.wait_for_function(NEAR_READY, timeout=180000)
+        print(f"Near view ready after {page.evaluate('performance.now()')/1000:.1f}s", flush=True)
+        if not recovery:
+            # The first frame and near scene were measured on the slow link.
+            # Verify eventual completion promptly on the runner's native link.
+            cdp.send("Network.emulateNetworkConditions", {
+                "offline": False, "latency": 0, "downloadThroughput": -1, "uploadThroughput": -1,
+            })
+            page.wait_for_function(FULL_READY, timeout=360000)
         assert not any(re.search(r"/scene-\d+\.bin$", path) for path in requests), requests
         details = {path for path in requests if "/nearby/" in path}
-        assert details, "No view detail was requested"
+        raw = opening.value.body()
+        raw = gzip.decompress(raw) if raw.startswith(b"\x1f\x8b") else raw
+        size, = struct.unpack_from("<I", raw)
+        packs = json.loads(raw[4:4 + size])["detailPacks"]
+        requested = {path.rsplit("/", 1)[-1] for path in details}
+        surface = {p["file"] for name, p in packs.items() if name.startswith("ground/")}
+        assert requested & surface and requested - surface, "Both original scenery and buildings must refine"
+        if not recovery:
+            detail_bytes = sum(p["bytes"] for p in packs.values() if p["file"] in requested)
+            expected = {p["file"] for p in packs.values()}
+            assert requested == expected, f"Missing {len(expected - requested)} original model packs"
+            assert page.locator("#detail-state").text_content() == "已达完整画质"
+            print(f"Automatic full quality: {len(requested)} original packs, {detail_bytes:,} compressed bytes", flush=True)
         assert not errors, errors
         print(f"{'Offline recovery' if recovery else 'Throttled mobile'}: {len(details)} distinct detail files", flush=True)
         if screenshot:

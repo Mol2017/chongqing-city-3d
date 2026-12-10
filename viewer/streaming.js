@@ -16,7 +16,19 @@ async function readScenePack(url, signal) {
   const length = new DataView(buffer).getUint32(0, true);
   const scene = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length)));
   const start = 4 + Math.ceil(length / 4) * 4;
-  const chunks = {view: (ref, Type) => new Type(buffer, start + ref[1], ref[2])};
+  const chunks = {view(ref, Type) {
+    const [, offset, count, stride] = ref;
+    if (!stride) return new Type(buffer, start + offset, count);
+    const bytes = new Uint8Array(buffer, start + offset, count * Type.BYTES_PER_ELEMENT);
+    const result = new Type(count), raw = new Uint8Array(result.buffer);
+    const width = stride * Type.BYTES_PER_ELEMENT;
+    let src = 0;
+    for (let plane = 0; plane < width; plane++) {
+      for (let i = plane; i < raw.length; i += width) raw[i] = bytes[src++];
+    }
+    for (let i = stride; i < count; i++) result[i] += result[i - stride];
+    return result;
+  }};
   return {scene, chunks};
 }
 
@@ -25,7 +37,7 @@ async function readOpeningPack(onRetry) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
-      return await readScenePack("overview.gz", controller.signal);
+      return await readScenePack("overview-v2.gz", controller.signal);
     } catch (error) {
       if (attempt >= 1 || !navigator.onLine) throw error;
       onRetry();
@@ -40,83 +52,102 @@ function sceneArray(chunks, ref, Type) {
   return chunks.view ? chunks.view(ref, Type) : new Type(chunks[ref[0]], ref[1], ref[2]);
 }
 
-function streamViewDetails({targets, camera, controls, focus, changed, report}) {
+function streamViewDetails({targets, camera, controls, focus, paused, changed, report}) {
   const frustum = new THREE.Frustum(), matrix = new THREE.Matrix4();
-  let wanted = [], active = 0, timer = 0, retryTimer = 0;
-  const displayed = new Set(), pending = new Map();
-  const failures = new Map();
+  const textures = targets.filter(t => t.texture), models = targets.filter(t => !t.texture);
+  const mobile = matchMedia("(pointer: coarse)").matches;
+  const priorityCount = mobile ? {ground:6, buildings:8} : {ground:14, buildings:24};
+  const complete = new Set(), pending = new Set(), failures = new Map();
+  let queue = [], near = [], timer = 0, retryTimer = 0, streak = 0, resumeAt = 0;
+
+  async function install(target) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    try {
+      if (target.texture) await target.load(controller.signal);
+      else {
+        const pack = await readScenePack("nearby/" + target.file, controller.signal);
+        target.upgrade(pack);
+        // The original has replaced the base, so release its decoder closure.
+        target.upgrade = null;
+      }
+      complete.add(target);
+      failures.delete(target);
+      streak = 0;
+      changed(target);
+    } catch (error) {
+      const tries = (failures.get(target)?.tries || 0) + 1;
+      failures.set(target, {tries, after:Date.now() + Math.min(60000, 3000 * 2 ** Math.min(tries - 1, 5))});
+      // A broken connection should not launch hundreds of unsuccessful fetches.
+      if (++streak >= 3) { resumeAt = Date.now() + 3000; streak = 0; }
+    } finally {
+      clearTimeout(timeout);
+      pending.delete(target);
+      pump();
+    }
+  }
 
   function pump() {
     clearTimeout(retryTimer);
+    const now = Date.now(), offline = !navigator.onLine;
     let nextRetry = Infinity;
-    for (const target of wanted) {
-      if (displayed.has(target) || pending.has(target)) continue;
-      const failure = failures.get(target);
-      if (failure && failure.after > Date.now()) {
-        nextRetry = Math.min(nextRetry, failure.after);
-        continue;
-      }
-      if (active >= 2) break;
-      const controller = new AbortController();
-      pending.set(target, controller); active++;
-      const timeout = setTimeout(() => controller.abort(), 90000);
-      readScenePack("nearby/" + target.file, controller.signal).then(pack => {
-        if (controller.signal.aborted || !wanted.includes(target)) return;
-        target.upgrade(pack);
-        displayed.add(target);
-        failures.delete(target);
-        changed(target);
-      }).catch(() => {
-        if (wanted.includes(target)) {
-          const tries = (failures.get(target)?.tries || 0) + 1;
-          failures.set(target, {tries, after: tries < 3 ? Date.now() + tries * 3000 : Infinity});
+    if (!offline && !paused()) {
+      if (resumeAt > now) nextRetry = resumeAt;
+      else for (const target of queue) {
+        if (pending.size >= 2) break;
+        if (complete.has(target) || pending.has(target)) continue;
+        const failure = failures.get(target);
+        if (failure && failure.after > now) {
+          nextRetry = Math.min(nextRetry, failure.after);
+          continue;
         }
-      }).finally(() => {
-        clearTimeout(timeout);
-        pending.delete(target); active--; pump();
-      });
+        pending.add(target);
+        install(target);
+      }
     }
     if (Number.isFinite(nextRetry)) retryTimer = setTimeout(pump, Math.max(0, nextRetry - Date.now()));
-    report(displayed.size, wanted.some(t => failures.has(t)), active > 0);
+    report({count:complete.size, total:targets.length, nearReady:near.length > 0 && near.every(t => complete.has(t)),
+            failed:failures.size > 0, offline});
   }
 
   function refresh() {
     camera.updateMatrixWorld();
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const focusId = focus();
-    const ranked = targets.map(t => {
+    const ranked = models.map(t => {
       const direct = focusId && t.ids.has(focusId);
       const distance = Math.max(1, camera.position.distanceTo(t.bounds.center) - t.bounds.radius);
-      const radiusOnScreen = t.bounds.radius * camera.zoom / distance;
       const nearFocus = controls.target.distanceTo(t.bounds.center);
-      const score = direct ? Infinity : radiusOnScreen * (t.landmark ? 3 : 1) / (1 + nearFocus / 750);
-      return {t, score, visible: direct || (frustum.intersectsSphere(t.bounds) && radiusOnScreen > .065)};
-    }).filter(r => r.visible).sort((a,b) => b.score - a.score);
-    wanted = [];
-    let bytes = 0;
-    for (const {t} of ranked) {
-      if (wanted.length >= 4) break;
-      if (bytes + t.bytes > 5 * 1024 * 1024) continue;
-      wanted.push(t); bytes += t.bytes;
+      const score = direct ? Infinity : t.bounds.radius * (t.landmark ? 2 : 1) / (distance * (1 + nearFocus / 500));
+      return {t, score, visible: direct || frustum.intersectsSphere(t.bounds)};
+    }).sort((a,b) => Number(b.visible) - Number(a.visible) || b.score - a.score);
+
+    const visible = ranked.filter(r => r.visible).map(r => r.t);
+    const ground = visible.filter(t => t.surface).slice(0, priorityCount.ground);
+    const buildings = visible.filter(t => !t.surface).slice(0, priorityCount.buildings);
+    near = [];
+    for (let i = 0; i < Math.max(ground.length, buildings.length, textures.length); i++) {
+      if (buildings[i]) near.push(buildings[i]);
+      if (ground[i]) near.push(ground[i]);
+      if (textures[i]) near.push(textures[i]);
     }
-    for (const target of displayed) {
-      if (wanted.includes(target)) continue;
-      target.restore(); displayed.delete(target); changed(target);
-    }
-    for (const [target, controller] of pending) {
-      if (!wanted.includes(target)) controller.abort();
-    }
+    // These are priorities, not a residency limit. A settled camera proceeds
+    // through the rest of the view, then distant and off-screen shadow casters.
+    const priority = new Set(near);
+    queue = near.concat(ranked.map(r => r.t).filter(t => !priority.has(t)));
     pump();
   }
 
   function schedule() {
-    if (timer) return;
-    timer = setTimeout(() => { timer = 0; refresh(); }, 350);
+    if (timer || complete.size === targets.length) return;
+    timer = setTimeout(() => { timer = 0; refresh(); }, 250);
   }
-  function retry() { failures.clear(); schedule(); }
+  function retry() { failures.clear(); resumeAt = 0; streak = 0; schedule(); }
   controls.addEventListener("change", schedule);
   window.addEventListener("online", retry);
+  window.addEventListener("offline", pump);
   window.addEventListener("resize", schedule);
+  document.addEventListener("visibilitychange", schedule);
   schedule();
   return {schedule, retry};
 }
