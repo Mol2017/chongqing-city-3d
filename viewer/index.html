@@ -3,7 +3,7 @@
 <title>重庆 · 两江四岸</title>
 <link rel="icon" href="data:,">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<link rel="preload" as="image" href="arrival.jpg">
 <style>
 /* Layout: the model fills the screen; three quiet overlays sit on it — title + pipeline legend (top left),
    viewpoints (bottom left), the selected building's record (right, a bottom sheet on phones). */
@@ -44,6 +44,10 @@ html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; overflow: hidden; }
 #stage { position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#stage:not(.rendered) { background: #12202e url("arrival.jpg") center/cover no-repeat; }
+#stage:not(.rendered) #gl { visibility: hidden; }
+#quality-note, #detail-retry { font-size: 12px; }
+#detail-retry { color: inherit; background: transparent; border: 1px solid var(--line); cursor: pointer; }
 #gl:active { cursor: grabbing; }
 .overlay { position: absolute; pointer-events: none; display: flex; flex-direction: column; gap: 10px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -140,6 +144,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>按地图轮廓和建筑类型生成</small></span><span class="num" id="n-base">–</span></button>
         <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
         <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="false">白天</button><button type="button" id="t-night" aria-pressed="true">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
+        <div id="quality-note" aria-live="polite"><span id="detail-state"></span> <button id="detail-retry" hidden>重试近景</button> <a id="quality-link" href="?quality=full">完整画质</a></div>
         <p id="map-credits">数据来源　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://zenodo.org/records/8174931">东亚建筑轮廓 · Shi 等</a>（<a href="https://docs.overturemaps.org/attribution/">Overture</a>） · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
       </div>
     </details>
@@ -338,7 +343,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="traffic.js"></script>
 <script src="rail.js"></script>
 <script src="river.js"></script>
-<script src="district.js"></script>
+<script src="district.js?v=2"></script>
+<script src="streaming.js?v=1"></script>
 <script src="daylight.js"></script>
 <script src="lighting.js"></script>
 <script src="atmosphere.js"></script>
@@ -376,7 +382,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" }); }
   catch (e) { status.textContent = "这个浏览器无法启动 WebGL，模型画不出来。"; return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const mobilePreview = !new URLSearchParams(location.search).has("shot") && matchMedia("(pointer: coarse)").matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobilePreview ? 1.25 : 2));
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -401,7 +408,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.target.position.set(0, 180, -450);
   sun.position.copy(sun.target.position).add(daySun);
   sun.castShadow = true;
-  var shadowSize = Math.min(renderer.capabilities.maxTextureSize, window.innerWidth < 750 ? 2048 : 4096);
+  var shadowSize = Math.min(renderer.capabilities.maxTextureSize, mobilePreview ? 1024 : window.innerWidth < 750 ? 2048 : 4096);
   sun.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(sun.shadow.camera, { left: -3900, right: 3900, top: 3900, bottom: -3900, near: 5, far: 10200 });
   sun.shadow.camera.updateProjectionMatrix();
@@ -499,9 +506,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   // ---- data decoding: file coordinates are x east, y north, z up; three.js wants y up
   function lin(c) { return Math.pow(c / 255, 2.2); }
   function geometry(m, chunks, building) {
-    var pos = new Uint16Array(chunks[m.pos[0]], m.pos[1], m.pos[2]);
-    var col = new Uint8Array(chunks[m.col[0]], m.col[1], m.col[2]);
-    var idx = m.i32 ? new Uint32Array(chunks[m.idx[0]], m.idx[1], m.idx[2]) : new Uint16Array(chunks[m.idx[0]], m.idx[1], m.idx[2]);
+    var pos = sceneArray(chunks, m.pos, Uint16Array);
+    var col = sceneArray(chunks, m.col, Uint8Array);
+    var idx = sceneArray(chunks, m.idx, m.i32 ? Uint32Array : Uint16Array);
     var n = m.nv, P = new Float32Array(n * 3), C = new Float32Array(n * 3), G = new Float32Array(n);
     var sx = m.span[0] / 65535, sy = m.span[1] / 65535, sz = m.span[2] / 65535;
     for (var i = 0; i < n; i++) {
@@ -517,8 +524,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     g.setAttribute("glow", new THREE.BufferAttribute(G, 1));
     if (building) g.setAttribute("parcel", facadeCoordinates(building, P, G));
     if (building && building.windowBays && m === building.mesh) {
-      const [chunk, offset, count] = building.windowBays;
-      g.setAttribute("windowBay", new THREE.BufferAttribute(new Uint16Array(chunks[chunk],offset,count),3));
+      g.setAttribute("windowBay", new THREE.BufferAttribute(sceneArray(chunks, building.windowBays, Uint16Array),3));
     }
     g.setIndex(new THREE.BufferAttribute(idx.slice ? idx.slice() : idx, 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
@@ -528,41 +534,99 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   var buildings = [], movers = [], labels = [], visible = { strong: true, base: true, draft: true }, byMethod = false, selected = null, selMat = null;
 
-  function load() {
-    fetch("scene.json").then(function (r) { if (!r.ok) throw new Error("scene.json " + r.status); return r.json(); }).then(function (sc) {
-      var jobs = [];
-      for (var i = 0; i < sc.chunks; i++) jobs.push(fetch("scene-" + i + ".bin").then(function (r) { if (!r.ok) throw new Error("geometry " + r.status); return r.arrayBuffer(); }));
-      var loader = new THREE.TextureLoader(), light = sc.riverLight;
-      var lightMap = light ? Promise.all([loader.loadAsync(light.file), light.heads ? loader.loadAsync(light.heads) : null])
-                           : Promise.resolve([]);
-      var paneMaps = (sc.railTransit || sc.buildings.some(b=>b.cableway)) ? Promise.all(['day','night'].map(mode=>loader.loadAsync('cable-env-'+mode+'.jpg'))) : Promise.resolve([]);
-      const edgeMap = sc.riverEdge && loader.loadAsync(sc.riverEdge.file);
-      var shallows = sc.islandWater && loader.loadAsync(sc.islandWater.file);
-      const facadeMap = loader.loadAsync('facade-env-day.jpg').catch(() => null);
-      const posterNames = [...new Set(sc.buildings.flatMap(b => (b.displays || []).map(s => s.art)))];
-      const posters = Promise.all(posterNames.map(async name => {
-        const map = await loader.loadAsync("jiefangbei-"+name+".jpg").catch(() => null);
-        if (!map) return [name,null];
-        map.encoding = THREE.sRGBEncoding;
-        map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        return [name,map];
-      }));
-      return Promise.all([Promise.all(jobs),lightMap,paneMaps,shallows,facadeMap,posters,edgeMap]).then(function (data) {
-        data[2].forEach(map=>{map.minFilter=THREE.LinearFilter; map.generateMipmaps=false;});
-        if (data[4]) {
-          data[4].minFilter=THREE.LinearFilter; data[4].generateMipmaps=false;
-          facadeDayMap.value=data[4]; facadeDayMapReady.value=1;
-        }
-        if (data[6]) {
-          const edge=data[6];
-          edge.flipY=false; edge.minFilter=edge.magFilter=THREE.LinearFilter; edge.generateMipmaps=false;
-          shoreField.map.value=edge;
-          shoreField.region.value.set(...sc.riverEdge.origin,...sc.riverEdge.size);
-          shoreField.reach.value=sc.riverEdge.reach;
-        }
-        glazing=cableGlass(night,data[2]); build(sc,data[0],data[1],data[3],data[2],Object.fromEntries(data[5]));
+  let detailStream, activeView = "confluence";
+  async function load() {
+    const exact = Boolean(Q.shot || Q.quality === "full");
+    const qualityLink = $("quality-link");
+    const alternate = new URL(location.href);
+    alternate.searchParams.delete("shot");
+    if (exact) alternate.searchParams.delete("quality");
+    else alternate.searchParams.set("quality", "full");
+    qualityLink.href = alternate.href;
+    qualityLink.textContent = exact ? "渐进画质" : "完整画质";
+    qualityLink.onclick = () => {
+      alternate.searchParams.set("view", activeView);
+      alternate.searchParams.set("time", timeOfDay);
+      qualityLink.href = alternate.href;
+    };
+    try {
+      let sc, chunks;
+      if (exact) {
+        const res = await fetch("scene.json");
+        if (!res.ok) throw new Error("scene.json " + res.status);
+        sc = await res.json();
+        chunks = await Promise.all(Array.from({length:sc.chunks}, async (_, i) => {
+          const r = await fetch("scene-" + i + ".bin");
+          if (!r.ok) throw new Error("geometry " + r.status);
+          return r.arrayBuffer();
+        }));
+      } else {
+        ({scene:sc, chunks} = await readOpeningPack(() => { status.textContent = "连接中断，正在重新下载城市简模…"; }));
+      }
+      // Full-quality still captures must wait for textures. In interactive
+      // mode the same texture objects fill in after the first city frame.
+      const delayed = [];
+      const textures = [];
+      function texture(file, ready) {
+        if (!file) return null;
+        const map = new THREE.Texture();
+        const start = () => new Promise(resolve => {
+          new THREE.ImageLoader().load(file, image => {
+            map.image = image; map.needsUpdate = true;
+            if (ready) ready(map);
+            scheduleFrame(); resolve();
+          }, undefined, () => resolve());
+        });
+        if (exact) textures.push(start()); else delayed.push(start);
+        return map;
+      }
+      const light = sc.riverLight;
+      const lightMap = [texture(light?.file), texture(light?.heads)];
+      const paneMaps = ["day","night"].map(mode => {
+        const map = texture("cable-env-" + mode + ".jpg");
+        map.minFilter = THREE.LinearFilter; map.generateMipmaps = false;
+        return map;
       });
-    }).catch(function (e) { status.hidden = false; status.textContent = "模型数据加载失败（" + e.message + "），请刷新重试。"; });
+      texture("facade-env-day.jpg", map => {
+        map.minFilter = THREE.LinearFilter; map.generateMipmaps = false;
+        facadeDayMap.value = map; facadeDayMapReady.value = 1;
+      });
+      if (sc.riverEdge) texture(sc.riverEdge.file, map => {
+        map.flipY = false; map.minFilter = map.magFilter = THREE.LinearFilter;
+        map.generateMipmaps = false;
+        shoreField.map.value = map;
+        shoreField.region.value.set(...sc.riverEdge.origin,...sc.riverEdge.size);
+        shoreField.reach.value = sc.riverEdge.reach;
+      });
+      const shallowMap = texture(sc.islandWater?.file);
+      const posters = {};
+      for (const name of new Set(sc.buildings.flatMap(b => (b.displays || []).map(s => s.art)))) {
+        const map = texture("jiefangbei-" + name + ".jpg");
+        map.encoding = THREE.sRGBEncoding;
+        map.anisotropy = Math.min(8,renderer.capabilities.getMaxAnisotropy());
+        posters[name] = map;
+      }
+      await Promise.all(textures);
+      glazing = cableGlass(night, paneMaps);
+      build(sc, chunks, lightMap, shallowMap, paneMaps, posters);
+      if (!exact) {
+        detailStream = startDetails(sc, chunks);
+        $("detail-retry").onclick = detailStream.retry;
+        requestAnimationFrame(() => requestAnimationFrame(() => delayed.forEach(start => start())));
+      }
+      stage.dataset.quality = exact ? "full" : "progressive";
+    } catch (error) {
+      status.hidden = false;
+      status.textContent = "场景未能加载，当前显示重庆预览。 ";
+      const retry = document.createElement("button");
+      retry.textContent = "重新加载"; retry.onclick = () => location.reload();
+      status.append(retry);
+      if (exact) {
+        const link = document.createElement("a");
+        link.href = alternate.href; link.textContent = " 打开渐进画质"; status.append(link);
+      }
+      console.warn("City load failed:", error.message);
+    }
   }
 
   function addSiteSign(sign) {
@@ -715,16 +779,16 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       if (b.stage === "base" && !b.ship && b.mesh && !b.daylightMesh && !b.transparentMesh && !(b.displays || []).length && !(b.lamps || []).length && !(b.moving || []).length) { staticDistrict.push(b); return; }
       var group = new THREE.Group(); group.userData.b = b; b.group = group; b.meshes = [];
       b.mat = b.lamps && b.lamps.length ? citySurfaceMaterial(night, shadowNormal, false, b.lamps, null, b.platformLighting, null, !!b.windowBays) : matCity;
-      if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks, b), b.mat); m.userData.b = b; group.add(m); b.meshes.push(m); }
+      if (b.mesh) { var m = new THREE.Mesh(geometry(b.mesh, chunks, b), b.mat); m.userData.b = b; m.userData.source = b.mesh; group.add(m); b.meshes.push(m); }
       if (b.daylightMesh) {
         const detail = new THREE.Mesh(geometry(b.daylightMesh,chunks,b), b.mat);
-        detail.userData.b=b; group.add(detail); b.meshes.push(detail); daylightDetails.push(detail);
+        detail.userData.b=b; detail.userData.source=b.daylightMesh; group.add(detail); b.meshes.push(detail); daylightDetails.push(detail);
       }
       if (b.transparentMesh) {
         const g = geometry(b.transparentMesh, chunks, b);
         g.computeVertexNormals();
         const pane = new THREE.Mesh(g, crystalGlass);
-        pane.userData.b=b; pane.userData.surface=crystalGlass;
+        pane.userData.b=b; pane.userData.source=b.transparentMesh; pane.userData.surface=crystalGlass;
         group.add(pane); b.meshes.push(pane);
       }
       if (b.cableway) cableService = cablewayService(b.cableway);
@@ -789,7 +853,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     tiles.forEach(function(m) { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
     renderer.shadowMap.needsUpdate = true;
     ["strong", "base", "draft"].forEach(function (k) { $("n-" + k).textContent = counts[k].toLocaleString("zh-CN"); });
-    $("tot").textContent = sc.buildings.length.toLocaleString("zh-CN") + " 个模型 · " + (sc.tris / 1e4).toFixed(0) + " 万三角面";
+    $("tot").textContent = sc.buildings.length.toLocaleString("zh-CN") + " 个模型 · " + (sc.detailPacks ? "渐进画质" : (sc.tris / 1e4).toFixed(0) + " 万三角面");
     // Distant skyline tags and smaller riverside landmarks at neighbourhood scale.
     var lm = sc.buildings.filter(function (b) { return b.stage === "strong" && (b.zh || b.name); }).sort(function (a, b) { return b.h - a.h; }).slice(0, 22);
     var nearby = new Set(Object.values(VIEWS).flatMap(v => v.landmarks || v.landmark || []));
@@ -803,6 +867,65 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (Q.shot === "facadeProbe") window.captureFacadeFace = createFacadeProbeCapture(renderer,scene,buildings);
     loaded = true;
     scheduleFrame();
+  }
+
+  function startDetails(sc, baseChunks) {
+    const targets = [];
+    function register(key, sphere, members, landmark, upgrade, restore) {
+      const pack = sc.detailPacks[key];
+      if (!pack) return;
+      targets.push({bounds:sphere, ids:new Set(members.map(b => b.id)), landmark,
+                    file:pack.file, bytes:pack.bytes, upgrade, restore});
+    }
+    for (const b of buildings) {
+      if (!sc.detailPacks[b.id]) continue;
+      const bindings = b.meshes.filter(m => m.userData.source)
+        .map(mesh => ({mesh, base:mesh.geometry,
+          key:mesh.userData.source === b.mesh ? "mesh" : mesh.userData.source === b.daylightMesh ? "daylightMesh" : "transparentMesh"}));
+      if (!bindings.length) continue;
+      const bbox = new THREE.Box3();
+      bindings.forEach(binding => bbox.union(binding.base.boundingBox));
+      register(b.id, bbox.getBoundingSphere(new THREE.Sphere()), [b], true, pack => {
+        const full = pack.scene[b.id];
+        const owner = {...b, mesh:full.mesh, windowBays:full.windowBays};
+        const meshes = bindings.map(binding => {
+          if (!full[binding.key]) return binding.base;
+          const geo = geometry(full[binding.key], pack.chunks, owner);
+          if (binding.key === "transparentMesh") geo.computeVertexNormals();
+          return geo;
+        });
+        bindings.forEach((binding,i) => { binding.mesh.geometry = meshes[i]; });
+      }, () => {
+        bindings.forEach(binding => {
+          if (binding.mesh.geometry === binding.base) return;
+          binding.mesh.geometry.dispose(); binding.mesh.geometry = binding.base;
+        });
+      });
+    }
+    for (const tile of tiles) {
+      const members = tile.userData.members;
+      const key = members[0].o.slice(0,2).map(x => Math.floor(x/360)).join(",");
+      const base = tile.geometry, baseRanges = members.map(b => b.tileRange);
+      register(key, base.boundingSphere, members, false, pack => {
+        tile.geometry = districtGeometry(members, pack.chunks, (info, chunks, b) =>
+          geometry(info, pack.scene[b.id]?.mesh ? chunks : baseChunks, b),
+          b => pack.scene[b.id]?.mesh || b.mesh);
+      }, () => {
+        tile.geometry.dispose(); tile.geometry = base;
+        members.forEach((b,i) => { b.tileRange = baseRanges[i]; });
+      });
+    }
+    return streamViewDetails({targets, camera, controls,
+      focus:() => selected?.id || VIEWS[activeView]?.landmark,
+      changed:target => {
+        if (selected && target.ids.has(selected.id)) select(selected);
+        renderer.shadowMap.needsUpdate = true; scheduleFrame();
+      },
+      report:(count, failed, busy) => {
+        const message = failed ? "部分近景暂用简模" : busy ? "正在补充近景" : count ? "近景已加载" : "可交互简模";
+        const note = $("detail-state"); if (note.textContent !== message) note.textContent = message;
+        $("detail-retry").hidden = !failed;
+      }});
   }
 
   // ---- theme: light = hazy day, dark = night with lit windows
@@ -1018,6 +1141,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
   function fly(name, instant) {
     var v = VIEWS[name]; if (!v) return;
+    activeView = name; if (detailStream) detailStream.schedule();
     $("bank-view").value = Array.from($("bank-view").options).some(o => o.value === name) ? name : "";
     var pose = viewPose(v);
     const startTrainPhoto = v.trainPhoto && !VIEWS[framedView]?.trainPhoto;
@@ -1087,6 +1211,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
   function select(b) {
     selected = b;
+    if (detailStream) detailStream.schedule();
     if (!selMat) selMat = citySurfaceMaterial(night, shadowNormal, false);
     styleSelection();
     if (selectionMesh) {
@@ -1153,14 +1278,28 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   if (Q.shot) { document.querySelectorAll(".overlay, #card, #tags").forEach(function (e) { e.style.display = "none"; }); }
   var clock = new THREE.Clock(), q = new THREE.Quaternion(), tmp = new THREE.Vector3();
   var loaded = false, pendingFrame = false, fixedShot = !!Q.shot && Number.isFinite(T0);
+  let contextLost = false;
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    contextLost = true;
+    stage.classList.remove("rendered");
+    status.hidden = false;
+    status.textContent = "浏览器正在恢复三维画面…";
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    contextLost = false;
+    status.hidden = loaded;
+    renderer.shadowMap.needsUpdate = true;
+    scheduleFrame();
+  });
   function scheduleFrame() {
     if (!pendingFrame) { pendingFrame = true; requestAnimationFrame(frame); }
   }
   controls.addEventListener("change", scheduleFrame);
-  controls.addEventListener("start", function () { autoRide=false; autoRail=false; framedView=null; });
+  controls.addEventListener("start", function () { activeView=""; autoRide=false; autoRail=false; framedView=null; });
   function frame() {
     pendingFrame = false;
-    if (!loaded) return;
+    if (!loaded || contextLost) return;
     if (!fixedShot) scheduleFrame();
     const showSeason = !!gardenMaterial && Math.hypot(controls.target.x+476,controls.target.z+420)<115
       && camera.position.distanceTo(controls.target)<580;
@@ -1203,6 +1342,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     updateOrbit();
     if (roadFleet) roadFleet.update(waterTime.value);
     drawCity();
+    if (!stage.classList.contains("rendered")) stage.classList.add("rendered");
     if (Q.shot) { document.title = "ready"; return; }
     var w = stage.clientWidth, h = stage.clientHeight;
     var placed = [];

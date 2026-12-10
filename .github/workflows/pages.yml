@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'viewer/**'
+      - 'tests/viewer_loading.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -20,6 +21,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -35,3 +38,22 @@ jobs:
       - name: Deploy viewer
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify-public:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tests
+          persist-credentials: false
+      - name: Test cold start and offline recovery in mobile Chrome
+        env:
+          VIEWER_URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/viewer-test"
+          "$RUNNER_TEMP/viewer-test/bin/pip" install playwright==1.58.0
+          "$RUNNER_TEMP/viewer-test/bin/python" tests/viewer_loading.py "$VIEWER_URL"

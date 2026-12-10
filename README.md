@@ -16,6 +16,8 @@
 python3 -m http.server 8765 --directory viewer
 ```
 
+首次打开先显示可旋转的城市简模，再按镜头位置补充附近建筑的细节。某个近景下载失败时仍可继续浏览，也可点击「重试近景」。左上角「完整画质」和固定机位截图（`?shot=…`）使用完整场景。简模与近景分别存放在 `viewer/overview.gz` 和 `viewer/nearby/`，均可用普通静态服务器预览。
+
 ## 模型与代码
 
 项目参考论文中的方法，用地图轮廓、地形和建筑资料生成规格，再用 Python 搭建立面、屋顶和可动构件。地标有独立建模程序，普通街区按建筑类型批量生成。[Building New York City with Agents](https://arxiv.org/abs/2612.07444)
@@ -34,7 +36,7 @@ python3 -m http.server 8765 --directory viewer
 
 ```bash
 uv venv .venv
-uv pip install --python .venv/bin/python numpy shapely trimesh manifold3d mapbox_earcut requests scipy pillow
+uv pip install --python .venv/bin/python numpy shapely trimesh manifold3d mapbox_earcut requests scipy pillow meshoptimizer==0.2.30a0
 .venv/bin/python -m cityagent.compile buildings/w939578294 --render
 .venv/bin/python -m cityagent.compose
 ```
