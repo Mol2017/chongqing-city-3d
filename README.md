@@ -15,6 +15,14 @@
 | `building.py` | `build_building(spec)` 和 `run_tests(b)` |
 | `model.glb`、`model.urdf`、`meshes/`、`preview.png`、`metrics.json` | 编译输出 |
 
+## 本地预览
+
+仓库里已经包含完整场景。在仓库根目录运行以下命令，然后打开 <http://localhost:8765>。首次打开默认为夜景，左上角可以切换白天和夜晚。
+
+```bash
+python3 -m http.server 8765 --directory viewer
+```
+
 ## 流程
 
 1. **取证**（`cityagent/ground.py`）：OSM 建筑轮廓、道路、江面，加 Terrarium 高程瓦片，生成每栋的草稿规格。不调用模型。
@@ -161,7 +169,21 @@
 
 广场采用约 3.2 公顷的地图步行区，临江观景平台约 3,340 平方米。沿岸重建了约 710 米的步行骑行共线绿道、约 2 公里的其他园路和六段石梯。保定门门洞按报道的 2.5 米宽、3.85 米高和近 4 米进深建模，墙段采用地图记录的约 59 米。场地标高按地形衔接估算，铺装分缝、树木、座椅、灯位和浮码头上盖按场景比例布置。[剧院建筑师项目说明](https://www.gmp.de/en/projects/472/chongqing-grand-theater) · [剧院广场地图轮廓](https://www.openstreetmap.org/relation/12969832) · [江滩公园建设资料](https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202204/t20220422_10646559.html) · [保定门现场报道](https://www.weather.com.cn/chongqing/qxfwcp/ztzxtqyb/03/3452054.shtml) · [浮码头地图轮廓](https://www.openstreetmap.org/way/881898884)
 
-## 运行
+## 导出预览图
+
+出静态图用 `?shot=<视角>&time=day|night&t=<秒>`，例如：
+
+```bash
+google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1920,1080 --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=20000 --screenshot=renders/夜晚.png "http://localhost:8765/?shot=confluence&time=night&t=30"
+```
+
+视角有 `confluence`、`riverApproach`（江上望朝天门）、`jiefangbei`、`hongyadong`、`jiangbeizui`、`nanbin`、`nanbinStreet`（南滨路沿线）、`beibin`（北滨一路）、`chaotianmenPlaza`（朝天门广场）、`chaotianmenQuay`（朝天门码头）、`chaotianmen`（朝天门大桥）、`cableway`、`hall`、`over`。
+
+页面底部的「两江沿岸视角」还可直达江北嘴和南岸的五处建筑。用于同机位出图的参数分别是 `guohua`（国华金融中心）、`teresa`（德肋撒堂）、`changjiang`（长江国际双塔）、`baoen`（觉林寺报恩塔）、`barracks`（法国水师兵营）。[五处地标昼夜对照](renders/两江对岸五处地标_昼夜对照.jpg)
+
+完整分辨率为 1920 × 1080，昼夜总览使用相同的机位和游轮时刻。 [两江交汇 · 白天](renders/白天.png) · [两江交汇 · 夜晚](renders/夜晚.png) · [江上望朝天门 · 夜景](renders/江上望朝天门_夜景.png) · [洪崖洞 · 夜景](renders/洪崖洞_夜景.png) · [南滨路沿线 · 白天](renders/南滨路沿线_白天.png) · [南滨路沿线 · 夜晚](renders/南滨路沿线_夜晚.png) · [北滨一路 · 夜晚](renders/北滨一路_夜晚.png) · [朝天门广场 · 日景](renders/朝天门广场_日景.png) · [朝天门码头 · 夜景](renders/朝天门码头_夜景.png) · [此前街区增密前后夜景对比](renders/两江夜景_同机位对比.jpg)
+
+## 重新生成模型
 
 ```bash
 uv venv .venv && uv pip install --python .venv/bin/python numpy shapely trimesh manifold3d mapbox_earcut requests scipy pillow
@@ -174,22 +196,6 @@ uv venv .venv && uv pip install --python .venv/bin/python numpy shapely trimesh 
 ```bash
 .venv/bin/python -m cityagent.compose
 ```
-
-```bash
-python3 -m http.server 8765 --directory viewer
-```
-
-仓库已附合成好的场景，直接启动上述静态服务器即可预览。打开 <http://localhost:8765>。页面可以切换白天和夜晚。出静态图用 `?shot=<视角>&time=day|night&t=<秒>`，例如：
-
-```bash
-google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1920,1080 --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=20000 --screenshot=renders/夜晚.png "http://localhost:8765/?shot=confluence&time=night&t=30"
-```
-
-视角有 `confluence`、`riverApproach`（江上望朝天门）、`jiefangbei`、`hongyadong`、`jiangbeizui`、`nanbin`、`nanbinStreet`（南滨路沿线）、`beibin`（北滨一路）、`chaotianmenPlaza`（朝天门广场）、`chaotianmenQuay`（朝天门码头）、`chaotianmen`（朝天门大桥）、`cableway`、`hall`、`over`。
-
-页面底部的「两江沿岸视角」还可直达江北嘴和南岸的五处建筑。用于同机位出图的参数分别是 `guohua`（国华金融中心）、`teresa`（德肋撒堂）、`changjiang`（长江国际双塔）、`baoen`（觉林寺报恩塔）、`barracks`（法国水师兵营）。[五处地标昼夜对照](renders/两江对岸五处地标_昼夜对照.jpg)
-
-完整分辨率为 1920 × 1080，昼夜总览使用相同的机位和游轮时刻。 [两江交汇 · 白天](renders/白天.png) · [两江交汇 · 夜晚](renders/夜晚.png) · [江上望朝天门 · 夜景](renders/江上望朝天门_夜景.png) · [洪崖洞 · 夜景](renders/洪崖洞_夜景.png) · [南滨路沿线 · 白天](renders/南滨路沿线_白天.png) · [南滨路沿线 · 夜晚](renders/南滨路沿线_夜晚.png) · [北滨一路 · 夜晚](renders/北滨一路_夜晚.png) · [朝天门广场 · 日景](renders/朝天门广场_日景.png) · [朝天门码头 · 夜景](renders/朝天门码头_夜景.png) · [此前街区增密前后夜景对比](renders/两江夜景_同机位对比.jpg)
 
 ## 数据来源
 
