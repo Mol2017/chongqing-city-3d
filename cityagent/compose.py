@@ -691,6 +691,8 @@ def main():
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))
+    from .overview import write_overview
+    write_overview(OUT)
     print(f"{len(blds)} buildings: strong {stats['strong']}, base {stats['base']}, draft {stats['draft']}, failed {len(stats['failed'])}; "
           f"{scene['tris']:,} building triangles; {n} chunk(s), {sum(len(c) for c in store.chunks) / 1e6:.1f} MB")
     for x in stats["failed"]:
