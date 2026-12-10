@@ -144,7 +144,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <button type="button" id="f-base" data-stage="base" aria-pressed="true"><span class="sw" style="background:var(--base)"></span><span class="lab"><b>街区 · 由技能库建造</b><small>按地图轮廓和建筑类型生成</small></span><span class="num" id="n-base">–</span></button>
         <button type="button" id="f-draft" data-stage="draft" aria-pressed="true"><span class="sw" style="background:var(--draft)"></span><span class="lab"><b>仅草图体量</b><small>只有地图轮廓和高度，尚无程序</small></span><span class="num" id="n-draft">–</span></button>
         <div id="foot"><span id="tot">加载中…</span><span class="seg" role="group" aria-label="时间"><button type="button" id="t-day" aria-pressed="false">白天</button><button type="button" id="t-night" aria-pressed="true">夜晚</button></span><button type="button" id="mode" aria-pressed="false">按建造方式着色</button></div>
-        <div id="quality-note" aria-live="polite"><span id="detail-state"></span> <button id="detail-retry" hidden>重试近景</button> <a id="quality-link" href="?quality=full">完整画质</a></div>
+        <div id="quality-note" aria-live="polite"><span id="detail-state"></span> <button id="detail-retry" hidden>重试细节</button> <a id="quality-link" href="?quality=full">完整画质</a></div>
         <p id="map-credits">数据来源　<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://doi.org/10.5281/zenodo.18595960">CBMF · Zheng 等</a> · <a href="https://zenodo.org/records/8174931">东亚建筑轮廓 · Shi 等</a>（<a href="https://docs.overturemaps.org/attribution/">Overture</a>） · <a href="https://esa-worldcover.org/en/data-access" title="© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium">ESA WorldCover 2021</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
       </div>
     </details>
@@ -344,9 +344,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="rail.js"></script>
 <script src="river.js"></script>
 <script src="district.js?v=2"></script>
-<script src="streaming.js?v=1"></script>
+<script src="streaming.js?v=2"></script>
 <script src="daylight.js"></script>
-<script src="lighting.js"></script>
+<script src="lighting.js?v=2"></script>
 <script src="atmosphere.js"></script>
 <script>
 (function () {
@@ -382,8 +382,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" }); }
   catch (e) { status.textContent = "这个浏览器无法启动 WebGL，模型画不出来。"; return; }
-  const mobilePreview = !new URLSearchParams(location.search).has("shot") && matchMedia("(pointer: coarse)").matches;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobilePreview ? 1.25 : 2));
+  const qualityParams = new URLSearchParams(location.search);
+  const mobilePreview = !qualityParams.has("shot") && qualityParams.get("quality") !== "full" && matchMedia("(pointer: coarse)").matches;
+  const nativeRatio = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(mobilePreview ? Math.min(nativeRatio, 1.25) : nativeRatio);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -528,6 +530,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     }
     g.setIndex(new THREE.BufferAttribute(idx.slice ? idx.slice() : idx, 1));
     g.computeBoundingSphere(); g.computeBoundingBox();
+    if (m.refinements) g.userData.refinements = m.refinements;
     return g;
   }
   function v3(a) { return new THREE.Vector3(a[0], a[2], -a[1]); }
@@ -543,7 +546,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     if (exact) alternate.searchParams.delete("quality");
     else alternate.searchParams.set("quality", "full");
     qualityLink.href = alternate.href;
-    qualityLink.textContent = exact ? "渐进画质" : "完整画质";
+    qualityLink.textContent = exact ? "渐进加载" : "直接打开完整模型";
     qualityLink.onclick = () => {
       alternate.searchParams.set("view", activeView);
       alternate.searchParams.set("time", timeOfDay);
@@ -570,14 +573,21 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       function texture(file, ready) {
         if (!file) return null;
         const map = new THREE.Texture();
-        const start = () => new Promise(resolve => {
-          new THREE.ImageLoader().load(file, image => {
+        const start = async signal => {
+          const response = await fetch(file, {signal});
+          if (!response.ok) throw new Error(file + " " + response.status);
+          const url = URL.createObjectURL(await response.blob());
+          try {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
             map.image = image; map.needsUpdate = true;
             if (ready) ready(map);
-            scheduleFrame(); resolve();
-          }, undefined, () => resolve());
-        });
-        if (exact) textures.push(start()); else delayed.push(start);
+            scheduleFrame();
+          } finally { URL.revokeObjectURL(url); }
+        };
+        if (exact) textures.push(start().catch(() => {}));
+        else delayed.push({texture:true, load:start});
         return map;
       }
       const light = sc.riverLight;
@@ -610,9 +620,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       glazing = cableGlass(night, paneMaps);
       build(sc, chunks, lightMap, shallowMap, paneMaps, posters);
       if (!exact) {
-        detailStream = startDetails(sc, chunks);
+        detailStream = startDetails(sc, chunks, delayed);
         $("detail-retry").onclick = detailStream.retry;
-        requestAnimationFrame(() => requestAnimationFrame(() => delayed.forEach(start => start())));
       }
       stage.dataset.quality = exact ? "full" : "progressive";
     } catch (error) {
@@ -869,13 +878,13 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     scheduleFrame();
   }
 
-  function startDetails(sc, baseChunks) {
-    const targets = [];
-    function register(key, sphere, members, landmark, upgrade, restore) {
+  function startDetails(sc, baseChunks, textures) {
+    const targets = textures.slice();
+    function register(key, sphere, members, landmark, upgrade) {
       const pack = sc.detailPacks[key];
       if (!pack) return;
       targets.push({bounds:sphere, ids:new Set(members.map(b => b.id)), landmark,
-                    file:pack.file, bytes:pack.bytes, upgrade, restore});
+                    file:pack.file, bytes:pack.bytes, upgrade});
     }
     for (const b of buildings) {
       if (!sc.detailPacks[b.id]) continue;
@@ -894,37 +903,82 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
           if (binding.key === "transparentMesh") geo.computeVertexNormals();
           return geo;
         });
-        bindings.forEach((binding,i) => { binding.mesh.geometry = meshes[i]; });
-      }, () => {
-        bindings.forEach(binding => {
-          if (binding.mesh.geometry === binding.base) return;
-          binding.mesh.geometry.dispose(); binding.mesh.geometry = binding.base;
+        bindings.forEach((binding,i) => {
+          if (binding.base !== meshes[i]) binding.base.dispose();
+          binding.mesh.geometry = meshes[i];
         });
       });
     }
     for (const tile of tiles) {
       const members = tile.userData.members;
       const key = members[0].o.slice(0,2).map(x => Math.floor(x/360)).join(",");
-      const base = tile.geometry, baseRanges = members.map(b => b.tileRange);
+      const base = tile.geometry;
       register(key, base.boundingSphere, members, false, pack => {
         tile.geometry = districtGeometry(members, pack.chunks, (info, chunks, b) =>
           geometry(info, pack.scene[b.id]?.mesh ? chunks : baseChunks, b),
           b => pack.scene[b.id]?.mesh || b.mesh);
-      }, () => {
-        tile.geometry.dispose(); tile.geometry = base;
-        members.forEach((b,i) => { b.tileRange = baseRanges[i]; });
+        base.dispose();
       });
     }
-    return streamViewDetails({targets, camera, controls,
+    // A tile replaces precisely its own ranges in the coarse surface. Sharing
+    // the original material preserves shadows, rock shaders and animated water.
+    const surfaceTiles = new Map();
+    scene.traverse(mesh => {
+      const ranges = mesh.geometry?.userData.refinements;
+      if (!ranges) return;
+      const index = mesh.geometry.index;
+      for (const [key, slot, offset, length] of ranges) {
+        if (!surfaceTiles.has(key)) surfaceTiles.set(key, []);
+        surfaceTiles.get(key).push({mesh, index, slot, offset, length});
+      }
+    });
+    for (const [key, pieces] of surfaceTiles) {
+      const pack = sc.detailPacks[key];
+      const box = new THREE.Box3().setFromPoints(pack.bounds.map(v3));
+      targets.push({surface:true, ids:new Set(), bounds:box.getBoundingSphere(new THREE.Sphere()),
+        file:pack.file, bytes:pack.bytes, upgrade:data => {
+          const fine = pieces.map(piece => {
+            const child = new THREE.Mesh(geometry(data.scene[piece.slot], data.chunks), piece.mesh.material);
+            child.castShadow = piece.mesh.castShadow;
+            child.receiveShadow = piece.mesh.receiveShadow;
+            child.renderOrder = piece.mesh.renderOrder;
+            return child;
+          });
+          pieces.forEach(({mesh, index, offset, length}, i) => {
+            index.array.fill(0, offset, offset + length);
+            index.needsUpdate = true;
+            mesh.add(fine[i]);
+          });
+        }});
+    }
+    return streamViewDetails({targets, camera, controls, paused:() => contextLost || document.hidden,
       focus:() => selected?.id || VIEWS[activeView]?.landmark,
       changed:target => {
-        if (selected && target.ids.has(selected.id)) select(selected);
+        if (selected && target.ids?.has(selected.id)) select(selected);
         renderer.shadowMap.needsUpdate = true; scheduleFrame();
       },
-      report:(count, failed, busy) => {
-        const message = failed ? "部分近景暂用简模" : busy ? "正在补充近景" : count ? "近景已加载" : "可交互简模";
-        const note = $("detail-state"); if (note.textContent !== message) note.textContent = message;
-        $("detail-retry").hidden = !failed;
+      report:({count, total, nearReady, failed, offline}) => {
+        const complete = count === total;
+        const percent = Math.floor(100 * count / total);
+        const message = complete ? "已达完整画质" : offline ? "网络已断开，已加载内容可继续浏览"
+          : failed ? "部分细节待重试" : (nearReady ? "近景已清晰，正在补全全城" : "正在补充近景") + " · " + percent + "%";
+        const note = $("detail-state");
+        if (note.textContent !== message) note.textContent = message;
+        stage.dataset.nearReady = String(nearReady);
+        $("detail-retry").hidden = !(failed || offline);
+        if (complete && stage.dataset.quality !== "full") {
+          renderer.setPixelRatio(nativeRatio);
+          const size = Math.min(renderer.capabilities.maxTextureSize, innerWidth < 750 ? 2048 : 4096);
+          if (sun.shadow.mapSize.x !== size) {
+            sun.shadow.map?.dispose(); sun.shadow.map = null;
+            sun.shadow.mapSize.set(size, size);
+          }
+          renderer.shadowMap.needsUpdate = true;
+          stage.dataset.quality = "full";
+          $("quality-link").hidden = true;
+          $("tot").textContent = sc.buildings.length.toLocaleString("zh-CN") + " 个模型 · 完整画质";
+          scheduleFrame();
+        }
       }});
   }
 
@@ -1288,6 +1342,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   });
   canvas.addEventListener("webglcontextrestored", () => {
     contextLost = false;
+    detailStream?.schedule();
     status.hidden = loaded;
     renderer.shadowMap.needsUpdate = true;
     scheduleFrame();
@@ -1297,10 +1352,26 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   }
   controls.addEventListener("change", scheduleFrame);
   controls.addEventListener("start", function () { activeView=""; autoRide=false; autoRail=false; framedView=null; });
-  function frame() {
+  let sampleStart = 0, sampleFrames = 0;
+  function adaptMobileResolution(now) {
+    if (!mobilePreview || nativeRatio <= 1.25 || stage.dataset.quality === "full") return;
+    if (!sampleStart || document.hidden || now - sampleStart > 6000) {
+      sampleStart = now; sampleFrames = 0; return;
+    }
+    sampleFrames++;
+    const interval = now - sampleStart;
+    if (interval < 2500) return;
+    const fps = sampleFrames * 1000 / interval, current = renderer.getPixelRatio();
+    const next = fps > 48 ? Math.min(current + .25, nativeRatio)
+               : fps < 24 ? Math.max(current - .25, 1.25) : current;
+    if (next !== current) renderer.setPixelRatio(next);
+    sampleStart = now; sampleFrames = 0;
+  }
+  function frame(now) {
     pendingFrame = false;
     if (!loaded || contextLost) return;
     if (!fixedShot) scheduleFrame();
+    adaptMobileResolution(now);
     const showSeason = !!gardenMaterial && Math.hypot(controls.target.x+476,controls.target.z+420)<115
       && camera.position.distanceTo(controls.target)<580;
     if (seasonMenu.hidden === showSeason) seasonMenu.hidden = !showSeason;

@@ -610,9 +610,22 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
   float bay = housing ? 3.25 : guest ? 3.75 : office ? 3.05 : 3.6;
   float col = facadeAxis/bay + fract(seed*.618)*3.;
   float fw = fwidth(col), fh = fwidth(story);
-  bool glass = code >= 230.;
+  // Code 119 marks an overview wall. Derive its windows from the original
+  // floor count until the individual full-resolution window panels arrive.
+  bool shell = code == 119.;
+  bool glass = code >= 230. || shell;
   bool shopfront = code == 178.;
   float face = 1. - smoothstep(.65,.95,abs(n.y));
+  float shellWindows = shell ? face * aperture(col,.18,.82,fw)*aperture(story,.25,.84,fh) : 1.;
+  if (shell && uNight < .5) {
+    vec3 glazing = diffuse * vec3(.37,.45,.50);
+    vec3 gloss = vec3(0.); float r=.42, m=0.;
+    dayFacade(255.,n,story,col,seed,type,glazing,gloss,r,m);
+    diffuse = mix(diffuse,glazing,shellWindows);
+    spec += gloss * shellWindows;
+    rough = mix(rough,r,shellWindows); metal = mix(metal,m,shellWindows);
+    return;
+  }
   bool masonry = code == 124. || code == 126.;
   if (masonry && face > .04) {
     // Project running-bond brickwork in metres and fade the joints before they alias.
@@ -732,7 +745,7 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     float mean = office ? .23+.10*lot : rate*.62;
     occupancy = mix(occupancy, mean, .90*far);
     float intensity = shopfront ? .88 : office ? .54 : guest ? .81 : .83;
-    light += face*(lamp * pane * occupancy * intensity + diffuse*vec3(.012,.024,.036));
+    light += shellWindows*face*(lamp * pane * occupancy * intensity + diffuse*vec3(.012,.024,.036));
     return;
   }
   float side = .55+.45*abs(n.x*.72+n.z*.68);

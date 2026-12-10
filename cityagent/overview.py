@@ -3,9 +3,9 @@
     python -m cityagent.overview
 
 The startup file is [uint32 JSON length, UTF-8 scene JSON, padding, mesh bytes].
-Mesh offsets are relative to the mesh bytes. Full resolution geometry stays in
-the original scene-N.bin files. Near buildings are also grouped into small,
-independent geographic packs so a phone needs one request per neighbourhood.
+Mesh offsets are relative to the mesh bytes. Starter arrays use per-channel
+deltas and byte shuffling; full-resolution detail packs contain plain arrays.
+Both buildings and scenery are independently refinable from the initial view.
 """
 import gzip
 import hashlib
@@ -32,6 +32,13 @@ def pack(meta, buffer):
     return gzip.compress(data, compresslevel=7, mtime=0)
 
 
+def write_pack(folder, records, buffer):
+    blob = pack(records, buffer)
+    filename = hashlib.sha256(blob).hexdigest()[:20] + '.gz'
+    (folder / filename).write_bytes(blob)
+    return {'file': filename, 'bytes': len(blob)}
+
+
 def detail_group(b):
     # Match viewer/district.js: separately pickable/animated landmarks do not
     # share a draw call with static ordinary buildings.
@@ -47,23 +54,37 @@ class Overview:
                         for i in range(scene["chunks"])]
         self.buffer = bytearray()
         self.groups = defaultdict(dict)
+        self.surface_packs = {}
+        self.cell_part = defaultdict(int)
 
     def read(self, ref, dtype):
         chunk, offset, count = ref
         return np.frombuffer(self.sources[chunk], dtype, count, offset)
 
     def append(self, array):
-        return append_array(self.buffer, array)
+        # Delta per coordinate/channel, then group equal-significance bytes.
+        # This is lossless and particularly effective for quantized facades.
+        stride = array.shape[1] if array.ndim == 2 else 1
+        delta = array.copy().reshape(-1, stride)
+        delta[1:] -= delta[:-1]
+        planes = delta.view('u1').T.copy()
+        ref = append_array(self.buffer, planes)
+        return [ref[0], ref[1], int(array.size), stride]
 
     def mesh(self, mesh, target, window_bays=None, surface=False, roads=False):
         quantized = self.read(mesh['pos'], '<u2').reshape(-1, 3)
         colors = self.read(mesh['col'], 'u1').reshape(-1, 4)
         indices = self.read(mesh['idx'], '<u4' if mesh['i32'] else '<u2')
+        chosen = self.simplify(quantized, colors, indices, mesh['span'], target, surface, roads)
+        return self.store_mesh(mesh, quantized, colors, chosen, window_bays)
+
+    @staticmethod
+    def simplify(quantized, colors, indices, span, target, surface, roads):
         chosen = indices
-        if mesh['nt'] > target:
+        if len(indices) > 3 * target:
             # Simplify in metres: a flat bridge deck and a tall tower have very
             # different proportions even though both are stored as uint16s.
-            meters = np.ascontiguousarray(quantized * (np.asarray(mesh['span']) / 65535), dtype='f4')
+            meters = np.ascontiguousarray(quantized * (np.asarray(span) / 65535), dtype='f4')
             result = np.empty(len(indices), dtype='u4')
             count = 0
             if surface:
@@ -105,6 +126,9 @@ class Overview:
                             target_index_count=target * 3, target_error=1.0)
                 if count:
                     chosen = result[:count]
+        return chosen
+
+    def store_mesh(self, mesh, quantized, colors, chosen, window_bays=None):
         vertices, local_indices = np.unique(chosen, return_inverse=True)
         overview = dict(mesh, nv=len(vertices), nt=chosen.size // 3, i32=len(vertices) >= 65536,
                         pos=self.append(quantized[vertices]), col=self.append(colors[vertices]),
@@ -123,6 +147,106 @@ class Overview:
             return [self.layer(item, target, surface, roads) for item in value]
         return value
 
+    def scenery(self, value, path, target):
+        if isinstance(value, list):
+            return [self.scenery(item, f"{path}/{i}", target) if isinstance(item, (list, dict)) else item
+                    for i, item in enumerate(value)]
+        if not isinstance(value, dict):
+            return value
+        if 'nv' not in value or 'idx' not in value:
+            return {key: self.scenery(item, f"{path}/{key}", target) for key, item in value.items()}
+        # The reflection geometry is rotated into its own plane at runtime.
+        # The station glass has ordered material groups. Keep both lossless.
+        if path in ('water', 'dongshuimenHead/glass') or value['nt'] <= target:
+            return self.mesh(value, value['nt'])[0]
+        return self.tiled_surface(value, path, target)
+
+    def tiled_surface(self, mesh, path, target):
+        pos = self.read(mesh['pos'], '<u2').reshape(-1, 3)
+        col = self.read(mesh['col'], 'u1').reshape(-1, 4)
+        faces = self.read(mesh['idx'], '<u4' if mesh['i32'] else '<u2').reshape(-1, 3)
+        # Assign triangles before simplifying. Both resolutions of a tile then
+        # cover the same original faces, without layering two road decks.
+        xy = pos[:, :2] * (np.asarray(mesh['span'][:2]) / 65535) + mesh['lo'][:2]
+        cells = np.floor((xy[faces[:, 0]] + xy[faces[:, 1]] + xy[faces[:, 2]]) / (3 * 420)).astype('i4')
+        keys = (cells[:, 0].astype('i8') << 32) | cells[:, 1].astype('u4')
+        order = np.argsort(keys, kind='stable')
+        cuts = np.flatnonzero(np.diff(keys[order])) + 1
+        indices, ranges, offset = [], [], 0
+        for region in np.split(order, cuts):
+            cell = tuple(int(n) for n in cells[region[0]])
+            for group in np.array_split(region, math.ceil(len(region) / 90000)):
+                vertices, local = np.unique(faces[group], return_inverse=True)
+                local = local.ravel().astype('u4')
+                points, colors = pos[vertices], col[vertices]
+                budget = max(3, round(target * len(group) / len(faces)))
+                low = self.simplify(points, colors, local, mesh['span'], budget, True, path == 'roads')
+                if len(low) < len(local):
+                    key, slot = self.save_surface_piece(cell, mesh, points, colors, local)
+                    ranges.append([key, slot, offset, len(low)])
+                indices.append(vertices[low])
+                offset += len(low)
+        coarse = self.store_mesh(mesh, pos, col, np.concatenate(indices))[0]
+        if ranges:
+            coarse['refinements'] = ranges
+        return coarse
+
+    def save_surface_piece(self, cell, mesh, points, colors, local):
+        triangles = len(local) // 3
+        part = self.cell_part[cell]
+        key = f"ground/{cell[0]},{cell[1]}/{part}"
+        if key in self.surface_packs and self.surface_packs[key]['tris'] + triangles > 110000:
+            self.cell_part[cell] += 1
+            key = f"ground/{cell[0]},{cell[1]}/{self.cell_part[cell]}"
+        payload = self.surface_packs.setdefault(key, {
+            'data': bytearray(), 'meshes': [], 'tris': 0, 'low': None, 'high': None})
+        buffer = payload['data']
+        high = dict(mesh, nv=len(points), nt=triangles, i32=len(points) >= 65536,
+                    pos=append_array(buffer, points), col=append_array(buffer, colors),
+                    idx=append_array(buffer, local.astype('<u4' if len(points) >= 65536 else '<u2')))
+        slot = len(payload['meshes'])
+        payload['meshes'].append(high)
+        payload['tris'] += triangles
+        scale = np.asarray(mesh['span']) / 65535
+        lo = points.min(axis=0) * scale + mesh['lo']
+        hi = points.max(axis=0) * scale + mesh['lo']
+        payload['low'] = lo if payload['low'] is None else np.minimum(payload['low'], lo)
+        payload['high'] = hi if payload['high'] is None else np.maximum(payload['high'], hi)
+        return key, slot
+
+    def district_shell(self, mesh):
+        # Keep the actual wall and roof faces. Collapsing separate window
+        # panels together otherwise connects windows across different floors.
+        pos = self.read(mesh['pos'], '<u2').reshape(-1, 3)
+        col = self.read(mesh['col'], 'u1').reshape(-1, 4)
+        faces = self.read(mesh['idx'], '<u4' if mesh['i32'] else '<u2').reshape(-1, 3)
+        rgba = col[faces[:, 0]]
+        if not (rgba[:, 3] == 255).any():
+            return None
+        p = pos * (np.asarray(mesh['span']) / 65535)
+        normal = np.cross(p[faces[:, 1]] - p[faces[:, 0]], p[faces[:, 2]] - p[faces[:, 0]])
+        vertical = np.hypot(normal[:, 0], normal[:, 1])
+        opaque = rgba[:, 3] == 0
+        if not opaque.any():
+            return None
+        colors, groups = np.unique(rgba[:, :3], axis=0, return_inverse=True)
+        wall = np.bincount(groups, weights=vertical * opaque).argmax()
+        is_wall = (groups == wall) & opaque
+        if not is_wall.any():
+            return None
+        # Include the actual roof surface. Omit coincident slab bottoms and
+        # tiny balcony fittings that disappear below one pixel at this level.
+        top = normal[:, 2] > 0
+        roof_area = np.bincount(groups, weights=normal[:, 2] * top * opaque * ~is_wall,
+                                minlength=len(colors))
+        roof = (groups == roof_area.argmax()) & top & opaque if roof_area.max() > 0 else False
+        keep = (is_wall & (vertical > 0)) | roof | (is_wall & top)
+        if not keep.any():
+            return None
+        colors = col.copy()
+        colors[(col[:, :3] == rgba[is_wall][0, :3]).all(axis=1) & (col[:, 3] == 0), 3] = 119
+        return self.store_mesh(mesh, pos, colors, faces[keep].ravel())[0]
+
     def building(self, building):
         target = 1200 if building['stage'] == 'strong' else 24
         record = dict(building)
@@ -130,7 +254,11 @@ class Overview:
             if key not in building:
                 continue
             bays = building.get('windowBays') if key == 'mesh' else None
-            record[key], reduced_bays = self.mesh(building[key], target, bays, surface=building['stage'] == 'strong')
+            shell = self.district_shell(building[key]) if key == 'mesh' and building['stage'] == 'base' and bays is None and not building.get('moving') else None
+            if shell is None:
+                record[key], reduced_bays = self.mesh(building[key], target, bays, surface=building['stage'] == 'strong')
+            else:
+                record[key], reduced_bays = shell, None
             if bays is not None:
                 record['windowBays'] = reduced_bays
             if record[key]['nt'] < building[key]['nt']:
@@ -139,7 +267,9 @@ class Overview:
                 if bays is not None:
                     full['windowBays'] = bays
         if 'moving' in record:
-            record['moving'] = self.layer(record['moving'], 450)
+            # Moving components have their own transforms and may travel across
+            # tile boundaries. Their original geometry fits in the starter.
+            record['moving'] = self.layer(record['moving'], math.inf)
         return record
 
     def write_groups(self, folder):
@@ -158,10 +288,11 @@ class Overview:
                     for field, dtype in [('pos', '<u2'), ('col', 'u1'),
                                          ('idx', '<u4' if mesh['i32'] else '<u2')]:
                         info[field] = append_array(buffer, self.read(mesh[field], dtype))
-            blob = pack(records, buffer)
-            filename = hashlib.sha256(blob).hexdigest()[:20] + '.gz'
-            (folder / filename).write_bytes(blob)
-            index[group] = {'file': filename, 'bytes': len(blob)}
+            index[group] = write_pack(folder, records, buffer)
+        for key, tile in self.surface_packs.items():
+            entry = write_pack(folder, tile['meshes'], tile['data'])
+            entry['bounds'] = [tile['low'].round(2).tolist(), tile['high'].round(2).tolist()]
+            index[key] = entry
         return index
 
 
@@ -175,16 +306,23 @@ def write_overview(folder):
     budgets = {'terrain': 23000, 'water': 5500, 'roads': 25000, 'lizibaTerrain': 6500,
                'lizibaStreets': 5500, 'shoreline': 7000, 'streetPaving': 160,
                'streetDetails': 4500, 'hongyaRavine': 3500, 'bridgeApproaches': 280, 'bridgeJoints': 100}
-    result = {key: baker.layer(value, budgets.get(key, 1400), surface=True, roads=key == 'roads')
+    result = {key: baker.scenery(value, key, budgets.get(key, 1400))
               for key, value in scene.items() if key != 'buildings'}
     result['buildings'] = [baker.building(b) for b in scene['buildings']]
     detail_dir = folder / 'nearby'
     result['detailPacks'] = baker.write_groups(detail_dir)
-    out = folder / 'overview.gz'
+    out = folder / 'overview-v2.gz'
     temp = out.with_suffix('.tmp')
     temp.write_bytes(pack(result, baker.buffer))
     temp.replace(out)
     current = {entry['file'] for entry in result['detailPacks'].values()}
+    # A previously cached viewer can still open its plain-array starter.
+    legacy = folder / 'overview.gz'
+    if legacy.exists():
+        data = gzip.decompress(legacy.read_bytes())
+        size, = struct.unpack_from('<I', data)
+        old_scene = json.loads(data[4:4 + size])
+        current.update(entry['file'] for entry in old_scene.get('detailPacks', {}).values())
     for old in detail_dir.glob('*.gz'):
         if old.name not in current and len(old.stem) == 20 and all(c in '0123456789abcdef' for c in old.stem):
             old.unlink()
