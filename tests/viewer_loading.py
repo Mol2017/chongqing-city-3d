@@ -53,7 +53,7 @@ def check(browser, url, recovery, screenshot=None):
                 "offline": False, "latency": 120, "downloadThroughput": 500000,
                 "uploadThroughput": 125000, "connectionType": "cellular4g",
             })
-        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v2.gz")) as opening:
+        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v3.gz")) as opening:
             page.goto(url, wait_until="domcontentloaded")
         page.wait_for_function("window.firstCityFrame")
         stats = page.evaluate("window.firstCityFrame")
@@ -61,11 +61,14 @@ def check(browser, url, recovery, screenshot=None):
         assert "渐进画质" in count and re.search(r"[1-9][\d,]* 个模型", count), count
         assert 0 < stats["bytes"] < 6_000_000, stats
         print(f"Cold start: {count}, {stats['bytes']:,} encoded bytes, {stats['ms']/1000:.1f}s", flush=True)
+        assert not page.locator("#city-info").evaluate("node => node.open")
         if recovery:
             page.wait_for_function("!document.querySelector('#detail-retry').hidden")
             context.set_offline(True)
             page.unroute("**/nearby/*.gz")
-            page.locator("#t-day").evaluate("button => button.click()")
+            page.locator("#city-info summary").tap()
+            page.locator("#t-day").tap()
+            page.locator("#city-info summary").tap()
             assert page.evaluate("!navigator.onLine")
             page.locator('[data-view="hongyaCliff"]').evaluate("button => button.click()")
             page.wait_for_function("document.querySelector('#stage.day.rendered') && document.querySelector('#status').hidden")
@@ -85,15 +88,24 @@ def check(browser, url, recovery, screenshot=None):
         raw = opening.value.body()
         raw = gzip.decompress(raw) if raw.startswith(b"\x1f\x8b") else raw
         size, = struct.unpack_from("<I", raw)
-        packs = json.loads(raw[4:4 + size])["detailPacks"]
+        manifest = json.loads(raw[4:4 + size])
+        packs = manifest["detailPacks"]
+        assert "raffles_city" not in packs and "w939578294" not in packs
+        assert sum(path.endswith("/overview-v3.gz") for path in requests) == 1, "Duplicated opening download"
         requested = {path.rsplit("/", 1)[-1] for path in details}
         surface = {p["file"] for name, p in packs.items() if name.startswith("ground/")}
-        assert requested & surface and requested - surface, "Both original scenery and buildings must refine"
+        buildings = {p["file"] for p in packs.values()} - surface
+        assert requested & surface and requested & buildings, "Both original scenery and buildings must refine"
         if not recovery:
-            detail_bytes = sum(p["bytes"] for p in packs.values() if p["file"] in requested)
-            expected = {p["file"] for p in packs.values()}
-            assert requested == expected, f"Missing {len(expected - requested)} original model packs"
+            # Each file may contain several independently selectable districts.
+            expected = {p["file"]: p["bytes"] for p in packs.values()}
+            traffic = manifest["trafficPack"]
+            expected[traffic["file"]] = traffic["bytes"]
+            assert requested == set(expected), f"Unexpected or missing packs: {requested ^ set(expected)}"
+            detail_bytes = sum(expected.values())
+            assert 0 < detail_bytes < 32_000_000, detail_bytes
             assert page.locator("#detail-state").text_content() == "已达完整画质"
+            assert page.locator("#compact-quality").inner_text() == "已达完整画质"
             print(f"Automatic full quality: {len(requested)} original packs, {detail_bytes:,} compressed bytes", flush=True)
         assert not errors, errors
         print(f"{'Offline recovery' if recovery else 'Throttled mobile'}: {len(details)} distinct detail files", flush=True)

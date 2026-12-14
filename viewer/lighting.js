@@ -26,7 +26,7 @@ function facadeCoordinates(building, positions, surfaces) {
     const [a,b] = building.deckLine;
     const dx = b[0]-a[0], dy = b[1]-a[1], slope = (b[2]-a[2])/(dx*dx+dy*dy);
     for (let v=0; v<surfaces.length; v++) {
-      const code = Math.round(surfaces[v]*255);
+      const code = surfaces[v];
       if (code!==135 && code!==136) continue;
       const i=v*3, along=(positions[i]-a[0])*dx+(-positions[i+2]-a[1])*dy;
       const depth=a[2]+along*slope-positions[i+1];

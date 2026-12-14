@@ -16,7 +16,9 @@
 python3 -m http.server 8765 --directory viewer
 ```
 
-首次打开即可旋转城市。查看器先显示保留外墙和屋顶的远景，再优先载入镜头附近的原始建筑、道路和驳岸，随后补全远处和屏幕外的模型。已经载入的细节会保留。左上角「已达完整画质」表示全城模型和纹理已就绪；切换视角可以直接查看。网络中断时可以继续浏览，恢复连接后自动续载。完整模型分块合计约 109 MB（压缩后）。`?quality=full` 和固定机位截图（`?shot=…`）仍可直接打开原场景。
+首屏城市数据约 3.5 MB，包含完整的来福士和洪崖洞几何模型。画面出现后就能旋转城市。查看器优先补齐镜头附近的建筑、道路和驳岸，随后自动加载远处和屏幕外的细节。网络中断时仍可浏览，恢复连接后自动续载。
+
+全城细节和车流数据经无损压缩后共约 25 MB，纹理另计。左上角显示「已达完整画质」时，所有模型和纹理都已就绪。手机上点开城市信息可以切换昼夜、查看进度或重试。需要直接载入原始场景时可用 `?quality=full` 或固定机位截图参数 `?shot=…`。
 
 ## 模型与代码
 
@@ -40,6 +42,8 @@ uv pip install --python .venv/bin/python numpy shapely trimesh manifold3d mapbox
 .venv/bin/python -m cityagent.compile buildings/w939578294 --render
 .venv/bin/python -m cityagent.compose
 ```
+
+已有 `viewer/scene.json` 和原始几何分块时，可单独运行 `.venv/bin/python -m cityagent.overview` 重新打包。用 Node.js 18 以上版本运行 `node tests/streaming_codec.js`，可用浏览器的解码器逐栋核对顶点、颜色、索引、窗格和车流数据。启动本地预览后，安装 Playwright 和 Chrome 即可运行 `python3 tests/viewer_loading.py http://localhost:8765/`，检查手机慢网加载和断网恢复。
 
 ## 数据来源
 

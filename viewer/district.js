@@ -17,12 +17,12 @@ function districtTiles(records, chunks, decode, material) {
 function districtGeometry(members, chunks, decode, descriptor = b => b.mesh) {
   var nv = members.reduce((n, b) => n + descriptor(b).nv, 0);
   var ni = members.reduce((n, b) => n + descriptor(b).nt * 3, 0);
-  var pos = new Float32Array(nv*3), col = new Float32Array(nv*3), glow = new Float32Array(nv);
+  var pos = new Float32Array(nv*3), col = new Float32Array(nv*3), glow = new Uint8Array(nv);
   var parcel = new Uint16Array(nv*3);
   var idx = nv < 65536 ? new Uint16Array(ni) : new Uint32Array(ni);
   var v = 0, k = 0, g = new THREE.BufferGeometry();
   members.forEach(function (b) {
-    var part = decode(descriptor(b), chunks, b);
+    var part = decode(descriptor(b), chunks, b, true);
     parcel.set(part.attributes.parcel.array, v*3);
     pos.set(part.attributes.position.array, v*3);
     col.set(part.attributes.color.array, v*3);
@@ -34,7 +34,7 @@ function districtGeometry(members, chunks, decode, descriptor = b => b.mesh) {
   });
   g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  g.setAttribute("glow", new THREE.BufferAttribute(glow, 1));
+  g.setAttribute("glow", new THREE.BufferAttribute(glow, 1, true));
   g.setAttribute("parcel", new THREE.BufferAttribute(parcel, 3));
   g.setIndex(new THREE.BufferAttribute(idx, 1));
   g.computeBoundingSphere(); g.computeBoundingBox();
@@ -46,7 +46,7 @@ function selectedDistrictGeometry(b) {
   Object.keys(src.attributes).forEach(function (name) {
     var a = src.attributes[name], start = range.vertex * a.itemSize;
     var data = a.array.slice(start, start + range.vertexCount * a.itemSize);
-    g.setAttribute(name, new THREE.BufferAttribute(data, a.itemSize));
+    g.setAttribute(name, new THREE.BufferAttribute(data, a.itemSize, a.normalized));
   });
   var idx = src.index.array.slice(range.index, range.end);
   for (var i = 0; i < idx.length; i++) idx[i] -= range.vertex;
