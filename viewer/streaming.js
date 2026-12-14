@@ -42,7 +42,7 @@ async function readOpeningPack(onRetry) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
-      return await readScenePack("overview-v3.gz", controller.signal, attempt ? "reload" : "default");
+      return await readScenePack("overview-v4.gz", controller.signal, attempt ? "reload" : "default");
     } catch (error) {
       if (attempt >= 1 || !navigator.onLine) throw error;
       onRetry();
@@ -163,7 +163,14 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
 
     const visible = ranked.filter(r => r.visible).map(r => r.t);
     const ground = visible.filter(t => t.surface).slice(0, priorityCount.ground);
-    const buildings = visible.filter(t => !t.surface).slice(0, priorityCount.buildings);
+    const buildings = [];
+    const seen = new Set();
+    for (const t of visible) {
+      if (t.surface || seen.has(t.key)) continue;
+      seen.add(t.key);
+      buildings.push(t);
+      if (buildings.length === priorityCount.buildings) break;
+    }
     near = [];
     for (let i = 0; i < Math.max(ground.length, buildings.length, assets.length); i++) {
       if (buildings[i]) near.push(buildings[i]);

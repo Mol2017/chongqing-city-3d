@@ -6,7 +6,19 @@ function districtTiles(records, chunks, decode, material) {
     if (!tiles.has(key)) tiles.set(key, []);
     tiles.get(key).push(b);
   });
-  return Array.from(tiles.values(), function (members) {
+  // Split only dense neighbourhoods for view culling. All subtiles keep the
+  // 360 m parent key, and therefore share the same download and retry.
+  const groups = [];
+  for (const members of tiles.values()) {
+    if (members.length < 35) { groups.push(members); continue; }
+    const cells = [[],[],[],[]];
+    for (const b of members) {
+      const x = Math.floor(b.o[0]/180) & 1, y = Math.floor(b.o[1]/180) & 1;
+      cells[x + 2*y].push(b);
+    }
+    groups.push(...cells.filter(cell => cell.length));
+  }
+  return groups.map(function (members) {
     const g = districtGeometry(members, chunks, decode);
     var mesh = new THREE.Mesh(g, material);
     mesh.userData.members = members;

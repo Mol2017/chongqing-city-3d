@@ -10,6 +10,13 @@ function facadeCoordinates(building, positions, surfaces) {
   var hash = 2166136261;
   for (var j = 0; j < building.id.length; j++) hash = Math.imul(hash ^ building.id.charCodeAt(j), 16777619);
   var seed = (hash >>> 0) % 4093;
+  // Keep neighbouring buildings in a common palette. Custom landmarks have
+  // their own finish codes, and never receive generic residential detailing.
+  let finish = 0;
+  if (housing && building.stage === "base" && !building.detailed) {
+    const block = Math.abs(13*Math.floor(building.o[0]/155) + 7*Math.floor(building.o[1]/155));
+    finish = use === "tenement" ? 1 + (block % 2) : 3 + ((block + (seed%5 === 0 ? 1 : 0)) % 3);
+  }
   var floors = Math.max(1, Math.min(255, building.lv || 1));
   var height = building.source_height || building.h;
   var levels = building.facadeLevels || [0,4.5];
@@ -18,7 +25,7 @@ function facadeCoordinates(building, positions, surfaces) {
   for (var i = 0; i < positions.length; i += 3) {
     var relative = Math.max(0, positions[i+1] - building.o[2] - levels[0]);
     var floor = relative <= levels[1] ? relative/levels[1] : 1 + (relative-levels[1])/pitch;
-    data[i] = seed; data[i+1] = 256*(type + (building.structure ? 8 : 0)) + floors;
+    data[i] = seed; data[i+1] = 256*(type + (building.structure ? 8 : 0) + 16*finish) + floors;
     data[i+2] = Math.min(65535, Math.round(floor*256));
   }
   if (building.deckLine && surfaces) {
@@ -545,7 +552,8 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
   // values; snap them before hashing or a single lit room breaks up into bright speckles.
   float seed = floor(vParcel.x + .5);
   float parcelType = floor(vParcel.y + .5);
-  float packedType = floor(parcelType/256.);
+  float finish = floor(parcelType/4096.);
+  float packedType = mod(floor(parcelType/256.),16.);
   float type = mod(packedType,8.);
   // Towers sharing one selectable site have different tenants and independently lit floors.
   if (code == 231.) { type = 3.; seed += 613.; }
@@ -625,6 +633,38 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     spec += gloss * shellWindows;
     rough = mix(rough,r,shellWindows); metal = mix(metal,m,shellWindows);
     return;
+  }
+  // Older walk-ups have patched brick, rain hoods and grilles. Taller
+  // compounds use contrasting lift bays, ceramic tile and shaded loggias.
+  // Filter every narrow feature in screen space, including window mullions.
+  if (finish > .5 && face > .05 && (code == 0. || code == 255.)) {
+    bool walkup = finish < 2.5;
+    float close = 1.-smoothstep(.09,.45,max(fw,fh));
+    float rail = aperture(story,.26,.34,fh);
+    float trim = aperture(col,.025,.085,fw);
+    float bayGroup = aperture(col/3.,.04,.34,fw/3.);
+    if (code == 0.) {
+      vec3 plaster = finish<1.5 ? vec3(1.04,.91,.79) : finish<2.5 ? vec3(.86,.92,.98)
+                   : finish<3.5 ? vec3(1.10,1.09,1.02) : finish<4.5 ? vec3(.94,1.02,1.10) : vec3(1.07,.96,.87);
+      float band = aperture(story,.025,.14,fh);
+      vec3 piers = finish<3.5 ? vec3(.74,.57,.49) : vec3(.58,.66,.73);
+      diffuse *= mix(vec3(1.),plaster,face);
+      if (walkup) {
+        float r = vModel.y/.115;
+        float brick = aperture(facadeAxis/.27+mod(floor(r),2.)*.5,.06,.94,fw*12.)*aperture(r,.08,.92,fh*28.);
+        diffuse *= 1.+close*((brick-.72)*.19-.14*trim-.16*band);
+        float hood = aperture(story,.83,.93,fh)*aperture(col,.07,.95,fw);
+        vec3 enamel = lot>.55 ? vec3(.105,.212,.191) : vec3(.30,.106,.060);
+        diffuse = mix(diffuse,enamel,.72*hood*close*step(.51,roomHash(vec2(floor(col)+seed,floor(story)))));
+      } else {
+        diffuse *= mix(vec3(1.),piers,.7*bayGroup*face);
+        diffuse *= 1.+close*(.21*band-.20*trim-.17*rail);
+      }
+    } else if (close>.001) {
+      float sash = aperture(col*2.,.03,.965,fw*2.)*aperture(story,.28,.76,fh);
+      float grille = walkup ? .20*aperture(col*10.,.09,.91,fw*10.) : 0.;
+      diffuse *= 1.+close*(.21*sash+grille-.34);
+    }
   }
   bool masonry = code == 124. || code == 126.;
   if (masonry && face > .04) {
@@ -740,6 +780,10 @@ void shadeFacade(inout vec3 diffuse, inout vec3 light, inout vec3 spec, inout fl
     if (shopfront) lamp = mix(vec3(1.,.49,.19),vec3(1.,.79,.52),tint);
     float shade = housing ? .11*step(.68,tint) : 0.;
     float pane = aperture(col,.07,.92,fw)*aperture(story,glass && code<250.?.19:.08,.91-shade,fh);
+    if (finish > .5) {
+      pane *= .35+.65*aperture(col*2.,.035,.965,fw*2.);
+      if (finish<2.5) lamp = mix(lamp,vec3(1.,.52,.21),.26);
+    }
     // At subpixel scale, converge toward the block's mean rather than a white speckle.
     float far = smoothstep(.44,1.65,max(fw,fh));
     float mean = office ? .23+.10*lot : rate*.62;
