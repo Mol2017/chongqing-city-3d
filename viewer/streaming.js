@@ -1,8 +1,15 @@
 // The coarse scene is self-contained; all requests after it are optional.
 async function readScenePack(url, signal, cache = "default") {
-  const response = await fetch(url, {signal, cache});
+  return decodeScenePack(await fetchScenePack(url, signal, cache));
+}
+
+async function fetchScenePack(url, signal, cache, priority = "auto") {
+  const response = await fetch(url, {signal, cache, priority});
   if (!response.ok) throw new Error(url + " " + response.status);
-  let buffer = await response.arrayBuffer();
+  return response.arrayBuffer();
+}
+
+async function decodeScenePack(buffer) {
   const bytes = new Uint8Array(buffer);
   if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
     if (typeof DecompressionStream === "function") {
@@ -82,7 +89,24 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
 
   const concurrency = mobile ? 3 : 4;
 
-  async function install(target) {
+  // On a slow link, a busy rendering thread can leave the network idle.
+  // Allow compressed responses to arrive ahead of decoding once the view
+  // is sharp. Keep the original number of in-memory decoders.
+  const byteLimit = 2 * 1024 * 1024;
+  const waiting = [];
+  let decoding = 0, pendingBytes = 0, foreground = 0;
+  async function unpack(buffer) {
+    if (decoding < concurrency) decoding++;
+    else await new Promise(resolve => waiting.push(resolve));
+    try {
+      return await decodeScenePack(buffer);
+    } finally {
+      if (waiting.length) waiting.shift()();
+      else decoding--;
+    }
+  }
+
+  async function install(target, background) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
@@ -91,7 +115,10 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
         // Detail filenames are content hashes. Bypass a bad cached response
         // on retry but keep successful transfers across repeat visits.
         const cache = failures.has(target) ? "reload" : "force-cache";
-        const pack = await readScenePack("nearby/" + target.file, controller.signal, cache);
+        const buffer = await fetchScenePack("nearby/" + target.file, controller.signal,
+                                            cache, background ? "low" : "auto");
+        clearTimeout(timeout);
+        const pack = await unpack(buffer);
         for (const model of target.members) {
           if (!model.upgrade) continue;
           const [base, scene] = pack.scene[model.key];
@@ -112,7 +139,9 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
       if (++streak >= 3) { resumeAt = Date.now() + 3000; streak = 0; }
     } finally {
       clearTimeout(timeout);
+      if (!background) foreground--;
       pending.delete(target);
+      pendingBytes -= target.bytes || 0;
       pump();
     }
   }
@@ -120,24 +149,34 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
   function pump() {
     clearTimeout(retryTimer);
     const now = Date.now(), offline = !navigator.onLine;
+    const nearReady = near.length > 0 && near.every(t => complete.has(t));
+    const background = nearReady && !failures.size && !navigator.connection?.saveData;
     let nextRetry = Infinity;
     if (!offline && !paused()) {
       if (resumeAt > now) nextRetry = resumeAt;
       else for (const target of queue) {
-        if (pending.size >= concurrency) break;
         if (complete.has(target) || pending.has(target)) continue;
+        // A pan can make a new file urgent while low-priority transfers
+        // are still in flight. Reserve the foreground slots for these.
+        if (background) {
+          if (pending.size >= 18) break;
+        } else if (near.includes(target) ? foreground >= concurrency : pending.size >= concurrency) break;
+        // Always let one large file through when no other work is pending.
+        if (background && pending.size && pendingBytes + target.bytes > byteLimit) break;
         const failure = failures.get(target);
         if (failure && failure.after > now) {
           nextRetry = Math.min(nextRetry, failure.after);
           continue;
         }
+        if (!background) foreground++;
         pending.add(target);
-        install(target);
+        pendingBytes += target.bytes || 0;
+        install(target, background);
       }
     }
     if (Number.isFinite(nextRetry)) retryTimer = setTimeout(pump, Math.max(0, nextRetry - Date.now()));
     report({count:complete.size, total, progress:loadedBytes / (totalBytes || 1),
-            nearReady:near.length > 0 && near.every(t => complete.has(t)),
+            nearReady,
             failed:failures.size > 0, offline});
     if (complete.size === total) {
       clearTimeout(timer);

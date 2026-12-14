@@ -29,7 +29,7 @@
 python3 -m http.server 8765 --directory viewer
 ```
 
-首屏城市数据约 3.6 MB，包含完整的来福士和洪崖洞几何模型。画面出现后就能旋转城市。查看器优先补齐镜头附近的建筑、道路和驳岸，随后自动加载远处和屏幕外的细节。网络中断时仍可浏览，恢复连接后自动续载。
+首屏城市数据约 3.6 MB，包含完整的来福士和洪崖洞几何模型。画面出现后就能旋转城市。查看器优先补齐镜头附近的建筑、道路和驳岸，随后自动加载远处和屏幕外的细节。近景就绪后，查看器按压缩包大小安排后续下载，后台队列的预算为 2 MiB。手机保持最多三个分块同时解码。网络中断时仍可浏览已加载的部分，恢复连接后自动续载。
 
 全城细节和车流数据经无损压缩后共约 25 MB，纹理另计。左上角显示「已达完整画质」时，所有模型和纹理都已就绪。手机上点开城市信息可以切换昼夜、查看进度或重试。需要直接载入原始场景时可用 `?quality=full` 或固定机位截图参数 `?shot=…`。
 
@@ -64,6 +64,7 @@ uv pip install --python .venv/bin/python numpy "shapely>=2.0" trimesh manifold3d
 .venv/bin/python -m cityagent.relief
 .venv/bin/python -m unittest discover -s tests -p 'test_*.py'
 node tests/surfaces.js
+node tests/streaming_queue.js
 ```
 
 ## 数据来源
