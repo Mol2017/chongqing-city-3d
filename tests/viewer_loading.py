@@ -55,7 +55,7 @@ def check(browser, url, recovery, screenshot=None):
                 "offline": False, "latency": 120, "downloadThroughput": 500000,
                 "uploadThroughput": 125000, "connectionType": "cellular4g",
             })
-        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v4.gz")) as opening:
+        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v5.gz")) as opening:
             page.goto(url, wait_until="domcontentloaded")
         page.wait_for_function("window.firstCityFrame")
         stats = page.evaluate("window.firstCityFrame")
@@ -95,8 +95,9 @@ def check(browser, url, recovery, screenshot=None):
         assert manifest["stats"]["draft"] == 0
         assert all(b["stage"] != "draft" for b in manifest["buildings"])
         assert manifest["hillStairs"]["refinements"]
+        assert manifest["streetEdges"]["refinements"]
         assert "raffles_city" not in packs and "w939578294" not in packs
-        assert sum(path.endswith("/overview-v4.gz") for path in requests) == 1, "Duplicated opening download"
+        assert sum(path.endswith("/overview-v5.gz") for path in requests) == 1, "Duplicated opening download"
         requested = {path.rsplit("/", 1)[-1] for path in details}
         surface = {p["file"] for name, p in packs.items() if name.startswith("ground/")}
         buildings = {p["file"] for p in packs.values()} - surface
@@ -130,12 +131,12 @@ def check_street_labels(page):
     visible = "#tags .tag:not([hidden])"
     skyline.evaluate("button => button.click()")
     page.wait_for_function("s => document.querySelector(s)", arg=visible)
-    for view in ("shibati", "hillSteps", "hillWalk", "hillCourt"):
+    for view in ("shibati", "hillSteps", "hillWalk", "hillCourt", "tushanRoad"):
         page.locator("#bank-view").select_option(view)
         page.wait_for_function("s => !document.querySelector(s)", arg=visible)
         skyline.evaluate("button => button.click()")
         page.wait_for_function("s => document.querySelector(s)", arg=visible)
-    print("Street labels hidden and skyline labels restored in all four views", flush=True)
+    print("Street labels hidden and skyline labels restored in all five views", flush=True)
 
 
 if __name__ == "__main__":

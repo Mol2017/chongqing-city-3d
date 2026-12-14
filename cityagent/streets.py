@@ -9,6 +9,9 @@ from . import chaotianmen, dongshuimen_head, jiefangbei, peoples_square, river_i
 from . import road_details as detail
 from .skills import qiansimen_landing
 
+SOFFIT = (0.43, 0.43, 0.41)
+PIER = (0.50, 0.50, 0.48)
+
 WALK_COLORS = {
     "pedestrian": (0.72, 0.69, 0.62),
     "footway": (0.67, 0.64, 0.58),
@@ -206,7 +209,7 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
                 batch.band(edge, detail.xyz(edge[:, :2], bottom), (0.49, 0.48, 0.45))
             if w["bridge"]:
                 batch.band(
-                    top_l - [0, 0, 0.68], top_r - [0, 0, 0.68], (0.43, 0.43, 0.41)
+                    top_l - [0, 0, 0.68], top_r - [0, 0, 0.68], SOFFIT
                 )
                 along = p.along[run]
                 for s in np.arange(along[0] + 24, along[-1] - 7, 48):
@@ -219,7 +222,7 @@ def assemble(ground, network, obstacles, stats, lights, river_lamps, banks, traf
                         parts.append(
                             (
                                 sdk.box(1.6, 1.7, h + 1, (*xy[i], base + (h - 1) / 2)),
-                                (0.50, 0.50, 0.48),
+                                PIER,
                                 0,
                             )
                         )

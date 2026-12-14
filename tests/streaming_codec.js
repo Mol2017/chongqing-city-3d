@@ -15,7 +15,7 @@ vm.runInContext(read("streaming.js").toString(), context);
 async function verify() {
   const raw = JSON.parse(read("scene.json"));
   const chunks = Array.from({length:raw.chunks}, (_, i) => read(`scene-${i}.bin`));
-  const opening = await context.readScenePack("overview-v4.gz");
+  const opening = await context.readScenePack("overview-v5.gz");
   const {buildings, detailPacks, trafficPack} = opening.scene;
   const upgrades = new Map(), surfaces = new Map();
   assert.equal(opening.scene.stats.draft, 0);
@@ -35,7 +35,7 @@ async function verify() {
       }
     }
   }
-  for (const key of ["roads","streetDetails","terrain","shoreline","hillStairs"]) {
+  for (const key of ["roads","streetDetails","terrain","shoreline","hillStairs","streetEdges"]) {
     const layer = opening.scene[key];
     let count = layer.nt, lastEnd = 0;
     for (const [cell, slot, start, length] of layer.refinements || []) {
