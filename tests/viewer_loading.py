@@ -116,8 +116,26 @@ def check(browser, url, recovery, screenshot=None):
         print(f"{'Offline recovery' if recovery else 'Throttled mobile'}: {len(details)} distinct detail files", flush=True)
         if screenshot:
             page.screenshot(path=str(screenshot), type="jpeg", quality=88)
+        if not recovery:
+            check_street_labels(page)
+            assert not errors, errors
     finally:
         context.close()
+
+
+def check_street_labels(page):
+    """Check the real overlay, which is disabled in model-only screenshots."""
+    page.emulate_media(reduced_motion="reduce")
+    skyline = page.locator('[data-view="confluence"]')
+    visible = "#tags .tag:not([hidden])"
+    skyline.evaluate("button => button.click()")
+    page.wait_for_function("s => document.querySelector(s)", arg=visible)
+    for view in ("shibati", "hillSteps", "hillWalk", "hillCourt"):
+        page.locator("#bank-view").select_option(view)
+        page.wait_for_function("s => !document.querySelector(s)", arg=visible)
+        skyline.evaluate("button => button.click()")
+        page.wait_for_function("s => document.querySelector(s)", arg=visible)
+    print("Street labels hidden and skyline labels restored in all four views", flush=True)
 
 
 if __name__ == "__main__":

@@ -1489,6 +1489,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var w = stage.clientWidth, h = stage.clientHeight;
     var placed = [];
     const focusView = VIEWS[framedView];
+    // Street-level shots look through multiple blocks. Projecting the
+    // skyline labels here would put them over the stairway and shop signs.
+    // Leave the local shadow area or zoom out to bring the labels back.
+    const streetClose = shadowSite === "shibati" || shadowSite === "hillSteps" || shadowSite === "hillCourt";
+    const localSite = ["auditorium", "hongya", "rail"].includes(shadowSite) || shadowSite.startsWith("island-");
+    const labelRadius = streetClose ? 0 : shadowSite === "jiefangbei" ? 145 : localSite ? 370 : Infinity;
     for (var j = 0; j < labels.length; j++) {          // tallest first; a label that would cover another is dropped
       var L = labels[j];
       const inGroup = focusView?.landmarks?.includes(L.b.id);
@@ -1501,8 +1507,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         L.p.z = L.b.shipPivot.position.z;
       }
       tmp.copy(L.p).project(camera);
-      // Keep distant labels from projecting onto the monument at pedestrian eye level.
-      var localLabel = shadowSite === "jiefangbei" ? L.p.distanceToSquared(controls.target) < 145 * 145 : (shadowSite !== "auditorium" && shadowSite !== "hongya" && shadowSite !== "rail" && !shadowSite.startsWith("island-")) || L.p.distanceToSquared(controls.target) < 370 * 370;
+      const localLabel = L.p.distanceToSquared(controls.target) < labelRadius * labelRadius;
       var show = localLabel && tmp.z < 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.05 && L.b.group.visible && (inGroup || camera.position.distanceTo(L.p) < L.range || (cableOverview && L.b.platformLighting));
       if (show) {
         var lx = (tmp.x + 1) / 2 * w, ly = (1 - tmp.y) / 2 * h - 14, lw = L.w || (L.w = L.el.offsetWidth || 90);
