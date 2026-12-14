@@ -181,9 +181,9 @@ class Overview:
                 local = local.ravel().astype('u4')
                 points, colors = pos[vertices], col[vertices]
                 budget = max(3, round(target * len(group) / len(faces)))
-                # Stair streets already have a walkable ribbon in roads. A
-                # simplified overlay could span the gaps between flights.
-                low = (local[:0] if path == "hillStairs" else
+                # Stairs and kerbs already have their base ribbons in roads. A
+                # simplified overlay could span gaps at crossings or between flights.
+                low = (local[:0] if path in ("hillStairs", "streetEdges") else
                        self.simplify(points, colors, local, mesh['span'], budget, True,
                                      path == 'roads', terrain=path == 'terrain'))
                 if len(low) < len(local):
@@ -366,7 +366,7 @@ def write_overview(folder):
         result['propTemplates'].append(mesh.faces.ravel().tolist())
     if scene.get('roadTraffic'):
         result['trafficPack'] = write_pack(detail_dir, scene['roadTraffic'], b'')
-    out = folder / 'overview-v4.gz'
+    out = folder / 'overview-v5.gz'
     temp = out.with_suffix('.tmp')
     temp.write_bytes(pack(result, baker.buffer))
     temp.replace(out)
@@ -374,7 +374,7 @@ def write_overview(folder):
     if 'trafficPack' in result:
         current.add(result['trafficPack']['file'])
     # Cached HTML and in-progress visits may still reference earlier manifests.
-    for legacy in (folder / 'overview.gz', folder / 'overview-v2.gz', folder / 'overview-v3.gz'):
+    for legacy in (folder / 'overview.gz', folder / 'overview-v2.gz', folder / 'overview-v3.gz', folder / 'overview-v4.gz'):
         if not legacy.exists():
             continue
         data = gzip.decompress(legacy.read_bytes())

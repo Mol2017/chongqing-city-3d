@@ -690,8 +690,9 @@ def main():
              "riverIslands": island_meshes, "islandWater": shallows, "hongyaRavine": hongya_grounds,
              "stats": {k: v for k, v in stats.items()}, "buildings": blds,
              "tris": int(sum(b["tris"] for b in blds))}
-    from .relief import finish
-    finish(scene, OUT)
+    from . import relief, street_fit
+    relief.finish(scene, OUT)
+    street_fit.finish(scene, OUT)
     (OUT / "scene.json").write_text(json.dumps(scene, ensure_ascii=False, separators=(",", ":")))
     from .overview import write_overview
     write_overview(OUT)

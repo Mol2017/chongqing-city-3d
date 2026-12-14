@@ -49,7 +49,7 @@ async function readOpeningPack(onRetry) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
-      return await readScenePack("overview-v4.gz", controller.signal, attempt ? "reload" : "default");
+      return await readScenePack("overview-v5.gz", controller.signal, attempt ? "reload" : "default");
     } catch (error) {
       if (attempt >= 1 || !navigator.onLine) throw error;
       onRetry();

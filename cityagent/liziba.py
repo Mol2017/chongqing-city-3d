@@ -21,6 +21,7 @@ AXIS /= np.linalg.norm(AXIS)
 RIVER = np.array([-AXIS[1], AXIS[0]])
 ORIGIN = np.array(rail.WEST_STOPS[1][2:])
 STREET_Z = 205.0
+ASPHALT = (0.29, 0.295, 0.295)
 PAVING = (0.64, 0.62, 0.58)
 WALL = (0.57, 0.56, 0.50)
 METAL = (0.31, 0.35, 0.34)
@@ -36,7 +37,7 @@ def paint_road(roads, xy, normal, zl, zr, half, at, bridge, one_way_lanes=0):
         u = (side / half + 1) / 2
         return np.column_stack([xy + side * normal, zr * (1 - u) + zl * u + h])
 
-    roads.band(edge(-half, 0.21), edge(half, 0.21), (0.29, 0.295, 0.295))
+    roads.band(edge(-half, 0.21), edge(half, 0.21), ASPHALT)
     if bridge:
         for side in [-half, half]:
             roads.band(edge(side, -0.83), edge(side, 0.36), WALL)
@@ -202,7 +203,7 @@ def binjiang_underpasses(profiles, roads):
                 door = xy[k] + side * normal * half
                 edge_out = xy[k] + side * normal * h
                 tri = np.array([door, edge_out, door - landward * 4.0])
-                roads.add(xyz(tri, deck[k] + 0.018), [[0, 1, 2]], (0.29, 0.295, 0.295))
+                roads.add(xyz(tri, deck[k] + 0.018), [[0, 1, 2]], ASPHALT)
         # Emit normal pavement and retain the underlying connected profile for clearance checks.
         profiles.append(
             SimpleNamespace(
@@ -277,7 +278,7 @@ def dress_western_junctions(ground, roads, profiles):
         if hull.geom_type == "Polygon" and hull.area > 0.02:
             ring = np.asarray(hull.exterior.coords)[:-1]
             roads.fan(
-                np.r_[p.xy[k], z + 0.009], xyz(ring, z + 0.009), (0.29, 0.295, 0.295)
+                np.r_[p.xy[k], z + 0.009], xyz(ring, z + 0.009), ASPHALT
             )
     return cuts
 
