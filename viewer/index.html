@@ -10,7 +10,7 @@
   if (!openingParams.has("shot") && openingParams.get("quality") !== "full") {
     const opening = document.createElement("link");
     opening.rel = "preload"; opening.as = "fetch";
-    opening.href = "overview-v3.gz"; opening.crossOrigin = "anonymous";
+    opening.href = "overview-v4.gz"; opening.crossOrigin = "anonymous";
     document.head.appendChild(opening);
   }
 </script>
@@ -195,6 +195,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
         <option value="jieClock">碑名与钟楼</option>
         <option value="jieSkyline">解放碑商圈天际线</option>
       </optgroup>
+      <optgroup label="山城街巷">
+        <option value="shibati">十八梯 · 灯笼与石板路</option>
+        <option value="hillCourt">渝中 · 坡地住宅</option>
+        <option value="hillWalk">弹子石 · 泰昌路连廊</option>
+        <option value="hillSteps">弹子石 · 梯坎与树荫</option>
+      </optgroup>
       <optgroup label="洪崖洞">
         <option value="hongyaCliff">戴家巷一侧·依山吊脚楼</option>
         <option value="hongyaCliffWalk">戴家巷·崖壁栈道望楼群</option>
@@ -357,10 +363,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="traffic.js"></script>
 <script src="rail.js"></script>
 <script src="river.js"></script>
-<script src="district.js?v=3"></script>
-<script src="streaming.js?v=3"></script>
+<script src="surfaces.js?v=4"></script>
+<script src="district.js?v=4"></script>
+<script src="streaming.js?v=4"></script>
 <script src="daylight.js"></script>
-<script src="lighting.js?v=3"></script>
+<script src="lighting.js?v=4"></script>
 <script src="atmosphere.js"></script>
 <script>
 (function () {
@@ -443,9 +450,12 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     const hongya = Math.abs(target.x+367)<142 && Math.abs(target.z+449)<95;
     const island = radius < 680 && islandBounds.find(b => Math.abs(target.x-b.x) < b.w && Math.abs(target.z-b.z) < b.h);
     const raffles = !night.value && radius < 1150 && Math.abs(target.x-434)<205 && Math.abs(target.z+748)<198;
-    const site = raffles ? "raffles" : radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : monument ? "jiefangbei" : hongya ? "hongya" : island ? island.id : railClose ? "rail" : "" : "";
+    const shibati = radius < 150 && Math.hypot(target.x + 915,target.z - 645) < 90;
+    const steps = radius < 200 && Math.hypot(target.x - 401,target.z + 2306) < 105;
+    const court = radius < 300 && Math.hypot(target.x + 1374,target.z + 53) < 115;
+    const site = shibati ? "shibati" : steps ? "hillSteps" : court ? "hillCourt" : raffles ? "raffles" : radius < 680 ? theatre ? "theatre" : auditorium ? "auditorium" : monument ? "jiefangbei" : hongya ? "hongya" : island ? island.id : railClose ? "rail" : "" : "";
     const close = Boolean(site);
-    controls.minDistance = close || cableClose ? 5 : 40;
+    controls.minDistance = close || cableClose || pedestrianView ? 5 : 40;
     var near = pedestrianView ? Math.min(8, .46 + Math.max(0, radius - 175)*.045)
                               : close || cableClose ? Math.min(8,Math.max(.28,radius*.060)) : 8;
     if (Math.abs(camera.near-near) > Math.max(.015,near*.06)) {
@@ -453,8 +463,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     }
     if (site === shadowSite && (site !== "rail" || sun.target.position.distanceToSquared(target)<160*160)) return;
     shadowSite = site;
-    var extent = site === "jiefangbei" ? 146 : raffles ? 450 : island ? island.extent : site === "hongya" ? 237 : close ? 340 : 3900;
-    if (raffles) sun.target.position.set(434,346,-748);
+    var extent = shibati ? 76 : steps ? 95 : court ? 186 : site === "jiefangbei" ? 146 : raffles ? 450 : island ? island.extent : site === "hongya" ? 237 : close ? 340 : 3900;
+    if (shibati) sun.target.position.set(-915,244,645);
+    else if (steps) sun.target.position.set(401,231,-2306);
+    else if (court) sun.target.position.set(-1374,315,-53);
+    else if (raffles) sun.target.position.set(434,346,-748);
     else if (island) sun.target.position.set(island.x,waterLevel+4,island.z);
     else if (site === "rail") sun.target.position.copy(target);
     else if (site === "hongya") sun.target.position.set(-416,233,-422);
@@ -572,7 +585,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     try {
       let sc, chunks;
       if (exact) {
-        const res = await fetch("scene.json");
+        const res = await fetch("scene.json?v=4");
         if (!res.ok) throw new Error("scene.json " + res.status);
         sc = await res.json();
         chunks = await Promise.all(Array.from({length:sc.chunks}, async (_, i) => {
@@ -665,7 +678,22 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     ctx.fillText(sign.name,35,174,449);
     ctx.font = "500 25px 'Arial',sans-serif"; ctx.fillText(sign.en,37,224,445);
     ctx.fillStyle = "#8e9a8e"; ctx.fillRect(37,288,437,2);
-    if (sign.station) {
+    if (sign.shop) {
+      canvas.width=256; canvas.height=704;
+      ctx.fillStyle="#452419"; ctx.fillRect(0,0,256,704);
+      ctx.strokeStyle="#cb904d"; ctx.lineWidth=6; ctx.strokeRect(9,9,238,686);
+      ctx.fillStyle="#ffe3a7"; ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.font="bold 136px 'Noto Serif CJK SC',serif";
+      const chars = Array.from(sign.name);
+      chars.forEach((ch,i) => ctx.fillText(ch,128,44+616*(i+.5)/chars.length));
+    } else if (sign.hillside) {
+      canvas.width=840; canvas.height=212;
+      ctx.fillStyle="#7a3522"; ctx.fillRect(0,0,840,212);
+      ctx.strokeStyle="#e5ba81"; ctx.lineWidth=5; ctx.strokeRect(10,10,820,192);
+      ctx.fillStyle="#fff1c8"; ctx.textAlign="center";
+      ctx.font="bold 125px 'Noto Serif CJK SC',serif"; ctx.fillText(Array.from(sign.name).join("  "),420,130);
+      ctx.font="500 34px Arial,sans-serif"; ctx.fillText(Array.from(sign.en).join(" "),420,180);
+    } else if (sign.station) {
       canvas.width = 768; canvas.height = 112;
       ctx.fillStyle = "#e6e8e4"; ctx.fillRect(0,0,768,112);
       ctx.fillStyle = "#ab3948"; ctx.fillRect(20,16,40,80);
@@ -690,7 +718,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     var texture = new THREE.CanvasTexture(canvas); texture.encoding = THREE.sRGBEncoding;
     var mat = new THREE.MeshStandardMaterial({map:texture, roughness:.95, emissive:0xffffff,
                                                emissiveMap:texture, emissiveIntensity:.10});
-    var size = sign.station ? [4.40,.62] : sign.stationMark ? [1.64,.46] : (sign.tunnel || sign.bridge) ? [4.4,.77] : sign.bus ? [.87,.655] : [1.40,1.05];
+    if (sign.shop) mat.emissiveIntensity=.52;
+    var size = sign.shop ? [.68,1.88] : sign.hillside ? [7.1,1.79] : sign.station ? [4.40,.62] : sign.stationMark ? [1.64,.46] : (sign.tunnel || sign.bridge) ? [4.4,.77] : sign.bus ? [.87,.655] : [1.40,1.05];
     var plate = new THREE.Mesh(new THREE.PlaneGeometry(...size), mat);
     plate.rotation.y = Math.atan2(sign.front[0],-sign.front[1]);
     plate.position.copy(v3([sign.xy[0],sign.xy[1],sign.z]));
@@ -739,7 +768,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
     matJiefangbei = citySurfaceMaterial(night, shadowNormal, "jiefangbei", litDisplays);
     matLanding = citySurfaceMaterial(night,shadowNormal,"qiansimen",sc.qiansimenLamps);
-    [[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.qiansimenLanding,matLanding],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.riverLandings && sc.riverLandings.mesh,matGround],[sc.gravelBars,matBank],[sc.lizibaTerrain,matForeshore],[sc.lizibaStreets,matGround]].forEach(function (layer) {
+    [[sc.hillStairs,matGround],[sc.streetDetails,matGround],[sc.quay,matGround],[sc.quayWalks,matQuayWalk],[sc.theatreGrounds,matTheatre],[sc.qiansimenLanding,matLanding],[sc.peoplesSquare,matSquare],[sc.jiefangbeiGrounds,matJiefangbei],[sc.shoreline,matBank],[sc.riverLandings && sc.riverLandings.mesh,matGround],[sc.gravelBars,matBank],[sc.lizibaTerrain,matForeshore],[sc.lizibaStreets,matGround]].forEach(function (layer) {
       if (!layer[0]) return;
       var mesh = new THREE.Mesh(geometry(layer[0],chunks),layer[1]);
       mesh.castShadow = true; mesh.receiveShadow = true; scene.add(mesh);
@@ -880,6 +909,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     tiles.forEach(function(m) { m.castShadow = true; m.receiveShadow = true; scene.add(m); });
     renderer.shadowMap.needsUpdate = true;
     ["strong", "base", "draft"].forEach(function (k) { $("n-" + k).textContent = counts[k].toLocaleString("zh-CN"); });
+    $("f-draft").style.display = counts.draft ? "" : "none";
     $("tot").textContent = sc.buildings.length.toLocaleString("zh-CN") + " 个模型 · " + (sc.detailPacks ? "渐进画质" : (sc.tris / 1e4).toFixed(0) + " 万三角面");
     // Distant skyline tags and smaller riverside landmarks at neighbourhood scale.
     var lm = sc.buildings.filter(function (b) { return b.stage === "strong" && (b.zh || b.name); }).sort(function (a, b) { return b.h - a.h; }).slice(0, 22);
@@ -950,10 +980,9 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     scene.traverse(mesh => {
       const ranges = mesh.geometry?.userData.refinements;
       if (!ranges) return;
-      const index = mesh.geometry.index;
       for (const [key, slot, offset, length] of ranges) {
         if (!surfaceTiles.has(key)) surfaceTiles.set(key, []);
-        surfaceTiles.get(key).push({mesh, index, slot, offset, length});
+        surfaceTiles.get(key).push({mesh, slot, offset, length});
       }
     });
     for (const [key, pieces] of surfaceTiles) {
@@ -961,17 +990,14 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       const box = new THREE.Box3().setFromPoints(pack.bounds.map(v3));
       targets.push({key, surface:true, ids:new Set(), bounds:box.getBoundingSphere(new THREE.Sphere()),
         file:pack.file, bytes:pack.bytes, upgrade:data => {
-          const fine = pieces.map(piece => {
-            const child = new THREE.Mesh(geometry(data.scene[piece.slot], data.chunks), piece.mesh.material);
-            child.castShadow = piece.mesh.castShadow;
-            child.receiveShadow = piece.mesh.receiveShadow;
-            child.renderOrder = piece.mesh.renderOrder;
-            return child;
+          const fine = pieces.map(({mesh, slot}) => {
+            const props = mesh.material === matRoad || mesh.material === matGround || mesh.material === matBank;
+            return surfaceMeshes(geometry(data.scene[slot], data.chunks), mesh,
+              props ? sc.propTemplates : null, renderer.capabilities);
           });
-          pieces.forEach(({mesh, index, offset, length}, i) => {
-            index.array.fill(0, offset, offset + length);
-            index.needsUpdate = true;
-            mesh.add(fine[i]);
+          pieces.forEach(({mesh, offset, length}, i) => {
+            retireSurface(mesh, offset, length);
+            for (const child of fine[i]) mesh.add(child);
           });
         }});
     }
@@ -1168,6 +1194,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     baoen: { eye: [1524, 250, 269], at: [1551, 318, 255], landmark: "w1307905734" },
     barracks: { eye: [108, 2339, 211], at: [170, 2366, 194.3], landmark: "french_naval_barracks" },
     riverApproach: { eye: [660, 1700, 186], at: [355, 736, 297] },
+    shibati: {eye:[-920.38,-656.06,237.48], at:[-914.8,-644.3,240.45], fitAspect:1.43, pedestrian:true},
+    hillCourt: {eye:[-1437,208,372], at:[-1374,53,320], fitAspect:1.4},
+    hillSteps: {eye:[421.6,2281.4,228.35], at:[421.6,2305,229.8], fitAspect:.84, pedestrian:true},
+    hillWalk: {eye:[402,2230,245], at:[399,2307,226], fitAspect:1.45},
     confluence: { eye: [1750, 2350, 560], at: [330, 620, 300] },
     jiefangbei: { eye: [-543.12,-41.57,287.6], at: [-545.32,-100.17,283.4], fitAspect: 0.74, landmark: "w589752618" },
     jieMinzu: { eye: [-514,-54.2,275.3], at: [-546.42,-99.37,282.0], landmark: "w589752618" },
@@ -1330,6 +1360,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var passage = b.moving.find(j => j.kind === "river_route");
       h += '<p class="note">' + (passage ? '模拟航行中，直线巡航约 ' + (passage.route.speed*3.6).toFixed(1) + ' 公里/小时，转弯自动减速。' : '停靠码头。') + '</p>';
     }
+    if (b.gradeLift) h += '<p class="note">顺应坡地将基座抬高 ' + b.gradeLift.toFixed(1) + ' 米，建筑本体高度不变。</p>';
     if (b.stage === "base" && !b.ship && !(b.facts && b.facts.length)) h += '<p class="note">立面、屋顶和夜间窗灯按建筑类型生成。</p>';
     if (["w939578294","w809713509","w809713507"].includes(b.id)) {
       h += '<p><a href="hongya-west-photos.html" target="_blank" rel="noopener">对照洪崖洞西端六张实拍</a></p>';
@@ -1339,7 +1370,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       var heightNote = b.src.includes("cbmf") ? "楼高采用同位置 CBMF 建筑的估值" : "楼高按低层配楼估算";
       h += '<p class="note">轮廓取自 Shi 等人的东亚建筑数据，由 Overture Maps 发布。' + heightNote + '，约 ' + b.source_height.toFixed(1) + ' 米。</p>';
     } else if (b.bank) h += '<p class="note">' + esc(b.bank) + '补录建筑。轮廓与估算楼高来自 Zheng 等人的 CBMF 数据集（CC BY 4.0），数据集估高 ' + b.source_height.toFixed(1) + ' 米。层数按高度推算，用途参考数据集分类和已知地块。</p>';
-    if (b.facts && b.facts.length) { h += "<h3>智能体查证的事实" + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
+    if (b.facts && b.facts.length) { h += "<h3>" + (b.detailed ? "建模说明" : "智能体查证的事实") + (b.conf ? "（可信度：" + esc(CONF[b.conf] || b.conf) + "）" : "") + "</h3><ul>" + b.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>"; }
     if (b.skills && b.skills.length) { h += "<h3>程序里的函数</h3><div class=\"chips\">" + b.skills.map(function (s) { return "<code>" + esc(s) + "</code>"; }).join("") + "</div>"; }
     h += '<p class="note">高度来源：' + (b.arch === "moored_vessel" ? "按船型与甲板层数估算" : b.src.map(function (s) { return b.outline_source === "east_asia" && s === "estimated" ? "按低层配楼尺度估算" : SRC[s] || s; }).join("、")) + "。" + (b.rev ? "修订依据：" + esc(b.rev) + "。" : "") + (b.ship ? "场景编号 " : "地图编号 ") + esc(b.id) + "。</p>";
     $("card-body").innerHTML = h; card.hidden = false; card.scrollTop = 0;

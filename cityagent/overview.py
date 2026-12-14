@@ -181,7 +181,11 @@ class Overview:
                 local = local.ravel().astype('u4')
                 points, colors = pos[vertices], col[vertices]
                 budget = max(3, round(target * len(group) / len(faces)))
-                low = self.simplify(points, colors, local, mesh['span'], budget, True, path == 'roads', terrain=path == 'terrain')
+                # Stair streets already have a walkable ribbon in roads. A
+                # simplified overlay could span the gaps between flights.
+                low = (local[:0] if path == "hillStairs" else
+                       self.simplify(points, colors, local, mesh['span'], budget, True,
+                                     path == 'roads', terrain=path == 'terrain'))
                 if len(low) < len(local):
                     key, slot = self.save_surface_piece(cell, mesh, points, colors, local)
                     ranges.append([key, slot, offset, len(low)])
@@ -242,6 +246,8 @@ class Overview:
                                 minlength=len(colors))
         roof = (groups == roof_area.argmax()) & top & opaque if roof_area.max() > 0 else False
         keep = (is_wall & (vertical > 0)) | roof | (is_wall & top)
+        # The downhill foundations must support the opening shell as well.
+        keep |= rgba[:, 3] == 128
         if not keep.any():
             return None
         colors = col.copy()
@@ -252,14 +258,14 @@ class Overview:
         # The default skyline and Hongyadong close-ups would otherwise briefly
         # display collapsed towers or roofs before their first detail request.
         target = 1200 if building['stage'] == 'strong' else 24
-        if building['id'] in ('raffles_city', 'w939578294'):
+        if building.get('detailed') or building['id'] in ('raffles_city', 'w939578294'):
             target = math.inf
         record = dict(building)
         for key in ('mesh', 'daylightMesh', 'transparentMesh'):
             if key not in building:
                 continue
             bays = building.get('windowBays') if key == 'mesh' else None
-            shell = self.district_shell(building[key]) if key == 'mesh' and building['stage'] == 'base' and bays is None and not building.get('moving') else None
+            shell = self.district_shell(building[key]) if key == 'mesh' and building['stage'] == 'base' and not building.get('detailed') and bays is None and not building.get('moving') else None
             if shell is None:
                 record[key], reduced_bays = self.mesh(building[key], target, bays, surface=building['stage'] == 'strong')
             else:
@@ -350,9 +356,17 @@ def write_overview(folder):
     result['buildings'] = [baker.building(b) for b in scene['buildings']]
     detail_dir = folder / 'nearby'
     result['detailPacks'] = baker.write_groups(detail_dir)
+    # The same indexed primitives recur throughout the tree, lamp and railing
+    # batches. The viewer only instances exact topology matches.
+    from . import sdk
+    templates = [sdk.box(1, 1, 1), sdk.cylinder(.2, 6, 6), sdk.sphere(1, subdivisions=1)]
+    result['propTemplates'] = []
+    for mesh in templates:
+        mesh.merge_vertices(digits_vertex=3)
+        result['propTemplates'].append(mesh.faces.ravel().tolist())
     if scene.get('roadTraffic'):
         result['trafficPack'] = write_pack(detail_dir, scene['roadTraffic'], b'')
-    out = folder / 'overview-v3.gz'
+    out = folder / 'overview-v4.gz'
     temp = out.with_suffix('.tmp')
     temp.write_bytes(pack(result, baker.buffer))
     temp.replace(out)
@@ -360,13 +374,15 @@ def write_overview(folder):
     if 'trafficPack' in result:
         current.add(result['trafficPack']['file'])
     # Cached HTML and in-progress visits may still reference earlier manifests.
-    for legacy in (folder / 'overview.gz', folder / 'overview-v2.gz'):
+    for legacy in (folder / 'overview.gz', folder / 'overview-v2.gz', folder / 'overview-v3.gz'):
         if not legacy.exists():
             continue
         data = gzip.decompress(legacy.read_bytes())
         size, = struct.unpack_from('<I', data)
         old_scene = json.loads(data[4:4 + size])
         current.update(entry['file'] for entry in old_scene.get('detailPacks', {}).values())
+        if 'trafficPack' in old_scene:
+            current.add(old_scene['trafficPack']['file'])
     for old in detail_dir.glob('*.gz'):
         if old.name not in current and len(old.stem) == 20 and all(c in '0123456789abcdef' for c in old.stem):
             old.unlink()

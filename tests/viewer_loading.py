@@ -43,6 +43,8 @@ def check(browser, url, recovery, screenshot=None):
         page.add_init_script(FIRST_FRAME)
         errors, requests = [], []
         page.on("pageerror", lambda err: errors.append(str(err)))
+        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" and
+                re.search(r"THREE\.|WebGL|shader", msg.text, re.I) else None)
         page.on("request", lambda request: requests.append(urlsplit(request.url).path))
         if recovery:
             # Prove that the bundled decoder also works without native gzip streams.
@@ -53,7 +55,7 @@ def check(browser, url, recovery, screenshot=None):
                 "offline": False, "latency": 120, "downloadThroughput": 500000,
                 "uploadThroughput": 125000, "connectionType": "cellular4g",
             })
-        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v3.gz")) as opening:
+        with page.expect_response(lambda res: urlsplit(res.url).path.endswith("/overview-v4.gz")) as opening:
             page.goto(url, wait_until="domcontentloaded")
         page.wait_for_function("window.firstCityFrame")
         stats = page.evaluate("window.firstCityFrame")
@@ -90,8 +92,11 @@ def check(browser, url, recovery, screenshot=None):
         size, = struct.unpack_from("<I", raw)
         manifest = json.loads(raw[4:4 + size])
         packs = manifest["detailPacks"]
+        assert manifest["stats"]["draft"] == 0
+        assert all(b["stage"] != "draft" for b in manifest["buildings"])
+        assert manifest["hillStairs"]["refinements"]
         assert "raffles_city" not in packs and "w939578294" not in packs
-        assert sum(path.endswith("/overview-v3.gz") for path in requests) == 1, "Duplicated opening download"
+        assert sum(path.endswith("/overview-v4.gz") for path in requests) == 1, "Duplicated opening download"
         requested = {path.rsplit("/", 1)[-1] for path in details}
         surface = {p["file"] for name, p in packs.items() if name.startswith("ground/")}
         buildings = {p["file"] for p in packs.values()} - surface

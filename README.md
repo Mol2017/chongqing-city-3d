@@ -8,6 +8,19 @@
 
 **直接进入场景**　[江上望朝天门](https://mol2017.github.io/chongqing-city-3d/?view=riverApproach&time=night) · [李子坝单轨穿楼](https://mol2017.github.io/chongqing-city-3d/?view=railLiziba&time=day) · [洪崖滴翠秋夜](https://mol2017.github.io/chongqing-city-3d/?view=dicuiSquare&time=night&season=autumn)
 
+## 从街巷看山城
+
+| 机位 | 可以看到什么 |
+| --- | --- |
+| [十八梯 · 夜](https://mol2017.github.io/chongqing-city-3d/?view=shibati&time=night) | 补录轮廓原本封住了地图中的梯道。沿步道留出通道，在两侧生成带木廊和瓦檐的店面。 |
+| [渝中 · 坡地住宅](https://mol2017.github.io/chongqing-city-3d/?view=hillCourt&time=day) | 三栋塔楼落在同一层裙楼屋面，低侧露出商铺和挡墙。 |
+| [弹子石 · 泰昌路连廊](https://mol2017.github.io/chongqing-city-3d/?view=hillWalk&time=day) | 连廊按下方车道标高抬升，两侧分别接入电梯和坡地花园。 |
+| [弹子石 · 梯坎与树荫](https://mol2017.github.io/chongqing-city-3d/?view=hillSteps&time=day) | 站在梯坎下看三段台阶、平台、栏杆和树荫。 |
+
+[山坡建筑处理](cityagent/relief.py)沿底边取样，对照最终地形三角面，为 404 栋建筑补足坡下基座，另有 192 栋调整了坡上标高，两项可能重叠。[梯道生成](cityagent/hill_stairs.py)将地图中标为台阶的线路与已生成的路面配对，在 195 条有坡度的线路上估算出 20,273 级台阶。步道位置取自 OpenStreetMap，台阶数、商铺名称、建筑装饰和绿化均为建模推定。点击新建的楼体可看推定依据。
+
+场景设计参考了[重庆市政府对十八梯及山城巷的介绍](https://www.cq.gov.cn/ywdt/zwhd/qxdt/202105/t20210527_9333107.html)、[山城步道沿途的梯坎与绿荫](https://www.cq.gov.cn/ywdt/jrcq/202205/t20220510_10699003.html)和[渝中区老旧小区改造资料](https://www.cqyz.gov.cn/bm_229/qfzggw/zwgk_97157/jczwgk/ywjyxxgk/pzjgxx/pfwj/fgwbmpzxx/202208/t20220804_10977399.html)。
+
 ## 本地预览
 
 仓库已包含完整场景。在仓库根目录运行以下命令，然后打开 <http://localhost:8765>。默认显示夜景，左上角可切换白天和夜晚。
@@ -16,7 +29,7 @@
 python3 -m http.server 8765 --directory viewer
 ```
 
-首屏城市数据约 3.5 MB，包含完整的来福士和洪崖洞几何模型。画面出现后就能旋转城市。查看器优先补齐镜头附近的建筑、道路和驳岸，随后自动加载远处和屏幕外的细节。网络中断时仍可浏览，恢复连接后自动续载。
+首屏城市数据约 3.6 MB，包含完整的来福士和洪崖洞几何模型。画面出现后就能旋转城市。查看器优先补齐镜头附近的建筑、道路和驳岸，随后自动加载远处和屏幕外的细节。网络中断时仍可浏览，恢复连接后自动续载。
 
 全城细节和车流数据经无损压缩后共约 25 MB，纹理另计。左上角显示「已达完整画质」时，所有模型和纹理都已就绪。手机上点开城市信息可以切换昼夜、查看进度或重试。需要直接载入原始场景时可用 `?quality=full` 或固定机位截图参数 `?shot=…`。
 
@@ -38,12 +51,20 @@ python3 -m http.server 8765 --directory viewer
 
 ```bash
 uv venv .venv
-uv pip install --python .venv/bin/python numpy shapely trimesh manifold3d mapbox_earcut requests scipy pillow meshoptimizer==0.2.30a0
+uv pip install --python .venv/bin/python numpy "shapely>=2.0" trimesh manifold3d mapbox_earcut requests scipy pillow meshoptimizer==0.2.30a0
 .venv/bin/python -m cityagent.compile buildings/w939578294 --render
 .venv/bin/python -m cityagent.compose
 ```
 
 已有 `viewer/scene.json` 和原始几何分块时，可单独运行 `.venv/bin/python -m cityagent.overview` 重新打包。用 Node.js 18 以上版本运行 `node tests/streaming_codec.js`，可用浏览器的解码器逐栋核对顶点、颜色、索引、窗格和车流数据。启动本地预览后，安装 Playwright 和 Chrome 即可运行 `python3 tests/viewer_loading.py http://localhost:8765/`，检查手机慢网加载和断网恢复。
+
+在仓库根目录运行以下检查。地形检查会列出需单独判断的模型，例如建在独立广场上的大剧院。逐栋测试还会检查塔楼与裙楼的接触面、梯道净空和连廊下方的车行空间。
+
+```bash
+.venv/bin/python -m cityagent.relief
+.venv/bin/python -m unittest discover -s tests -p 'test_*.py'
+node tests/surfaces.js
+```
 
 ## 数据来源
 
