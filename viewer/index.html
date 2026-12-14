@@ -4,6 +4,16 @@
 <link rel="icon" href="data:,">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preload" as="image" href="arrival.jpg">
+<script>
+  // Start the opening download while Three.js and the controls are loading.
+  const openingParams = new URLSearchParams(location.search);
+  if (!openingParams.has("shot") && openingParams.get("quality") !== "full") {
+    const opening = document.createElement("link");
+    opening.rel = "preload"; opening.as = "fetch";
+    opening.href = "overview-v3.gz"; opening.crossOrigin = "anonymous";
+    document.head.appendChild(opening);
+  }
+</script>
 <style>
 /* Layout: the model fills the screen; three quiet overlays sit on it — title + pipeline legend (top left),
    viewpoints (bottom left), the selected building's record (right, a bottom sheet on phones). */
@@ -42,7 +52,7 @@
 #stage { color: var(--ink); background: var(--bg); }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 14px; line-height: 1.45; overflow: hidden; }
-#stage { position: relative; width: 100%; height: 100%; min-height: 420px; overflow: hidden; }
+#stage { position: relative; width: 100%; height: 100%; overflow: hidden; }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 #stage:not(.rendered) { background: #12202e url("arrival.jpg") center/cover no-repeat; }
 #stage:not(.rendered) #gl { visibility: hidden; }
@@ -52,7 +62,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--ui); font-si
 .overlay { position: absolute; pointer-events: none; display: flex; flex-direction: column; gap: 10px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .overlay > * { pointer-events: auto; }
-#top { top: 14px; left: 0; max-width: min(380px, 100%); }
+#top { top: max(14px, env(safe-area-inset-top)); left: 0; max-width: min(380px, 100%); }
 #city-info { position: relative; pointer-events: none; }
 #city-info:not([open]) { align-self: flex-start; }
 #city-info > .panel { pointer-events: auto; }
@@ -116,7 +126,11 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; border-radius: 2px; }
 .tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 14px; background: var(--ink); opacity: 0.5; }
 #status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 16px; font-size: 13px; text-align: center; max-width: min(320px, calc(100% - 32px)); }
-@media (max-width: 720px) {
+#compact-quality { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+#compact-quality:not(:empty)::before { content: " · "; }
+@media (max-width: 720px), (max-height: 480px) {
+  #city-info[open] { overflow-y: auto; pointer-events: auto; max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
   #title h1 { font-size: 21px; } #title p { display: none; } #top { max-width: 100%; right: 0; }
   .lab small { display: none; } #legend > button { padding: 5px 8px; }
   #card { top: auto; bottom: 62px; right: 0; left: 0; width: auto; margin: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); max-height: 46%; }
@@ -134,7 +148,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   <div class="overlay" id="top">
     <details id="city-info" open>
-      <summary class="panel"><span class="collapse-info">收起城市信息</span><span class="expand-info">展开城市信息</span></summary>
+      <summary class="panel"><span class="collapse-info">收起城市信息</span><span class="expand-info">城市信息<span id="compact-quality"></span></span></summary>
       <div class="panel" id="title">
         <h1>重庆 · 两江四岸<span>重庆渝中、江北与南岸</span></h1>
         <p>沿两江浏览地标、街区与滨江道路。点击建筑可查看高度来源和建模方式。</p>
@@ -343,10 +357,10 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 <script src="traffic.js"></script>
 <script src="rail.js"></script>
 <script src="river.js"></script>
-<script src="district.js?v=2"></script>
-<script src="streaming.js?v=2"></script>
+<script src="district.js?v=3"></script>
+<script src="streaming.js?v=3"></script>
 <script src="daylight.js"></script>
-<script src="lighting.js?v=2"></script>
+<script src="lighting.js?v=3"></script>
 <script src="atmosphere.js"></script>
 <script>
 (function () {
@@ -356,7 +370,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   let infoPreference = null;
   try { infoPreference = localStorage.getItem(infoKey); } catch {}
   function frameCityInfo(focused) {
-    cityInfo.open = infoPreference === null ? !focused : infoPreference !== "true";
+    const compact = matchMedia("(max-width: 720px), (max-height: 480px)").matches;
+    cityInfo.open = infoPreference === null ? !focused && !compact : infoPreference !== "true";
   }
   cityInfo.querySelector("summary").addEventListener("click", () => {
     // The native disclosure toggles after the click. Only save a visitor's own choice.
@@ -382,8 +397,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" }); }
   catch (e) { status.textContent = "这个浏览器无法启动 WebGL，模型画不出来。"; return; }
-  const qualityParams = new URLSearchParams(location.search);
-  const mobilePreview = !qualityParams.has("shot") && qualityParams.get("quality") !== "full" && matchMedia("(pointer: coarse)").matches;
+  const mobilePreview = !openingParams.has("shot") && openingParams.get("quality") !== "full" && matchMedia("(pointer: coarse)").matches;
   const nativeRatio = Math.min(window.devicePixelRatio || 1, 2);
   renderer.setPixelRatio(mobilePreview ? Math.min(nativeRatio, 1.25) : nativeRatio);
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -506,30 +520,33 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
   var stageMat = {}, stageHex = {};
 
   // ---- data decoding: file coordinates are x east, y north, z up; three.js wants y up
-  function lin(c) { return Math.pow(c / 255, 2.2); }
-  function geometry(m, chunks, building) {
+  const linearColor = Float32Array.from({length:256}, (_, i) => Math.pow(i / 255, 2.2));
+  function geometry(m, chunks, building, batched = false) {
     var pos = sceneArray(chunks, m.pos, Uint16Array);
     var col = sceneArray(chunks, m.col, Uint8Array);
     var idx = sceneArray(chunks, m.idx, m.i32 ? Uint32Array : Uint16Array);
-    var n = m.nv, P = new Float32Array(n * 3), C = new Float32Array(n * 3), G = new Float32Array(n);
+    var n = m.nv, P = new Float32Array(n * 3), C = new Float32Array(n * 3), G = new Uint8Array(n);
     var sx = m.span[0] / 65535, sy = m.span[1] / 65535, sz = m.span[2] / 65535;
     for (var i = 0; i < n; i++) {
       P[i * 3] = m.lo[0] + pos[i * 3] * sx;
       P[i * 3 + 1] = m.lo[2] + pos[i * 3 + 2] * sz;
       P[i * 3 + 2] = -(m.lo[1] + pos[i * 3 + 1] * sy);
-      C[i * 3] = lin(col[i * 4]); C[i * 3 + 1] = lin(col[i * 4 + 1]); C[i * 3 + 2] = lin(col[i * 4 + 2]);
-      G[i] = col[i * 4 + 3] / 255;
+      C[i * 3] = linearColor[col[i * 4]]; C[i * 3 + 1] = linearColor[col[i * 4 + 1]]; C[i * 3 + 2] = linearColor[col[i * 4 + 2]];
+      G[i] = col[i * 4 + 3];
     }
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(P, 3));
     g.setAttribute("color", new THREE.BufferAttribute(C, 3));
-    g.setAttribute("glow", new THREE.BufferAttribute(G, 1));
+    g.setAttribute("glow", new THREE.BufferAttribute(G, 1, true));
     if (building) g.setAttribute("parcel", facadeCoordinates(building, P, G));
     if (building && building.windowBays && m === building.mesh) {
       g.setAttribute("windowBay", new THREE.BufferAttribute(sceneArray(chunks, building.windowBays, Uint16Array),3));
     }
-    g.setIndex(new THREE.BufferAttribute(idx.slice ? idx.slice() : idx, 1));
-    g.computeBoundingSphere(); g.computeBoundingBox();
+    // Unpacked arrays already own their storage. Raw scene views would pin
+    // the whole chunk, so copy only those which outlive the batching pass.
+    const indices = batched || idx.byteLength === idx.buffer.byteLength ? idx : idx.slice();
+    g.setIndex(new THREE.BufferAttribute(indices, 1));
+    if (!batched) { g.computeBoundingSphere(); g.computeBoundingBox(); }
     if (m.refinements) g.userData.refinements = m.refinements;
     return g;
   }
@@ -564,7 +581,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
           return r.arrayBuffer();
         }));
       } else {
-        ({scene:sc, chunks} = await readOpeningPack(() => { status.textContent = "连接中断，正在重新下载城市简模…"; }));
+        ({scene:sc, chunks} = await readOpeningPack(() => { status.textContent = "连接中断，正在重新下载城市数据…"; }));
       }
       // Full-quality still captures must wait for textures. In interactive
       // mode the same texture objects fill in after the first city frame.
@@ -573,8 +590,8 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       function texture(file, ready) {
         if (!file) return null;
         const map = new THREE.Texture();
-        const start = async signal => {
-          const response = await fetch(file, {signal});
+        const start = async (signal, retry) => {
+          const response = await fetch(file, {signal, cache:retry ? "reload" : "default"});
           if (!response.ok) throw new Error(file + " " + response.status);
           const url = URL.createObjectURL(await response.blob());
           try {
@@ -587,7 +604,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
           } finally { URL.revokeObjectURL(url); }
         };
         if (exact) textures.push(start().catch(() => {}));
-        else delayed.push({texture:true, load:start});
+        else delayed.push({load:start});
         return map;
       }
       const light = sc.riverLight;
@@ -629,6 +646,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       status.textContent = "场景未能加载，当前显示重庆预览。 ";
       const retry = document.createElement("button");
       retry.textContent = "重新加载"; retry.onclick = () => location.reload();
+      if (!navigator.onLine) window.addEventListener("online", () => location.reload(), {once:true});
       status.append(retry);
       if (exact) {
         const link = document.createElement("a");
@@ -715,7 +733,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       }
       railService=cityRailTransit(scene,sc.railTransit,night,paneMaps);
     }
-    roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
+    if (sc.roadTraffic) roadFleet = cityRoadTraffic(scene,sc.roadTraffic,night,camera,sc.streetSignals);
     var roads = new THREE.Mesh(geometry(sc.roads, chunks), matRoad);
     roads.receiveShadow = true; roads.castShadow = true; scene.add(roads);
     const litDisplays = sc.buildings.flatMap(b => b.displays || []).filter(s => posters[s.art]);
@@ -762,7 +780,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       // The balustrades and backlit escalator canopy share one packed glass buffer, in that order.
       const glassMesh = geometry(layer.glass,chunks);
       const glow = glassMesh.getAttribute("glow").array, indices = glassMesh.index.array;
-      const firstRoof = indices.findIndex(i => glow[i] > .5);
+      const firstRoof = indices.findIndex(i => glow[i] >= 128);
       glassMesh.addGroup(0, firstRoof < 0 ? indices.length : firstRoof, 0);
       if (firstRoof >= 0) glassMesh.addGroup(firstRoof, indices.length - firstRoof, 1);
       gateCanopyNight = new THREE.MeshBasicMaterial({color:0x9ad7e3,transparent:true,opacity:.39,
@@ -880,10 +898,16 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
 
   function startDetails(sc, baseChunks, textures) {
     const targets = textures.slice();
+    if (sc.trafficPack) {
+      targets.push({bytes:sc.trafficPack.bytes, load:async (signal, retry) => {
+        const routes = await readScenePack("nearby/" + sc.trafficPack.file, signal, retry ? "reload" : "force-cache");
+        roadFleet = cityRoadTraffic(scene, routes.scene, night, camera, sc.streetSignals);
+      }});
+    }
     function register(key, sphere, members, landmark, upgrade) {
       const pack = sc.detailPacks[key];
       if (!pack) return;
-      targets.push({bounds:sphere, ids:new Set(members.map(b => b.id)), landmark,
+      targets.push({key, bounds:sphere, ids:new Set(members.map(b => b.id)), landmark,
                     file:pack.file, bytes:pack.bytes, upgrade});
     }
     for (const b of buildings) {
@@ -915,7 +939,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
       const base = tile.geometry;
       register(key, base.boundingSphere, members, false, pack => {
         tile.geometry = districtGeometry(members, pack.chunks, (info, chunks, b) =>
-          geometry(info, pack.scene[b.id]?.mesh ? chunks : baseChunks, b),
+          geometry(info, pack.scene[b.id]?.mesh ? chunks : baseChunks, b, true),
           b => pack.scene[b.id]?.mesh || b.mesh);
         base.dispose();
       });
@@ -935,7 +959,7 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
     for (const [key, pieces] of surfaceTiles) {
       const pack = sc.detailPacks[key];
       const box = new THREE.Box3().setFromPoints(pack.bounds.map(v3));
-      targets.push({surface:true, ids:new Set(), bounds:box.getBoundingSphere(new THREE.Sphere()),
+      targets.push({key, surface:true, ids:new Set(), bounds:box.getBoundingSphere(new THREE.Sphere()),
         file:pack.file, bytes:pack.bytes, upgrade:data => {
           const fine = pieces.map(piece => {
             const child = new THREE.Mesh(geometry(data.scene[piece.slot], data.chunks), piece.mesh.material);
@@ -951,22 +975,38 @@ dl.kv div { min-width: 0; } dl.kv dt { color: var(--muted); font-size: 12px; } d
           });
         }});
     }
+    let lastShadowRefresh = 0;
     return streamViewDetails({targets, camera, controls, paused:() => contextLost || document.hidden,
       focus:() => selected?.id || VIEWS[activeView]?.landmark,
       changed:target => {
         if (selected && target.ids?.has(selected.id)) select(selected);
-        renderer.shadowMap.needsUpdate = true; scheduleFrame();
+        // Download bursts can otherwise redraw the entire city shadow map
+        // hundreds of times. Completion always forces a final shadow pass.
+        const now = performance.now();
+        if (now - lastShadowRefresh > 350) {
+          renderer.shadowMap.needsUpdate = true;
+          lastShadowRefresh = now;
+        }
+        scheduleFrame();
       },
-      report:({count, total, nearReady, failed, offline}) => {
+      report:({count, total, progress, nearReady, failed, offline}) => {
         const complete = count === total;
-        const percent = Math.floor(100 * count / total);
+        const percent = Math.min(99, Math.floor(100 * progress));
         const message = complete ? "已达完整画质" : offline ? "网络已断开，已加载内容可继续浏览"
           : failed ? "部分细节待重试" : (nearReady ? "近景已清晰，正在补全全城" : "正在补充近景") + " · " + percent + "%";
+        const summary = complete ? message : offline ? "已离线" : failed ? "待重试" : (nearReady ? "补全全城 " : "加载近景 ") + percent + "%";
+        const compact = $("compact-quality");
+        if (compact.textContent !== summary) compact.textContent = summary;
         const note = $("detail-state");
         if (note.textContent !== message) note.textContent = message;
-        stage.dataset.nearReady = String(nearReady);
-        $("detail-retry").hidden = !(failed || offline);
+        if (stage.dataset.nearReady !== String(nearReady)) stage.dataset.nearReady = String(nearReady);
+        $("detail-retry").hidden = complete || !(failed || offline);
         if (complete && stage.dataset.quality !== "full") {
+          // Release the opening decoder (and its backing buffer) once every
+          // district has copied the surviving parts of its original mesh.
+          baseChunks = null;
+          detailStream = null;
+          $("detail-retry").onclick = null;
           renderer.setPixelRatio(nativeRatio);
           const size = Math.min(renderer.capabilities.maxTextureSize, innerWidth < 750 ? 2048 : 4096);
           if (sun.shadow.mapSize.x !== size) {

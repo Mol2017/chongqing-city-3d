@@ -3,8 +3,8 @@
     python -m cityagent.overview
 
 The startup file is [uint32 JSON length, UTF-8 scene JSON, padding, mesh bytes].
-Mesh offsets are relative to the mesh bytes. Starter arrays use per-channel
-deltas and byte shuffling; full-resolution detail packs contain plain arrays.
+Mesh offsets are relative to the mesh bytes. Arrays store ZigZag-encoded
+per-channel deltas in byte planes. This preserves every quantized value.
 Both buildings and scenery are independently refinable from the initial view.
 """
 import gzip
@@ -20,10 +20,16 @@ import numpy as np
 
 
 def append_array(buffer, array):
+    """Pack unsigned arrays losslessly, with wraparound at their native width."""
+    stride = array.shape[1] if array.ndim == 2 else 1
+    delta = array.copy().reshape(-1, stride)
+    delta[1:] -= delta[:-1]
+    sign = delta >> (8 * array.itemsize - 1)
+    encoded = (delta << 1) ^ (-sign)
     buffer.extend(b'\0' * (-len(buffer) % 4))
     offset = len(buffer)
-    buffer.extend(array.tobytes())
-    return [0, offset, int(array.size)]
+    buffer.extend(encoded.view('u1').T.tobytes())
+    return [0, offset, int(array.size), stride]
 
 
 def pack(meta, buffer):
@@ -61,16 +67,6 @@ class Overview:
         chunk, offset, count = ref
         return np.frombuffer(self.sources[chunk], dtype, count, offset)
 
-    def append(self, array):
-        # Delta per coordinate/channel, then group equal-significance bytes.
-        # This is lossless and particularly effective for quantized facades.
-        stride = array.shape[1] if array.ndim == 2 else 1
-        delta = array.copy().reshape(-1, stride)
-        delta[1:] -= delta[:-1]
-        planes = delta.view('u1').T.copy()
-        ref = append_array(self.buffer, planes)
-        return [ref[0], ref[1], int(array.size), stride]
-
     def mesh(self, mesh, target, window_bays=None, surface=False, roads=False):
         quantized = self.read(mesh['pos'], '<u2').reshape(-1, 3)
         colors = self.read(mesh['col'], 'u1').reshape(-1, 4)
@@ -79,7 +75,7 @@ class Overview:
         return self.store_mesh(mesh, quantized, colors, chosen, window_bays)
 
     @staticmethod
-    def simplify(quantized, colors, indices, span, target, surface, roads):
+    def simplify(quantized, colors, indices, span, target, surface, roads, terrain=False):
         chosen = indices
         if len(indices) > 3 * target:
             # Simplify in metres: a flat bridge deck and a tall tower have very
@@ -110,8 +106,13 @@ class Overview:
                         surface_indices = faces[keep].ravel()
                 merged = welded[surface_indices].astype('u4')
                 count = meshoptimizer.simplify(result, merged, np.ascontiguousarray(meters[first]),
-                        target_index_count=min(len(merged), 3 * target), target_error=1.0)
-                if 0 < count <= target * 6:
+                        target_index_count=min(len(merged), 3 * target), target_error=.012 if terrain else 1.0)
+                # Keep the error-bounded result on the riverbanks, even when
+                # it exceeds the triangle budget. Spatial clustering here can
+                # span open water with large triangles on the first frame.
+                if terrain and not count:
+                    return indices
+                if count and (terrain or count <= target * 6):
                     chosen = first[result[:count]]
                 else:
                     count = 0
@@ -131,11 +132,11 @@ class Overview:
     def store_mesh(self, mesh, quantized, colors, chosen, window_bays=None):
         vertices, local_indices = np.unique(chosen, return_inverse=True)
         overview = dict(mesh, nv=len(vertices), nt=chosen.size // 3, i32=len(vertices) >= 65536,
-                        pos=self.append(quantized[vertices]), col=self.append(colors[vertices]),
-                        idx=self.append(local_indices.astype('<u4' if len(vertices) >= 65536 else '<u2')))
+                        pos=append_array(self.buffer, quantized[vertices]), col=append_array(self.buffer, colors[vertices]),
+                        idx=append_array(self.buffer, local_indices.astype('<u4' if len(vertices) >= 65536 else '<u2')))
         bays = None
         if window_bays is not None:
-            bays = self.append(self.read(window_bays, '<u2').reshape(-1, 3)[vertices])
+            bays = append_array(self.buffer, self.read(window_bays, '<u2').reshape(-1, 3)[vertices])
         return overview, bays
 
     def layer(self, value, target, surface=False, roads=False):
@@ -180,7 +181,7 @@ class Overview:
                 local = local.ravel().astype('u4')
                 points, colors = pos[vertices], col[vertices]
                 budget = max(3, round(target * len(group) / len(faces)))
-                low = self.simplify(points, colors, local, mesh['span'], budget, True, path == 'roads')
+                low = self.simplify(points, colors, local, mesh['span'], budget, True, path == 'roads', terrain=path == 'terrain')
                 if len(low) < len(local):
                     key, slot = self.save_surface_piece(cell, mesh, points, colors, local)
                     ranges.append([key, slot, offset, len(low)])
@@ -248,7 +249,11 @@ class Overview:
         return self.store_mesh(mesh, pos, colors, faces[keep].ravel())[0]
 
     def building(self, building):
+        # The default skyline and Hongyadong close-ups would otherwise briefly
+        # display collapsed towers or roofs before their first detail request.
         target = 1200 if building['stage'] == 'strong' else 24
+        if building['id'] in ('raffles_city', 'w939578294'):
+            target = math.inf
         record = dict(building)
         for key in ('mesh', 'daylightMesh', 'transparentMesh'):
             if key not in building:
@@ -272,9 +277,10 @@ class Overview:
             record['moving'] = self.layer(record['moving'], math.inf)
         return record
 
-    def write_groups(self, folder):
-        folder.mkdir(exist_ok=True)
-        index = {}
+    def detail_groups(self):
+        # Keep the paging unit independent of the rendering/culling unit.
+        # Adjacent small districts share a download, but retain their own
+        # triangle ranges, bounds, materials and selection behaviour.
         for group, members in self.groups.items():
             buffer = bytearray()
             records = {}
@@ -282,18 +288,51 @@ class Overview:
                 record = records[ident] = {}
                 for key, mesh in source.items():
                     if key == 'windowBays':
-                        record[key] = append_array(buffer, self.read(mesh, '<u2'))
+                        bays = self.read(mesh, '<u2').reshape(-1, 3)
+                        record[key] = append_array(buffer, bays)
                         continue
                     info = record[key] = dict(mesh)
-                    for field, dtype in [('pos', '<u2'), ('col', 'u1'),
-                                         ('idx', '<u4' if mesh['i32'] else '<u2')]:
-                        info[field] = append_array(buffer, self.read(mesh[field], dtype))
-            index[group] = write_pack(folder, records, buffer)
+                    for field, dtype, width in [('pos', '<u2', 3), ('col', 'u1', 4),
+                                                 ('idx', '<u4' if mesh['i32'] else '<u2', 1)]:
+                        array = self.read(mesh[field], dtype).reshape(-1, width)
+                        info[field] = append_array(buffer, array)
+            if ',' in group:
+                x, y = map(int, group.split(','))
+                region = ('blocks', x // 3, y // 3)
+            else:
+                region = ('landmark', group)
+            yield region, group, records, buffer, {}
         for key, tile in self.surface_packs.items():
-            entry = write_pack(folder, tile['meshes'], tile['data'])
-            entry['bounds'] = [tile['low'].round(2).tolist(), tile['high'].round(2).tolist()]
-            index[key] = entry
+            x, y = map(int, key.split('/')[1].split(','))
+            bounds = [tile['low'].round(2).tolist(), tile['high'].round(2).tolist()]
+            yield ('ground', x // 3, y // 3), key, tile['meshes'], tile['data'], {'bounds': bounds}
+
+    def write_groups(self, folder):
+        folder.mkdir(exist_ok=True)
+        index = {}
+        regions = defaultdict(list)
+        for region, key, records, data, attrs in self.detail_groups():
+            regions[region].append((key, records, data))
+            index[key] = attrs
+
+        for pieces in regions.values():
+            batch, buffer = {}, bytearray()
+            for key, records, data in pieces:
+                # Bound the burst of CPU/GPU work when a response arrives.
+                if batch and len(buffer) + len(data) > 2 * 1024 * 1024:
+                    save_bundle(folder, index, batch, buffer)
+                    batch, buffer = {}, bytearray()
+                buffer.extend(b'\0' * (-len(buffer) % 4))
+                batch[key] = [len(buffer), records]
+                buffer.extend(data)
+            save_bundle(folder, index, batch, buffer)
         return index
+
+
+def save_bundle(folder, index, batch, buffer):
+    file_info = write_pack(folder, batch, buffer)
+    for key in batch:
+        index[key].update(file_info)
 
 
 def write_overview(folder):
@@ -303,22 +342,27 @@ def write_overview(folder):
     baker = Overview(folder, scene)
     # Land, water and roads span the whole city. Smaller site layers use a
     # local budget, keeping each named viewpoint usable in the startup scene.
-    budgets = {'terrain': 23000, 'water': 5500, 'roads': 25000, 'lizibaTerrain': 6500,
+    budgets = {'terrain': 33000, 'water': 5500, 'roads': 25000, 'lizibaTerrain': 6500,
                'lizibaStreets': 5500, 'shoreline': 7000, 'streetPaving': 160,
                'streetDetails': 4500, 'hongyaRavine': 3500, 'bridgeApproaches': 280, 'bridgeJoints': 100}
     result = {key: baker.scenery(value, key, budgets.get(key, 1400))
-              for key, value in scene.items() if key != 'buildings'}
+              for key, value in scene.items() if key not in ('buildings', 'roadTraffic')}
     result['buildings'] = [baker.building(b) for b in scene['buildings']]
     detail_dir = folder / 'nearby'
     result['detailPacks'] = baker.write_groups(detail_dir)
-    out = folder / 'overview-v2.gz'
+    if scene.get('roadTraffic'):
+        result['trafficPack'] = write_pack(detail_dir, scene['roadTraffic'], b'')
+    out = folder / 'overview-v3.gz'
     temp = out.with_suffix('.tmp')
     temp.write_bytes(pack(result, baker.buffer))
     temp.replace(out)
     current = {entry['file'] for entry in result['detailPacks'].values()}
-    # A previously cached viewer can still open its plain-array starter.
-    legacy = folder / 'overview.gz'
-    if legacy.exists():
+    if 'trafficPack' in result:
+        current.add(result['trafficPack']['file'])
+    # Cached HTML and in-progress visits may still reference earlier manifests.
+    for legacy in (folder / 'overview.gz', folder / 'overview-v2.gz'):
+        if not legacy.exists():
+            continue
         data = gzip.decompress(legacy.read_bytes())
         size, = struct.unpack_from('<I', data)
         old_scene = json.loads(data[4:4 + size])

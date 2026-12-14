@@ -1,6 +1,6 @@
 // The coarse scene is self-contained; all requests after it are optional.
-async function readScenePack(url, signal) {
-  const response = await fetch(url, {signal});
+async function readScenePack(url, signal, cache = "default") {
+  const response = await fetch(url, {signal, cache});
   if (!response.ok) throw new Error(url + " " + response.status);
   let buffer = await response.arrayBuffer();
   const bytes = new Uint8Array(buffer);
@@ -16,17 +16,22 @@ async function readScenePack(url, signal) {
   const length = new DataView(buffer).getUint32(0, true);
   const scene = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, length)));
   const start = 4 + Math.ceil(length / 4) * 4;
-  const chunks = {view(ref, Type) {
+  const chunks = {view(ref, Type, base = 0) {
     const [, offset, count, stride] = ref;
-    if (!stride) return new Type(buffer, start + offset, count);
-    const bytes = new Uint8Array(buffer, start + offset, count * Type.BYTES_PER_ELEMENT);
+    const bytes = new Uint8Array(buffer, start + base + offset, count * Type.BYTES_PER_ELEMENT);
     const result = new Type(count), raw = new Uint8Array(result.buffer);
     const width = stride * Type.BYTES_PER_ELEMENT;
     let src = 0;
     for (let plane = 0; plane < width; plane++) {
       for (let i = plane; i < raw.length; i += width) raw[i] = bytes[src++];
     }
-    for (let i = stride; i < count; i++) result[i] += result[i - stride];
+    // Undo ZigZag first, then integrate each channel in its native integer
+    // type. Typed-array wraparound also handles negative deltas at 0/65535.
+    for (let i = 0; i < count; i++) {
+      const code = result[i];
+      const delta = (code >>> 1) ^ -(code & 1);
+      result[i] = delta + (i < stride ? 0 : result[i - stride]);
+    }
     return result;
   }};
   return {scene, chunks};
@@ -37,7 +42,7 @@ async function readOpeningPack(onRetry) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
-      return await readScenePack("overview-v2.gz", controller.signal);
+      return await readScenePack("overview-v3.gz", controller.signal, attempt ? "reload" : "default");
     } catch (error) {
       if (attempt >= 1 || !navigator.onLine) throw error;
       onRetry();
@@ -54,27 +59,52 @@ function sceneArray(chunks, ref, Type) {
 
 function streamViewDetails({targets, camera, controls, focus, paused, changed, report}) {
   const frustum = new THREE.Frustum(), matrix = new THREE.Matrix4();
-  const textures = targets.filter(t => t.texture), models = targets.filter(t => !t.texture);
+  const assets = targets.filter(t => t.load), models = targets.filter(t => !t.load);
+  const bundles = new Map();
+  for (const model of models) {
+    if (!bundles.has(model.file)) bundles.set(model.file, {file:model.file, bytes:model.bytes, members:[]});
+    bundles.get(model.file).members.push(model);
+  }
+  // Rank individual objects as before. A file shared by several objects takes
+  // the priority of its most visible member and is downloaded only once.
+  function downloadFor(target) {
+    return target.load ? target : bundles.get(target.file);
+  }
+  const total = bundles.size + assets.length;
+  // A tiny tile should not move the progress indicator as far as a landmark.
+  // Only model and traffic packs have known sizes. Textures still gate 100%.
+  const totalBytes = [...bundles.values(), ...assets].reduce((n, t) => n + (t.bytes || 0), 0);
+  let loadedBytes = 0;
   const mobile = matchMedia("(pointer: coarse)").matches;
   const priorityCount = mobile ? {ground:6, buildings:8} : {ground:14, buildings:24};
   const complete = new Set(), pending = new Set(), failures = new Map();
   let queue = [], near = [], timer = 0, retryTimer = 0, streak = 0, resumeAt = 0;
 
+  const concurrency = mobile ? 3 : 4;
+
   async function install(target) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 90000);
     try {
-      if (target.texture) await target.load(controller.signal);
+      if (target.load) await target.load(controller.signal, failures.has(target));
       else {
-        const pack = await readScenePack("nearby/" + target.file, controller.signal);
-        target.upgrade(pack);
-        // The original has replaced the base, so release its decoder closure.
-        target.upgrade = null;
+        // Detail filenames are content hashes. Bypass a bad cached response
+        // on retry but keep successful transfers across repeat visits.
+        const cache = failures.has(target) ? "reload" : "force-cache";
+        const pack = await readScenePack("nearby/" + target.file, controller.signal, cache);
+        for (const model of target.members) {
+          if (!model.upgrade) continue;
+          const [base, scene] = pack.scene[model.key];
+          const chunks = {view:(ref, Type) => pack.chunks.view(ref, Type, base)};
+          model.upgrade({scene, chunks});
+          model.upgrade = null;
+          changed(model);
+        }
       }
       complete.add(target);
+      loadedBytes += target.bytes || 0;
       failures.delete(target);
       streak = 0;
-      changed(target);
     } catch (error) {
       const tries = (failures.get(target)?.tries || 0) + 1;
       failures.set(target, {tries, after:Date.now() + Math.min(60000, 3000 * 2 ** Math.min(tries - 1, 5))});
@@ -94,7 +124,7 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
     if (!offline && !paused()) {
       if (resumeAt > now) nextRetry = resumeAt;
       else for (const target of queue) {
-        if (pending.size >= 2) break;
+        if (pending.size >= concurrency) break;
         if (complete.has(target) || pending.has(target)) continue;
         const failure = failures.get(target);
         if (failure && failure.after > now) {
@@ -106,8 +136,17 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
       }
     }
     if (Number.isFinite(nextRetry)) retryTimer = setTimeout(pump, Math.max(0, nextRetry - Date.now()));
-    report({count:complete.size, total:targets.length, nearReady:near.length > 0 && near.every(t => complete.has(t)),
+    report({count:complete.size, total, progress:loadedBytes / (totalBytes || 1),
+            nearReady:near.length > 0 && near.every(t => complete.has(t)),
             failed:failures.size > 0, offline});
+    if (complete.size === total) {
+      clearTimeout(timer);
+      controls.removeEventListener("change", schedule);
+      window.removeEventListener("online", retry);
+      window.removeEventListener("offline", pump);
+      window.removeEventListener("resize", schedule);
+      document.removeEventListener("visibilitychange", schedule);
+    }
   }
 
   function refresh() {
@@ -126,23 +165,26 @@ function streamViewDetails({targets, camera, controls, focus, paused, changed, r
     const ground = visible.filter(t => t.surface).slice(0, priorityCount.ground);
     const buildings = visible.filter(t => !t.surface).slice(0, priorityCount.buildings);
     near = [];
-    for (let i = 0; i < Math.max(ground.length, buildings.length, textures.length); i++) {
+    for (let i = 0; i < Math.max(ground.length, buildings.length, assets.length); i++) {
       if (buildings[i]) near.push(buildings[i]);
       if (ground[i]) near.push(ground[i]);
-      if (textures[i]) near.push(textures[i]);
+      if (assets[i]) near.push(assets[i]);
     }
     // These are priorities, not a residency limit. A settled camera proceeds
     // through the rest of the view, then distant and off-screen shadow casters.
-    const priority = new Set(near);
-    queue = near.concat(ranked.map(r => r.t).filter(t => !priority.has(t)));
+    near = [...new Set(near.map(downloadFor))];
+    queue = [...new Set([...near, ...ranked.map(r => downloadFor(r.t))])];
     pump();
   }
 
   function schedule() {
-    if (timer || complete.size === targets.length) return;
+    if (timer || complete.size === total) return;
     timer = setTimeout(() => { timer = 0; refresh(); }, 250);
   }
-  function retry() { failures.clear(); resumeAt = 0; streak = 0; schedule(); }
+  function retry() {
+    for (const failure of failures.values()) failure.after = 0;
+    resumeAt = 0; streak = 0; schedule();
+  }
   controls.addEventListener("change", schedule);
   window.addEventListener("online", retry);
   window.addEventListener("offline", pump);
